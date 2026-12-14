@@ -140,3 +140,46 @@ section.block > .wrap > h2::after { content: ""; display: block; width: 40px; he
 
 footer { padding: 28px 0 40px; color: var(--ink-soft); font-size: .88rem; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- CV builder ---------- */
+.cvb-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(22,32,46,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.cvb-overlay[hidden] { display: none; }
+.cvb { background: var(--paper); border-radius: 12px; width: min(880px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.cvb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.cvb-head h2 { font-size: 1.2rem; }
+.cvb-close { background: none; border: 0; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--ink-soft); padding: 0 6px; }
+.cvb-body { overflow-y: auto; padding: 16px 20px; }
+.cvb-note { margin: 0 0 12px; color: var(--ink-soft); font-size: .93rem; }
+.cvb-presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; font-weight: 600; font-size: .93rem; }
+.cvb-chip { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 500; cursor: pointer; color: var(--ink); }
+.cvb-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cvb-header-edit { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.cvb-header-edit summary { cursor: pointer; font-weight: 600; font-size: .93rem; }
+.cvb-sec { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; background: var(--paper); }
+.cvb-sec.off { background: var(--wash); }
+.cvb-sec.off .cvb-sec-title { color: var(--ink-soft); text-decoration: line-through; }
+.cvb-sec-head { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
+.cvb-tick input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.cvb-sec-title { flex: 1; min-width: 0; border: 1px solid transparent; border-radius: 6px; padding: 5px 8px; font: inherit; font-weight: 600; background: transparent; }
+.cvb-sec-title:hover, .cvb-sec-title:focus { border-color: var(--line); background: var(--paper); outline: none; }
+.cvb-sec-body { display: none; padding: 4px 12px 12px; border-top: 1px solid var(--line); }
+.cvb-sec.open .cvb-sec-body { display: block; }
+.cvb-field { display: block; margin-top: 8px; }
+.cvb-field span { display: block; font-size: .8rem; color: var(--ink-soft); margin-bottom: 3px; }
+.cvb-field input, .cvb-field textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font: inherit; font-size: .92rem; resize: vertical; }
+.cvb-field input:focus, .cvb-field textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.cvb-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 0 10px; }
+.cvb-entry { border: 1px dashed var(--line); border-radius: 8px; padding: 4px 10px 10px; margin-top: 10px; }
+.cvb-row-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+.cvb-mini { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 4px 9px; font: inherit; font-size: .82rem; cursor: pointer; color: var(--ink); white-space: nowrap; margin-top: 8px; }
+.cvb-sec-head .cvb-mini { margin-top: 0; }
+.cvb-mini:hover { border-color: var(--ink-soft); }
+.cvb-mini.danger { color: #a4262c; }
+.cvb-add { margin-top: 10px; }
+.cvb-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; padding: 12px 20px; border-top: 1px solid var(--line); }
+.cvb-flash { margin-right: auto; font-size: .85rem; color: var(--accent); }
+.cvb-btn { padding: 9px 14px; border-radius: 8px; font: inherit; font-weight: 600; font-size: .9rem; background: var(--accent); color: #fff; border: 1px solid var(--accent); cursor: pointer; }
+.cvb-btn.ghost { background: transparent; color: var(--accent); }
+.cvb-btn:disabled { opacity: .6; cursor: wait; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 640px) { .cvb-grid { grid-template-columns: 1fr; } .cvb-sec-head { flex-wrap: wrap; } .cvb-sec-title { flex: 1 1 calc(100% - 34px); } .cvb-foot .cvb-btn { flex: 1 1 45%; } }
