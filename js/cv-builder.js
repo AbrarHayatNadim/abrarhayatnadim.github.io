@@ -58,10 +58,10 @@
     modal.hidden = true;
     modal.innerHTML =
       '<div class="cvb" role="dialog" aria-modal="true" aria-labelledby="cvb-title">' +
-      '<div class="cvb-head"><h2 id="cvb-title">Download academic CV</h2>' +
+      '<div class="cvb-head"><h2 id="cvb-title">Tailor CV</h2>' +
       '<button class="cvb-close" type="button" aria-label="Close">&times;</button></div>' +
       '<div class="cvb-body">' +
-      '<p class="cvb-note">Tick the sections to include, edit any text, add or delete items, then download. Changes only affect your download; this website stays the same.</p>' +
+      '<p class="cvb-note">Tick the sections to include, edit any text, add or delete items, then download. Changes only affect your download; the public CV on this website stays the same.</p>' +
       '<div class="cvb-presets" role="group" aria-label="Tailor for"><span>Tailor for:</span></div>' +
       '<details class="cvb-header-edit"><summary>Name and contact lines</summary><div class="cvb-hdr"></div></details>' +
       '<div class="cvb-sections"></div>' +
