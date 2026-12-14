@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abrar Hayat Nadim | Academic Profile</title>
+  <meta name="description" content="Academic profile of Abrar Hayat Nadim: research interests in applied machine learning, computational pathology, and fraud detection; publications and research projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../">Abrar Hayat Nadim<span>Academic</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="switch-mobile"><a href="../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="about">
+    <div class="wrap">
+      <h1>Abrar Hayat Nadim</h1>
+      <div class="role">Prospective PhD student &middot; Applied Machine Learning</div>
+      <p>I build machine learning systems for messy, high-stakes real-world data. My research spans
+        computational pathology, where I developed a model to distinguish classical Hodgkin lymphoma
+        from NLPHL using GATA3 immunohistochemistry, and fraud detection on highly imbalanced financial
+        data (IEEE iCMLDE 2019). Alongside research, I bring 7+ years of industry experience deploying
+        document-understanding and automation systems at enterprise scale. I am seeking PhD positions
+        in the United States.</p>
+      <div class="btns">
+        <a class="btn" href="../Abrar_Hayat_Nadim_Academic_CV.pdf">Download academic CV (PDF)</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/abrarhayatnadim/">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="block" id="interests">
+    <div class="wrap">
+      <h2>Research Interests</h2>
+      <ul class="chips">
+        <li>Applied machine learning</li>
+        <li>Medical image analysis</li>
+        <li>Computational pathology</li>
+        <li>Intelligent document processing</li>
+        <li>Anomaly &amp; fraud detection</li>
+        <li>Learning from imbalanced data</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="publications">
+    <div class="wrap">
+      <h2>Publications</h2>
+      <div class="pub">
+        <div class="title">Analysis of Machine Learning Techniques for Credit Card Fraud Detection</div>
+        <div class="meta"><strong>A. H. Nadim</strong>, I. M. Sayem, A. Mutsuddy, and M. S. Chowdhury.
+          In <em>Proc. 2019 International Conference on Machine Learning and Data Engineering (iCMLDE)</em>,
+          Taipei, Taiwan, Dec. 2019, pp. 42&ndash;47. IEEE.</div>
+        <div class="btns">
+          <a class="btn" href="https://doi.org/10.1109/iCMLDE49015.2019.00019">DOI: 10.1109/iCMLDE49015.2019.00019</a>
+          <a class="btn ghost" href="https://ieeexplore.ieee.org/document/8995753">IEEE Xplore</a>
+          <a class="btn ghost" href="https://github.com/AbrarHayatNadim/credit-card-fraud-detection">Code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="wrap">
+      <h2>Research Experience</h2>
+
+      <div class="item">
+        <div class="head">
+          <h3>Research Assistant: CHL vs. NLPHL classification using GATA3</h3>
+        </div>
+        <div class="where">Department of Pathology, Bangladesh Medical University (BMU), Dhaka</div>
+        <ul>
+          <li>Developed a machine learning model to distinguish classical Hodgkin lymphoma (CHL) from
+              nodular lymphocyte-predominant Hodgkin lymphoma (NLPHL) using GATA3 immunohistochemical staining.</li>
+          <li>Worked with a dataset of 53 pathology slide cases in collaboration with clinical pathologists.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/AbrarHayatNadim/chl-nlphl-gata3-classification">Code repository</a>
+          <span>Slide images are restricted to protect patient privacy.</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="head">
+          <h3>Machine learning for credit card fraud detection</h3>
+          <span class="when">2019</span>
+        </div>
+        <div class="where">Dept. of Computer Science and Engineering, University of Chittagong</div>
+        <ul>
+          <li>Compared Logistic Regression, Random Forest, Decision Tree, and SVM classifiers on a highly
+              imbalanced transaction dataset, using sampling methods to handle class skew.</li>
+          <li>Published as first author at IEEE iCMLDE 2019.</li>
+        </ul>
+        <div class="links">
+          <a href="https://doi.org/10.1109/iCMLDE49015.2019.00019">Paper</a>
+          <a href="https://github.com/AbrarHayatNadim/credit-card-fraud-detection">Code repository</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="head">
+          <h3>Applied research in industry: link analysis and document understanding</h3>
+          <span class="when">2020 &ndash; present</span>
+        </div>
+        <div class="where">Technometrics (Dhaka) and Reliable Business Technologies (Kuala Lumpur)</div>
+        <ul>
+          <li>Built ELK (Kibana) dashboards from scraped data for link analysis to uncover connections between parties, alongside IBM i2.</li>
+          <li>Deployed document-understanding pipelines that extract and validate 64,000+ invoices per month.</li>
+        </ul>
+        <div class="links">
+          <a href="../professional/">See professional portfolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="item">
+        <div class="head">
+          <h3>B.Sc. in Engineering, Computer Science and Engineering</h3>
+          <span class="when">2018</span>
+        </div>
+        <div class="where">University of Chittagong, Chattogram, Bangladesh</div>
+        <ul><li>CGPA: 3.24 / 4.00</li></ul>
+      </div>
+      <div class="item">
+        <div class="head"><h3>English proficiency</h3></div>
+        <ul><li>IELTS overall band 7.0</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cv">
+    <div class="wrap">
+      <h2>Curriculum Vitae</h2>
+      <p>My full academic CV, including research experience, publications, selected projects, and technical skills.</p>
+      <div class="btns">
+        <a class="btn" href="../Abrar_Hayat_Nadim_Academic_CV.pdf">Download academic CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I welcome conversations with prospective supervisors about research opportunities.</p>
+      <ul class="contact-list">
+        <li><strong>Email</strong> <a href="mailto:abrarnadim247@gmail.com">abrarnadim247@gmail.com</a></li>
+        <li><strong>LinkedIn</strong> <a href="https://www.linkedin.com/in/abrarhayatnadim/">linkedin.com/in/abrarhayatnadim</a></li>
+        <li><strong>GitHub</strong> <a href="https://github.com/AbrarHayatNadim">github.com/AbrarHayatNadim</a></li>
+        <li><strong>Location</strong> Petaling Jaya, Selangor, Malaysia</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../">Home</a> &middot; <a href="../professional/">Professional portfolio</a></span>
+    </div>
+  </footer>
+</body>
+</html>
