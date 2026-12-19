@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slides: Credit Card Fraud Detection | Abrar Hayat Nadim</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16202e; --soft:#4a5668; --line:#e3e7ee; --accent:#1f5f8b; --wash:#e8f1f8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0f1722; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  .deck { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .slide { display: none; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; background: #fff;
+           padding: 4.2% 5.5%; position: relative; overflow: hidden; container-type: inline-size; }
+  .slide.on { display: flex; flex-direction: column; }
+  h1 { font-size: 5.2cqw; margin: 0 0 1.5cqw; line-height: 1.1; letter-spacing: -0.02em; }
+  h2 { font-size: 3.4cqw; margin: 0 0 2cqw; line-height: 1.15; }
+  p, li { font-size: 2.05cqw; line-height: 1.45; color: var(--soft); margin: 0 0 1.1cqw; }
+  ul { padding-left: 2.4cqw; margin: 0; }
+  .kicker { font-size: 1.6cqw; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1.2cqw; }
+  .big { font-size: 9cqw; font-weight: 800; color: var(--accent); line-height: 1; }
+  .row { display: flex; gap: 3cqw; align-items: center; flex: 1; min-height: 0; }
+  .row > * { flex: 1; min-width: 0; }
+  img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .imgbox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .foot { position: absolute; left: 5.5%; right: 5.5%; bottom: 2.6%; display: flex; justify-content: space-between; font-size: 1.25cqw; color: #8a94a6; }
+  .title-slide { background: var(--accent); }
+  .title-slide h1, .title-slide p, .title-slide .kicker { color: #fff; }
+  .title-slide .foot { color: #cfe0ee; }
+  .pill { display: inline-block; background: var(--wash); color: var(--accent); border-radius: 999px; padding: .4cqw 1.4cqw; font-weight: 600; font-size: 1.7cqw; margin: 0 .8cqw .8cqw 0; }
+  .nav { position: fixed; bottom: 10px; right: 14px; display: flex; gap: 6px; z-index: 2; }
+  .nav button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html, body { background: #fff; height: auto; }
+    .deck { position: static; display: block; }
+    .slide { display: flex !important; flex-direction: column; width: 13.333in; height: 7.5in; aspect-ratio: auto; page-break-after: always; break-after: page; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide title-slide on">
+  <div style="margin:auto 0">
+    <div class="kicker">Research project</div>
+    <h1>When 97% precise means 8%:<br>evaluating fraud detection like a bank</h1>
+    <p>Abrar Hayat Nadim &middot; IEEE iCMLDE 2019, re-implemented and extended in 2026</p>
+  </div>
+  <div class="foot"><span>abrarhayatnadim.github.io</span><span>1</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>Fraud is rare, so accuracy lies</h2>
+  <div class="row">
+    <div><div class="big">0.17%</div><p>of 284,807 card transactions are fraud (492).</p>
+      <p>A model that never flags anything is 99.8% "accurate" and catches no fraud.</p></div>
+    <div class="imgbox"><img src="img/01_class_imbalance.png" alt="Class imbalance chart"></div>
+  </div>
+  <div class="foot"><span>Data: ULB / Worldline, Sept 2013 (Dal Pozzolo et al., 2015)</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">2019</div>
+  <h2>My first paper: compare seven classifiers</h2>
+  <div class="row">
+    <div>
+      <ul>
+        <li>Undersampled the data to 50 / 50.</li>
+        <li>Seven models: LR, LDA, KNN, CART, SVM, random forest, XGBoost.</li>
+        <li>Random forest and XGBoost looked best: above 0.98 accuracy.</li>
+        <li>Published as first author at IEEE iCMLDE 2019.</li>
+      </ul>
+    </div>
+    <div>
+      <span class="pill">Balanced data</span><span class="pill">k-fold CV</span><span class="pill">Accuracy</span>
+      <p style="margin-top:2cqw">But would those numbers hold on real traffic?</p>
+    </div>
+  </div>
+  <div class="foot"><span>doi:10.1109/iCMLDE49015.2019.00019</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">2026: the test</div>
+  <h2>Same model, real traffic: precision collapses</h2>
+  <div class="imgbox"><img src="img/05_balanced_vs_real.png" alt="Precision on balanced vs real test"></div>
+  <div class="foot"><span>Random forest: 824 alerts to catch 64 of 75 frauds</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">2026: the fix</div>
+  <h2>Evaluate the way a bank deploys</h2>
+  <div class="imgbox"><img src="img/00_pipeline.svg" alt="Pipeline diagram"></div>
+  <div class="foot"><span>Fraud is the positive class; threshold chosen on validation only</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Results</div>
+  <h2>57 of 75 frauds caught, 11 false alarms</h2>
+  <div class="row">
+    <div class="imgbox"><img src="img/04_precision_recall.png" alt="Precision-recall curves"></div>
+    <div>
+      <ul>
+        <li>Random forest: PR-AUC 0.81 (95% CI 0.74&ndash;0.90).</li>
+        <li>11 false alarms among 56,887 legitimate transactions.</li>
+        <li>With only 75 test frauds, all three models' intervals overlap.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Test period: last 7.7 hours of the dataset</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Business value</div>
+  <h2>"Best" depends on the goal</h2>
+  <div class="row">
+    <div class="imgbox"><img src="img/07_savings_vs_alerts.png" alt="Net savings vs alerts"></div>
+    <div>
+      <ul>
+        <li>Random forest: highest PR-AUC.</li>
+        <li>Gradient boosting: most money saved ($5,488 vs $4,751) because it caught larger frauds, at the cost of more alerts.</li>
+        <li>Deployment is a business decision that evaluation must inform.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Illustrative cost model: $5 analyst review per alert</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Takeaways and next steps</div>
+  <h2>From detecting fraud to acting on it</h2>
+  <div class="row">
+    <div>
+      <ul>
+        <li>Balanced test sets hide false alarms.</li>
+        <li>Split by time; report rare-event metrics with uncertainty.</li>
+        <li>Choose thresholds by cost, not by default.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Next: cost-sensitive learning and drift monitoring.</li>
+        <li>Route alerts into automated case handling (RPA plus a human in the loop).</li>
+        <li>This links to my PhD interest in finance process automation.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Code: github.com/AbrarHayatNadim/credit-card-fraud-detection</span><span>8</span></div>
+</section>
+
+</div>
+<div class="nav"><button id="prev" aria-label="Previous slide">&larr;</button><button id="next" aria-label="Next slide">&rarr;</button></div>
+<script>
+  var s = document.querySelectorAll('.slide'), i = 0;
+  function go(n) { s[i].classList.remove('on'); i = Math.max(0, Math.min(s.length - 1, n)); s[i].classList.add('on'); }
+  document.getElementById('prev').onclick = function () { go(i - 1); };
+  document.getElementById('next').onclick = function () { go(i + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+  });
+  document.querySelector('.deck').addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    go(e.clientX > window.innerWidth / 2 ? i + 1 : i - 1);
+  });
+</script>
+</body>
+</html>

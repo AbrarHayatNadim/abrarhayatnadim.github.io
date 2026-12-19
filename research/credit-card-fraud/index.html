@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Fraud Detection | Abrar Hayat Nadim</title>
+  <meta name="description" content="Credit card fraud detection: Abrar Hayat Nadim's IEEE iCMLDE 2019 study, re-implemented in 2026 with time-based evaluation, rare-event metrics and a cost model.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#summary">3-minute summary</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="../">All projects</a></li>
+        <li><a href="../../academic/">Academic profile</a></li>
+        <li class="switch-mobile"><a href="../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Research projects</a> / Credit card fraud detection</div>
+      <h1>Credit Card Fraud Detection</h1>
+      <div class="role">IEEE iCMLDE 2019 (first author) &middot; re-implemented and extended in 2026</div>
+      <p class="tagline">When only 0.17% of transactions are fraud, a model can look 97% precise in the lab
+        and send analysts 12 false alarms for every real fraud in production. This project measures that gap
+        and evaluates models the way a bank would use them.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/AbrarHayatNadim/credit-card-fraud-detection">Code on GitHub</a>
+        <a class="btn ghost" href="https://doi.org/10.1109/iCMLDE49015.2019.00019">2019 paper (DOI)</a>
+        <a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="slides.pdf" download>Slides (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Key numbers</h2>
+      <div class="stats">
+        <div class="stat"><div class="num">0.17%</div><div class="lbl">of 284,807 transactions are fraud (492)</div></div>
+        <div class="stat"><div class="num">97% &rarr; 8%</div><div class="lbl">random forest precision: balanced test vs. real traffic</div></div>
+        <div class="stat"><div class="num">57 of 75</div><div class="lbl">frauds caught in the test period, with 11 false alarms</div></div>
+        <div class="stat"><div class="num">0.81</div><div class="lbl">best PR-AUC (random forest; 95% CI 0.74&ndash;0.90)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary">
+    <div class="wrap">
+      <h2>The project in three minutes</h2>
+      <div class="three-min">
+        <h3>The problem</h3>
+        <p>Card fraud is costly for banks and customers, but it is rare: in the public ULB dataset only 492 of
+          284,807 transactions are fraudulent. A model that never flags anything is 99.8% accurate and completely useless.</p>
+        <h3>What I did in 2019</h3>
+        <p>As an undergraduate I compared seven classifiers, from logistic regression to XGBoost. To handle the
+          imbalance I undersampled to a 50/50 dataset, and I found that random forest and XGBoost worked best.
+          The paper was published at IEEE iCMLDE 2019.</p>
+        <h3>What I found in 2026</h3>
+        <p>Re-implementing the study, I tested the 2019 approach on realistic traffic. Precision dropped from 97% to
+          8%: analysts would review about 13 alerts to find one fraud. Training on the real imbalance, splitting the
+          data by time and choosing the alert threshold on held-out data fixed this. The random forest then caught
+          57 of 75 frauds with 11 false alarms among almost 57,000 legitimate transactions.</p>
+        <h3>Why it matters</h3>
+        <p>The "best" model depends on the goal. Random forest scored highest on PR-AUC, but gradient boosting saved
+          the most money under a simple cost model, because it caught more high-value frauds. Evaluation choices,
+          not just algorithms, decide whether a model helps a business.</p>
+        <h3>Next</h3>
+        <p>I want to connect detection to action: cost-sensitive models, drift monitoring, and routing alerts into
+          automated case-handling workflows. This is where my fraud work meets my research interest in finance process automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="wrap">
+      <h2>How I did it, step by step</h2>
+      <figure class="fig">
+        <img src="img/00_pipeline.svg" alt="Pipeline: raw data, features, time split, models, threshold chosen on validation, one final test">
+        <figcaption>The 2026 pipeline. Each step maps to a file in the repository.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><h3>Choose the data</h3>
+          <p>Real card data is confidential, so I used the standard public benchmark released by the Machine Learning
+            Group at ULB and Worldline: two days of European card transactions from September 2013. For privacy the bank
+            released 28 PCA components (V1&ndash;V28) instead of raw fields, plus Time, Amount and the fraud label.</p></li>
+        <li><h3>Explore it</h3>
+          <p>I looked at the imbalance, the amounts and the time of day. 40% of frauds are under $2, compared with 16%
+            of legitimate payments, and the fraud rate peaks in hours 2&ndash;4 of the day, when volume is lowest.</p>
+          <div class="fig-grid">
+            <figure class="fig"><img src="img/02_amount_by_class.png" alt="Histogram of amounts by class"><figcaption>Amount distribution by class.</figcaption></figure>
+            <figure class="fig"><img src="img/03_fraud_rate_by_hour.png" alt="Bar chart of fraud rate by hour"><figcaption>Fraud rate by hour of the day.</figcaption></figure>
+          </div></li>
+        <li><h3>Engineer features</h3>
+          <p>I log-transformed Amount to reduce its skew and turned Time into an approximate hour of day. The PCA
+            components are used as released. <code>src/fraud/data.py</code></p></li>
+        <li><h3>Split by time, not at random</h3>
+          <p>I train on the first 70% of the two days, tune on the next 10% and test once on the last 20%, so a
+            model never learns from the future. <code>time_split()</code></p></li>
+        <li><h3>Train three models on the real imbalance</h3>
+          <p>Class-weighted logistic regression, random forest and gradient boosting.
+            <code>src/fraud/models.py</code></p></li>
+        <li><h3>Pick the alert threshold like a bank would</h3>
+          <p>On the validation period I choose the score cut-off that maximises net savings (fraud amount caught minus
+            an assumed $5 analyst review per alert), then freeze it. <code>src/fraud/metrics.py</code></p></li>
+        <li><h3>Test once and report honestly</h3>
+          <p>I report PR-AUC with a bootstrap 95% confidence interval, recall at a 0.1% false-positive rate, the confusion
+            matrix and net savings. With only 75 frauds in the test period, the uncertainty is shown, not hidden.</p></li>
+        <li><h3>Re-run the 2019 design for comparison</h3>
+          <p>Balanced undersampling, 10-fold cross-validation and the paper's seven classifiers, now with fraud as the
+            positive class. Then the same models score real traffic.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="results">
+    <div class="wrap">
+      <h2>Results</h2>
+      <figure class="fig">
+        <img src="img/05_balanced_vs_real.png" alt="Bar chart: precision on balanced test about 97%, on real traffic 3.8% and 7.8%">
+        <figcaption>The central lesson. The same models, trained on a balanced sample, score 97% precision on a balanced
+          test, and 3.8% (logistic regression) and 7.8% (random forest) on the real test period.</figcaption>
+      </figure>
+      <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Model (2026, test period)</th><th class="n">PR-AUC (95% CI)</th><th class="n">ROC-AUC</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">Alerts</th><th class="n">Net savings*</th></tr></thead>
+        <tbody>
+          <tr><td>Logistic regression</td><td class="n">0.77 (0.68&ndash;0.86)</td><td class="n">0.985</td><td class="n">0.82</td><td class="n">0.71</td><td class="n">65</td><td class="n">$4,438</td></tr>
+          <tr><td>Random forest</td><td class="n">0.81 (0.74&ndash;0.90)</td><td class="n">0.955</td><td class="n">0.84</td><td class="n">0.76</td><td class="n">68</td><td class="n">$4,751</td></tr>
+          <tr><td>Gradient boosting</td><td class="n">0.78 (0.70&ndash;0.87)</td><td class="n">0.982</td><td class="n">0.62</td><td class="n">0.77</td><td class="n">94</td><td class="n">$5,488</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">*Fraud amount caught minus $5 per alert; the review cost is an illustrative assumption. The test period
+        is the last 7.7 hours of the dataset: 56,962 transactions, 75 of them fraud.</p>
+      <div class="fig-grid">
+        <figure class="fig"><img src="img/04_precision_recall.png" alt="Precision-recall curves for three models"><figcaption>Precision-recall curves.</figcaption></figure>
+        <figure class="fig"><img src="img/07_savings_vs_alerts.png" alt="Net savings against number of alerts"><figcaption>Net savings against analyst workload.</figcaption></figure>
+        <figure class="fig"><img src="img/06_confusion_matrix.png" alt="Confusion matrix for random forest"><figcaption>Random forest decisions in the test period.</figcaption></figure>
+        <figure class="fig"><img src="img/08_feature_importance.png" alt="Permutation feature importance"><figcaption>Features the best model relies on.</figcaption></figure>
+      </div>
+      <h3 style="margin-top:10px">Limitations</h3>
+      <ul class="prose">
+        <li>Two days of data and 75 test frauds: the confidence intervals of all three models overlap.</li>
+        <li>The features are PCA-anonymised, so importance scores can't be traced back to real-world causes.</li>
+        <li>The cost model is deliberately simple.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="blog">
+    <div class="wrap">
+      <h2>Blog: revisiting my first paper</h2>
+      <div class="prose">
+        <p><strong>From 99% accuracy to the right question.</strong> My first research paper, written as an undergraduate
+          at the University of Chittagong, compared machine learning models for credit card fraud. Like many studies of
+          that dataset, it balanced the data by undersampling and reported accuracy, sensitivity, specificity and precision,
+          all above 0.9 for the best models.</p>
+        <p>Seven years and many finance automation projects later, I rebuilt the study from scratch. The original code had
+          not survived, and the paper was the only specification. Re-implementing it made me read my own methods section
+          the way a reviewer would.</p>
+        <p>Three things stood out. First, the confusion matrix treated <em>legitimate</em> transactions as the positive class,
+          which makes precision look excellent for almost any model. Second, the models were evaluated on balanced data,
+          a world in which half of all transactions are fraud. Third, random cross-validation mixed later transactions into
+          the training data used to predict earlier ones.</p>
+        <p>Fixing these changed the story. A random forest trained the 2019 way still looked 97% precise on a balanced test,
+          but on the real final hours of the dataset it raised 824 alerts to catch 64 frauds. Trained on the true imbalance
+          and tuned on held-out data, it raised 68 alerts and caught 57.</p>
+        <p>The other lesson came from my work in industry: the highest-scoring model is not automatically the most useful.
+          Under a simple cost model, the model with lower precision saved more money because it caught larger frauds.
+          Which model to deploy is a business decision that evaluation should inform, which is exactly the kind of
+          question I want to study in a PhD on finance process automation.</p>
+        <p class="note">The full code, figures and a point-by-point comparison with the 2019 paper are on
+          <a href="https://github.com/AbrarHayatNadim/credit-card-fraud-detection">GitHub</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="slides">
+    <div class="wrap">
+      <h2>Slides</h2>
+      <p class="note">A short talk version, in the style of a 3-Minute Thesis talk. Use the arrow keys, or <a href="slides.html">open it full screen</a>.</p>
+      <iframe class="slides-frame" src="slides.html" title="Credit card fraud detection slides"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../">Research projects</a> &middot; <a href="../../academic/">Academic profile</a></span>
+    </div>
+  </footer>
+</body>
+</html>
