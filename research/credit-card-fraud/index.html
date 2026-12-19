@@ -18,6 +18,7 @@
         <li><a href="#summary">3-minute summary</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#results">Results</a></li>
+        <li><a href="#paper-figures">2019 figures</a></li>
         <li><a href="#blog">Blog</a></li>
         <li><a href="#slides">Slides</a></li>
         <li><a href="../">All projects</a></li>
@@ -157,6 +158,33 @@
         <li>The features are PCA-anonymised, so importance scores can't be traced back to real-world causes.</li>
         <li>The cost model is deliberately simple.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="block" id="paper-figures">
+    <div class="wrap">
+      <h2>Figures from the 2019 paper, recreated</h2>
+      <p class="prose">The six figures of the published paper, regenerated from the data with the 2019 setup: all 492 frauds
+        plus 492 random legitimate transactions. Fig. 2 is the original workflow, redrawn.</p>
+      <div class="fig-grid">
+        <figure class="fig"><img src="img/paper2019/fig1_class_share.png" alt="Donut chart: 0.17% of transactions are fraud">
+          <figcaption><strong>Fig. 1</strong> Legitimate vs. fraudulent transactions. A donut replaces the original pie, whose 0.17% slice was too thin to see.</figcaption></figure>
+        <figure class="fig"><img src="img/paper2019/fig2_system_progress.svg" alt="Workflow: previous transactions, feature extraction, sampling, feature modeling, training, testing, classification">
+          <figcaption><strong>Fig. 2</strong> System progress: the 2019 fraud detection workflow.</figcaption></figure>
+      </div>
+      <figure class="fig"><img src="img/paper2019/fig3_heatmap.png" alt="Two correlation heatmaps, full data and balanced sample">
+        <figcaption><strong>Fig. 3</strong> Correlation heatmap. On the full data, features barely correlate with Class; on the balanced sample the
+          relationships appear. Both panels are shown because the paper's point needs the comparison.</figcaption></figure>
+      <div class="fig-grid">
+        <figure class="fig"><img src="img/paper2019/fig4_tsne.png" alt="t-SNE scatter plot of fraud and legitimate transactions">
+          <figcaption><strong>Fig. 4</strong> t-SNE of the balanced sample: fraud forms its own clusters, with some overlap.</figcaption></figure>
+        <figure class="fig"><img src="img/paper2019/fig5_algorithm_comparison.png" alt="Box plots of ROC-AUC across folds for seven classifiers">
+          <figcaption><strong>Fig. 5</strong> Comparison of algorithms: ROC-AUC across 10 folds. Gradient boosting stands in for XGBoost.</figcaption></figure>
+      </div>
+      <figure class="fig"><img src="img/paper2019/fig6_decision_tree.png" alt="Depth-2 decision tree splitting first on V14">
+        <figcaption><strong>Fig. 6</strong> Decision visualisation: a depth-2 decision tree. V14 is the first split, as in the paper.</figcaption></figure>
+      <p class="note">Differences from the paper: outlier removal (2.5 &times; IQR) is not applied, because removing hard cases from evaluation
+        data inflates results, and the exact sample and folds of 2019 were not recorded.</p>
     </div>
   </section>
 
