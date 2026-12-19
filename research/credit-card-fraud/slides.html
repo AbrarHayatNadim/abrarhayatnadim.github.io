@@ -3,168 +3,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slides: Credit Card Fraud Detection | Abrar Hayat Nadim</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>3-Minute Thesis: Credit Card Fraud Detection | Abrar Hayat Nadim</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#16202e; --soft:#4a5668; --line:#e3e7ee; --accent:#1f5f8b; --wash:#e8f1f8; }
+  :root { --ink:#16202e; --soft:#4a5668; --mute:#8a94a6; --line:#e3e7ee; --accent:#1f5f8b; --deep:#0f3550; --wash:#e8f1f8; --orange:#f47230; --green:#2f6b4f; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #0f1722; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); }
-  .deck { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-  .slide { display: none; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; background: #fff;
-           padding: 4.2% 5.5%; position: relative; overflow: hidden; container-type: inline-size; }
+  html, body { margin: 0; height: 100%; background: #0b1520; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  body.notes-on .stage { bottom: 28vh; }
+  .slide { display: none; width: min(100vw, calc((100vh - var(--nh, 0px)) * 16 / 9)); aspect-ratio: 16 / 9; background: #fff;
+           position: relative; overflow: hidden; container-type: inline-size; padding: 3.6cqw 4.6cqw 4.4cqw; }
+  body.notes-on .slide { width: min(100vw, calc(72vh * 16 / 9)); }
   .slide.on { display: flex; flex-direction: column; }
-  h1 { font-size: 5.2cqw; margin: 0 0 1.5cqw; line-height: 1.1; letter-spacing: -0.02em; }
-  h2 { font-size: 3.4cqw; margin: 0 0 2cqw; line-height: 1.15; }
-  p, li { font-size: 2.05cqw; line-height: 1.45; color: var(--soft); margin: 0 0 1.1cqw; }
-  ul { padding-left: 2.4cqw; margin: 0; }
-  .kicker { font-size: 1.6cqw; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1.2cqw; }
-  .big { font-size: 9cqw; font-weight: 800; color: var(--accent); line-height: 1; }
-  .row { display: flex; gap: 3cqw; align-items: center; flex: 1; min-height: 0; }
-  .row > * { flex: 1; min-width: 0; }
-  img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-  .imgbox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  .foot { position: absolute; left: 5.5%; right: 5.5%; bottom: 2.6%; display: flex; justify-content: space-between; font-size: 1.25cqw; color: #8a94a6; }
-  .title-slide { background: var(--accent); }
-  .title-slide h1, .title-slide p, .title-slide .kicker { color: #fff; }
-  .title-slide .foot { color: #cfe0ee; }
-  .pill { display: inline-block; background: var(--wash); color: var(--accent); border-radius: 999px; padding: .4cqw 1.4cqw; font-weight: 600; font-size: 1.7cqw; margin: 0 .8cqw .8cqw 0; }
-  .nav { position: fixed; bottom: 10px; right: 14px; display: flex; gap: 6px; z-index: 2; }
-  .nav button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  /* header band */
+  .top { display: flex; align-items: center; gap: 1.2cqw; margin-bottom: 1.4cqw; }
+  .tag { font-size: 1.25cqw; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #fff; background: var(--accent);
+         padding: .45cqw 1.1cqw; border-radius: 999px; }
+  .tag.o { background: var(--orange); } .tag.g { background: var(--green); } .tag.m { background: var(--mute); }
+  .dots { margin-left: auto; display: flex; gap: .5cqw; }
+  .dots i { width: .7cqw; height: .7cqw; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+  h1 { font-size: 4.3cqw; line-height: 1.08; margin: 0; letter-spacing: -0.02em; font-weight: 800; }
+  h2 { font-size: 3.1cqw; line-height: 1.12; margin: 0 0 1.6cqw; letter-spacing: -0.015em; font-weight: 800; }
+  h2 em { font-style: normal; color: var(--orange); }
+  p, li { font-size: 1.75cqw; line-height: 1.45; color: var(--soft); margin: 0 0 .9cqw; }
+  b { color: var(--ink); }
+  .body { flex: 1; min-height: 0; display: flex; gap: 2.6cqw; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .w60 { flex: 1.55; } .w40 { flex: 1; }
+  figure { margin: 0; display: flex; flex-direction: column; min-height: 0; flex: 1; justify-content: center; }
+  figure img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+  figcaption { font-size: 1.2cqw; color: var(--mute); margin-top: .6cqw; border-left: .25cqw solid var(--line); padding-left: .8cqw; }
+  .foot { position: absolute; left: 4.6cqw; right: 4.6cqw; bottom: 1.6cqw; display: flex; justify-content: space-between; font-size: 1.05cqw; color: var(--mute); }
+  /* callouts */
+  .call { display: flex; gap: 1cqw; align-items: flex-start; margin-bottom: 1.3cqw; }
+  .call .n { flex: 0 0 auto; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800;
+             font-size: 1.3cqw; display: flex; align-items: center; justify-content: center; }
+  .call.o .n { background: var(--orange); }
+  .call p { margin: 0; }
+  .big { font-size: 7cqw; font-weight: 900; line-height: .95; color: var(--accent); letter-spacing: -0.03em; }
+  .big.o { color: var(--orange); }
+  .q { border-left: .45cqw solid var(--orange); background: #fff6f0; padding: 1.3cqw 1.6cqw; border-radius: 0 1cqw 1cqw 0;
+       font-size: 2.2cqw; line-height: 1.35; color: var(--ink); font-weight: 600; }
+  /* title slide */
+  .title { background: radial-gradient(circle at 85% 20%, #2a7ab3 0%, var(--accent) 35%, var(--deep) 100%); color: #fff; justify-content: center; }
+  .title h1 { color: #fff; font-size: 3.8cqw; max-width: 78%; }
+  .title .kick { font-size: 1.4cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9ccbf0; margin-bottom: 1.6cqw; }
+  .title .sub { font-size: 2.3cqw; color: #ffd9c4; font-weight: 700; margin: 2cqw 0 .6cqw; }
+  .title .who { font-size: 1.6cqw; color: #d6e6f3; margin: 0; }
+  .title .foot { color: #9ccbf0; }
+  .title .deco { position: absolute; right: 4cqw; bottom: 6cqw; display: grid; grid-template-columns: repeat(10, 1.3cqw); gap: .45cqw; opacity: .9; }
+  .title .deco i { width: 1.3cqw; height: 1.3cqw; border-radius: .25cqw; background: rgba(255,255,255,.22); }
+  .title .deco i.f { background: var(--orange); }
+  /* tables & cards */
+  table { border-collapse: collapse; width: 100%; font-size: 1.95cqw; margin-top: 1cqw; }
+  th, td { text-align: left; padding: 1.35cqw 1cqw; border-bottom: .1cqw solid var(--line); vertical-align: top; }
+  th { font-size: 1.25cqw; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+  td.old { color: var(--mute); } td.arr { color: var(--orange); font-weight: 800; width: 3cqw; text-align: center; } td.new { color: var(--ink); font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8cqw; flex: 1; align-content: center; }
+  .card { border: .12cqw solid var(--line); border-radius: 1.2cqw; padding: 1.8cqw; border-top: .5cqw solid var(--mute); }
+  .card h3 { font-size: 2.2cqw; margin: 0 0 .8cqw; }
+  .card p { font-size: 1.8cqw; margin: 0; }
+  .flow { display: flex; align-items: center; gap: 1cqw; margin-top: 2.2cqw; }
+  .flow .st { flex: 1; text-align: center; border-radius: 1cqw; padding: 1.3cqw .8cqw; background: var(--wash); border: .12cqw solid var(--accent); }
+  .flow .st b { display: block; font-size: 1.8cqw; }
+  .flow .st span { font-size: 1.25cqw; color: var(--soft); }
+  .flow .st.now { background: var(--accent); } .flow .st.now b, .flow .st.now span { color: #fff; }
+  .flow .ar { color: var(--accent); font-size: 2.4cqw; font-weight: 800; }
+  .stat-row { display: flex; gap: 1.6cqw; margin-top: 1.6cqw; }
+  .stat { flex: 1; background: var(--wash); border-radius: 1cqw; padding: 1.2cqw 1.4cqw; }
+  .stat b { display: block; font-size: 3.2cqw; color: var(--accent); line-height: 1; }
+  .stat span { font-size: 1.25cqw; color: var(--soft); }
+  /* notes + controls */
+  .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 28vh; background: #111c28; color: #dfe8f1; padding: 14px 22px;
+           overflow: auto; font-size: 17px; line-height: 1.55; border-top: 3px solid var(--orange); }
+  body.notes-on .notes { display: block; }
+  .notes .meta { color: #ffb38a; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; display: flex; gap: 16px; }
+  .ctrl { position: fixed; top: 10px; right: 12px; display: flex; gap: 6px; z-index: 5; }
+  .ctrl button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 6px; padding: 6px 11px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+  .ctrl button:hover { background: rgba(255,255,255,.26); }
+  .bar { position: fixed; left: 0; top: 0; height: 3px; background: var(--orange); transition: width .2s; z-index: 6; }
   @media print {
     @page { size: 13.333in 7.5in; margin: 0; }
     html, body { background: #fff; height: auto; }
-    .deck { position: static; display: block; }
-    .slide { display: flex !important; flex-direction: column; width: 13.333in; height: 7.5in; aspect-ratio: auto; page-break-after: always; break-after: page; }
-    .nav { display: none; }
+    .stage { position: static; display: block; }
+    .slide { display: flex !important; flex-direction: column; width: 13.333in; height: 7.5in; aspect-ratio: auto; break-after: page; }
+    .ctrl, .notes, .bar { display: none !important; }
   }
 </style>
 </head>
 <body>
-<div class="deck">
+<div class="bar" id="bar"></div>
+<div class="ctrl"><button id="bn" title="Speaker notes (N)">Notes</button><button id="bt" title="Timer (T)">0:00</button><button id="bp" aria-label="Previous">&larr;</button><button id="bx" aria-label="Next">&rarr;</button></div>
+<div class="stage">
 
-<section class="slide title-slide on">
-  <div style="margin:auto 0">
-    <div class="kicker">Research project</div>
-    <h1>When 97% precise means 8%:<br>evaluating fraud detection like a bank</h1>
-    <p>Abrar Hayat Nadim &middot; IEEE iCMLDE 2019, re-implemented and extended in 2026</p>
-  </div>
-  <div class="foot"><span>abrarhayatnadim.github.io</span><span>1</span></div>
+<!-- 1 TITLE -->
+<section class="slide title on" data-sec="15" data-notes="Every time you tap your card, a model decides in milliseconds whether it is really you. In 2019 I published this paper, Analysis of Machine Learning Techniques for Credit Card Fraud Detection, at IEEE iCMLDE. This year I went back and tested it the way a bank would.">
+  <div class="kick">3-Minute Thesis &middot; IEEE iCMLDE 2019 &rarr; revisited 2026</div>
+  <h1>Analysis of Machine Learning Techniques for Credit Card Fraud Detection</h1>
+  <div class="sub">When &ldquo;97% precise&rdquo; means 8% in the real world</div>
+  <p class="who">Abrar Hayat Nadim &middot; with I. M. Sayem, A. Mutsuddy, M. S. Chowdhury (2019 paper)</p>
+  <div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span>abrarhayatnadim.github.io/research/credit-card-fraud</span><span>doi:10.1109/iCMLDE49015.2019.00019</span></div>
 </section>
 
-<section class="slide">
-  <div class="kicker">The problem</div>
-  <h2>Fraud is rare, so accuracy lies</h2>
-  <div class="row">
-    <div><div class="big">0.17%</div><p>of 284,807 card transactions are fraud (492).</p>
-      <p>A model that never flags anything is 99.8% "accurate" and catches no fraud.</p></div>
-    <div class="imgbox"><img src="img/01_class_imbalance.png" alt="Class imbalance chart"></div>
-  </div>
-  <div class="foot"><span>Data: ULB / Worldline, Sept 2013 (Dal Pozzolo et al., 2015)</span><span>2</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">2019</div>
-  <h2>My first paper: compare seven classifiers</h2>
-  <div class="row">
-    <div>
-      <ul>
-        <li>Undersampled the data to 50 / 50.</li>
-        <li>Seven models: LR, LDA, KNN, CART, SVM, random forest, XGBoost.</li>
-        <li>Random forest and XGBoost looked best: above 0.98 accuracy.</li>
-        <li>Published as first author at IEEE iCMLDE 2019.</li>
-      </ul>
+<!-- 2 RESEARCH QUESTION -->
+<section class="slide" data-sec="30" data-notes="Fraud is rare. In this real dataset of 284,807 European card transactions, only about two in every thousand are fraud. That rarity is the whole problem: a model that never raises an alarm is 99.8 percent accurate and useless. So my research question is: do fraud models that look excellent in the lab still work on real traffic, and how should we evaluate them so that they do?">
+  <div class="top"><span class="tag">Research question</span><div class="dots"></div></div>
+  <div class="body">
+    <div class="col w60">
+      <figure><img src="img/slides/s_waffle.png" alt="1,000 squares, two of them orange for fraud">
+        <figcaption>Figure 1. 1,000 transactions: fraud is 0.17%, about 2 squares. A model that never flags anything is 99.8% accurate.</figcaption></figure>
     </div>
-    <div>
-      <span class="pill">Balanced data</span><span class="pill">k-fold CV</span><span class="pill">Accuracy</span>
-      <p style="margin-top:2cqw">But would those numbers hold on real traffic?</p>
+    <div class="col w40">
+      <div class="q">Do fraud models that look excellent in the lab still work on a bank&rsquo;s real traffic, and how should we evaluate them so that they do?</div>
+      <p style="margin-top:1.6cqw"><b>Data:</b> 284,807 European card transactions over 2 days (ULB / Worldline, 2013). 492 are fraud.</p>
     </div>
   </div>
-  <div class="foot"><span>doi:10.1109/iCMLDE49015.2019.00019</span><span>3</span></div>
+  <div class="foot"><span>Dataset: Dal Pozzolo et al., IEEE SSCI 2015</span><span>2</span></div>
 </section>
 
-<section class="slide">
-  <div class="kicker">2026: the test</div>
-  <h2>Same model, real traffic: precision collapses</h2>
-  <div class="imgbox"><img src="img/05_balanced_vs_real.png" alt="Precision on balanced vs real test"></div>
-  <div class="foot"><span>Random forest: 824 alerts to catch 64 of 75 frauds</span><span>4</span></div>
+<!-- 3 METHODOLOGY -->
+<section class="slide" data-sec="30" data-notes="In 2019 I balanced the data to fifty-fifty, removed outliers, compared seven models with random cross-validation and reported accuracy. In 2026 I kept all the data and weighted the classes, split by time so the model never sees the future, chose the alert threshold by cost, and tested only once. And I ran a control experiment: train exactly the 2019 way, but test on real traffic.">
+  <div class="top"><span class="tag">Methodology</span><div class="dots"></div></div>
+  <h2>Same data, two ways to evaluate</h2>
+  <figure><img src="img/slides/s_method.svg" alt="2019 pipeline vs 2026 pipeline with the changes marked">
+    <figcaption>Figure 2. Top: the 2019 pipeline. Bottom: the 2026 re-implementation. Orange arrows mark what changed. The control experiment isolates the effect of evaluation.</figcaption></figure>
+  <div class="foot"><span>Python, scikit-learn; all seeds and scripts public</span><span>3</span></div>
 </section>
 
-<section class="slide">
-  <div class="kicker">2026: the fix</div>
-  <h2>Evaluate the way a bank deploys</h2>
-  <div class="imgbox"><img src="img/00_pipeline.svg" alt="Pipeline diagram"></div>
-  <div class="foot"><span>Fraud is the positive class; threshold chosen on validation only</span><span>5</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">Results</div>
-  <h2>57 of 75 frauds caught, 11 false alarms</h2>
-  <div class="row">
-    <div class="imgbox"><img src="img/04_precision_recall.png" alt="Precision-recall curves"></div>
-    <div>
-      <ul>
-        <li>Random forest: PR-AUC 0.81 (95% CI 0.74&ndash;0.90).</li>
-        <li>11 false alarms among 56,887 legitimate transactions.</li>
-        <li>With only 75 test frauds, all three models' intervals overlap.</li>
-      </ul>
+<!-- 4 RESULT 1 -->
+<section class="slide" data-sec="25" data-notes="The result surprised me. The same random forest is 97 percent precise on a balanced test, but only 8 percent precise on real traffic. Analysts would chase about twelve false alarms for every real fraud.">
+  <div class="top"><span class="tag o">Result 1</span><div class="dots"></div></div>
+  <h2>Lab precision of <em>97%</em> falls to <em>8%</em> on real traffic</h2>
+  <div class="body">
+    <div class="col w60"><figure><img src="img/slides/s_collapse.png" alt="Bar chart 97.2% vs 7.8%">
+      <figcaption>Figure 3. Random forest trained on a balanced sample (the 2019 way), tested on balanced data vs. the real final hours of the dataset.</figcaption></figure></div>
+    <div class="col w40">
+      <div class="call o"><span class="n">1</span><p><b>Why?</b> On balanced data, half the test cases are fraud. In reality only 0.13% are, so false alarms swamp the true ones.</p></div>
+      <div class="call o"><span class="n">2</span><p><b>Cost:</b> 824 alerts to catch 64 frauds. Analysts would review about 13 alerts per real fraud.</p></div>
+      <div class="call o"><span class="n">3</span><p><b>Lesson:</b> evaluation design, not the algorithm, produced the 2019 headline numbers.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Test period: last 7.7 hours of the dataset</span><span>6</span></div>
+  <div class="foot"><span>Control experiment, Part C in the repository</span><span>4</span></div>
 </section>
 
-<section class="slide">
-  <div class="kicker">Business value</div>
-  <h2>"Best" depends on the goal</h2>
-  <div class="row">
-    <div class="imgbox"><img src="img/07_savings_vs_alerts.png" alt="Net savings vs alerts"></div>
-    <div>
-      <ul>
-        <li>Random forest: highest PR-AUC.</li>
-        <li>Gradient boosting: most money saved ($5,488 vs $4,751) because it caught larger frauds, at the cost of more alerts.</li>
-        <li>Deployment is a business decision that evaluation must inform.</li>
-      </ul>
+<!-- 5 RESULT 2 -->
+<section class="slide" data-sec="20" data-notes="Evaluated properly, the picture changes. In the last eight hours of data, the model caught 57 of 75 frauds, with just 11 false alarms among almost 57,000 genuine purchases.">
+  <div class="top"><span class="tag o">Result 2</span><div class="dots"></div></div>
+  <h2>Evaluated properly: <em>57 of 75</em> frauds caught, 11 false alarms</h2>
+  <div class="body">
+    <div class="col w60"><figure><img src="img/slides/s_confusion.png" alt="Confusion matrix: 56,876 passed, 11 false alarms, 18 missed, 57 caught">
+      <figcaption>Figure 4. Random forest, trained on the real imbalance, threshold chosen on validation data, tested once on the final 20% of time.</figcaption></figure></div>
+    <div class="col w40">
+      <div class="stat-row" style="flex-direction:column">
+        <div class="stat"><b>76%</b><span>of frauds caught (recall)</span></div>
+        <div class="stat"><b>84%</b><span>of alerts are real fraud (precision)</span></div>
+        <div class="stat"><b>0.81</b><span>PR-AUC, 95% CI 0.74&ndash;0.90 (random guess: 0.0013)</span></div>
+      </div>
     </div>
   </div>
-  <div class="foot"><span>Illustrative cost model: $5 analyst review per alert</span><span>7</span></div>
+  <div class="foot"><span>Test period: last 7.7 hours, 56,962 transactions</span><span>5</span></div>
 </section>
 
-<section class="slide">
-  <div class="kicker">Takeaways and next steps</div>
-  <h2>From detecting fraud to acting on it</h2>
-  <div class="row">
-    <div>
-      <ul>
-        <li>Balanced test sets hide false alarms.</li>
-        <li>Split by time; report rare-event metrics with uncertainty.</li>
-        <li>Choose thresholds by cost, not by default.</li>
-      </ul>
-    </div>
-    <div>
-      <ul>
-        <li>Next: cost-sensitive learning and drift monitoring.</li>
-        <li>Route alerts into automated case handling (RPA plus a human in the loop).</li>
-        <li>This links to my PhD interest in finance process automation.</li>
-      </ul>
+<!-- 6 RESULT 3 -->
+<section class="slide" data-sec="20" data-notes="And best depends on the goal. Random forest ranks highest on the standard metric, but gradient boosting saves the most money, because it catches the larger frauds.">
+  <div class="top"><span class="tag o">Result 3</span><div class="dots"></div></div>
+  <h2>The &ldquo;best&rdquo; model depends on the business goal</h2>
+  <div class="body">
+    <div class="col w60"><figure><img src="img/slides/s_savings.png" alt="Net savings versus alerts for three models">
+      <figcaption>Figure 5. Net savings = fraud amount caught &minus; $5 per alert, as analysts work down the risk ranking. Dots: thresholds chosen on validation.</figcaption></figure></div>
+    <div class="col w40">
+      <div class="call"><span class="n">1</span><p><b>Random forest</b> wins the standard metric (PR-AUC 0.81).</p></div>
+      <div class="call"><span class="n">2</span><p><b>Gradient boosting</b> saves the most ($5,488 vs $4,751): more alerts, but larger frauds caught.</p></div>
+      <div class="call"><span class="n">3</span><p>Which model to deploy is a <b>business decision</b>; evaluation should inform it.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Code: github.com/AbrarHayatNadim/credit-card-fraud-detection</span><span>8</span></div>
+  <div class="foot"><span>Review cost of $5 per alert is an illustrative assumption</span><span>6</span></div>
+</section>
+
+<!-- 7 ADVANCEMENT -->
+<section class="slide" data-sec="15" data-notes="So what is new? Fraud as the positive class, time-based testing, cost-based thresholds, uncertainty estimates, and fully open code that anyone can rerun.">
+  <div class="top"><span class="tag g">Advancement</span><div class="dots"></div></div>
+  <h2>What the 2026 work adds to the 2019 paper</h2>
+  <table>
+    <tr><th>2019</th><th></th><th>2026</th></tr>
+    <tr><td class="old">Legitimate treated as the positive class</td><td class="arr">&rarr;</td><td class="new">Fraud is the positive class throughout</td></tr>
+    <tr><td class="old">Balanced test data, random k-fold</td><td class="arr">&rarr;</td><td class="new">Real imbalance, train on the past, test on the future</td></tr>
+    <tr><td class="old">Accuracy as the headline</td><td class="arr">&rarr;</td><td class="new">PR-AUC with 95% CI, recall at 0.1% false-positive rate</td></tr>
+    <tr><td class="old">&ldquo;Business value&rdquo; argued in words</td><td class="arr">&rarr;</td><td class="new">Explicit cost model: alerts and net savings</td></tr>
+    <tr><td class="old">Code not preserved</td><td class="arr">&rarr;</td><td class="new">Open, reproducible code: every number re-runs in 2 minutes</td></tr>
+  </table>
+  <div class="foot"><span>github.com/AbrarHayatNadim/credit-card-fraud-detection</span><span>7</span></div>
+</section>
+
+<!-- 8 LIMITATIONS -->
+<section class="slide" data-sec="15" data-notes="There are limits: just two days of data, only 75 test frauds, so the models' confidence intervals overlap, and anonymised features that I cannot interpret.">
+  <div class="top"><span class="tag m">Limitations</span><div class="dots"></div></div>
+  <h2>What this study cannot tell us (yet)</h2>
+  <div class="cards">
+    <div class="card"><h3>Short time span</h3><p>Two days of data. Too short to study how fraud patterns drift over weeks or months.</p></div>
+    <div class="card"><h3>Few test frauds</h3><p>Only 75 frauds in the test period, so the three models&rsquo; confidence intervals overlap: no clear single winner.</p></div>
+    <div class="card"><h3>Anonymised features</h3><p>V1&ndash;V28 are PCA components. The model works, but &ldquo;V14 matters&rdquo; can&rsquo;t be explained in business terms.</p></div>
+    <div class="card"><h3>Simple cost model</h3><p>$5 per alert is an assumption. Real costs include chargebacks, customer friction and analyst time.</p></div>
+  </div>
+  <div class="foot"><span>One public benchmark dataset; results may not transfer to other banks</span><span>8</span></div>
+</section>
+
+<!-- 9 CONCLUSION -->
+<section class="slide" data-sec="20" data-notes="My conclusion: how we evaluate a model decides whether it helps a business, as much as which model we choose. Next, I want to connect detection to action: routing alerts into automated workflows and measuring the whole process. That is the heart of my PhD interest in finance process automation. Thank you.">
+  <div class="top"><span class="tag">Conclusion</span><div class="dots"></div></div>
+  <h2>How we <em>evaluate</em> a model matters as much as which model we choose</h2>
+  <p style="font-size:1.9cqw;max-width:88%">Realistic testing turned a 97%-precise model into an 8%-precise one, and showed that a properly built model catches 3 in 4 frauds with very few false alarms.</p>
+  <div class="flow">
+    <div class="st now"><b>Detect</b><span>this project</span></div><div class="ar">&rarr;</div>
+    <div class="st"><b>Decide</b><span>cost-aware thresholds</span></div><div class="ar">&rarr;</div>
+    <div class="st"><b>Act</b><span>RPA case handling, human in the loop</span></div><div class="ar">&rarr;</div>
+    <div class="st"><b>Measure</b><span>process mining of the whole workflow</span></div>
+  </div>
+  <p style="margin-top:2cqw"><b>Next:</b> my PhD research in finance process automation: from detecting fraud to acting on it.</p>
+  <div class="foot"><span>Abrar Hayat Nadim &middot; abrarnadim247@gmail.com</span><span>9</span></div>
+</section>
+
+<!-- 10 SINGLE SLIDE 3MT -->
+<section class="slide" data-sec="180" data-notes="Official 3MT rules allow one static slide and three minutes. Use this slide alone with the full script from slides 1 to 9.">
+  <div class="top"><span class="tag m">Appendix: official 3MT single slide</span><div class="dots"></div></div>
+  <h2>When &ldquo;97% precise&rdquo; means <em>8%</em>: evaluating fraud detection like a bank</h2>
+  <div class="body">
+    <div class="col w60"><figure><img src="img/slides/s_collapse.png" alt="Precision collapse from 97.2% to 7.8%"></figure></div>
+    <div class="col w40">
+      <div class="call o"><span class="n">?</span><p><b>Question:</b> do lab-tested fraud models work on real traffic?</p></div>
+      <div class="call"><span class="n">1</span><p><b>Method:</b> 284,807 card transactions; time-based split; cost-based threshold.</p></div>
+      <div class="call"><span class="n">2</span><p><b>Result:</b> 57 of 75 frauds caught with 11 false alarms.</p></div>
+      <div class="call"><span class="n">3</span><p><b>So what:</b> evaluation design decides real-world value.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Abrar Hayat Nadim &middot; IEEE iCMLDE 2019, revisited 2026</span><span>3MT</span></div>
 </section>
 
 </div>
-<div class="nav"><button id="prev" aria-label="Previous slide">&larr;</button><button id="next" aria-label="Next slide">&rarr;</button></div>
+<div class="notes" id="notes"><div class="meta"><span id="nm"></span><span>Script total: about 3 minutes (9 slides)</span></div><div id="nt"></div></div>
 <script>
-  var s = document.querySelectorAll('.slide'), i = 0;
-  function go(n) { s[i].classList.remove('on'); i = Math.max(0, Math.min(s.length - 1, n)); s[i].classList.add('on'); }
-  document.getElementById('prev').onclick = function () { go(i - 1); };
-  document.getElementById('next').onclick = function () { go(i + 1); };
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+(function () {
+  var s = Array.prototype.slice.call(document.querySelectorAll(".slide")), i = 0, t0 = null, timer = null;
+  var main = s.length - 1;
+  s.forEach(function (el) {
+    var d = el.querySelector(".dots"); if (!d) return;
+    for (var k = 1; k < main; k++) { var dot = document.createElement("i"); if (k === s.indexOf(el)) dot.className = "on"; d.appendChild(dot); }
   });
-  document.querySelector('.deck').addEventListener('click', function (e) {
-    if (e.target.closest('a')) return;
-    go(e.clientX > window.innerWidth / 2 ? i + 1 : i - 1);
+  function show(n) {
+    s[i].classList.remove("on"); i = Math.max(0, Math.min(s.length - 1, n)); s[i].classList.add("on");
+    document.getElementById("bar").style.width = (100 * i / (s.length - 1)) + "%";
+    document.getElementById("nt").textContent = s[i].getAttribute("data-notes") || "";
+    document.getElementById("nm").textContent = "Slide " + (i + 1) + " of " + s.length + " \u00b7 about " + (s[i].getAttribute("data-sec") || "?") + " s";
+    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  function notes() { document.body.classList.toggle("notes-on"); }
+  function tick() { var x = Math.floor((Date.now() - t0) / 1000); document.getElementById("bt").textContent = Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
+  function timerToggle() { if (timer) { clearInterval(timer); timer = null; } else { t0 = Date.now(); tick(); timer = setInterval(tick, 500); } }
+  document.getElementById("bp").onclick = function () { show(i - 1); };
+  document.getElementById("bx").onclick = function () { show(i + 1); };
+  document.getElementById("bn").onclick = notes;
+  document.getElementById("bt").onclick = timerToggle;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "n" || e.key === "N") notes();
+    else if (e.key === "t" || e.key === "T") timerToggle();
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(s.length - 1);
   });
+  document.querySelector(".stage").addEventListener("click", function (e) { if (e.target.closest("a")) return; show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+  var h = parseInt((location.hash || "").slice(1), 10); show(h ? h - 1 : 0);
+})();
 </script>
 </body>
 </html>
