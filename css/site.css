@@ -227,3 +227,22 @@ table.data td.n, table.data th.n { text-align: right; font-variant-numeric: tabu
 .project-card { display: flex; flex-direction: column; }
 .project-card .btns { margin-top: auto; padding-top: 12px; }
 .slides-frame { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+
+/* ---------- Owner Q&A notes ---------- */
+.qa-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+.qa-tools input[type=search] { flex: 1 1 280px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.qa-tools label { font-size: .92rem; color: var(--ink-soft); display: flex; gap: 6px; align-items: center; }
+.qa-count { color: var(--ink-soft); font-size: .92rem; margin: 0 0 10px; }
+.qa-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.qa-toc a { background: var(--accent-soft); color: var(--accent); padding: 4px 11px; border-radius: 999px; font-size: .86rem; font-weight: 500; }
+.qa-sec { margin: 0 0 30px; scroll-margin-top: 70px; }
+.qa-sec h2 { font-size: 1.25rem; margin-bottom: 6px; }
+.qa-primer { color: var(--ink-soft); margin: 0 0 12px; max-width: 820px; }
+details.qa { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 8px; background: var(--paper); }
+details.qa summary { cursor: pointer; padding: 11px 14px; font-weight: 600; list-style: none; display: flex; gap: 10px; }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa[open] summary { border-bottom: 1px solid var(--line); }
+.qa-n { flex: 0 0 auto; min-width: 26px; height: 22px; border-radius: 11px; background: var(--wash); color: var(--ink-soft); font-size: .78rem; display: inline-flex; align-items: center; justify-content: center; }
+.qa-a { padding: 10px 14px 4px 50px; }
+.qa-a p { margin: 0 0 10px; }
+.qa-angle { background: #fff8e6; border-left: 3px solid #e0a800; padding: 8px 10px; border-radius: 0 6px 6px 0; font-size: .93rem; }

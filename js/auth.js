@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   var KEY = "ahn-owner-session";
+  var NKEY = "ahn-notes-key";
   var BASE = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/js\/auth\.js.*$/, "") : "../"; })();
   var cfg = window.AUTH_CONFIG || {};
   var dlg = null;
@@ -11,6 +12,21 @@
   function b64ToBytes(b) { var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
   function bytesToB64(a) { var s = ""; a.forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s); }
   function same(a, b) { if (a.length !== b.length) return false; var d = 0; for (var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+
+  // Unwraps the private notes key with the password. Only the wrapped (encrypted) key is public.
+  function unwrapNotesKey(password, persist) {
+    var w = cfg.notesWrapped;
+    if (!w || !cfg.notesSalt) return Promise.resolve();
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]).then(function (k) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64ToBytes(cfg.notesSalt), iterations: cfg.iterations || 600000 },
+        k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    }).then(function (wk) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(w.iv) }, wk, b64ToBytes(w.ct));
+    }).then(function (raw) {
+      try { (persist ? localStorage : sessionStorage).setItem(NKEY, bytesToB64(new Uint8Array(raw))); } catch (e) {}
+    }).catch(function () {});
+  }
 
   function derive(password) {
     var enc = new TextEncoder();
@@ -24,7 +40,8 @@
     var v = JSON.stringify({ until: Date.now() + (persist ? 30 : 1) * 24 * 3600 * 1000 });
     try { (persist ? localStorage : sessionStorage).setItem(KEY, v); } catch (e) {}
   }
-  function signOut() { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
+  function signOut() { try { [KEY, NKEY].forEach(function (k) { sessionStorage.removeItem(k); localStorage.removeItem(k); }); } catch (e) {} location.reload(); }
+  function notesKey() { try { return sessionStorage.getItem(NKEY) || localStorage.getItem(NKEY); } catch (e) { return null; } }
 
   function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.body.appendChild(s); }); }
 
@@ -63,7 +80,14 @@
         var email = form.email.value.trim().toLowerCase();
         derive(form.password.value).then(function (h) {
           var ok = same(h, cfg.hash) && email === String(cfg.email).toLowerCase();
-          if (ok) { remember(form.remember.checked); form.reset(); dlg.hidden = true; msg.textContent = ""; applyState(); }
+          if (ok) {
+            var persist = form.remember.checked, pw = form.password.value;
+            msg.textContent = "Signed in. Unlocking notes…";
+            return unwrapNotesKey(pw, persist).then(function () {
+              remember(persist); form.reset(); dlg.hidden = true; msg.textContent = ""; applyState();
+              document.dispatchEvent(new CustomEvent("ahn-signed-in"));
+            });
+          }
           else { msg.textContent = "Email or password is not correct."; }
         }).catch(function () { msg.textContent = "Something went wrong. Please try again."; })
           .then(function () { btn.disabled = false; });
@@ -79,5 +103,6 @@
     e.preventDefault();
     if (signedIn()) signOut(); else openDialog();
   });
+  window.AHNAuth = { signedIn: signedIn, notesKey: notesKey, open: openDialog };
   applyState();
 })();

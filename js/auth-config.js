@@ -4,5 +4,7 @@ window.AUTH_CONFIG = {
   email: "abrarnadim247@gmail.com",
   iterations: 600000,
   salt: "+rBs1HpcFSHl8ylVCnY0dQ==",   // base64, filled in from make-password-hash.html
-  hash: "l1GZK+cSlAldZy5YvtVrgGWfqacWHfb4Hg68z+pL3U0="    // base64, filled in from make-password-hash.html
+  hash: "l1GZK+cSlAldZy5YvtVrgGWfqacWHfb4Hg68z+pL3U0=",
+  notesSalt: "Qdhwjl1VO8s/xlmid1fbng==",
+  notesWrapped: null    // your private notes key, encrypted with your password (set by the one-time setup tool)
 };

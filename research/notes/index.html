@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Owner notes | Abrar Hayat Nadim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../">Abrar Hayat Nadim<span>Owner notes</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../credit-card-fraud/">Fraud project</a></li>
+        <li><a href="../">All projects</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Interview Q&amp;A and study notes</h1>
+      <div class="role">Private: visible only after you sign in</div>
+      <div class="qa-tools" id="qa-tools" hidden>
+        <input type="search" id="qa-search" placeholder="Search questions and answers" aria-label="Search notes">
+        <label><input type="checkbox" id="qa-practice"> Practice mode (hide answers until opened)</label>
+        <button class="btn ghost" type="button" id="qa-expand">Open all</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap" id="qa-root">
+      <p class="note" id="qa-msg">Loading…</p>
+    </div>
+  </section>
+
+  <script src="../../js/auth-config.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/notes.js"></script>
+</body>
+</html>
