@@ -6,5 +6,5 @@ window.AUTH_CONFIG = {
   salt: "+rBs1HpcFSHl8ylVCnY0dQ==",   // base64, filled in from make-password-hash.html
   hash: "l1GZK+cSlAldZy5YvtVrgGWfqacWHfb4Hg68z+pL3U0=",
   notesSalt: "Qdhwjl1VO8s/xlmid1fbng==",
-  notesWrapped: null    // your private notes key, encrypted with your password (set by the one-time setup tool)
+  notesWrapped: { iv: "QR5HK8CFfx8TYcOT", ct: "EYIbS+dlZCeqPUwfZq5X2bPwQWSJ1UEiZXaNxmV+yedy41j0ZVUTOB5V9I1UtZp8" }    // your private notes key, encrypted with your password (set by the one-time setup tool)
 };
