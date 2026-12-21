@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSA public-key cryptosystem: Encrypt a payment instruction, sign an app update | Abrar Hayat Nadim</title>
+  <meta name="description" content="RSA public-key cryptosystem (CLRS 31.7) in Python and Java: Encrypt a payment instruction, sign an app update. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / RSA public-key cryptosystem</div>
+      <h1>RSA public-key cryptosystem: Encrypt a payment instruction, sign an app update</h1>
+      <div class="role">CLRS 4th ed., Section 31.7 &middot; number theory; cryptography &middot; Python and Java</div>
+      <p class="tagline">A bank needs one key pair for two jobs: customers' apps <b>encrypt</b> a payment instruction (“PAY RM2500”) that only the bank's server can read, and the bank <b>signs</b> each mobile-app update so phones reject tampered ones. The key here uses <b>toy primes below 4000</b>: it shows the arithmetic and is completely insecure.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch31_rsa">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="rsa.mp4" type="video/mp4">Your browser can't play this video. <a href="rsa.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Primes</h3><p>Draw random odd numbers until MILLER-RABIN accepts: p = 2609, q = 2521.</p></li><li><h3>Keys</h3><p>n = p·q, φ = (p−1)(q−1), e coprime to φ, d = e⁻¹ mod φ by EXTENDED-EUCLID.</p></li><li><h3>Encrypt / decrypt</h3><p>c = mᵉ mod n, m = cᵈ mod n: inverse permutations of Z_n.</p></li><li><h3>Sign / verify</h3><p>σ = hᵈ mod n for a hash h; anyone checks σᵉ mod n = h.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Encrypt a payment instruction and sign an app update</h3><p>A bank needs two things from one key pair: <b>confidentiality</b> (encrypt an instruction with the public key) and <b>authenticity</b> (sign an app update with the private key).</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Key generation: Step 3: e and d = e⁻¹ mod φ(n)</h3><p>Public exponent <b>e = 65537</b> (2¹⁶ + 1, the usual choice), coprime to φ. EXTENDED-EUCLID gives the private <b>d = 4682753</b>, with e·d ≡ 1 (mod φ). Public key (e, n), secret key (d, n).</p><figure class="fig"><img src="img/still_2.png" alt="Key generation" loading="lazy"></figure></li><li><h3>Encrypt: Encrypt with the public key (e, n)</h3><p>Anyone with the public key computes c = mᵉ mod n by repeated squaring: 20545 → <b>1440075</b>. Without d, the ciphertext reveals nothing useful (for a real-size n).</p><figure class="fig"><img src="img/still_3.png" alt="Encrypt" loading="lazy"></figure></li><li><h3>Verify: Verify with the public key (e, n)</h3><p>Each phone computes σᵉ mod n = 827004, equal to the hash of the file it received: <b>accept</b>. Change one character (2.4.1 → 2.4.2) and the hash becomes 5471821: <b>reject</b>.</p><figure class="fig"><img src="img/still_4.png" alt="Verify" loading="lazy"></figure></li><li><h3>Done: Encrypted, decrypted, signed, verified</h3><p>One key pair, both jobs: the instruction decrypts to “<b>PAY RM2500</b>” and the update signature <b>verifies</b>, while a tampered manifest fails. RSA is just Chapter 31's algorithms put together.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Key generation (β-bit primes)</td><td class="n">O(β) expected candidates, each O(s·β³) for Miller-Rabin</td></tr><tr><td>Public-key operation</td><td class="n">O(lg e) multiplications; O(β²) bit ops for small e</td></tr><tr><td>Secret-key operation</td><td class="n">O(β³) bit operations</td></tr></tbody></table></div>
+    <p class="note">Security rests on the difficulty of factoring n; nothing here is secure at toy sizes.</p>
+    <p class="prose"><strong>Result:</strong> p = 2609 and q = 2521 found after testing <b>5 candidates</b>; n = 6577289, e = 65537, <b>d = 4682753</b>. “PAY RM2500” → ciphertext 1440075 1544685 869392 1342222 737946 → decrypts back to “PAY RM2500”. Update signature σ = 764277 <b>verifies</b>; the tampered manifest (2.4.2) is <b>rejected</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> TLS/HTTPS certificates and server authentication (RSA signatures); Code signing of software and mobile-app updates; Key transport in older TLS and in email encryption (S/MIME, OpenPGP).</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="RSA public-key cryptosystem slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why does decryption recover m?</summary><div class='qa-a'><p>e·d = 1 + k·φ(n), so m^(ed) = m·(m^φ(n))^k ≡ m (mod n) by Euler's theorem when gcd(m, n) = 1, and by the Chinese remainder theorem for every m.</p></div></details><details class='qa'><summary>Why is RSA believed secure?</summary><div class='qa-a'><p>Recovering d from (e, n) is as hard as factoring n; no efficient classical factoring algorithm is known for 2048-bit moduli.</p></div></details><details class='qa'><summary>Why not use textbook RSA directly?</summary><div class='qa-a'><p>It is deterministic and malleable: equal messages give equal ciphertexts, and c·2ᵉ decrypts to 2m. OAEP adds randomness and structure; PSS does the same for signatures.</p></div></details><details class='qa'><summary>Why is e = 65537 popular?</summary><div class='qa-a'><p>It is prime and has only two 1 bits, so public-key operations need 16 squarings and 1 multiplication.</p></div></details><details class='qa'><summary>How is decryption sped up in practice?</summary><div class='qa-a'><p>With the Chinese remainder theorem: compute modulo p and q separately with half-size exponents and combine, about 4× faster.</p></div></details><details class='qa'><summary>Why must p and q come from a secure random generator?</summary><div class='qa-a'><p>Predictable or shared primes let attackers recover them; weak randomness has broken real RSA keys found on the internet.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python rsa.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac RSA.java &amp;&amp; java RSA ../data/rsa_setup.json</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch31_rsa">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

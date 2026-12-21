@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modular linear equation solver: Fee reconciliation and calendar questions | Abrar Hayat Nadim</title>
+  <meta name="description" content="Modular linear equation solver (CLRS 31.4) in Python and Java: Fee reconciliation and calendar questions. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Modular linear equation solver</div>
+      <h1>Modular linear equation solver: Fee reconciliation and calendar questions</h1>
+      <div class="role">CLRS 4th ed., Section 31.4 &middot; number theory &middot; Python and Java</div>
+      <p class="tagline">A back office has four questions of the form <b>a·x ≡ b (mod n)</b>: how many 14-sen card fees can leave a total ending in .30? Is a total ending in .50 even possible with a 12-sen fee? Which renewals of an 8-month contract fall in September, and which 30-day instalment lands on a Saturday?</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch31_modular_linear_equations">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="modular_linear_equations.mp4" type="video/mp4">Your browser can't play this video. <a href="modular_linear_equations.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Bézout</h3><p>EXTENDED-EUCLID(a, n) = (d, x′, y′) with a·x′ + n·y′ = d.</p></li><li><h3>Test</h3><p>a·x mod n is always a multiple of d: solvable iff d | b.</p></li><li><h3>Scale</h3><p>x₀ = x′·(b/d) mod n solves a·x ≡ b.</p></li><li><h3>Shift</h3><p>All d solutions: x₀ + i·(n/d) mod n for i = 0, …, d − 1.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Reconciliation and calendar questions</h3><p>Four questions from the back office, each of the form <b>a·x ≡ b (mod n)</b>: two fee reconciliations where only the sen of a total survive, a renewal calendar and a weekday question.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Fee audit A: Fee audit A: 14x ≡ 30 (mod 100)</h3><p>Solution i = 1: (95 + 1·50) mod 100 = <b>45</b>. Check: 14·45 = 630, which ends in 30.</p><figure class="fig"><img src="img/still_2.png" alt="Fee audit A" loading="lazy"></figure></li><li><h3>Fee audit B: Fee audit B: 12x ≡ 50 (mod 100)</h3><p>d = 4 does not divide 50, so there are <b>no solutions</b>: a 12-sen fee can never leave .50 in the sen column. The ledger entry is wrong and goes to review.</p><figure class="fig"><img src="img/still_3.png" alt="Fee audit B" loading="lazy"></figure></li><li><h3>Done: Every question answered</h3><p>Four equations, four outcomes: <b>2, 4, 0 and 1</b> solutions, always exactly d = gcd(a, n) of them or none. Each answer cost one EXTENDED-EUCLID call, O(lg n) steps, plus d outputs.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Arithmetic operations</td><td class="n">O(lg n + gcd(a, n))</td></tr><tr><td>Bit operations (β-bit n)</td><td class="n">O(β³ + d·β²)</td></tr><tr><td>Extra space</td><td class="n">O(lg n) recursion</td></tr></tbody></table></div>
+    <p class="note">The d outputs dominate only when d is large; the extended Euclid call is O(lg n) steps.</p>
+    <p class="prose"><strong>Result:</strong> Fee audit A: <b>x ∈ {45, 95}</b> (mod 100). Renewal month: <b>renewals 1, 4, 7, 10</b> (mod 12). Fee audit B: <b>no solution</b>, since gcd(12, 100) = 4 does not divide 50. Weekday: <b>instalment 6</b> (mod 7). 7 solutions in total.</p>
+    <p class="note"><strong>Where it is used:</strong> Modular inverses and RSA key setup (the case d = 1, b = 1); Check-digit and calendar arithmetic (which weekday, which month); Solving linear congruences in the Chinese remainder theorem and in linear congruential generator analysis.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Modular linear equation solver slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why must d divide b?</summary><div class='qa-a'><p>a·x + n·k is always a multiple of d = gcd(a, n), so a·x mod n is a multiple of d; if d does not divide b no x works.</p></div></details><details class='qa'><summary>Why are there exactly d solutions?</summary><div class='qa-a'><p>If x₀ works, so does x₀ + n/d (a·n/d is a multiple of n); within [0, n) that gives d distinct values, and any two solutions differ by a multiple of n/d.</p></div></details><details class='qa'><summary>Why does x′·(b/d) work?</summary><div class='qa-a'><p>a·x′ ≡ d (mod n), so multiplying by b/d gives a·x′·(b/d) ≡ b (mod n).</p></div></details><details class='qa'><summary>How does this relate to the modular inverse?</summary><div class='qa-a'><p>The inverse is the case b = 1 with gcd(a, n) = 1: a unique solution x′ mod n.</p></div></details><details class='qa'><summary>What if a ≥ n or a is negative?</summary><div class='qa-a'><p>Only a mod n matters, so reduce first; the solver works with a mod n and b mod n.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python modular_linear_equations.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac ModularLinearEquations.java &amp;&amp; java ModularLinearEquations ../data/congruences.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch31_modular_linear_equations">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

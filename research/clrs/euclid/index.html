@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Euclid&#x27;s algorithm: When do all payment cycles line up? | Abrar Hayat Nadim</title>
+  <meta name="description" content="Euclid&#x27;s algorithm (CLRS 31.2) in Python and Java: When do all payment cycles line up?. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Euclid&#x27;s algorithm</div>
+      <h1>Euclid&#x27;s algorithm: When do all payment cycles line up?</h1>
+      <div class="role">CLRS 4th ed., Section 31.2 &middot; number theory; recursion &middot; Python and Java</div>
+      <p class="tagline">A company's finance team runs <b>4 recurring payment streams</b>: payroll every 14 days, a card settlement sweep every 21, office rent every 30 and an equipment loan instalment every 91. Cash planning needs to know <b>how often all of them fall on the same day</b>, the busiest day for the bank account.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch31_euclid">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="euclid.mp4" type="video/mp4">Your browser can't play this video. <a href="euclid.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Invariant</h3><p>gcd(a, b) = gcd(b, a mod b): every common divisor of a and b also divides a mod b.</p></li><li><h3>Shrink</h3><p>Each call replaces the pair by a smaller one; the remainder is less than b.</p></li><li><h3>Stop</h3><p>When b = 0 the answer is a, since gcd(a, 0) = a.</p></li><li><h3>Use</h3><p>lcm(a, b) = a / gcd(a, b) × b; dividing first keeps numbers small.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: When do all payment cycles line up?</h3><p>Finance runs <b>4 recurring payment streams</b>. Cash planning wants to know: how often do all of them fall on the <b>same day</b>?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Fold 1: gcd(14, 21) by EUCLID</h3><p>Shift left: the old b and remainder become the new a and b. EUCLID(14, 7), and 14 mod 7 = <b>0</b>: the numbers shrink fast.</p><figure class="fig"><img src="img/still_2.png" alt="Fold 1" loading="lazy"></figure></li><li><h3>Fold 2: New common cycle: 210 days</h3><p>lcm(42, 30) = 42 / 6 × 30 = <b>210 days</b>. Dividing by the gcd first keeps the product small.</p><figure class="fig"><img src="img/still_3.png" alt="Fold 2" loading="lazy"></figure></li><li><h3>Done: All payment cycles line up</h3><p>All 4 streams coincide every <b>2730 days</b>. Three gcds took only <b>9 mod operations</b>: Euclid needs O(lg b) steps, never a search over divisors.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Recursive calls</td><td class="n">O(lg b)</td></tr><tr><td>Bit operations (β-bit inputs)</td><td class="n">O(β³)</td></tr><tr><td>Worst case input</td><td class="n">consecutive Fibonacci numbers</td></tr><tr><td>Extra space</td><td class="n">O(lg b) stack (O(1) if iterative)</td></tr></tbody></table></div>
+    <p class="note">Lamé&#x27;s theorem: if EUCLID(a, b) with a &gt; b ≥ 1 makes k ≥ 1 recursive calls, then a ≥ F(k+2) and b ≥ F(k+1).</p>
+    <p class="prose"><strong>Result:</strong> gcd(14, 21) = 7, gcd(42, 30) = 6, gcd(210, 91) = 7, so all 4 streams fall on the same day every <b>2730 days</b> (about 7.5 years), using <b>12 EUCLID calls and 9 mod operations</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Reducing fractions and ratios exactly (rational arithmetic, computer algebra); Inside RSA key generation, through extended Euclid, to compute modular inverses; Scheduling: lcm of periods for recurring jobs, gear ratios and calendar cycles.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Euclid&#x27;s algorithm slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is gcd(a, b) = gcd(b, a mod b)?</summary><div class='qa-a'><p>a mod b = a − ⌊a/b⌋·b is an integer combination of a and b, so every common divisor of a and b divides it; conversely every common divisor of b and a mod b divides a.</p></div></details><details class='qa'><summary>What is the worst case input?</summary><div class='qa-a'><p>Consecutive Fibonacci numbers: each quotient is 1, so the numbers shrink as slowly as possible. Lamé's theorem gives O(lg b) calls.</p></div></details><details class='qa'><summary>Why compute lcm as a / gcd × b rather than a × b / gcd?</summary><div class='qa-a'><p>Dividing first keeps the intermediate value at most the lcm itself, avoiding overflow in fixed-width integers.</p></div></details><details class='qa'><summary>What happens if a &lt; b?</summary><div class='qa-a'><p>The first call computes a mod b = a, so EUCLID(a, b) just becomes EUCLID(b, a): one extra call, then it proceeds normally.</p></div></details><details class='qa'><summary>How many bit operations for β-bit numbers?</summary><div class='qa-a'><p>O(β) arithmetic steps, each a division costing O(β²) bit operations with schoolbook arithmetic: O(β³).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python euclid.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Euclid.java &amp;&amp; java Euclid ../data/payment_cycles.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch31_euclid">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
