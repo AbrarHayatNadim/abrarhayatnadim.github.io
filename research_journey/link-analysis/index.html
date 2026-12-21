@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link Analysis Lab | Abrar Hayat Nadim</title>
+<meta name="description" content="Interactive synthetic link analysis and temporal analytics research demonstration.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d3040;--muted:#617485;--stroke:#dce5eb;--paper:#fff;--bg:#f2f5f7;--nav:#102c3b;--blue:#316a99;--teal:#087b72;--mint:#b5ece0;--amber:#a16b16;--slate:#7b8a9b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.55 Inter,system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #6ed0be;outline-offset:2px}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.header{background:var(--nav);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 15px #102c3b12}
+.header-inner{max-width:1580px;margin:auto;padding:14px 28px;display:flex;gap:26px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;min-width:200px}.brand:hover{text-decoration:none}.logo{height:38px;width:38px;border:1px solid #476878;border-radius:9px;display:grid;place-items:center;background:#1c4654;color:#b5ece0;font-size:20px;font-weight:800}.brand b{font-size:15px;display:block}.brand small{font-size:11px;color:#b3c6d0;display:block}
+.nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.nav a{color:#c9dbe3;font-size:13px;font-weight:600}.header-actions{display:flex;align-items:center;gap:11px}.badge{display:inline-flex;gap:6px;align-items:center;background:#deefea;color:#18604f;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}.header .badge{background:#244b52;color:#b8f0df}
+.wrap{max-width:1580px;margin:auto;padding:23px 28px 52px}.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.095em;color:var(--teal);font-weight:800}.toprow h1{margin:4px 0 4px;font-size:32px;line-height:1.24;letter-spacing:-.045em}.toprow p{margin:0;color:var(--muted);font-size:14px}.button{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:var(--ink);font-weight:650;border:1px solid var(--stroke);padding:9px 12px;border-radius:7px;white-space:nowrap;font-size:12px}.button:hover{background:#edf5f4;border-color:#95bfb8}.button.primary{background:var(--teal);border-color:var(--teal);color:#fff}.button.primary:hover{background:#06695f}.button.small{padding:6px 10px}.button:disabled{opacity:.45;cursor:default}.panel{border:1px solid var(--stroke);border-radius:11px;background:var(--paper);box-shadow:0 3px 15px #18374706;min-width:0}
+.filter-panel{padding:16px;margin-bottom:15px}.filter-grid{display:grid;grid-template-columns:minmax(220px,2.2fr) minmax(130px,1fr) minmax(125px,.85fr) minmax(125px,.85fr) auto;gap:12px;align-items:end}.field label{display:block;margin-bottom:5px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.025em}.field input,.field select{width:100%;min-width:0;padding:9px 11px;border:1px solid #ccd9e1;background:#fff;border-radius:7px;color:var(--ink);height:40px}.search-wrap{position:relative}.search-wrap input{padding-left:36px}.search-wrap::before{content:'⌕';position:absolute;left:12px;top:7px;font-size:21px;color:#668091}.chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:13px}.chips span{font-size:12px;color:var(--muted);margin-right:3px}.chip{border:1px solid #e0e9ed;background:#f7f9fa;border-radius:20px;padding:5px 11px;color:#436073;font-size:12px;font-weight:600}.chip.active{background:#dff0ee;color:#096b60;border-color:#89c5be}.filter-summary{font-size:12px;color:var(--muted);margin:10px 0 0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}.metric{padding:16px 18px;min-height:112px}.metric-label{font-size:12px;color:var(--muted);font-weight:650}.metric-value{font-size:33px;font-weight:800;letter-spacing:-.045em;line-height:1.2;margin:6px 0 4px;font-variant-numeric:tabular-nums}.metric small{display:block;color:var(--muted);font-size:11px}.metric:first-child{border-top:3px solid var(--teal)}.metric:nth-child(2){border-top:3px solid #4982ad}.metric:nth-child(3){border-top:3px solid #806ba6}.metric:nth-child(4){border-top:3px solid #d5a24e}
+.main-grid{display:grid;grid-template-columns:minmax(0,2.65fr) minmax(270px,1fr);gap:14px;align-items:start}.panel-title{padding:15px 17px;border-bottom:1px solid var(--stroke);display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-title h2{font-size:15px;margin:0;letter-spacing:-.015em;font-weight:750}.panel-title p{font-size:11px;color:var(--muted);margin:3px 0 0}.graph-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.graph-actions .button{font-size:12px;padding:6px 9px}
+.graph-host{position:relative;background-color:#122d3b;background-image:radial-gradient(#395361 1px,transparent 1px);background-size:20px 20px;overflow:hidden;min-height:480px;height:clamp(420px,38vw,560px)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.graph-help{position:absolute;bottom:9px;left:11px;background:#183846ec;color:#dbeaf0;padding:7px 9px;border:1px solid #4c6876;border-radius:6px;font-size:10px;pointer-events:none}.graph-count{position:absolute;top:10px;left:10px;background:#183846e8;color:#e2eff2;padding:6px 10px;border:1px solid #456575;border-radius:6px;font-size:11px;pointer-events:none}.graph-legend{padding:12px 15px;display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px}.legend{display:inline-flex;gap:6px;align-items:center}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}.legend .line{width:16px;height:3px;border-radius:2px}
+.poi-body{padding:14px}.poi-body .field select{height:42px}.identity{padding:15px 12px;margin-top:12px;border:1px solid #dce9e7;border-radius:9px;background:#eff7f5}.identity-head{display:flex;align-items:center;gap:11px}.person-icon{height:43px;width:43px;background:#c7e6df;border:1px solid #a3cec5;border-radius:10px;color:#11675c;font-weight:800;font-size:16px;display:grid;place-items:center}.identity h3{font-size:17px;margin:0;line-height:1.3}.identity p{margin:3px 0 0;color:#607b81;font-size:11px}.poi-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}.poi-stat{border-top:1px solid #d1e4df;padding-top:8px}.poi-stat b{font-size:21px;display:block;line-height:1.2}.poi-stat small{font-size:11px;color:#58727b}.focus-btn{width:100%}
+.section-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:750;margin:17px 0 7px}.section-label small{color:var(--muted);font-size:10px;font-weight:500}.rank-list{display:grid;gap:5px;max-height:235px;overflow:auto}.rank-row{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;width:100%;text-align:left;border:1px solid transparent;border-radius:6px;background:#f6f8f9;padding:7px 9px;color:var(--ink);font-size:12px}.rank-row:hover{background:#e9f4f1}.rank-row.selected{border-color:#8cc8be;background:#e0f1ee}.rank-name{font-weight:650}.rank-meta{font-size:10px;color:var(--muted);display:block}.rank-count{font-weight:750;font-variant-numeric:tabular-nums;color:var(--teal)}.panel-caption{color:var(--muted);font-size:11px;padding:0 14px 14px;margin:0}
+.charts-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(260px,1fr);gap:14px;margin-top:14px}.chart-content{padding:16px 17px 12px}.chart-summary{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px}.timeline{height:215px;display:flex;align-items:flex-end;gap:5px;overflow-x:auto;border-bottom:1px solid #ccdae0;background:repeating-linear-gradient(to top,transparent 0,transparent 42px,#e7eef2 43px,#e7eef2 44px);padding:12px 4px 0}.bar-slot{min-width:20px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}.timeline-bar{width:100%;max-width:56px;min-height:3px;background:#4a91a0;border:none;border-radius:4px 4px 0 0;position:relative;transition:background .15s}.timeline-bar:hover,.timeline-bar:focus-visible{background:#087b72}.bar-label{font-size:9px;color:#647b89;white-space:nowrap;padding:0 2px 4px}.bar-number{font-size:10px;color:#376172;font-variant-numeric:tabular-nums;font-weight:650}.timeline-note{font-size:11px;color:var(--muted);margin:8px 0 0}.mini-bars{display:grid;gap:13px;margin:0}.mini-row{display:grid;grid-template-columns:85px 1fr 40px;gap:9px;align-items:center;font-size:12px}.mini-row button{padding:0;border:0;background:none;text-align:left;color:var(--ink);font-weight:650}.mini-row button:hover{color:var(--teal);text-decoration:underline}.mini-track{height:11px;background:#ebf1f4;border-radius:6px;overflow:hidden}.mini-fill{height:100%;border-radius:6px;background:#448aa2}.mini-n{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.divider{border-top:1px solid var(--stroke);margin:18px 0 12px}.type-total{font-size:11px;color:var(--muted);margin-top:12px}
+.table-panel{margin-top:14px}.table-scroll{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%;min-width:820px;text-align:left}th,td{padding:10px 14px;border-bottom:1px solid #e9eff2;white-space:nowrap;font-size:12px}th{position:sticky;top:0;background:#f6f9fa;color:#536d7a;text-transform:uppercase;font-size:10px;letter-spacing:.035em;z-index:1}td.summary-cell{max-width:400px;overflow:hidden;text-overflow:ellipsis}.type-badge{font-size:10px;font-weight:750;padding:3px 7px;border-radius:4px;background:#e7eff8;color:#35688a}.type-badge.Contact{background:#fff1d5;color:#946021}.type-badge.Comment{background:#e5f1ed;color:#227162}.subject-link{border:0;background:none;padding:0;color:var(--teal);font-size:12px;font-weight:700;text-decoration:underline}.pagination{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+.footer{padding:20px 0 0;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.notice{border-left:3px solid #a9a5de;padding:10px 13px;background:#f0eff9;color:#5a527b;margin:14px 0 0;border-radius:0 7px 7px 0;font-size:12px}.no-results{color:var(--muted);font-size:12px;padding:10px;text-align:center}
+@media(max-width:1100px){.nav{gap:14px}.header-inner{gap:12px}.header-actions .badge{display:none}.filter-grid{grid-template-columns:2fr 1fr 1fr 1fr}.filter-grid>.button{grid-column:span 4;justify-self:end}.main-grid{grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr)}}
+@media(max-width:800px){.wrap{padding:17px 14px 35px}.header-inner{padding:11px 14px;align-items:flex-start;flex-wrap:wrap}.nav{order:3;width:100%;padding-top:5px;border-top:1px solid #37505b}.header-actions .button{padding:7px 9px}.toprow{flex-wrap:wrap}.toprow h1{font-size:27px}.filter-grid{grid-template-columns:1fr 1fr}.filter-grid>.field:first-child{grid-column:span 2}.filter-grid>.button{grid-column:span 1;justify-self:stretch}.metrics{grid-template-columns:1fr 1fr}.metric{min-height:100px;padding:13px}.metric-value{font-size:27px}.main-grid,.charts-grid{grid-template-columns:1fr}.graph-host{height:430px;min-height:0}.panel-title{flex-wrap:wrap}.rank-list{max-height:210px}.charts-grid{margin-top:12px}.timeline{height:180px}.brand{min-width:0}}
+@media(max-width:470px){.toprow h1{font-size:25px}.graph-host{height:380px}.filter-grid{gap:8px}.metrics{gap:8px}.metric small{font-size:10px}.toprow{gap:10px}.panel-title{padding:13px}.header-inner{gap:8px}.header-actions{margin-left:auto}.brand b{font-size:13px}.brand small{font-size:10px}.nav a{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-inner">
+<a class="brand" href="https://abrarhayatnadim.github.io/research_journey/"><span class="logo" aria-hidden="true">◎</span><span><b>Link Analysis Lab</b><small>Research Journey · Abrar Hayat Nadim</small></span></a>
+<nav class="nav" aria-label="Lab navigation"><a href="#explorer">Network explorer</a><a href="#timeline">Time series</a><a href="#records">Event records</a><a href="#method">Method & scope</a></nav>
+<div class="header-actions"><span class="badge">Synthetic dataset</span><a class="button" href="https://abrarhayatnadim.github.io/research_journey/">← Portfolio</a></div>
+</div></header>
+<main class="wrap">
+<div class="toprow"><div><div class="eyebrow">Graph intelligence & temporal analytics</div><h1>Relationship analysis workspace</h1><p>Explore fictional persons of interest, filter event records, and inspect linked activity over time.</p></div><button id="export" class="button primary">Download filtered CSV ↓</button></div>
+<section class="panel filter-panel" aria-label="Global filters">
+<div class="filter-grid">
+<div class="field"><label for="query">Keyword / subject / event ID</label><div class="search-wrap"><input id="query" type="search" autocomplete="off" placeholder="Try: workshop contact, S-001"></div></div>
+<div class="field"><label for="eventType">Event type</label><select id="eventType"><option>All</option><option>Post</option><option>Comment</option><option>Contact</option></select></div>
+<div class="field"><label for="from">From</label><input id="from" type="date" min="2025-01-01" max="2025-03-31" value="2025-01-01"></div>
+<div class="field"><label for="to">To</label><input id="to" type="date" min="2025-01-01" max="2025-03-31" value="2025-03-31"></div>
+<button id="reset" type="button" class="button">Reset filters</button>
+</div>
+<div class="chips" id="quickKeywords"><span>Keyword suggestions</span></div><p class="filter-summary" id="filterSummary" aria-live="polite"></p>
+</section>
+<section class="metrics" aria-label="Summary statistics">
+<div class="panel metric"><span class="metric-label">Matching events</span><div class="metric-value" id="eventCount">—</div><small>Content and contact records in view</small></div>
+<div class="panel metric"><span class="metric-label">Linked subjects</span><div class="metric-value" id="subjectCount">—</div><small>Unique fictional subjects in results</small></div>
+<div class="panel metric"><span class="metric-label">Unique relationships</span><div class="metric-value" id="relationCount">—</div><small>Distinct undirected subject pairs</small></div>
+<div class="panel metric"><span class="metric-label">Registry</span><div class="metric-value" id="registryCount">547</div><small>Total synthetic subjects available</small></div>
+</section>
+<section class="main-grid" id="explorer" style="scroll-margin-top:85px">
+<article class="panel"><div class="panel-title"><div><h2>Interactive relationship graph</h2><p id="graphSubtitle">Drag nodes to rearrange · click to inspect</p></div><div class="graph-actions"><button class="button small" id="zoomOut" aria-label="Zoom out">−</button><button class="button small" id="zoomIn" aria-label="Zoom in">+</button><button class="button small" id="fitGraph">Fit view</button><button class="button small" id="resetGraph">Reset layout</button></div></div>
+<div class="graph-host" id="graphHost"><canvas id="graph" role="img" aria-label="Interactive synthetic relationship graph. Select or drag a node, or use the accessible subject selector in the adjacent panel."></canvas><div class="graph-count" id="graphCount"></div><div class="graph-help">Drag node · drag background to pan · scroll to zoom</div></div>
+<div class="graph-legend"><span class="legend"><i style="background:#66d4c1"></i>Selected subject</span><span class="legend"><i style="background:#b9d1e6"></i>Other subject</span><span class="legend"><i class="line" style="background:#7baccc"></i>Content link</span><span class="legend"><i class="line" style="background:#e2b16a"></i>Contact link</span><span>Line width reflects event count</span></div></article>
+<aside class="panel"><div class="panel-title"><div><h2>Person of interest</h2><p>Fictional subject inspection</p></div></div><div class="poi-body"><div class="field"><label for="subjectSelect">Select subject (all 547)</label><select id="subjectSelect"></select></div>
+<div class="identity"><div class="identity-head"><div class="person-icon">S</div><div><h3 id="subjectName">Subject 001</h3><p id="subjectMeta">Synthetic registry entry</p></div></div><div class="poi-stats"><div class="poi-stat"><b id="poiEvents">—</b><small>Matching events</small></div><div class="poi-stat"><b id="poiDegree">—</b><small>Linked subjects</small></div></div><button id="focusSubject" class="button primary focus-btn">Filter to selected subject</button></div>
+<div class="section-label">Matching subjects <small>By event count</small></div><div class="rank-list" id="rankList" aria-label="Matching fictional subjects"></div>
+<div class="section-label">Direct connections <small>In current filters</small></div><div class="rank-list" id="neighborList"></div>
+</div><p class="panel-caption">Matching activity counts are descriptive, not evidence of wrongdoing or a suspicion score.</p></aside>
+</section>
+<section class="charts-grid" id="timeline" style="scroll-margin-top:85px">
+<article class="panel"><div class="panel-title"><div><h2>Event frequency over time</h2><p>Click a bar to restrict the date range</p></div><div class="field" style="min-width:100px"><label class="sr" for="granularity">Group by</label><select id="granularity"><option value="day">Daily</option><option value="week" selected>Weekly</option><option value="month">Monthly</option></select></div></div><div class="chart-content"><div class="chart-summary" id="timelineSummary"></div><div class="timeline" id="timeBars" aria-label="Event frequency chart"></div><p class="timeline-note">Bars show the count of matching synthetic events; no inferred real-world chronology.</p></div></article>
+<article class="panel"><div class="panel-title"><div><h2>Event composition</h2><p>Click a category or keyword to filter</p></div></div><div class="chart-content"><div class="mini-bars" id="typeBars"></div><div class="divider"></div><div class="section-label" style="margin-top:0">Top keywords</div><div class="mini-bars" id="keywordBars"></div></div></article>
+</section>
+<section class="panel table-panel" id="records" style="scroll-margin-top:85px">
+<div class="panel-title"><div><h2>Matching event records</h2><p>Fictional records with source, target, category and date</p></div><span id="recordLabel" class="muted" style="font-size:12px"></span></div>
+<div class="table-scroll"><table><thead><tr><th>Event ID</th><th>Date</th><th>Type</th><th>Source</th><th>Target</th><th>Keyword</th><th>Event summary</th></tr></thead><tbody id="recordRows"></tbody></table></div>
+<div class="pagination"><span id="pageLabel"></span><div style="display:flex;gap:8px"><button class="button small" id="prevPage">← Previous</button><button class="button small" id="nextPage">Next →</button></div></div>
+</section>
+<div class="notice" id="method"><strong>Research demonstration:</strong> This workspace uses 547 generated subject entries, 982 generated content events and 367 generated contact events. Counts mirror the size of the supplied workbook; individual records, identifiers, relationships, dates and text are independently generated and do not represent actual people or investigative findings. The graph shows descriptive associations only.</div>
+<footer class="footer"><span>© 2026 Abrar Hayat Nadim · Link Analysis Lab</span><span><a href="https://github.com/AbrarHayatNadim/LINK_ANALYSIS">GitHub source & documentation</a> · <a href="https://abrarhayatnadim.github.io/research_journey/#project/network">Research project</a></span></footer>
+</main>
+<script>
+"use strict";
+function makeDataset(){
+  let seed=3917301;
+  function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  const pick=a=>a[Math.floor(rng()*a.length)];
+  const subjects=Array.from({length:547},(_,i)=>({id:'S-'+String(i+1).padStart(3,'0'),label:'Subject '+String(i+1).padStart(3,'0'),category:'Fictional subject',cohort:['Aster','Cedar','Orion','Maple','Atlas'][i%5]}));
+  const topics=['workshop','archive','research','prototype','report','seminar','planning','review'];
+  const eventTypes=['Post','Comment','Contact'];
+  const people=subjects.map(s=>s.id);
+  const active=()=>rng()<.77?people[Math.floor(rng()*24)]:pick(people);
+  const day=()=>{const start=Date.UTC(2025,0,1);return new Date(start+Math.floor(rng()*90)*86400000).toISOString().slice(0,10)};
+  const events=[];
+  for(let i=0;i<1349;i++){
+    const type=i>=982?'Contact':i%3===0?'Post':'Comment';
+    const source=active();
+    let target=rng()<.72?active():pick(people);
+    if(target===source)target=people[(people.indexOf(source)+1)%people.length];
+    const keyword=pick(topics);
+    const text=type==='Post'?'Fictional post about '+keyword+' project':type==='Comment'?'Fictional discussion of '+keyword+' material':'Synthetic contact associated with '+keyword+' activity';
+    events.push({id:'EV-'+String(i+1).padStart(4,'0'),date:day(),type,source,target,keyword,text});
+  }
+  events.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+  return {subjects,events,topics,eventTypes};
+}
+function filterEvents(events, filters){
+  const tokens=String(filters.query||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return events.filter(e=>{
+    if(filters.from&&e.date<filters.from||filters.to&&e.date>filters.to)return false;
+    if(filters.type&&filters.type!=='All'&&e.type!==filters.type)return false;
+    if(filters.subject&&e.source!==filters.subject&&e.target!==filters.subject)return false;
+    const hay=[e.source,e.target,e.id,e.keyword,e.text,e.type,e.date,'Subject '+e.source.slice(2),'Subject '+e.target.slice(2)].join(' ').toLowerCase();
+    return tokens.every(t=>hay.includes(t));
+  });
+}
+function summarize(events){
+  const count=new Map(), keyword=new Map(), types=new Map(), pairs=new Map(), neighbors=new Map();
+  for(const e of events){
+    for(const [a,b] of [[e.source,e.target],[e.target,e.source]]){
+      count.set(a,(count.get(a)||0)+1);
+      if(!neighbors.has(a))neighbors.set(a,new Set());
+      neighbors.get(a).add(b);
+    }
+    keyword.set(e.keyword,(keyword.get(e.keyword)||0)+1);
+    types.set(e.type,(types.get(e.type)||0)+1);
+    const [a,b]=[e.source,e.target].sort(), key=a+'|'+b;
+    if(!pairs.has(key))pairs.set(key,{a,b,count:0,types:{}});
+    const p=pairs.get(key);p.count++;p.types[e.type]=(p.types[e.type]||0)+1;
+  }
+  const rank=[...count].map(([id,n])=>({id,count:n,degree:neighbors.get(id).size})).sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id));
+  return {count,keyword,types,pairs,neighbors,rank};
+}
+function timeBins(events,from,to,group){
+  if(!from||!to||from>to)return [];
+  from=from<'2025-01-01'?'2025-01-01':from;to=to>'2025-03-31'?'2025-03-31':to;if(from>to)return [];
+  const dayMs=86400000, start=Date.parse(from+'T00:00:00Z'),end=Date.parse(to+'T00:00:00Z');
+  if(!Number.isFinite(start)||!Number.isFinite(end))return [];
+  const dateString=d=>new Date(d).toISOString().slice(0,10);
+  const map=new Map();
+  for(const e of events)map.set(e.date,(map.get(e.date)||0)+1);
+  const bins=[];
+  for(let t=start;t<=end;){
+    const d=new Date(t);
+    let next=group==='month'?Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1):t+(group==='week'?7:1)*dayMs;
+    const last=Math.min(end,next-dayMs); let count=0;
+    for(let day=t;day<=last;day+=dayMs)count+=map.get(dateString(day))||0;
+    bins.push({from:dateString(t),to:dateString(last),count});
+    t=next;
+  }
+  return bins;
+}
+function graphSubset(summary,selected,maxNodes=22){
+  const ids=new Set();
+  if(selected&&summary.count.has(selected)){
+    ids.add(selected);
+    const neighbors=[...summary.pairs.values()].filter(e=>e.a===selected||e.b===selected).sort((a,b)=>b.count-a.count||a.a.localeCompare(b.a)||a.b.localeCompare(b.b));
+    for(const e of neighbors){if(ids.size>=maxNodes)break;ids.add(e.a===selected?e.b:e.a)}
+  }
+  for(const s of summary.rank){if(ids.size>=maxNodes)break;ids.add(s.id)}
+  const links=[...summary.pairs.values()].filter(e=>ids.has(e.a)&&ids.has(e.b));
+  return {ids:[...ids],links};
+}
+
+const data=makeDataset(), subjectsById=new Map(data.subjects.map(s=>[s.id,s]));
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={selected:'S-001',focus:false,page:0,matching:[],summary:null,graph:{ids:[],links:[]},positions:new Map(),zoom:1,panX:0,panY:0,drag:null};
+const canvas=$('graph'),ctx=canvas.getContext('2d');
+const WORLD={w:1000,h:650};
+const PAGE=20;
+function filters(){
+ return {query:$('query').value,from:$('from').value,to:$('to').value,type:$('eventType').value,subject:state.focus?state.selected:null};
+}
+function init(){
+ $('subjectSelect').innerHTML=data.subjects.map(s=>'<option value="'+s.id+'">'+s.label+' · '+s.id+'</option>').join('');
+ $('quickKeywords').innerHTML='<span>Keyword suggestions</span>'+data.topics.map(t=>'<button class="chip" data-key="'+t+'">'+t+'</button>').join('');
+ $('quickKeywords').addEventListener('click',e=>{const k=e.target.closest('[data-key]');if(k){$('query').value=$('query').value.trim()===k.dataset.key?'':k.dataset.key;refresh()}});
+ $('query').addEventListener('input',()=>refresh());
+ ['eventType','from','to'].forEach(id=>$(id).addEventListener('change',()=>refresh()));
+ $('granularity').addEventListener('change',()=>renderCharts());
+ $('reset').onclick=()=>{$('query').value='';$('eventType').value='All';$('from').value='2025-01-01';$('to').value='2025-03-31';state.selected='S-001';state.focus=false;state.zoom=1;state.panX=state.panY=0;state.positions.clear();refresh()};
+ $('subjectSelect').addEventListener('change',e=>selectSubject(e.target.value));
+ $('focusSubject').onclick=()=>{state.focus=!state.focus;refresh()};
+ for(const id of ['rankList','neighborList','recordRows'])$(id).addEventListener('click',e=>{const button=e.target.closest('[data-subject]');if(button)selectSubject(button.dataset.subject)});
+ $('typeBars').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b){$('eventType').value=$('eventType').value===b.dataset.type?'All':b.dataset.type;refresh()}});
+ $('keywordBars').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b){$('query').value=$('query').value.trim()===b.dataset.key?'':b.dataset.key;refresh()}});
+ $('timeBars').addEventListener('click',e=>{const b=e.target.closest('[data-from]');if(b){$('from').value=b.dataset.from;$('to').value=b.dataset.to;refresh()}});
+ $('prevPage').onclick=()=>{state.page=Math.max(0,state.page-1);renderTable()};
+ $('nextPage').onclick=()=>{state.page=Math.min(Math.max(0,Math.ceil(state.matching.length/PAGE)-1),state.page+1);renderTable()};
+ $('export').onclick=exportCsv;
+ $('zoomIn').onclick=()=>zoomAt(1.2);
+ $('zoomOut').onclick=()=>zoomAt(1/1.2);
+ $('fitGraph').onclick=()=>{state.zoom=1;state.panX=state.panY=0;draw()};
+ $('resetGraph').onclick=()=>{state.positions.clear();layoutPositions(true);state.zoom=1;state.panX=state.panY=0;draw()};
+ canvas.addEventListener('wheel',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();zoomAt(e.deltaY<0?1.13:1/1.13,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ canvas.addEventListener('pointerdown',pointerDown);
+ canvas.addEventListener('pointermove',pointerMove);
+ canvas.addEventListener('pointerup',pointerUp);
+ canvas.addEventListener('pointercancel',pointerUp);
+ canvas.addEventListener('lostpointercapture',()=>{state.drag=null;canvas.style.cursor='grab'});
+ new ResizeObserver(()=>{resizeCanvas();draw()}).observe($('graphHost'));
+ refresh();resizeCanvas();draw();
+}
+function refresh(){
+ const f=filters(),invalid=f.from&&f.to&&f.from>f.to;
+ state.matching=invalid?[]:filterEvents(data.events,f);
+ state.summary=summarize(state.matching);
+ state.page=0;
+ $('eventCount').textContent=fmt(state.matching.length);
+ $('subjectCount').textContent=fmt(state.summary.count.size);
+ $('relationCount').textContent=fmt(state.summary.pairs.size);
+ const labels=[];
+ if(f.query.trim())labels.push('Keyword: '+f.query.trim());
+ if(f.type!=='All')labels.push('Type: '+f.type);
+ if(f.subject)labels.push('Subject: '+f.subject);
+ $('filterSummary').textContent=invalid?'Invalid date range: From must be on or before To.':fmt(state.matching.length)+' of '+fmt(data.events.length)+' synthetic events' +(labels.length?' · '+labels.join(' · '):' · All event types and subjects');
+ $('quickKeywords').querySelectorAll('[data-key]').forEach(b=>{b.classList.toggle('active',b.dataset.key===f.query.trim().toLowerCase());b.setAttribute('aria-pressed',String(b.classList.contains('active')))});
+ state.graph=graphSubset(state.summary,state.selected,22);
+ layoutPositions(true);
+ state.zoom=1;state.panX=state.panY=0;
+ renderDetails();renderCharts();renderTable();draw();
+}
+function selectSubject(id){
+ if(!subjectsById.has(id))return;
+ state.selected=id;
+ if(state.focus){refresh();return}
+ if(!state.graph.ids.includes(id)&&state.summary.count.has(id)){
+   state.graph=graphSubset(state.summary,state.selected,22);layoutPositions(true);state.zoom=1;state.panX=state.panY=0;
+ }
+ renderDetails();draw();
+}
+function renderDetails(){
+ const s=subjectsById.get(state.selected),summary=state.summary;
+ $('subjectSelect').value=s.id;
+ $('subjectName').textContent=s.label;
+ $('subjectMeta').textContent=s.id+' · Fictional registry · Cohort '+s.cohort;
+ $('poiEvents').textContent=fmt(summary.count.get(s.id)||0);
+ $('poiDegree').textContent=fmt(summary.neighbors.get(s.id)?.size||0);
+ $('focusSubject').textContent=state.focus?'Clear subject-only filter':'Filter to selected subject';
+ $('focusSubject').setAttribute('aria-pressed',String(state.focus));
+ const row=(id,count,degree)=>'<button class="rank-row '+(id===state.selected?'selected':'')+'" data-subject="'+id+'"><span><span class="rank-name">'+esc(subjectsById.get(id).label)+'</span><span class="rank-meta">'+esc(id)+(degree===undefined?'':' · '+degree+' links')+'</span></span><span class="rank-count">'+fmt(count)+'</span></button>';
+ $('rankList').innerHTML=summary.rank.slice(0,12).map(x=>row(x.id,x.count,x.degree)).join('')||'<p class="no-results">No subjects match these filters.</p>';
+ const neighbors=[...summary.pairs.values()].filter(p=>p.a===s.id||p.b===s.id).sort((a,b)=>b.count-a.count||a.a.localeCompare(b.a));
+ $('neighborList').innerHTML=neighbors.slice(0,18).map(p=>row(p.a===s.id?p.b:p.a,p.count)).join('')||'<p class="no-results">No matching direct connections.</p>';
+}
+function renderCharts(){
+ const f=filters(),group=$('granularity').value,bins=timeBins(state.matching,f.from||'2025-01-01',f.to||'2025-03-31',group);
+ const max=Math.max(1,...bins.map(b=>b.count));
+ const total=state.matching.length,peak=Math.max(0,...bins.map(b=>b.count));
+ $('timelineSummary').textContent=fmt(total)+' events · peak '+fmt(peak)+' per '+(group==='day'?'day':group==='week'?'week':'month');
+ $('timeBars').innerHTML=bins.length?bins.map(b=>{
+  const label=b.from.slice(5);
+  return '<div class="bar-slot" style="min-width:'+(bins.length>35?'26':'38')+'px"><span class="bar-number">'+(bins.length>35?'':b.count)+'</span><button class="timeline-bar" style="height:'+Math.max(2,b.count/max*78)+'%" data-from="'+b.from+'" data-to="'+b.to+'" title="'+b.from+' – '+b.to+': '+b.count+' events" aria-label="Filter '+b.from+' to '+b.to+', '+b.count+' events"></button><span class="bar-label">'+label+'</span></div>'
+ }).join(''):'<div class="no-results">Select a valid date range.</div>';
+ const mini=(key,n,max,keyField,color)=>'<div class="mini-row"><button '+keyField+'="'+esc(key)+'">'+esc(key)+'</button><div class="mini-track" aria-hidden="true"><div class="mini-fill" style="width:'+(max?n/max*100:0)+'%;background:'+color+'"></div></div><span class="mini-n">'+fmt(n)+'</span></div>';
+ const typeCounts=data.eventTypes.map(t=>[t,state.summary.types.get(t)||0]);
+ const typeMax=Math.max(1,...typeCounts.map(x=>x[1]));
+ const colors={Post:'#6894bd',Comment:'#359688',Contact:'#c49447'};
+ $('typeBars').innerHTML=typeCounts.map(([k,n])=>mini(k,n,typeMax,'data-type',colors[k])).join('');
+ const kw=[...state.summary.keyword].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5),kwMax=Math.max(1,...kw.map(x=>x[1]));
+ $('keywordBars').innerHTML=kw.map(([k,n])=>mini(k,n,kwMax,'data-key','#57a4a0')).join('')||'<div class="no-results">No keywords match.</div>';
+}
+function renderTable(){
+ const total=state.matching.length,start=state.page*PAGE, chunk=state.matching.slice().reverse().slice(start,start+PAGE);
+ const sub=id=>'<button class="subject-link" data-subject="'+id+'">'+esc(id)+'</button>';
+ $('recordLabel').textContent=fmt(total)+' results';
+ $('recordRows').innerHTML=chunk.map(e=>'<tr><td>'+e.id+'</td><td>'+e.date+'</td><td><span class="type-badge '+e.type+'">'+e.type+'</span></td><td>'+sub(e.source)+'</td><td>'+sub(e.target)+'</td><td>'+esc(e.keyword)+'</td><td class="summary-cell" title="'+esc(e.text)+'">'+esc(e.text)+'</td></tr>').join('')||'<tr><td colspan="7" class="no-results">No records match your filters.</td></tr>';
+ $('pageLabel').textContent=total?'Showing '+fmt(start+1)+'–'+fmt(Math.min(start+PAGE,total))+' of '+fmt(total):'No matching records';
+ $('prevPage').disabled=state.page===0;
+ $('nextPage').disabled=(state.page+1)*PAGE>=total;
+}
+function exportCsv(){
+ const keys=['id','date','type','source','target','keyword','text'];
+ const quoted=v=>'"'+String(v).replaceAll('"','""')+'"';
+ const csv=keys.join(',')+'\n'+state.matching.map(e=>keys.map(k=>quoted(e[k])).join(',')).join('\n');
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.href=url;a.download='synthetic-link-analysis-filtered.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resizeCanvas(){
+ const r=canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
+ if(r.width&&r.height){canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr)}
+}
+function viewport(){
+ const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/WORLD.w,r.height/WORLD.h)*state.zoom;
+ return {w:r.width,h:r.height,scale,x:(r.width-WORLD.w*scale)/2+state.panX,y:(r.height-WORLD.h*scale)/2+state.panY,dpr:canvas.width/(r.width||1)};
+}
+function layoutPositions(reset){
+ const ids=state.graph.ids;
+ if(reset)state.positions=new Map();
+ if(!ids.length)return;
+ const center=ids.includes(state.selected)?state.selected:ids[0];
+ state.positions.set(center,{x:WORLD.w/2,y:WORLD.h/2});
+ const outer=ids.filter(id=>id!==center);
+ const innerNum=Math.min(7,outer.length),outerNum=outer.length-innerNum;
+ outer.forEach((id,i)=>{
+   const inner=i<innerNum,idx=inner?i:i-innerNum,num=inner?innerNum:outerNum;
+   const angle=(2*Math.PI*idx/Math.max(1,num))-Math.PI/2+(inner?0:.14);
+   const rx=inner?235:414,ry=inner?150:254;
+   state.positions.set(id,{x:WORLD.w/2+rx*Math.cos(angle),y:WORLD.h/2+ry*Math.sin(angle)});
+ });
+}
+function draw(){
+ if(!ctx||!state.summary)return;
+ const v=viewport();
+ if(!v.w||!v.h)return;
+ ctx.setTransform(v.dpr,0,0,v.dpr,0,0);ctx.clearRect(0,0,v.w,v.h);
+ const ids=state.graph.ids,edges=state.graph.links;
+ $('graphCount').textContent=ids.length+' of '+fmt(state.summary.count.size)+' matching subjects · '+edges.length+' visible links';
+ if(!ids.length){ctx.fillStyle='#adc5cf';ctx.textAlign='center';ctx.font='15px Inter, sans-serif';ctx.fillText('No graph matches the current filters.',v.w/2,v.h/2);return}
+ ctx.save();ctx.translate(v.x,v.y);ctx.scale(v.scale,v.scale);
+ const selected=state.selected;
+ for(const e of edges){
+   const a=state.positions.get(e.a),b=state.positions.get(e.b);if(!a||!b)continue;
+   const active=e.a===selected||e.b===selected;
+   const contact=(e.types.Contact||0)>0;
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+   ctx.strokeStyle=contact?'#e2b16a':'#7baccc';ctx.globalAlpha=active?.84:.22;
+   ctx.lineWidth=Math.min(6,0.9+Math.sqrt(e.count)*.9);ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+ for(const id of ids){
+   const p=state.positions.get(id),selectedNode=id===selected, count=state.summary.count.get(id)||0;
+   const radius=selectedNode?25:Math.min(21,13+Math.sqrt(count)*.55);
+   if(selectedNode){ctx.beginPath();ctx.arc(p.x,p.y,radius+7,0,Math.PI*2);ctx.strokeStyle='#6fdac8';ctx.lineWidth=1.5;ctx.stroke()}
+   ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);
+   ctx.fillStyle=selectedNode?'#66d4c1':'#b9d1e6';ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=selectedNode?'#d0fff5':'#6b9dbb';ctx.stroke();
+   ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#123343';ctx.font='700 12px Inter, sans-serif';ctx.fillText(id.slice(2),p.x,p.y);
+   ctx.font=(selectedNode?'700 ':'500 ')+'13px Inter, sans-serif';ctx.fillStyle=selectedNode?'#9cf3df':'#e3eef3';ctx.fillText(id,p.x,p.y+radius+13);
+ }
+ ctx.restore();
+}
+function getPoint(e){const r=canvas.getBoundingClientRect(),v=viewport();return {screenX:e.clientX-r.left,screenY:e.clientY-r.top,x:(e.clientX-r.left-v.x)/v.scale,y:(e.clientY-r.top-v.y)/v.scale}}
+function hitNode(p){
+ let best=null,dmin=Infinity;
+ for(const id of state.graph.ids){const pos=state.positions.get(id);const d=Math.hypot(pos.x-p.x,pos.y-p.y);if(d<28&&d<dmin){best=id;dmin=d}}
+ return best;
+}
+function pointerDown(e){
+ if(e.button!==0&&e.pointerType==='mouse')return;
+ const p=getPoint(e),id=hitNode(p);
+ if(id){const changed=id!==state.selected;state.selected=id;renderDetails();state.drag={kind:'node',id,changed,offsetX:state.positions.get(id).x-p.x,offsetY:state.positions.get(id).y-p.y};draw()}
+ else{state.drag={kind:'pan',x:p.screenX,y:p.screenY,baseX:state.panX,baseY:state.panY}}
+ canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';
+}
+function pointerMove(e){
+ if(!state.drag)return;
+ const p=getPoint(e),d=state.drag;
+ if(d.kind==='node'){
+  state.positions.set(d.id,{x:p.x+d.offsetX,y:p.y+d.offsetY});
+ }else{state.panX=d.baseX+p.screenX-d.x;state.panY=d.baseY+p.screenY-d.y}
+ draw();
+}
+function pointerUp(e){
+ if(state.drag?.kind==='node'&&state.drag.changed&&state.focus)refresh();
+ state.drag=null;canvas.style.cursor='grab';
+ if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+}
+function zoomAt(factor,x,y){
+ const old=viewport();if(!old.scale)return;
+ const sx=x??old.w/2,sy=y??old.h/2,wx=(sx-old.x)/old.scale,wy=(sy-old.y)/old.scale;
+ state.zoom=Math.max(.45,Math.min(3.5,state.zoom*factor));
+ const v=viewport();state.panX+=sx-(v.x+wx*v.scale);state.panY+=sy-(v.y+wy*v.scale);draw();
+}
+init();
+</script>
+</body>
+</html>
