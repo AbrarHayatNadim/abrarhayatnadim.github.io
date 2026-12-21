@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kruskal&#x27;s algorithm: Laying fibre between district towns at least cost | Abrar Hayat Nadim</title>
+  <meta name="description" content="Kruskal&#x27;s algorithm (CLRS 21.2) in Python and Java: Laying fibre between district towns at least cost. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Kruskal&#x27;s algorithm</div>
+      <h1>Kruskal&#x27;s algorithm: Laying fibre between district towns at least cost</h1>
+      <div class="role">CLRS 4th ed., Section 21.2 &middot; greedy &middot; Python and Java</div>
+      <p class="tagline">A telecom operator wants to connect 8 district towns around Dhaka (Dhaka, Gazipur, Narayanganj, Narsingdi, Munshiganj, Manikganj, Tangail, Kishoreganj) with fibre-optic cable. There are 13 possible trench routes. Choose routes so that <b>every town is connected</b> and the <b>total trench length is as small as possible</b>.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch21_kruskal">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="kruskal.mp4" type="video/mp4">Your browser can't play this video. <a href="kruskal.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>MAKE-SET</h3><p>Every town starts in its own set.</p></li><li><h3>Sort</h3><p>Sort the candidate edges by length.</p></li><li><h3>FIND-SET</h3><p>Take the next edge if its ends are in different sets.</p></li><li><h3>UNION</h3><p>Merge the two sets; stop caring once V − 1 edges are chosen.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Lay fibre between towns at least cost</h3><p>A telecom operator must link 8 district towns around Dhaka with fibre. Each line is a possible trench (km). Connect <b>every town</b> with the <b>least total trench</b>.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Accept: Shortest safe trench first</h3><p><b>NGJ–MSG (25 km)</b>: FIND-SET gives NGJ and MSG, different sets, so the trench is safe. Lay it and UNION the two sets.</p><figure class="fig"><img src="img/still_2.png" alt="Accept" loading="lazy"></figure></li><li><h3>Reject: Shortest safe trench first</h3><p><b>DHK–MSG (30 km)</b>: both towns are already in the set of NGJ. This trench would only close a loop, so skip it.</p><figure class="fig"><img src="img/still_3.png" alt="Reject" loading="lazy"></figure></li><li><h3>Done: Minimum spanning tree: 315 km of fibre</h3><p>All 8 towns connected with <b>7 trenches, 315 km</b> instead of 685 km for every route. With sorting, Kruskal runs in <b>O(E lg V)</b>.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">O(E lg V)</td></tr><tr><td>Sorting</td><td class="n">O(E lg E) = O(E lg V)</td></tr><tr><td>Disjoint-set work</td><td class="n">O(E α(V))</td></tr></tbody></table></div>
+    <p class="note">With union by rank and path compression the set operations are almost linear; sorting dominates. If edges arrive already sorted, Kruskal is O(E α(V)).</p>
+    <p class="prose"><strong>Result:</strong> Fibre links: <b>DHK–NGJ 20, NGJ–MSG 25, DHK–GZP 35, NSD–NGJ 45, DHK–MNK 60, NSD–KSG 60, GZP–TGL 70</b>. Total <b>315 km</b> (7 links) instead of 685 km for all 13 routes.</p>
+    <p class="note"><strong>Where it is used:</strong> Designing least-cost cable, pipe and road networks (the classic Borůvka problem of electrifying Moravia); Single-linkage clustering: stop Kruskal at k components; Approximation algorithms, e.g. the 2-approximation for metric TSP built on an MST.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Kruskal&#x27;s algorithm slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is the greedy choice safe?</summary><div class='qa-a'><p>When Kruskal takes edge (u, v), u and v lie in different trees. Take the cut between u's tree and the rest: (u, v) is a light edge crossing it, and no edge of A crosses it, so by CLRS Theorem 21.1 (cut property) A plus (u, v) is still contained in some MST.</p></div></details><details class='qa'><summary>What is the running time and what dominates?</summary><div class='qa-a'><p>Sorting costs O(E lg E) = O(E lg V) because E < V². The V MAKE-SETs and 2E FIND-SETs and V − 1 UNIONs cost O(E α(V)) with union by rank and path compression, so sorting dominates.</p></div></details><details class='qa'><summary>Is the MST unique?</summary><div class='qa-a'><p>If all edge weights are distinct, yes. With ties there may be several MSTs with the same total weight; here DHK–MNK and NSD–KSG both have 60 km, but both are needed, so the tree is still unique.</p></div></details><details class='qa'><summary>Kruskal or Prim?</summary><div class='qa-a'><p>Kruskal suits sparse graphs given as edge lists and gives the minimum spanning forest of a disconnected graph for free. Prim with a Fibonacci heap is O(E + V lg V), better for dense graphs; with a binary heap both are O(E lg V).</p></div></details><details class='qa'><summary>How would you get k clusters out of this?</summary><div class='qa-a'><p>Stop after V − k unions (or remove the k − 1 longest MST edges). That is single-linkage clustering: it maximises the minimum distance between clusters.</p></div></details><details class='qa'><summary>What changes if the cost is per link rather than per km?</summary><div class='qa-a'><p>Every edge then has the same weight and any spanning tree is minimum; the interesting version is then a degree- or diameter-constrained tree, which is NP-hard in general.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python kruskal.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Kruskal.java &amp;&amp; java Kruskal ../data/fibre_routes.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch21_kruskal">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

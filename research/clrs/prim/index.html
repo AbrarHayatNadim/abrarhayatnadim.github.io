@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prim&#x27;s algorithm: Planning power lines from a substation | Abrar Hayat Nadim</title>
+  <meta name="description" content="Prim&#x27;s algorithm (CLRS 21.2) in Python and Java: Planning power lines from a substation. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Prim&#x27;s algorithm</div>
+      <h1>Prim&#x27;s algorithm: Planning power lines from a substation</h1>
+      <div class="role">CLRS 4th ed., Section 21.2 &middot; greedy &middot; Python and Java</div>
+      <p class="tagline">A utility planner must connect 8 towns in Negeri Sembilan (Seremban, Nilai, Port Dickson, Rembau, Tampin, Kuala Pilah, Bahau, Kuala Klawang) to the grid, growing the network outward from the <b>Seremban substation</b>. There are 14 possible line routes. Find the set of lines that connects every town with the <b>least total length</b>.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch21_prim">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="prim.mp4" type="video/mp4">Your browser can't play this video. <a href="prim.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Initialise</h3><p>Every key is ∞ except the root's 0; all vertices go into the min-priority queue.</p></li><li><h3>Extract</h3><p>EXTRACT-MIN gives the vertex with the cheapest edge into the tree; that edge joins the MST.</p></li><li><h3>Relax keys</h3><p>For each neighbour still in Q, a lighter edge lowers its key with DECREASE-KEY.</p></li><li><h3>Repeat</h3><p>Until Q is empty; the pi pointers form the tree.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Plan power lines from a substation</h3><p>A utility planner must run power lines from the <b>Seremban substation</b> so all 8 towns are on the grid, using the <b>least total line length</b> (km per possible route).</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Decrease-key: Grow one tree from the substation</h3><p>Line TPN–<b>KPH</b> is 33 km, cheaper than KPH's key 38: set KPH.pi = TPN and <b>DECREASE-KEY</b> to 33.</p><figure class="fig"><img src="img/still_2.png" alt="Decrease-key" loading="lazy"></figure></li><li><h3>Extract-min: Grow one tree from the substation</h3><p>EXTRACT-MIN gives <b>PD</b>: the cheapest town to connect, via SBN for <b>32 km</b>. That line is now part of the grid.</p><figure class="fig"><img src="img/still_3.png" alt="Extract-min" loading="lazy"></figure></li><li><h3>Done: Minimum spanning tree: 210 km of line</h3><p>Queue empty: all 8 towns are on the grid with <b>7 lines, 210 km</b>. With a binary heap Prim runs in <b>O(E lg V)</b>.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Binary heap</td><td class="n">O(E lg V)</td></tr><tr><td>Fibonacci heap</td><td class="n">O(E + V lg V)</td></tr><tr><td>Array (no heap)</td><td class="n">O(V²)</td></tr></tbody></table></div>
+    <p class="note">V EXTRACT-MINs and up to E DECREASE-KEYs. The plain array version is best for dense graphs.</p>
+    <p class="prose"><strong>Result:</strong> Power lines: <b>SBN–NLI 25, SBN–RBU 28, RBU–TPN 22, SBN–PD 32, TPN–KPH 33, KPH–BHU 30, SBN–KKL 40</b>. Total <b>210 km</b> with 7 lines.</p>
+    <p class="note"><strong>Where it is used:</strong> Designing least-cost electricity, water and gas distribution networks grown from a source; Network design in telecoms and approximate Steiner trees; Generating random mazes (randomised Prim) and image segmentation on pixel graphs.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Prim&#x27;s algorithm slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is the edge chosen by EXTRACT-MIN safe?</summary><div class='qa-a'><p>The tree A built so far defines a cut (vertices in the tree versus those still in Q). u's key is the lightest edge crossing that cut, and no edge of A crosses it, so by the cut property (CLRS Theorem 21.1) adding it keeps A inside some MST.</p></div></details><details class='qa'><summary>Walk through the running time with a binary heap.</summary><div class='qa-a'><p>Building Q is O(V); there are V EXTRACT-MINs at O(lg V) each and at most E DECREASE-KEYs at O(lg V) each, so O((V + E) lg V) = O(E lg V) for a connected graph.</p></div></details><details class='qa'><summary>How does Prim differ from Dijkstra?</summary><div class='qa-a'><p>The code is almost identical, but Prim's key is the weight of the single edge into the tree, while Dijkstra's key is the total distance from the source. Prim minimises total tree weight; Dijkstra minimises each path length.</p></div></details><details class='qa'><summary>Why does DECREASE-KEY need a position index?</summary><div class='qa-a'><p>To find v inside the heap in O(1) before sifting it up. Without the index you would search the heap in O(V). Libraries such as Python's heapq lack DECREASE-KEY, so people push duplicates and skip stale entries ('lazy deletion'), which costs O(E lg E) = O(E lg V).</p></div></details><details class='qa'><summary>When would you choose Prim over Kruskal?</summary><div class='qa-a'><p>On dense graphs (use the O(V²) array version), when the graph is given as adjacency lists or implicitly, or when you want a tree grown from a specific source. Kruskal is simpler on sparse edge lists.</p></div></details><details class='qa'><summary>Is a minimum spanning tree also a shortest-path tree from the substation?</summary><div class='qa-a'><p>No. Here Kuala Pilah is 33 + 22 + 28 = 83 km from Seremban along the MST, though a direct 38 km line exists. Minimising total length and minimising each town's distance to the source are different objectives.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python prim.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Prim.java &amp;&amp; java Prim ../data/power_lines.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch21_prim">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
