@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dijkstra&#x27;s algorithm: Fastest delivery routes from a parcel hub | Abrar Hayat Nadim</title>
+  <meta name="description" content="Dijkstra&#x27;s algorithm (CLRS 22.3) in Python and Java: Fastest delivery routes from a parcel hub. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Dijkstra&#x27;s algorithm</div>
+      <h1>Dijkstra&#x27;s algorithm: Fastest delivery routes from a parcel hub</h1>
+      <div class="role">CLRS 4th ed., Section 22.3 &middot; greedy &middot; Python and Java</div>
+      <p class="tagline">A courier firm dispatches vans from its hub in <b>Shah Alam</b> to six drop-off areas in the Klang Valley (Subang Jaya, Puchong, Petaling Jaya, Bangsar, KL city centre, Cheras) over 10 two-way roads with typical driving minutes. Find the <b>fastest route from the hub to every area</b>.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch22_dijkstra">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="dijkstra.mp4" type="video/mp4">Your browser can't play this video. <a href="dijkstra.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Initialise</h3><p>d(hub) = 0, every other d = ∞; all places go into a min-priority queue.</p></li><li><h3>Extract</h3><p>EXTRACT-MIN gives the closest unsettled place; its d is now final.</p></li><li><h3>Relax</h3><p>For each road out of it, RELAX; a shorter time lowers the key with DECREASE-KEY.</p></li><li><h3>Repeat</h3><p>Until the queue is empty; the π pointers form a shortest-path tree.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Fastest delivery routes from the hub</h3><p>A courier firm's hub in <b>Shah Alam</b> dispatches vans across the Klang Valley. Each road shows typical driving minutes. What is the <b>fastest route</b> from the hub to every drop-off area?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Extract-min: Settle the closest place first</h3><p>EXTRACT-MIN gives <b>PJ</b> at <b>22 min</b>, via SJ. No unsettled place is closer, and roads are never negative, so no later detour can beat it: PJ is settled.</p><figure class="fig"><img src="img/still_2.png" alt="Extract-min" loading="lazy"></figure></li><li><h3>Relax: Settle the closest place first</h3><p>RELAX KLC→CH: 39 + 12 = <b>51 min</b> beats the 53 min found earlier: a faster way in. Set CH.π = KLC and DECREASE-KEY.</p><figure class="fig"><img src="img/still_3.png" alt="Relax" loading="lazy"></figure></li><li><h3>Done: Shortest-path tree from the hub</h3><p>Queue empty: the coloured roads form the <b>shortest-path tree</b>. In red, the Cheras van's route <b>SA → SJ → PJ → BS → KLC → CH</b>: <b>51 min</b>, beating the Puchong route (53 min).</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Binary heap</td><td class="n">O((V + E) lg V)</td></tr><tr><td>Fibonacci heap</td><td class="n">O(V lg V + E)</td></tr><tr><td>Array (no heap)</td><td class="n">O(V²)</td></tr></tbody></table></div>
+    <p class="note">Requires non-negative edge weights. V EXTRACT-MINs and at most E DECREASE-KEYs.</p>
+    <p class="prose"><strong>Result:</strong> Fastest minutes from the hub: SJ 12, PC 20, PJ 22, BS 31, KLC 39, CH 51. The Cheras van goes <b>SA → SJ → PJ → BS → KLC → CH in 51 min</b>, beating the Puchong route (53 min).</p>
+    <p class="note"><strong>Where it is used:</strong> Route planning in navigation and delivery apps (often with A* or contraction hierarchies on top); Link-state network routing such as OSPF and IS-IS; Shortest paths in game maps, robotics and logistics networks.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Dijkstra&#x27;s algorithm slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is d(u) final when u is extracted?</summary><div class='qa-a'><p>Suppose a shorter path to u existed. It leaves the settled set S at some edge (x, y) with y still in Q; y.d ≤ that path's prefix ≤ the path < u.d because weights are non-negative, so y would have been extracted before u. Contradiction (CLRS Theorem 22.6).</p></div></details><details class='qa'><summary>Where does the running time come from?</summary><div class='qa-a'><p>V INSERTs and V EXTRACT-MINs plus at most E DECREASE-KEYs, each O(lg V) with a binary heap: O((V + E) lg V). A Fibonacci heap makes DECREASE-KEY O(1) amortised, giving O(V lg V + E).</p></div></details><details class='qa'><summary>What goes wrong with a negative edge?</summary><div class='qa-a'><p>A settled vertex could later be reached more cheaply through the negative edge, but Dijkstra never revisits it, so its d can be wrong. Bellman-Ford handles that case.</p></div></details><details class='qa'><summary>How do you implement it with Python&#x27;s heapq, which has no DECREASE-KEY?</summary><div class='qa-a'><p>Push a new (d, v) entry on every improvement and skip entries whose d is stale when popped (lazy deletion). It costs O(E lg E) = O(E lg V).</p></div></details><details class='qa'><summary>How does Dijkstra differ from Prim?</summary><div class='qa-a'><p>Same skeleton, different key: Prim's key is the single edge weight into the tree, Dijkstra's key is the total distance from the source.</p></div></details><details class='qa'><summary>How would a real routing app speed this up?</summary><div class='qa-a'><p>Stop when the destination is extracted, search from both ends, add a heuristic (A*), or precompute shortcuts (contraction hierarchies), and update weights with live traffic.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python dijkstra.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Dijkstra.java &amp;&amp; java Dijkstra ../data/roads.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch22_dijkstra">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

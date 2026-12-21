@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline caching (furthest in future): Benchmarking a bank API&#x27;s FX-rate cache | Abrar Hayat Nadim</title>
+  <meta name="description" content="Offline caching (furthest in future) (CLRS 15.4) in Python and Java: Benchmarking a bank API&#x27;s FX-rate cache. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Offline caching (furthest in future)</div>
+      <h1>Offline caching (furthest in future): Benchmarking a bank API&#x27;s FX-rate cache</h1>
+      <div class="role">CLRS 4th ed., Section 15.4 &middot; greedy &middot; Python and Java</div>
+      <p class="tagline">A bank's mobile-app API keeps <b>3 FX-rate tables</b> in memory; any other table costs a database read. From yesterday's recorded trace of 14 requests, compute the <b>fewest misses any eviction policy could achieve</b>, and compare it with the LRU policy the server actually runs.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch15_offline_caching">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="offline_caching.mp4" type="video/mp4">Your browser can't play this video. <a href="offline_caching.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Hit</h3><p>If the requested block is cached, nothing changes.</p></li><li><h3>Fill</h3><p>On a miss with a free slot, load the block.</p></li><li><h3>Look ahead</h3><p>On a miss with a full cache, find each cached block's next request.</p></li><li><h3>Evict</h3><p>Evict the one requested furthest away; a block never requested again goes first.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Benchmark an FX-rate cache on a recorded trace</h3><p>Yesterday's trace: 14 requests for FX-rate tables hit a bank's mobile API, whose in-memory cache holds <b>3 tables</b>. Every miss costs a database read. What is the best hit rate any policy could reach?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Request #5: Which table should leave the cache?</h3><p>#5 GBP misses and the cache is full. Belady looks ahead: <b>USD</b> is not needed until <b>#8</b>, the furthest away. LRU instead evicts <b>SGD</b>, used longest ago.</p><figure class="fig"><img src="img/still_2.png" alt="Request #5" loading="lazy"></figure></li><li><h3>Request #13: Which table should leave the cache?</h3><p>#13 EUR misses and the cache is full. Belady looks ahead: <b>JPY</b> is never requested again (so is USD; the tie goes to the lower slot). LRU instead evicts <b>SGD</b>, used longest ago.</p><figure class="fig"><img src="img/still_3.png" alt="Request #13" loading="lazy"></figure></li><li><h3>Done: Best possible: 7 hits out of 14</h3><p>Done: furthest-in-future misses <b>7 times (hit rate 50%)</b>, the optimum for this trace; LRU misses 13 times (7%). The gap shows how much any smarter online policy could gain.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">O(nk)</td></tr><tr><td>Next-request table</td><td class="n">Θ(n) backward pass</td></tr><tr><td>Extra space</td><td class="n">Θ(n + k)</td></tr></tbody></table></div>
+    <p class="note">Needs the whole sequence in advance (offline); real caches use it as the benchmark for online policies such as LRU.</p>
+    <p class="prose"><strong>Result:</strong> Furthest-in-future: <b>7 misses, 7 hits (50%)</b>, the optimum; LRU on the same trace: 13 misses, 1 hit (7.1%).</p>
+    <p class="note"><strong>Where it is used:</strong> Belady&#x27;s optimal policy as the benchmark in CPU-cache and page-replacement studies; Measuring the headroom of web, CDN and database caches from recorded traces; Register allocation and buffer management when the access sequence is known ahead.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Offline caching (furthest in future) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why can&#x27;t a real cache use furthest-in-future?</summary><div class='qa-a'><p>It needs to know future requests. Online caches only see the past, so it serves as the offline optimum to compare against.</p></div></details><details class='qa'><summary>Sketch why it is optimal.</summary><div class='qa-a'><p>CLRS proves optimal substructure and an exchange argument: if an optimal solution evicts a different block at the first decision, it can be modified to evict the furthest-in-future block without adding misses.</p></div></details><details class='qa'><summary>When does LRU do badly?</summary><div class='qa-a'><p>On a cyclic scan of k + 1 blocks it misses on every request, while furthest-in-future misses about once every k requests.</p></div></details><details class='qa'><summary>How do you find the next request quickly?</summary><div class='qa-a'><p>One backward pass builds next[i] for every position in Θ(n); keep each cached block's next request up to date, so each eviction scans k slots.</p></div></details><details class='qa'><summary>How does LRU compare to the optimum in theory?</summary><div class='qa-a'><p>LRU is k-competitive: it never misses more than about k times the optimum (Sleator and Tarjan), and no deterministic online policy does better in the worst case.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python offline_caching.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac OfflineCaching.java &amp;&amp; java OfflineCaching ../data/fx_requests.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch15_offline_caching">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
