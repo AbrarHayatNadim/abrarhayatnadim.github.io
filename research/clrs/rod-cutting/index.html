@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rod cutting: Cutting steel bars for the most revenue | Abrar Hayat Nadim</title>
+  <meta name="description" content="Rod cutting (CLRS 14.1) in Python and Java: Cutting steel bars for the most revenue. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Rod cutting</div>
+      <h1>Rod cutting: Cutting steel bars for the most revenue</h1>
+      <div class="role">CLRS 4th ed., Section 14.1 &middot; dynamic programming &middot; Python and Java</div>
+      <p class="tagline">A steel service centre in Klang stocks <b>8 m bars</b> and sells pieces of 1 to 8 m at different prices. Sold whole, a bar earns RM 86. Which set of cuts earns the <b>most revenue</b>? There are 2<sup>7</sup> = 128 ways to cut an 8 m bar.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch14_rod_cutting">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="rod_cutting.mp4" type="video/mp4">Your browser can't play this video. <a href="rod_cutting.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Recurrence</h3><p>r[j] = max over i of p[i] + r[j − i], with r[0] = 0.</p></li><li><h3>Bottom-up order</h3><p>Fill r[1], r[2], …, r[n]: each entry only needs shorter, already final entries.</p></li><li><h3>Remember the choice</h3><p>s[j] stores the best first piece, so the cuts can be read back.</p></li><li><h3>Trace back</h3><p>Cut s[n], then s[n − s[n]], … until nothing is left.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Cut a steel bar for the most revenue</h3><p>A steel service centre stocks <b>8 m bars</b>. Pieces of 1 to 8 m sell at the prices in row p. Sold whole, a bar earns RM 86. Which cuts earn the most?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Length 3: r[3]: try every first piece i = 1..3</h3><p>Length 3, first piece <b>2 m</b>: RM 22 + r[1] = RM 8 gives <b>RM 30</b>. A tie with RM 30: the first plan found is kept.</p><figure class="fig"><img src="img/still_2.png" alt="Length 3" loading="lazy"></figure></li><li><h3>Length 8: Fill r[8] from the shorter answers</h3><p>Length 8: of the 8 candidates p[i] + r[8 − i], the best is a 2 m first piece: RM 22 + RM 72 = <b>RM 94</b>.</p><figure class="fig"><img src="img/still_3.png" alt="Length 8" loading="lazy"></figure></li><li><h3>Done: Best cutting plan</h3><p>Cut the bar into <b>2 m + 3 m + 3 m</b> for <b>RM 94</b>, RM 8 more than selling it whole. 36 table checks instead of 256 calls of plain recursion.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Plain CUT-ROD</td><td class="n">Θ(2ⁿ)</td></tr><tr><td>Memoized (top-down)</td><td class="n">Θ(n²)</td></tr><tr><td>Bottom-up</td><td class="n">Θ(n²)</td></tr><tr><td>Extra space</td><td class="n">Θ(n)</td></tr></tbody></table></div>
+    <p class="note">Both DP versions solve each of the n + 1 subproblems once; subproblem j examines j candidates.</p>
+    <p class="prose"><strong>Result:</strong> Cut the 8 m bar into <b>2 m + 3 m + 3 m</b> for <b>RM 94</b> (RM 86 uncut), with 36 table checks instead of 256 recursive calls.</p>
+    <p class="note"><strong>Where it is used:</strong> One-dimensional cutting stock in steel, timber and paper mills; Unbounded knapsack and coin-change style problems (reuse any piece size any number of times); Prefix-split DPs such as word segmentation and text justification.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Rod cutting slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why does plain CUT-ROD take exponential time?</summary><div class='qa-a'><p>It recomputes the same lengths over and over: T(n) = 1 + Σ T(j) for j < n, which gives 2ⁿ calls.</p></div></details><details class='qa'><summary>Top-down memoization or bottom-up: which is better?</summary><div class='qa-a'><p>Same Θ(n²) bound. Bottom-up has no recursion overhead; top-down only solves subproblems that are actually needed.</p></div></details><details class='qa'><summary>How do you recover the cuts, not just the revenue?</summary><div class='qa-a'><p>Store s[j], the best first piece, then repeatedly cut s[n] and continue with n − s[n].</p></div></details><details class='qa'><summary>What is the subproblem graph here?</summary><div class='qa-a'><p>Vertices 0..n with an edge j → j − i for every first piece i; DP visits it in reverse topological order, Θ(n²) edges.</p></div></details><details class='qa'><summary>How would you add a fixed cost per cut?</summary><div class='qa-a'><p>Subtract the cost c from every candidate where a cut is made (i < j): r[j] = max(p[j], max over i < j of p[i] + r[j − i] − c).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python rod_cutting.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac RodCutting.java &amp;&amp; java RodCutting ../data/steel_bar_prices.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch14_rod_cutting">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

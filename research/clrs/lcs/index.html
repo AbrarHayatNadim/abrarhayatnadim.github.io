@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Longest common subsequence: Diffing two versions of a loan agreement | Abrar Hayat Nadim</title>
+  <meta name="description" content="Longest common subsequence (CLRS 14.4) in Python and Java: Diffing two versions of a loan agreement. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Longest common subsequence</div>
+      <h1>Longest common subsequence: Diffing two versions of a loan agreement</h1>
+      <div class="role">CLRS 4th ed., Section 14.4 &middot; dynamic programming &middot; Python and Java</div>
+      <p class="tagline">Legal sends <b>version 2</b> of a loan agreement. Version 1 had 6 clauses, version 2 has 8. Which clauses survived <b>in the same order</b>, and which were removed or added? The longest common subsequence of the two clause lists answers both at once.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch14_lcs">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="lcs.mp4" type="video/mp4">Your browser can't play this video. <a href="lcs.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Match</h3><p>If x_i = y_j, then c[i, j] = c[i−1, j−1] + 1 (arrow ↖).</p></li><li><h3>No match</h3><p>Otherwise drop one of them: c[i, j] = max(c[i−1, j], c[i, j−1]) (arrow ↑ or ←).</p></li><li><h3>Row-major order</h3><p>Each cell needs only its left, upper and upper-left neighbours.</p></li><li><h3>Trace back</h3><p>PRINT-LCS follows the arrows from c[m, n]; every ↖ is a common element.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Diff two versions of a contract</h3><p>Legal sends version 2 of a loan agreement. Which clauses survived, in the same order, and what changed? Version 1 has <b>6 clauses</b> (left), version 2 has <b>8</b> (top).</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Row 1: c[1,2]: compare Parties with Fees</h3><p><i>Parties</i> ≠ <i>Fees</i>: skip one of them and keep the better of c[0,2] = 0 (up) and c[1,1] = 1 (left): <b>1</b>, arrow left ←.</p><figure class="fig"><img src="img/still_2.png" alt="Row 1" loading="lazy"></figure></li><li><h3>Trace back: PRINT-LCS: follow the arrows back</h3><p>The walk reaches row 1. All kept clauses, in order: <b>Parties, Term, Liability, Law, Signing</b>.</p><figure class="fig"><img src="img/still_3.png" alt="Trace back" loading="lazy"></figure></li><li><h3>Done: Clause-level diff of the two versions</h3><p>The diff: <b>5 clauses unchanged</b> (green). Removed from v1: <b>Fees</b>; added in v2: <b>Fees, Privacy, Disputes</b>. The moved clause (Fees) shows up as one removal plus one addition.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">Θ(mn)</td></tr><tr><td>Space (tables)</td><td class="n">Θ(mn)</td></tr><tr><td>Length only</td><td class="n">Θ(min(m, n)) space with two rows</td></tr></tbody></table></div>
+    <p class="note">PRINT-LCS takes O(m + n) time. Brute force over subsequences of X is Θ(n·2^m).</p>
+    <p class="prose"><strong>Result:</strong> LCS length <b>5</b>: Parties, Term, Liability, Law, Signing unchanged. <b>Removed</b> Fees (moved), <b>added</b> Fees, Privacy, Disputes; 48 table cells filled.</p>
+    <p class="note"><strong>Where it is used:</strong> File comparison tools such as Unix diff and version-control diffs (line-level LCS); Sequence comparison in bioinformatics (the basis of global alignment scoring); Record reconciliation: matching transaction or address sequences that differ by insertions and deletions.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Longest common subsequence slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is the LCS problem suited to dynamic programming?</summary><div class='qa-a'><p>An LCS of two prefixes contains an LCS of shorter prefixes (optimal substructure), and only (m+1)(n+1) distinct prefix pairs exist (overlapping subproblems).</p></div></details><details class='qa'><summary>Can you drop the b table?</summary><div class='qa-a'><p>Yes: from c alone you can tell in O(1) per cell which of the three cases produced c[i, j], so the trace back still runs in O(m + n).</p></div></details><details class='qa'><summary>How do you save memory if only the length is needed?</summary><div class='qa-a'><p>Keep two rows (or one row plus a variable): Θ(min(m, n)) space. Hirschberg's algorithm also recovers the LCS in linear space.</p></div></details><details class='qa'><summary>Is the LCS unique?</summary><div class='qa-a'><p>Not in general. The tie-break (up when c[i−1, j] ≥ c[i, j−1]) picks one of several optimal subsequences.</p></div></details><details class='qa'><summary>How does diff turn an LCS into an edit script?</summary><div class='qa-a'><p>Elements on the LCS are kept; the other elements of the old file are deletions and those of the new file are insertions.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python lcs.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac LCS.java &amp;&amp; java LCS ../data/contract_v1.txt ../data/contract_v2.txt</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch14_lcs">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

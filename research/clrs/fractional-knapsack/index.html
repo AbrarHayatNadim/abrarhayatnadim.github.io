@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fractional knapsack: Loading a barge with divisible cargo | Abrar Hayat Nadim</title>
+  <meta name="description" content="Fractional knapsack (CLRS 15.2) in Python and Java: Loading a barge with divisible cargo. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Fractional knapsack</div>
+      <h1>Fractional knapsack: Loading a barge with divisible cargo</h1>
+      <div class="role">CLRS 4th ed., Section 15.2 &middot; greedy &middot; Python and Java</div>
+      <p class="tagline">A coastal barge from Port Klang to Kuching can carry <b>50 tonnes</b>. Six bulk commodities (palm oil, diesel, rice, sugar, urea, cocoa) are on offer, each lot with a tonnage and a total value. Bulk goods can be loaded in any amount, so the planner may take part of a lot. Which load earns the most?</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch15_fractional_knapsack">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="fractional_knapsack.mp4" type="video/mp4">Your browser can't play this video. <a href="fractional_knapsack.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Density</h3><p>Compute value per tonne v_i / w_i for each lot.</p></li><li><h3>Sort</h3><p>Order the lots by density, largest first.</p></li><li><h3>Fill</h3><p>Take whole lots in that order while they fit.</p></li><li><h3>Split the last</h3><p>Take the fraction of the next lot that fills the remaining space.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Load a barge with the most valuable cargo</h3><p>A barge from Port Klang to Kuching can carry <b>50 tonnes</b>. Six bulk commodities are on offer, and any part of a lot can be loaded. Which mix earns the most?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Sort: Densest cargo first</h3><p>Sort the lots by value per tonne, best first (O(n lg n)). The greedy rule: fill the deck with the densest cargo, then the next, until it is full.</p><figure class="fig"><img src="img/still_2.png" alt="Sort" loading="lazy"></figure></li><li><h3>Load: Load Rice</h3><p>Only 10 t of the 30 t of <b>Rice</b> fits. Take that fraction: 10/30 of RM 84k = <b>RM 28k</b>. The deck is now full.</p><figure class="fig"><img src="img/still_3.png" alt="Load" loading="lazy"></figure></li><li><h3>Done: Best cargo: RM 219k</h3><p>Done: cocoa, palm oil, diesel and 10 t of rice fill all 50 t for <b>RM 219k</b>, the maximum possible. Only the last lot loaded is ever split.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Sorting by density</td><td class="n">O(n lg n)</td></tr><tr><td>Greedy fill</td><td class="n">Θ(n)</td></tr><tr><td>Extra space</td><td class="n">Θ(n) for the order</td></tr></tbody></table></div>
+    <p class="note">Optimal for the fractional problem; for the 0-1 knapsack greedy can fail and dynamic programming is needed (CLRS Figure 15.3).</p>
+    <p class="prose"><strong>Result:</strong> Load cocoa beans 5 t, crude palm oil 20 t, diesel 15 t and 10 of 30 t of rice: <b>RM 219k</b> for all 50 t (whole lots only would give at most RM 200k).</p>
+    <p class="note"><strong>Where it is used:</strong> Loading divisible bulk cargo (fuel, grain, edible oil) by value; Allocating a fixed budget across divisible investments or ad spend by return per unit; The LP-relaxation bound used inside branch-and-bound solvers for 0-1 knapsack.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Fractional knapsack slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is greedy optimal for the fractional version?</summary><div class='qa-a'><p>Exchange argument: if an optimal load holds a tonne of lower density while some higher-density cargo is left behind, swapping that tonne raises or keeps the value.</p></div></details><details class='qa'><summary>Why does it fail for 0-1 knapsack?</summary><div class='qa-a'><p>Whole lots can leave wasted space. In CLRS Figure 15.3 greedy takes the $60 and $100 items and cannot fit the $120 item, giving $160 versus the optimal $220.</p></div></details><details class='qa'><summary>Can you avoid the O(n lg n) sort?</summary><div class='qa-a'><p>Yes: find the weighted median density with linear-time selection and recurse on one side, giving Θ(n) overall.</p></div></details><details class='qa'><summary>How many items can be fractional in an optimal solution?</summary><div class='qa-a'><p>At most one: the last item the greedy rule touches.</p></div></details><details class='qa'><summary>Where is the fractional bound used?</summary><div class='qa-a'><p>Branch-and-bound for 0-1 knapsack prunes a branch when its fractional relaxation cannot beat the best whole-lot solution found so far.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python fractional_knapsack.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac FractionalKnapsack.java &amp;&amp; java FractionalKnapsack ../data/barge_cargo.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch15_fractional_knapsack">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
