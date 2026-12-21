@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge sort explained: reconciling bank transactions | Abrar Hayat Nadim</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16202e; --soft:#4a5668; --mute:#8a94a6; --line:#e3e7ee; --accent:#1f5f8b; --deep:#0f3550; --wash:#e8f1f8; --orange:#f47230; --green:#2f6b4f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b1520; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  body.notes-on .stage { bottom: 28vh; }
+  .slide { display: none; width: min(100vw, calc((100vh - var(--nh, 0px)) * 16 / 9)); aspect-ratio: 16 / 9; background: #fff;
+           position: relative; overflow: hidden; container-type: inline-size; padding: 3.6cqw 4.6cqw 4.4cqw; }
+  body.notes-on .slide { width: min(100vw, calc(72vh * 16 / 9)); }
+  .slide.on { display: flex; flex-direction: column; }
+  /* header band */
+  .top { display: flex; align-items: center; gap: 1.2cqw; margin-bottom: 1.4cqw; }
+  .tag { font-size: 1.25cqw; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #fff; background: var(--accent);
+         padding: .45cqw 1.1cqw; border-radius: 999px; }
+  .tag.o { background: var(--orange); } .tag.g { background: var(--green); } .tag.m { background: var(--mute); }
+  .dots { margin-left: auto; display: flex; gap: .5cqw; }
+  .dots i { width: .7cqw; height: .7cqw; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+  h1 { font-size: 4.3cqw; line-height: 1.08; margin: 0; letter-spacing: -0.02em; font-weight: 800; }
+  h2 { font-size: 3.1cqw; line-height: 1.12; margin: 0 0 1.6cqw; letter-spacing: -0.015em; font-weight: 800; }
+  h2 em { font-style: normal; color: var(--orange); }
+  p, li { font-size: 1.75cqw; line-height: 1.45; color: var(--soft); margin: 0 0 .9cqw; }
+  b { color: var(--ink); }
+  .body { flex: 1; min-height: 0; display: flex; gap: 2.6cqw; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .w60 { flex: 1.55; } .w40 { flex: 1; }
+  figure { margin: 0; display: flex; flex-direction: column; min-height: 0; flex: 1; justify-content: center; }
+  figure img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+  figcaption { font-size: 1.2cqw; color: var(--mute); margin-top: .6cqw; border-left: .25cqw solid var(--line); padding-left: .8cqw; }
+  .foot { position: absolute; left: 4.6cqw; right: 4.6cqw; bottom: 1.6cqw; display: flex; justify-content: space-between; font-size: 1.05cqw; color: var(--mute); }
+  /* callouts */
+  .call { display: flex; gap: 1cqw; align-items: flex-start; margin-bottom: 1.3cqw; }
+  .call .n { flex: 0 0 auto; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800;
+             font-size: 1.3cqw; display: flex; align-items: center; justify-content: center; }
+  .call.o .n { background: var(--orange); }
+  .call p { margin: 0; }
+  .big { font-size: 7cqw; font-weight: 900; line-height: .95; color: var(--accent); letter-spacing: -0.03em; }
+  .big.o { color: var(--orange); }
+  .q { border-left: .45cqw solid var(--orange); background: #fff6f0; padding: 1.3cqw 1.6cqw; border-radius: 0 1cqw 1cqw 0;
+       font-size: 2.2cqw; line-height: 1.35; color: var(--ink); font-weight: 600; }
+  /* title slide */
+  .title { background: radial-gradient(circle at 85% 20%, #2a7ab3 0%, var(--accent) 35%, var(--deep) 100%); color: #fff; justify-content: center; }
+  .title h1 { color: #fff; font-size: 3.8cqw; max-width: 78%; }
+  .title .kick { font-size: 1.4cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9ccbf0; margin-bottom: 1.6cqw; }
+  .title .sub { font-size: 2.3cqw; color: #ffd9c4; font-weight: 700; margin: 2cqw 0 .6cqw; }
+  .title .who { font-size: 1.6cqw; color: #d6e6f3; margin: 0; }
+  .title .foot { color: #9ccbf0; }
+  .title .deco { position: absolute; right: 4cqw; bottom: 6cqw; display: grid; grid-template-columns: repeat(10, 1.3cqw); gap: .45cqw; opacity: .9; }
+  .title .deco i { width: 1.3cqw; height: 1.3cqw; border-radius: .25cqw; background: rgba(255,255,255,.22); }
+  .title .deco i.f { background: var(--orange); }
+  /* tables & cards */
+  table { border-collapse: collapse; width: 100%; font-size: 1.95cqw; margin-top: 1cqw; }
+  th, td { text-align: left; padding: 1.35cqw 1cqw; border-bottom: .1cqw solid var(--line); vertical-align: top; }
+  th { font-size: 1.25cqw; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+  td.old { color: var(--mute); } td.arr { color: var(--orange); font-weight: 800; width: 3cqw; text-align: center; } td.new { color: var(--ink); font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8cqw; flex: 1; align-content: center; }
+  .card { border: .12cqw solid var(--line); border-radius: 1.2cqw; padding: 1.8cqw; border-top: .5cqw solid var(--mute); }
+  .card h3 { font-size: 2.2cqw; margin: 0 0 .8cqw; }
+  .card p { font-size: 1.8cqw; margin: 0; }
+  .flow { display: flex; align-items: center; gap: 1cqw; margin-top: 2.2cqw; }
+  .flow .st { flex: 1; text-align: center; border-radius: 1cqw; padding: 1.3cqw .8cqw; background: var(--wash); border: .12cqw solid var(--accent); }
+  .flow .st b { display: block; font-size: 1.8cqw; }
+  .flow .st span { font-size: 1.25cqw; color: var(--soft); }
+  .flow .st.now { background: var(--accent); } .flow .st.now b, .flow .st.now span { color: #fff; }
+  .flow .ar { color: var(--accent); font-size: 2.4cqw; font-weight: 800; }
+  .stat-row { display: flex; gap: 1.6cqw; margin-top: 1.6cqw; }
+  .stat { flex: 1; background: var(--wash); border-radius: 1cqw; padding: 1.2cqw 1.4cqw; }
+  .stat b { display: block; font-size: 3.2cqw; color: var(--accent); line-height: 1; }
+  .stat span { font-size: 1.25cqw; color: var(--soft); }
+  /* notes + controls */
+  .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 28vh; background: #111c28; color: #dfe8f1; padding: 14px 22px;
+           overflow: auto; font-size: 17px; line-height: 1.55; border-top: 3px solid var(--orange); }
+  body.notes-on .notes { display: block; }
+  .notes .meta { color: #ffb38a; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; display: flex; gap: 16px; }
+  .ctrl { position: fixed; top: 10px; right: 12px; display: flex; gap: 6px; z-index: 5; }
+  .ctrl button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 6px; padding: 6px 11px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+  .ctrl button:hover { background: rgba(255,255,255,.26); }
+  .bar { position: fixed; left: 0; top: 0; height: 3px; background: var(--orange); transition: width .2s; z-index: 6; }
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html, body { background: #fff; height: auto; }
+    .stage { position: static; display: block; }
+    .slide { display: flex !important; flex-direction: column; width: 13.333in; height: 7.5in; aspect-ratio: auto; break-after: page; }
+    .ctrl, .notes, .bar { display: none !important; }
+  }
+  pre { background: #0f1b28; color: #e6edf3; border-radius: 1cqw; padding: 1.2cqw 1.4cqw; font: 1.22cqw/1.5 "JetBrains Mono", Consolas, monospace; margin: 0; overflow: hidden; white-space: pre; }
+  pre .c { color: #7f8ea3; } pre .k { color: #ffb38a; }
+  .lang { font-size: 1.2cqw; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5cqw; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="ctrl"><button id="bn" title="Speaker notes (N)">Notes</button><button id="bt" title="Timer (T)">0:00</button><button id="bp" aria-label="Previous">&larr;</button><button id="bx" aria-label="Next">&rarr;</button></div>
+<div class="stage">
+<section class="slide title on" data-sec="15" data-notes="This is merge sort from chapter 2 of CLRS, the classic divide-and-conquer algorithm, applied to a real problem: putting a bank's transactions in time order so the day can be reconciled.">
+  <div class="kick">CLRS 4th ed. &middot; Section 2.3 &middot; Divide and conquer</div>
+  <h1>Merge Sort: reconciling a bank&rsquo;s transactions</h1>
+  <div class="sub">Sort by time, keep ties in arrival order, count what arrived out of order</div>
+  <p class="who">Abrar Hayat Nadim &middot; Python and Java implementations with tests and an animated video</p>
+  <div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span>github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION</span><span>abrarhayatnadim.github.io/research/clrs</span></div>
+</section>
+
+<section class="slide" data-sec="20" data-notes="Three branches send transactions as they arrive, so head office receives them out of order. The ledger needs time order, and two transactions at 11:30 must stay in the order they arrived, T3 then T5, because auditors replay the ledger exactly.">
+  <div class="top"><span class="tag">The problem</span><div class="dots"></div></div>
+  <h2>8 transactions arrive <em>out of order</em> from 3 branches</h2>
+  <figure style="flex:0 0 auto"><img src="img/s_problem.png" alt="Eight transaction cards in arrival order"><figcaption>Figure 1. Arrival order. The two 11:30 transactions must stay in this order: T3 (branch A), then T5 (branch B).</figcaption></figure>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr);margin-top:1.6cqw;flex:0 0 auto">
+    <div class="card" style="border-top-color:#1f5f8b"><h3>Goal</h3><p>The ledger in time order for end-of-day reconciliation.</p></div>
+    <div class="card" style="border-top-color:#f47230"><h3>Constraint</h3><p>Equal times keep arrival order: the sort must be <b>stable</b>.</p></div>
+    <div class="card" style="border-top-color:#2f6b4f"><h3>Bonus</h3><p>Measure how out of order the feed was (inversions).</p></div>
+  </div>
+  <div class="foot"><span>Data: data/transactions.csv</span><span>2</span></div>
+</section>
+
+<section class="slide" data-sec="20" data-notes="Divide and conquer has three steps. Divide the list at the midpoint. Conquer each half by sorting it the same way, recursively, until a piece has one element, which is already sorted. Combine by merging the two sorted halves.">
+  <div class="top"><span class="tag">The idea</span><div class="dots"></div></div>
+  <h2>Divide, conquer, combine</h2>
+  <div class="flow" style="margin-top:.5cqw">
+    <div class="st"><b>Divide</b><span>split A[p..r] at q = &lfloor;(p+r)/2&rfloor;</span></div><div class="ar">&rarr;</div>
+    <div class="st"><b>Conquer</b><span>sort each half recursively; 1 item is already sorted</span></div><div class="ar">&rarr;</div>
+    <div class="st now"><b>Combine</b><span>MERGE the two sorted halves</span></div>
+  </div>
+  <div class="body" style="margin-top:2cqw">
+    <div class="col"><pre><span class="k">def</span> merge_sort(A, p, r):
+    <span class="k">if</span> p >= r:              <span class="c"># 0 or 1 item: sorted</span>
+        <span class="k">return</span>
+    q = (p + r) // 2           <span class="c"># DIVIDE</span>
+    merge_sort(A, p, q)        <span class="c"># CONQUER left</span>
+    merge_sort(A, q + 1, r)    <span class="c"># CONQUER right</span>
+    merge(A, p, q, r)          <span class="c"># COMBINE</span></pre></div>
+    <div class="col"><p>The recursion keeps halving until every piece is trivially sorted. All the real work happens in <b>MERGE</b>, on the way back up.</p></div>
+  </div>
+  <div class="foot"><span>python/merge_sort.py follows CLRS MERGE-SORT line by line</span><span>3</span></div>
+</section>
+
+<section class="slide" data-sec="15" data-notes="Dividing eight items takes three levels of halving, log base two of eight, until each group holds a single transaction.">
+  <div class="top"><span class="tag">Step 1: Divide</span><div class="dots"></div></div>
+  <h2>Halve until each group holds one transaction</h2>
+  <figure style="flex:0 1 auto;min-height:0"><img src="img/s_divide_tree.svg" alt="Recursion tree splitting 8 transactions into single items over three levels" style="max-height:30cqw"><figcaption>Figure 2. The DIVIDE step for this feed: each arrow is one recursive call on half of the list. Depth = log&#8322; 8 = 3.</figcaption></figure>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr);margin-top:1.2cqw;flex:0 0 auto">
+    <div class="card" style="border-top-color:#1f5f8b"><h3>No comparisons</h3><p>Dividing only computes the midpoint q = &lfloor;(p+r)/2&rfloor;.</p></div><div class="card" style="border-top-color:#1f5f8b"><h3>&lceil;lg n&rceil; levels</h3><p>3 levels here; 20 levels for a million transactions.</p></div><div class="card" style="border-top-color:#2f6b4f"><h3>Sorted for free</h3><p>A single item is already in order: the base case.</p></div>
+  </div>
+  <div class="foot"><span>Animation: video/animation.html</span><span>4</span></div>
+</section>
+
+<section class="slide" data-sec="25" data-notes="Merging compares only the front card of each sorted group. The earlier time moves down. When a right-hand card jumps ahead, it overtakes every card still waiting on the left, and each of those is one inversion, so counting them is free.">
+  <div class="top"><span class="tag o">Step 2: Merge</span><div class="dots"></div></div>
+  <h2>Compare only the <em>front</em> of each sorted group</h2>
+  <figure style="flex:0 0 auto"><img src="img/s_compare.png" alt="The two front cards 10:05 and 09:12 compared, 09:12 moving down"><figcaption>Figure 3. First merge: the orange arrows mark the two front cards. 09:12 is earlier, so T2 moves to the merged group first and overtakes 10:05: one inversion.</figcaption></figure>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr);margin-top:1.4cqw;flex:0 0 auto">
+    <div class="card" style="border-top-color:#f47230"><h3>One card per comparison</h3><p>Merging n cards takes at most n&minus;1 comparisons.</p></div><div class="card" style="border-top-color:#f47230"><h3>Inversions for free</h3><p>A right card overtaking k waiting left cards adds k (CLRS Problem 2-4).</p></div><div class="card" style="border-top-color:#f47230"><h3>Copy the rest</h3><p>When one side is empty, no more comparisons are needed.</p></div>
+  </div>
+  <div class="foot"><span>Counters top right: comparisons and inversions so far</span><span>5</span></div>
+</section>
+
+<section class="slide" data-sec="20" data-notes="Here is the tie. Both fronts read 11:30. Because MERGE uses less-than-or-equal, it takes the left one, T3, first. That single character makes merge sort stable, which is exactly what the auditors need.">
+  <div class="top"><span class="tag o">Stability</span><div class="dots"></div></div>
+  <h2>On a tie, take the <em>left</em> card: merge sort is stable</h2>
+  <div class="body">
+    <div class="col w60"><figure><img src="img/s_tie.png" alt="Tie between two 11:30 transactions"><figcaption>Figure 4. Final merge: 11:30 (T3, left) vs 11:30 (T5, right). T3 goes first, so arrival order is kept.</figcaption></figure></div>
+    <div class="col w40">
+      <pre style="font-size:1.35cqw"><span class="k">if</span> key(L[i]) <span class="k">&lt;=</span> key(R[j]):
+    A[k] = L[i]   <span class="c"># left wins ties</span>
+<span class="k">else</span>:
+    A[k] = R[j]</pre>
+      <p style="margin-top:1.4cqw">Change <b>&lt;=</b> to <b>&lt;</b> and T5 would jump ahead of T3: the sort would no longer be stable.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Test: test_stable_on_ties / MergeSortTest "stable"</span><span>6</span></div>
+</section>
+
+<section class="slide" data-sec="25" data-notes="Why is it fast? Each level of the recursion tree does about n work merging, and there are about log n levels, so the total is n log n. For a million transactions that is about twenty million comparisons, against roughly two hundred and fifty billion for insertion sort.">
+  <div class="top"><span class="tag g">Analysis</span><div class="dots"></div></div>
+  <h2>T(n) = 2T(n/2) + &Theta;(n) = <em>&Theta;(n lg n)</em></h2>
+  <div class="body">
+    <div class="col">
+      <svg viewBox="0 0 520 300" style="width:100%" font-family="Inter, sans-serif">
+        <g fill="#e8f1f8" stroke="#1f5f8b"><rect x="210" y="10" width="100" height="36" rx="8"/>
+          <rect x="105" y="80" width="90" height="36" rx="8"/><rect x="325" y="80" width="90" height="36" rx="8"/>
+          <rect x="45" y="150" width="70" height="36" rx="8"/><rect x="160" y="150" width="70" height="36" rx="8"/><rect x="290" y="150" width="70" height="36" rx="8"/><rect x="405" y="150" width="70" height="36" rx="8"/></g>
+        <g font-size="15" text-anchor="middle" fill="#16202e"><text x="260" y="34">cn</text><text x="150" y="104">cn/2</text><text x="370" y="104">cn/2</text>
+          <text x="80" y="174">cn/4</text><text x="195" y="174">cn/4</text><text x="325" y="174">cn/4</text><text x="440" y="174">cn/4</text></g>
+        <g stroke="#8a94a6" stroke-width="1.5"><line x1="240" y1="46" x2="160" y2="80"/><line x1="280" y1="46" x2="360" y2="80"/>
+          <line x1="140" y1="116" x2="90" y2="150"/><line x1="160" y1="116" x2="195" y2="150"/><line x1="360" y1="116" x2="325" y2="150"/><line x1="380" y1="116" x2="430" y2="150"/></g>
+        <text x="260" y="222" text-anchor="middle" font-size="22" fill="#8a94a6">&#8942;</text>
+        <g font-size="14" fill="#b3541e" font-weight="700"><text x="500" y="34" text-anchor="end">= cn</text><text x="500" y="104" text-anchor="end"></text></g>
+        <text x="10" y="262" font-size="15" fill="#16202e">Every level sums to <tspan font-weight="700">cn</tspan>; there are <tspan font-weight="700">lg n + 1</tspan> levels.</text>
+        <text x="10" y="288" font-size="15" fill="#16202e">Total: <tspan font-weight="700" fill="#b3541e">cn lg n + cn = &#920;(n lg n)</tspan></text>
+      </svg>
+    </div>
+    <div class="col">
+      <table>
+        <tr><th>n</th><th>Merge sort</th><th>Insertion sort</th></tr>
+        <tr><td>8 (this feed)</td><td class="new">17 comparisons</td><td class="old">15 shifts</td></tr>
+        <tr><td>1,000</td><td class="new">&asymp; 10 thousand</td><td class="old">&asymp; 250 thousand</td></tr>
+        <tr><td>1,000,000</td><td class="new">&asymp; 20 million</td><td class="old">&asymp; 250 billion</td></tr>
+      </table>
+      <p style="margin-top:1cqw;font-size:1.3cqw">n lg n vs n&sup2;/4 (insertion sort on random input). Extra memory for merge sort: &Theta;(n).</p>
+    </div>
+  </div>
+  <div class="foot"><span>Same in best, average and worst case</span><span>7</span></div>
+</section>
+
+<section class="slide" data-sec="20" data-notes="The same algorithm in Python and Java. Both follow the book's procedure, sort any record by a key or comparator, and print the same result: seventeen comparisons and fifteen inversions. Each has its own tests.">
+  <div class="top"><span class="tag">Code</span><div class="dots"></div></div>
+  <h2>Python and Java, same algorithm, same answer</h2>
+  <div class="body">
+    <div class="col"><div class="lang">Python</div><pre>ledger, s = sorted_copy(feed, key=<span class="k">lambda</span> t: t.time)
+<span class="c"># Comparisons : 17</span>
+<span class="c"># Inversions  : 15</span>
+
+<span class="k">if</span> key(L[i]) &lt;= key(R[j]):
+    A[k] = L[i]; i += 1
+<span class="k">else</span>:
+    A[k] = R[j]; j += 1
+    stats.inversions += len(L) - i</pre></div>
+    <div class="col"><div class="lang">Java</div><pre>Stats s = MergeSort.sort(ledger,
+    Comparator.comparing(Transaction::time));
+<span class="c">// Comparisons : 17</span>
+<span class="c">// Inversions  : 15</span>
+
+<span class="k">if</span> (cmp.compare(left[i], right[j]) &lt;= 0)
+    a[k++] = left[i++];
+<span class="k">else</span> { a[k++] = right[j++];
+    s.inversions += left.length - i; }</pre></div>
+  </div>
+  <p style="margin-top:1.2cqw">Tests: edge cases, random arrays vs. the built-in sort, brute-force inversion counts, stability, and the bank feed (Python 4 tests, Java 67 checks).</p>
+  <div class="foot"><span>python/ and java/ folders</span><span>8</span></div>
+</section>
+
+<section class="slide" data-sec="20" data-notes="To sum up: merge sort is predictable, stable and works beyond memory, which is why databases, log systems and the built-in sorts of Python and Java use it or a hybrid of it. Next in the series, every other algorithm in CLRS, each with its own real-world problem.">
+  <div class="top"><span class="tag">Takeaways</span><div class="dots"></div></div>
+  <h2>Why banks, databases and languages use merge sort</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card" style="border-top-color:#1f5f8b"><h3>Predictable</h3><p>&Theta;(n lg n) in every case: no bad inputs.</p></div>
+    <div class="card" style="border-top-color:#f47230"><h3>Stable</h3><p>Equal keys keep their order: audit trails stay faithful.</p></div>
+    <div class="card" style="border-top-color:#2f6b4f"><h3>Scales past memory</h3><p>External merge sort powers database ORDER BY on huge tables.</p></div>
+  </div>
+  <p>Also inside <b>TimSort</b>, the built-in object sort of Python and Java. Next: the remaining 95 CLRS algorithms, one real-world problem each.</p>
+  <div class="foot"><span>Abrar Hayat Nadim &middot; abrarnadim247@gmail.com</span><span>9</span></div>
+</section>
+</div>
+<div class="notes" id="notes"><div class="meta"><span id="nm"></span><span>Script total: about 3 minutes</span></div><div id="nt"></div></div>
+<script>
+(function () {
+  var s = Array.prototype.slice.call(document.querySelectorAll(".slide")), i = 0, t0 = null, timer = null;
+  var main = s.length;
+  s.forEach(function (el) {
+    var d = el.querySelector(".dots"); if (!d) return;
+    for (var k = 1; k < main; k++) { var dot = document.createElement("i"); if (k === s.indexOf(el)) dot.className = "on"; d.appendChild(dot); }
+  });
+  function show(n) {
+    s[i].classList.remove("on"); i = Math.max(0, Math.min(s.length - 1, n)); s[i].classList.add("on");
+    document.getElementById("bar").style.width = (100 * i / (s.length - 1)) + "%";
+    document.getElementById("nt").textContent = s[i].getAttribute("data-notes") || "";
+    document.getElementById("nm").textContent = "Slide " + (i + 1) + " of " + s.length + " \u00b7 about " + (s[i].getAttribute("data-sec") || "?") + " s";
+    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  function notes() { document.body.classList.toggle("notes-on"); }
+  function tick() { var x = Math.floor((Date.now() - t0) / 1000); document.getElementById("bt").textContent = Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
+  function timerToggle() { if (timer) { clearInterval(timer); timer = null; } else { t0 = Date.now(); tick(); timer = setInterval(tick, 500); } }
+  document.getElementById("bp").onclick = function () { show(i - 1); };
+  document.getElementById("bx").onclick = function () { show(i + 1); };
+  document.getElementById("bn").onclick = notes;
+  document.getElementById("bt").onclick = timerToggle;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "n" || e.key === "N") notes();
+    else if (e.key === "t" || e.key === "T") timerToggle();
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(s.length - 1);
+  });
+  document.querySelector(".stage").addEventListener("click", function (e) { if (e.target.closest("a")) return; show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+  var h = parseInt((location.hash || "").slice(1), 10); show(h ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>

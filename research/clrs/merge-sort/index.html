@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge Sort: Reconciling Bank Transactions | Abrar Hayat Nadim</title>
+  <meta name="description" content="Merge sort (CLRS 2.3) in Python and Java applied to bank transaction reconciliation, with an animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#how">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Merge sort</div>
+      <h1>Merge Sort: Reconciling Bank Transactions</h1>
+      <div class="role">CLRS 4th ed., Section 2.3 &middot; divide and conquer &middot; Python and Java</div>
+      <p class="tagline">Three branches send the day's card transactions out of order. Merge sort puts them in time order, keeps
+        equal timestamps in arrival order, and counts how many pairs arrived out of order, all in &Theta;(n lg n).</p>
+      <div class="btns">
+        <a class="btn" href="#video">Watch the video</a>
+        <a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch02_merge_sort">Code on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="block" id="video">
+    <div class="wrap">
+      <h2>Video: how it works (1:40)</h2>
+      <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+        <source src="merge_sort_bank_transactions.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="merge_sort_bank_transactions.mp4">Download the MP4</a>.
+      </video>
+      <p class="note">Every card movement, comparison and counter in the video comes from the same merge logic as the code.
+        Prefer to step through it? <a href="animation.html">Open the interactive version</a> with play, pause and seek.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Key numbers</h2>
+      <div class="stats">
+        <div class="stat"><div class="num">17</div><div class="lbl">comparisons to sort the 8-transaction feed</div></div>
+        <div class="stat"><div class="num">15</div><div class="lbl">pairs arrived out of order (inversions), counted for free</div></div>
+        <div class="stat"><div class="num">&Theta;(n lg n)</div><div class="lbl">in best, average and worst case</div></div>
+        <div class="stat"><div class="num">Stable</div><div class="lbl">T3 stays ahead of T5 at 11:30</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2>How it works, step by step</h2>
+      <ol class="steps">
+        <li><h3>The problem</h3><p>The feed arrives as 10:05, 09:12, 11:30, 08:47, 11:30, 09:58, 08:15, 10:42. The ledger needs time order, and the two 11:30
+          transactions (T3 from branch A, then T5 from branch B) must stay in arrival order.</p>
+          <figure class="fig"><img src="img/problem.png" alt="Eight transaction cards in arrival order"><figcaption>The feed in arrival order. Orange times are the tie.</figcaption></figure></li>
+        <li><h3>Divide</h3><p>Split the list at its midpoint, again and again, until each piece holds one transaction. Eight items need three levels (log&#8322; 8). No comparisons yet.</p>
+          <figure class="fig"><img src="img/divide.png" alt="Cards split into single groups"><figcaption>Three levels of splitting.</figcaption></figure></li>
+        <li><h3>Conquer and combine (MERGE)</h3><p>Merge sorted groups pairwise on the way back up. Only the <strong>front</strong> card of each group is compared;
+          the earlier one moves down. When a right-hand card overtakes k waiting left cards, that adds k inversions (CLRS Problem 2-4).</p>
+          <figure class="fig"><img src="img/compare.png" alt="Two front cards compared"><figcaption>Comparing fronts: 10:05 vs 09:12. T2 is earlier and overtakes one waiting card, adding one inversion.</figcaption></figure></li>
+        <li><h3>Stability on the tie</h3><p>MERGE takes from the left when keys are equal (<code>&lt;=</code>), so T3 is placed before T5. Change it to <code>&lt;</code> and the sort stops being stable.</p>
+          <figure class="fig"><img src="img/tie.png" alt="The 11:30 tie"><figcaption>The final merge reaches the tie and takes the left card first.</figcaption></figure></li>
+        <li><h3>Result</h3><p>The ledger is in time order after 17 comparisons, and the feed had 15 out-of-order pairs.</p>
+          <figure class="fig"><img src="img/done.png" alt="All cards in time order"><figcaption>The reconciled ledger.</figcaption></figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="analysis">
+    <div class="wrap">
+      <h2>Why it is fast</h2>
+      <p class="prose">T(n) = 2T(n/2) + &Theta;(n). The recursion tree has lg n + 1 levels and each level does about n units of merging work, so the total is &Theta;(n lg n),
+        whatever the input. The cost is &Theta;(n) extra memory for the copies of each half.</p>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th>n</th><th class="n">Merge sort (&asymp; n lg n)</th><th class="n">Insertion sort (&asymp; n&sup2;/4, random input)</th></tr></thead>
+        <tbody><tr><td>1,000</td><td class="n">&asymp; 10 thousand</td><td class="n">&asymp; 250 thousand</td></tr>
+        <tr><td>1,000,000</td><td class="n">&asymp; 20 million</td><td class="n">&asymp; 250 billion</td></tr></tbody></table></div>
+      <p class="note">Where it is used: database ORDER BY on tables larger than memory (external merge sort), merging sorted logs and ledgers,
+        and TimSort, the built-in object sort of Python and Java.</p>
+    </div>
+  </section>
+
+  <section class="block" id="slides">
+    <div class="wrap">
+      <h2>Explanation slides</h2>
+      <p class="note">Nine slides with a speaker script. Use the arrow keys; press <b>N</b> for notes. <a href="slides.html">Open full screen</a>.</p>
+      <iframe class="slides-frame" src="slides.html" title="Merge sort explanation slides"></iframe>
+    </div>
+  </section>
+
+  <section class="block" id="code">
+    <div class="wrap">
+      <h2>Run the code</h2>
+      <div class="table-scroll"><table class="data"><tbody>
+        <tr><td>Python 3.9+</td><td><code>cd python &amp;&amp; python merge_sort.py &amp;&amp; python -m unittest -v test_merge_sort</code></td></tr>
+        <tr><td>Java 17+</td><td><code>cd java &amp;&amp; javac MergeSort.java MergeSortTest.java &amp;&amp; java MergeSort ../data/transactions.csv &amp;&amp; java MergeSortTest</code></td></tr>
+      </tbody></table></div>
+      <p class="note">Both print the ledger, 17 comparisons and 15 inversions. <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch02_merge_sort">Source on GitHub</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
