@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The hiring problem: How often will we replace our contractor? | Abrar Hayat Nadim</title>
+  <meta name="description" content="The hiring problem (CLRS 5.1–5.3) in Python and Java: How often will we replace our contractor?. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / The hiring problem</div>
+      <h1>The hiring problem: How often will we replace our contractor?</h1>
+      <div class="role">CLRS 4th ed., Section 5.1–5.3 &middot; randomized algorithm; probabilistic analysis &middot; Python and Java</div>
+      <p class="tagline">A Kuala Lumpur fintech hires a contract developer through an agency. Candidates arrive one at a time; each interview costs RM 200 and whenever a candidate beats the current contractor, the firm <b>switches</b> (RM 3,000 in fees and onboarding). The agency sends weaker CVs first, so the firm keeps paying. <b>Randomizing the order</b> fixes the expected cost.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch05_hiring_problem">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="hiring_problem.mp4" type="video/mp4">Your browser can't play this video. <a href="hiring_problem.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>HIRE-ASSISTANT</h3><p>Interview each candidate; hire whenever they beat the current best.</p></li><li><h3>Indicator variables</h3><p>Candidate i is hired iff it is the best of the first i: probability 1/i in random order.</p></li><li><h3>Linearity of expectation</h3><p>E[hires] = 1 + 1/2 + … + 1/n = H_n = ln n + O(1).</p></li><li><h3>RANDOMIZED-HIRE-ASSISTANT</h3><p>Permute the input first, so the bound holds for every input, not just random ones.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Hire the best developer seen so far</h3><p>A fintech hires a contract developer via an agency. Each CV shows a skill score. The firm <b>always switches to a better candidate</b>: RM 200 per interview, RM 3,000 per switch.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Agency order: Agency order: interview one by one</h3><p><b>Eshan</b> (70) beats Chandra (61): switch. Hire number <b>4</b>.</p><figure class="fig"><img src="img/still_2.png" alt="Agency order" loading="lazy"></figure></li><li><h3>Shuffled: Same rule, shuffled order</h3><p>Every other candidate (Ben, Dina, Eshan, …) falls short of the current best. Only <b>3 switches, RM 10,600</b>.</p><figure class="fig"><img src="img/still_3.png" alt="Shuffled" loading="lazy"></figure></li><li><h3>Analyse: Expected hires = H_n ≈ ln n</h3><p>Repeat with 10,000 seeded shuffles. Candidate i is hired only if it is the best of the first i: probability <b>1/i</b>. Expected hires = <b>H₈ = 2.7179</b>; we measured <b>2.7132</b>.</p><figure class="fig"><img src="img/still_4.png" alt="Analyse" loading="lazy"></figure></li><li><h3>Done: Randomizing caps the expected cost</h3><p>Done. Worst case: RM 25,600. Shuffling first gives an <b>expected cost of RM 9,754</b> for <i>any</i> agency order: <b>O(c_i·n + c_h·ln n)</b>.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Worst-case hires</td><td class="n">n</td></tr><tr><td>Expected hires (random order)</td><td class="n">H_n = ln n + O(1)</td></tr><tr><td>Expected cost</td><td class="n">O(c_i·n + c_h·ln n)</td></tr></tbody></table></div>
+    <p class="note">Running time is Θ(n) either way; the analysis is about how many expensive hire events occur.</p>
+    <p class="prose"><strong>Result:</strong> Agency order: <b>6 hires, RM 19,600</b>. Shuffled (seed 2021): Gopal, Farah, Hui Min, <b>3 hires, RM 10,600</b>. Over 10,000 shuffles the average is <b>2.7132 hires vs H₈ = 2.7179</b>; for n = 100, 5.1996 vs 5.1874.</p>
+    <p class="note"><strong>Where it is used:</strong> Counting record highs (new maxima) in a random sequence, e.g. how often a running best price updates; Analysing how often a &#x27;keep the best so far&#x27; cache or index is rewritten; Teaching indicator random variables and why randomizing input defeats adversarial orders.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="The hiring problem slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is candidate i hired with probability 1/i?</summary><div class='qa-a'><p>In a uniformly random order each of the first i candidates is equally likely to be the best of them; candidate i is hired exactly when it is.</p></div></details><details class='qa'><summary>What is the expected number of hires and why?</summary><div class='qa-a'><p>By linearity of expectation over indicators X_i, E[X] = Σ 1/i = H_n = ln n + O(1).</p></div></details><details class='qa'><summary>What is the difference between probabilistic analysis and a randomized algorithm?</summary><div class='qa-a'><p>Probabilistic analysis assumes the input is random; a randomized algorithm makes its own random choices (here, the shuffle), so the expectation holds for every input.</p></div></details><details class='qa'><summary>What is the worst case of RANDOMIZED-HIRE-ASSISTANT?</summary><div class='qa-a'><p>Still n hires, if the shuffle happens to produce increasing order, but that has probability 1/n!.</p></div></details><details class='qa'><summary>Why do Python and Java print the same averages?</summary><div class='qa-a'><p>Both use the same 64-bit LCG with the same seed and the same mapping to RANDOM(lo, hi), and averages are formatted with integer arithmetic.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python hiring_problem.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac HiringProblem.java &amp;&amp; java HiringProblem ../data/candidates.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch05_hiring_problem">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

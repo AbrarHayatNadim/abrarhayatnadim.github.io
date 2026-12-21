@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random permutation (Fisher-Yates): Surprise audit visiting order | Abrar Hayat Nadim</title>
+  <meta name="description" content="Random permutation (Fisher-Yates) (CLRS 5.3) in Python and Java: Surprise audit visiting order. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Random permutation (Fisher-Yates)</div>
+      <h1>Random permutation (Fisher-Yates): Surprise audit visiting order</h1>
+      <div class="role">CLRS 4th ed., Section 5.3 &middot; randomized algorithm &middot; Python and Java</div>
+      <p class="tagline">A bank's internal audit team visits <b>6 Klang Valley branches</b> unannounced. If the order were predictable, the last branches could tidy up first. The team needs a <b>truly uniform random order</b>, and a test that the shuffle is fair.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch05_random_permutation">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="random_permutation.mp4" type="video/mp4">Your browser can't play this video. <a href="random_permutation.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Pick</h3><p>For position i, choose j = RANDOM(i, n) among the items not yet placed.</p></li><li><h3>Swap</h3><p>Swap A[i] and A[j]: position i is now final.</p></li><li><h3>Invariant</h3><p>Before step i, A[1..i−1] is each (i−1)-permutation with probability (n−i+1)!/n!.</p></li><li><h3>Test</h3><p>A chi-square test compares observed order counts with the uniform expectation.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: A fair, unpredictable audit order</h3><p>An audit team visits <b>6 branches</b> unannounced. The visiting order must be unpredictable: every one of the <b>6! = 720 orders</b> equally likely.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>i = 1: Pick from the unplaced branches</h3><p>Position 1: RANDOM(1, 6) picks slot <b>3</b> out of the 6 remaining, so <i>Subang Jaya</i> goes first. Each remaining branch had chance 1/6.</p><figure class="fig"><img src="img/still_2.png" alt="i = 1" loading="lazy"></figure></li><li><h3>Shuffled: The audit order</h3><p>Audit order: <b>SBJ → BSR → SHA → CHR → KLS → KLG</b>. Each of the 720 orders had probability exactly 1/720: 6 × 5 × 4 × 3 × 2 × 1 equally likely choice sequences, one per order.</p><figure class="fig"><img src="img/still_3.png" alt="Shuffled" loading="lazy"></figure></li><li><h3>Test: The naive shuffle is biased</h3><p>The tempting bug, swapping with <b>RANDOM(1, n)</b>, gives 4⁴ = 256 equally likely runs over 24 orders, which cannot divide evenly: counts from 3,625 to 7,179. Clearly <b>biased</b>.</p><figure class="fig"><img src="img/still_4.png" alt="Test" loading="lazy"></figure></li><li><h3>Done: Fair order, verified</h3><p>Done. Audit order <b>SBJ → BSR → SHA → CHR → KLS → KLG</b>, produced in Θ(n) time with n random numbers. Picking from the <b>unplaced items only</b> is what makes every order equally likely.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">Θ(n)</td></tr><tr><td>Random numbers</td><td class="n">n calls to RANDOM</td></tr><tr><td>Extra space</td><td class="n">Θ(1) (in place)</td></tr></tbody></table></div>
+    <p class="note">Exactly n!/1 equally likely choice sequences map one-to-one onto the n! orders; the naive variant has n^n sequences, which n! does not divide for n &gt; 2.</p>
+    <p class="prose"><strong>Result:</strong> Audit order <b>SBJ → BSR → SHA → CHR → KLS → KLG</b>. 120,000 shuffles: RANDOMLY-PERMUTE χ² = <b>15.92</b> (below 35.17: consistent with uniform); the naive swap χ² = <b>3918.26</b> (biased: some orders 3,625 times, others 7,179).</p>
+    <p class="note"><strong>Where it is used:</strong> Shuffling questions, playlists and card decks (e.g. Python&#x27;s random.shuffle, Java&#x27;s Collections.shuffle); Random assignment in A/B tests and clinical trials; Random sampling and audit selection, and randomizing input before quicksort or the hiring problem.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Random permutation (Fisher-Yates) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is RANDOMLY-PERMUTE uniform?</summary><div class='qa-a'><p>There are n·(n−1)·…·1 = n! equally likely choice sequences and each yields a different permutation, so each permutation has probability 1/n!. CLRS proves it with a loop invariant over i-permutations.</p></div></details><details class='qa'><summary>Why is swapping with RANDOM(1, n) biased?</summary><div class='qa-a'><p>It has n^n equally likely runs; for n > 2, n! does not divide n^n, so the orders cannot all be equally likely. For n = 3: 27 runs over 6 orders, counts 4 or 5.</p></div></details><details class='qa'><summary>How would you test a shuffle?</summary><div class='qa-a'><p>Shuffle a small array many times, count each order, and run a chi-square goodness-of-fit test against the uniform distribution (here 23 degrees of freedom).</p></div></details><details class='qa'><summary>What else can go wrong in practice?</summary><div class='qa-a'><p>A weak or badly seeded random generator, or modulo bias when mapping random bits to a range; for 52 cards, 52! needs about 226 bits of state.</p></div></details><details class='qa'><summary>How do you pick a random sample of k items?</summary><div class='qa-a'><p>Run only the first k iterations of the loop: A[1..k] is then a uniform random k-subset in random order (or use reservoir sampling for a stream).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python random_permutation.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac RandomPermutation.java &amp;&amp; java RandomPermutation ../data/branches.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch05_random_permutation">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
