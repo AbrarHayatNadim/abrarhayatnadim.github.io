@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queue: A first-come, first-served support desk | Abrar Hayat Nadim</title>
+  <meta name="description" content="Queue (CLRS 10.1) in Python and Java: A first-come, first-served support desk. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Queue</div>
+      <h1>Queue: A first-come, first-served support desk</h1>
+      <div class="role">CLRS 4th ed., Section 10.1 &middot; data structure &middot; Python and Java</div>
+      <p class="tagline">A bank's support desk must serve tickets <b>in arrival order</b> from a fixed-size buffer, turning customers away only when it is truly full. Replay one morning: 8 arrivals, 8 service calls, 6 slots.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch10_queue">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="queue_array.mp4" type="video/mp4">Your browser can't play this video. <a href="queue_array.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>ENQUEUE</h3><p>Q[tail] = x; tail moves one slot right, wrapping to the start.</p></li><li><h3>DEQUEUE</h3><p>x = Q[head]; head moves one slot right, wrapping.</p></li><li><h3>Empty / full</h3><p>Empty when head = tail; full when head = tail + 1 (mod n).</p></li><li><h3>One spare slot</h3><p>Keeping one slot empty tells full apart from empty.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Support desk: first come, first served</h3><p>A bank's support desk takes tickets <b>first come, first served</b>. The queue lives in a fixed 6-slot circular buffer. Replay the morning's 16 events.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Event 7: 09:08 ticket T106 arrives</h3><p>09:08 <b>T106</b> arrives: ENQUEUE writes it at Q[6] and tail <b>wraps</b> back to Q[1], the slot T101 freed.</p><figure class="fig"><img src="img/still_2.png" alt="Event 7" loading="lazy"></figure></li><li><h3>Event 8: 09:09 queue full: overflow</h3><p>09:09 <b>T107</b> arrives but head = tail + 1: the queue is <b>full</b> (5 of 6 slots; one stays empty). ENQUEUE would overflow, so the customer is asked to call back.</p><figure class="fig"><img src="img/still_3.png" alt="Event 8" loading="lazy"></figure></li><li><h3>Done: Desk log replayed</h3><p>Served in arrival order: T101, T102, T103, T104, T105, T106, T108. <b>T107</b> was turned away when the buffer was full. Average wait <b>9.4 min</b>; every operation was O(1).</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>ENQUEUE / DEQUEUE</td><td class="n">O(1)</td></tr><tr><td>Space</td><td class="n">Θ(n) for n slots</td></tr><tr><td>Capacity</td><td class="n">n − 1 items</td></tr></tbody></table></div>
+    <p class="note">Nothing is ever shifted: only head and tail move. A count field would allow all n slots to be used.</p>
+    <p class="prose"><strong>Result:</strong> Served <b>T101, T102, T103, T104, T105, T106, T108</b> in order; <b>T107 rejected</b> when full; 1 empty-queue call; <b>average wait 9.4 min</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Network and device I/O ring buffers (NIC rings, keyboard buffers); Producer-consumer task queues and message queues; Breadth-first search (Section 20.2) and call-centre or ticket systems.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Queue slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why can the queue hold only n − 1 items?</summary><div class='qa-a'><p>If all n slots were used, head = tail would mean both full and empty. Leaving one slot empty keeps the two states distinct; a separate count avoids this.</p></div></details><details class='qa'><summary>How do you detect full and empty?</summary><div class='qa-a'><p>Empty: head = tail. Full: head = (tail + 1) mod n.</p></div></details><details class='qa'><summary>Why not shift items left after each dequeue?</summary><div class='qa-a'><p>Shifting costs Θ(n) per dequeue; wrapping the indices keeps it O(1).</p></div></details><details class='qa'><summary>How would you make the queue unbounded?</summary><div class='qa-a'><p>Use a linked list, or a dynamic array that doubles and copies the items in order when full (O(1) amortized).</p></div></details><details class='qa'><summary>Where do circular buffers appear in systems?</summary><div class='qa-a'><p>Network card rings, audio and keyboard buffers, logging, and lock-free producer-consumer queues.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python queue_array.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac TicketQueue.java &amp;&amp; java TicketQueue ../data/desk_log.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch10_queue">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
