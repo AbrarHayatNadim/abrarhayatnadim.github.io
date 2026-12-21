@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edmonds-Karp algorithm: Maximum replication throughput between data centres | Abrar Hayat Nadim</title>
+  <meta name="description" content="Edmonds-Karp algorithm (CLRS 24.2) in Python and Java: Maximum replication throughput between data centres. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Edmonds-Karp algorithm</div>
+      <h1>Edmonds-Karp algorithm: Maximum replication throughput between data centres</h1>
+      <div class="role">CLRS 4th ed., Section 24.2 &middot; graph algorithm; network flow (shortest augmenting paths) &middot; Python and Java</div>
+      <p class="tagline">A bank replicates data from its <b>Cyberjaya</b> data centre to a backup site in <b>Johor</b> over 11 leased one-way fibre links, each with a capacity in Gbit/s. What is the <b>maximum replication throughput</b>, and which links form the bottleneck?</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch24_edmonds_karp">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="edmonds_karp.mp4" type="video/mp4">Your browser can't play this video. <a href="edmonds_karp.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>BFS in G_f</h3><p>Find a path with the fewest links among arcs that still have spare capacity.</p></li><li><h3>Augment</h3><p>Push the bottleneck c_f(p); subtract on reverse arcs to cancel earlier flow.</p></li><li><h3>Distances grow</h3><p>The BFS distance to every site never decreases, so each link is critical O(V) times.</p></li><li><h3>Stop and cut</h3><p>When BFS cannot reach the sink, the reached set S is a minimum cut.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Maximum throughput between two data centres</h3><p>A bank replicates data from its <b>Cyberjaya</b> data centre to a backup site in <b>Johor</b> over leased fibre links (Gbit/s). What is the <b>maximum replication throughput</b>, and which links cap it?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Path 3: Augment along a shortest path</h3><p>No 3-link path is left, so BFS finds JHB at level <b>4</b>: CYB → KL → SRB → MLK → JHB. Distances in G_f never shrink (CLRS Lemma 24.7), which caps the run at O(VE) augmentations.</p><figure class="fig"><img src="img/still_2.png" alt="Path 3" loading="lazy"></figure></li><li><h3>Path 4: Augment along a shortest path</h3><p>BFS now needs <b>6 links</b>: CYB → PTJ → SRB → KL → KTN → SGT → JHB. The path takes the red reverse arc SRB→KL, cancelling 1 Gbit/s that path 3 sent on KL→SRB. c_f(p) = <b>1</b>.</p><figure class="fig"><img src="img/still_3.png" alt="Path 4" loading="lazy"></figure></li><li><h3>Done: Maximum flow = minimum cut = 8 Gbit/s</h3><p>Maximum replication throughput: <b>8 Gbit/s</b> after 4 shortest augmenting paths, equal to the minimum cut CYB→KL 3 + MLK→JHB 5 = 8. Upgrading any other link would not help.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Worst case</td><td class="n">O(V E²)</td></tr><tr><td>Augmentations</td><td class="n">O(V E)</td></tr><tr><td>One BFS</td><td class="n">O(V + E)</td></tr></tbody></table></div>
+    <p class="note">Independent of the capacity values, unlike basic Ford-Fulkerson&#x27;s O(E |f*|). Push-relabel methods achieve O(V³) and better.</p>
+    <p class="prose"><strong>Result:</strong> Maximum throughput <b>8 Gbit/s</b> after 4 shortest paths of 3, 3, 4 and 6 links (the last cancels 1 Gbit/s on KL→SRB). Minimum cut S = {CYB, PTJ, SRB, MLK}: <b>CYB→KL 3 + MLK→JHB 5 = 8</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Capacity planning for data, telecom and transport networks; Bipartite matching and scheduling reductions (with unit capacities it behaves like Hopcroft-Karp&#x27;s ideas); Graph-cut image segmentation and project selection via minimum cuts.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Edmonds-Karp algorithm slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>What changes from Ford-Fulkerson?</summary><div class='qa-a'><p>Only the path choice: each augmenting path is a shortest path (fewest edges) in the residual network, found by BFS.</p></div></details><details class='qa'><summary>Why are there only O(VE) augmentations?</summary><div class='qa-a'><p>BFS distances δ_f(s, v) never decrease (Lemma 24.7). Each augmentation saturates a critical edge (u, v); before it can be critical again, the distance to u must grow by at least 2, so each edge is critical at most |V|/2 times.</p></div></details><details class='qa'><summary>Why can basic Ford-Fulkerson be slow?</summary><div class='qa-a'><p>With large capacities a bad path choice can add only 1 unit per iteration, giving |f*| iterations (CLRS Figure 24.7); with irrational capacities it may not even terminate.</p></div></details><details class='qa'><summary>How do you get the minimum cut?</summary><div class='qa-a'><p>Run one more BFS in the final residual network; the reached set S and the edges leaving it form a minimum cut, all saturated.</p></div></details><details class='qa'><summary>What is faster in practice?</summary><div class='qa-a'><p>Dinic's algorithm (blocking flows on BFS levels, O(V²E)) and push-relabel (CLRS 3rd ed. Ch. 26, O(V³) with relabel-to-front) are common in practice.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python edmonds_karp.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac EdmondsKarp.java &amp;&amp; java EdmondsKarp ../data/fibre_links.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch24_edmonds_karp">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
