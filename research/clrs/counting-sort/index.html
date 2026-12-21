@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counting sort: Ordering loan applications by risk grade | Abrar Hayat Nadim</title>
+  <meta name="description" content="Counting sort (CLRS 8.2) in Python and Java: Ordering loan applications by risk grade. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Counting sort</div>
+      <h1>Counting sort: Ordering loan applications by risk grade</h1>
+      <div class="role">CLRS 4th ed., Section 8.2 &middot; non-comparison sorting (counting) &middot; Python and Java</div>
+      <p class="tagline">A bank's credit team receives loan applications graded from <b>0 (lowest risk) to 5</b>. They work best grade first, and applications with the same grade must stay in <b>arrival order</b> for fairness. With only 6 possible keys, counting sort does this in Θ(n + k).</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch08_counting_sort">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="counting_sort.mp4" type="video/mp4">Your browser can't play this video. <a href="counting_sort.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Count</h3><p>C[g] = number of applications with grade g.</p></li><li><h3>Add up</h3><p>Running sums: C[g] = number with grade ≤ g, the last slot grade g may use.</p></li><li><h3>Place</h3><p>Scan A from the back: put A[j] at B[C[key]] and decrease C[key].</p></li><li><h3>Stable</h3><p>Back-to-front placement keeps equal keys in their original order.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Order loan applications by risk grade</h3><p>Ten loan applications in arrival order, each with a risk grade from <b>0 (best) to 5</b>. The credit team must work best grade first, and equal grades in arrival order.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>2. Add up: Running sums tell each grade where it ends</h3><p>C[5] = <b>10</b>. Each C[g] now says where the <i>last</i> grade-g application goes.</p><figure class="fig"><img src="img/still_2.png" alt="2. Add up" loading="lazy"></figure></li><li><h3>3. Place: Place items from the back of A</h3><p>Take A[5] = L06 (grade 2): put it in B[4] and decrease C[2] to 4. It lands just left of L10, which arrived later: equal grades keep their arrival order, so the sort is <b>stable</b>.</p><figure class="fig"><img src="img/still_3.png" alt="3. Place" loading="lazy"></figure></li><li><h3>Done: Applications in work order</h3><p>Work order: <b>L05, L02, L04, L09, …</b> Best grades first, ties in arrival order, in Θ(n + k) time (n = 10 items, 6 counters) with <b>no key comparisons</b>.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>All cases</td><td class="n">Θ(n + k)</td></tr><tr><td>Extra space</td><td class="n">Θ(n + k)</td></tr><tr><td>Comparisons</td><td class="n">none</td></tr></tbody></table></div>
+    <p class="note">Linear when k = O(n). Not in place. Beats the Ω(n lg n) comparison-sort bound because it never compares keys.</p>
+    <p class="prose"><strong>Result:</strong> Grade counts [1, 3, 2, 2, 1, 1]; work order <b>L05, L02, L04, L09, L06, L10, L01, L07, L03, L08</b>, equal grades in arrival order.</p>
+    <p class="note"><strong>Where it is used:</strong> The stable per-digit pass inside radix sort; Histograms and bucketing of small integer codes (grades, ratings, ages, status codes); Ranking candidates by integer score, e.g. exam marks out of 100.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Counting sort slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>How can counting sort beat the Ω(n lg n) lower bound?</summary><div class='qa-a'><p>The bound applies to comparison sorts; counting sort uses keys as array indices and never compares them.</p></div></details><details class='qa'><summary>Why is the last loop run from n down to 1?</summary><div class='qa-a'><p>Items are placed from the right end of each key's block, so the last equal item goes rightmost: that keeps the sort stable.</p></div></details><details class='qa'><summary>When is counting sort a bad idea?</summary><div class='qa-a'><p>When the key range k is much larger than n (e.g. 64-bit IDs): Θ(n + k) time and space explode.</p></div></details><details class='qa'><summary>Is it in place?</summary><div class='qa-a'><p>No: it needs the output array B (Θ(n)) and the count array C (Θ(k)).</p></div></details><details class='qa'><summary>What changes for keys in a range a..b?</summary><div class='qa-a'><p>Subtract a from every key, so k = b − a.</p></div></details><details class='qa'><summary>Why does radix sort need stability from its digit sort?</summary><div class='qa-a'><p>Later passes must not undo the order produced by earlier, less significant digits.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python counting_sort.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac CountingSort.java &amp;&amp; java CountingSort ../data/loan_queue.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch08_counting_sort">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

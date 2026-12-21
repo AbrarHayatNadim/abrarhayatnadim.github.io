@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deterministic linear-time select: p95 API latency with a guarantee | Abrar Hayat Nadim</title>
+  <meta name="description" content="Deterministic linear-time select (CLRS 9.3) in Python and Java: p95 API latency with a guarantee. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Deterministic linear-time select</div>
+      <h1>Deterministic linear-time select: p95 API latency with a guarantee</h1>
+      <div class="role">CLRS 4th ed., Section 9.3 &middot; divide-and-conquer &middot; Python and Java</div>
+      <p class="tagline">A payment gateway's SLO says <b>95% of requests finish under 500 ms</b>. The monitor must compute the p95 of each window in bounded time, even on adversarial data. Here: 20 requests, find the 19th fastest.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch09_select">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="select_linear.mp4" type="video/mp4">Your browser can't play this video. <a href="select_linear.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Peel</h3><p>While the size is not a multiple of 5, remove the minimum.</p></li><li><h3>Groups of 5</h3><p>Sort each strided group; the medians fill the middle fifth.</p></li><li><h3>Median of medians</h3><p>Recursively SELECT the median of those medians as pivot x.</p></li><li><h3>Partition and recurse</h3><p>Partition around x and recurse into the side holding rank i.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: p95 latency, guaranteed linear time</h3><p>20 payment-API response times (ms). The SLO report needs the <b>p95</b>: the 19th fastest of 20, with a <i>worst-case</i> linear-time guarantee.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Groups: Sort each group of 5</h3><p>Sort each group (column) top to bottom: at most 10 comparisons per group. The group <b>medians</b> now fill the middle row, the middle fifth of A.</p><figure class="fig"><img src="img/still_2.png" alt="Groups" loading="lazy"></figure></li><li><h3>Level 1: Level 1: partition around 99 ms</h3><p>PARTITION-AROUND 99 ms: it lands at rank <b>9</b> of this range. We want rank 19, so keep the <b>right</b> side and look for rank 19 &minus; 9 = 10.</p><figure class="fig"><img src="img/still_3.png" alt="Level 1" loading="lazy"></figure></li><li><h3>Done: p95 found</h3><p>p95 latency = <b>410 ms</b> (R14): 18 requests were faster, 1 slower. 106 comparisons in 7 SELECT calls, within the 500 ms objective, with a worst-case O(n) bound.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Worst case</td><td class="n">Θ(n)</td></tr><tr><td>Recurrence</td><td class="n">T(n) ≤ T(n/5) + T(7n/10) + O(n)</td></tr><tr><td>Extra space</td><td class="n">O(lg n) recursion</td></tr></tbody></table></div>
+    <p class="note">Since 1/5 + 7/10 &lt; 1, the work shrinks geometrically. Constants are larger than randomized select.</p>
+    <p class="prose"><strong>Result:</strong> p95 latency <b>410 ms</b> (request R14), under the 500 ms objective, with <b>106 comparisons in 7 SELECT calls</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Worst-case guarantees inside introselect (e.g. C++ std::nth_element implementations); Pivot selection for a worst-case O(n lg n) quicksort; Percentiles and medians in systems that must bound latency.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Deterministic linear-time select slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why groups of 5 and not 3?</summary><div class='qa-a'><p>With groups of 3 the recurrence is T(n/3) + T(2n/3) + O(n), whose parts sum to n, giving Θ(n lg n). Groups of 5 (or 7) make the parts sum to less than n.</p></div></details><details class='qa'><summary>How many items are guaranteed on each side of the pivot?</summary><div class='qa-a'><p>At least half the groups have 3 items ≤ x, so roughly 3n/10 items are ≤ x, and symmetrically ≥ x. Each recursive call is on at most about 7n/10 items.</p></div></details><details class='qa'><summary>Why does the 4th edition peel off minimums first?</summary><div class='qa-a'><p>So that n is a multiple of 5 and the groups are exact; each peel costs a linear scan but happens at most 4 times per call.</p></div></details><details class='qa'><summary>Is SELECT used in practice?</summary><div class='qa-a'><p>Mostly as a fallback: introselect starts with fast random or median-of-3 pivots and switches to median of medians if progress stalls.</p></div></details><details class='qa'><summary>How does it compare with sorting for one percentile?</summary><div class='qa-a'><p>Sorting is Θ(n lg n); SELECT is Θ(n) worst case. For many percentiles at once, sorting once can be simpler.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python select_linear.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Select.java &amp;&amp; java Select ../data/latency.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch09_select">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
