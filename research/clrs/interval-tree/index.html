@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interval tree: Which meetings clash with a time slot? | Abrar Hayat Nadim</title>
+  <meta name="description" content="Interval tree (CLRS 17.3) in Python and Java: Which meetings clash with a time slot?. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Interval tree</div>
+      <h1>Interval tree: Which meetings clash with a time slot?</h1>
+      <div class="role">CLRS 4th ed., Section 17.3 &middot; augmented data structure &middot; Python and Java</div>
+      <p class="tagline">An office floor in Kuala Lumpur has 8 meetings booked across its rooms today. Before IT takes the network down for maintenance, or before a fire drill, the system must find <b>a meeting that overlaps the slot</b>, or prove there is none. An interval tree answers in <b>O(lg n)</b> instead of scanning every booking.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch17_interval_tree">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="interval_tree.mp4" type="video/mp4">Your browser can't play this video. <a href="interval_tree.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Key</h3><p>Each node holds one interval, keyed by its low endpoint (start time).</p></li><li><h3>Max field</h3><p>x.max = max(x.int.high, x.left.max, x.right.max): the latest end in the subtree.</p></li><li><h3>Search</h3><p>If the left child's max ≥ query.low, go left, else go right; stop at the first overlap.</p></li><li><h3>Maintenance</h3><p>Insert raises max on the way down, delete recomputes it on the way up, rotations fix two nodes.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Which meetings clash with a time slot?</h3><p>An office floor has 8 meetings booked today. Before any slot is used, the system must answer: <b>does anything overlap this time?</b></p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Build: A red-black tree keyed on start time</h3><p>The extra field: <b>x.max</b> = the latest end time anywhere in x's subtree. The root's max 17:00 is the end of the day's last meeting.</p><figure class="fig"><img src="img/still_2.png" alt="Build" loading="lazy"></figure></li><li><h3>Search: INTERVAL-SEARCH(12:50-13:10)</h3><p><b>Lunch & learn 12:30-13:15</b> overlaps 12:50-13:10: found after 3 nodes. IT must move the window or the meeting.</p><figure class="fig"><img src="img/still_3.png" alt="Search" loading="lazy"></figure></li><li><h3>Done: Clash checks in O(lg n)</h3><p>Maintenance window <b>12:50-13:10</b> is now free. No search visited more than 4 of the 8 meetings, and every update kept the max fields right in O(lg n).</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>INTERVAL-SEARCH</td><td class="n">O(lg n)</td></tr><tr><td>Insert / delete</td><td class="n">O(lg n)</td></tr><tr><td>Report all k overlaps</td><td class="n">O(min(n, k lg n))</td></tr></tbody></table></div>
+    <p class="note">Theorem 17.2: if the search goes right, the left subtree holds no overlap; if it goes left and finds none there, the right subtree holds none either.</p>
+    <p class="prose"><strong>Result:</strong> Maintenance 12:50–13:10 clashes with <b>Lunch & learn 12:30–13:15</b> (3 nodes visited); 13:20–13:50 is <b>free</b> (4 nodes); the fire drill hits Credit committee and Client pitch; after Lunch & learn is cancelled the maintenance window is free.</p>
+    <p class="note"><strong>Where it is used:</strong> Calendar and room-booking conflict checks; Genome browsers and bioinformatics tools that query overlapping features on a chromosome; Linux kernel memory management: interval trees (augmented red-black trees) over address ranges.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Interval tree slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is it safe to go right when x.left.max &lt; i.low?</summary><div class='qa-a'><p>Every interval on the left ends before i starts, so none of them can overlap i.</p></div></details><details class='qa'><summary>Why is it safe to go left when x.left.max ≥ i.low, even if the answer might be on the right?</summary><div class='qa-a'><p>Some left interval ends at or after i.low. If it does not overlap i, it starts after i.high; every interval on the right starts even later, so nothing on the right overlaps either (Theorem 17.2).</p></div></details><details class='qa'><summary>How is max maintained in a rotation?</summary><div class='qa-a'><p>y takes x's old max because it now heads the same set of intervals; x's max is recomputed from its interval and its new children. Both O(1).</p></div></details><details class='qa'><summary>How would you report all overlapping intervals?</summary><div class='qa-a'><p>Recurse, pruning a subtree when its max < i.low and skipping the right subtree when x.low > i.high. This costs O(min(n, k lg n)) for k answers.</p></div></details><details class='qa'><summary>Closed or half-open intervals for meetings?</summary><div class='qa-a'><p>Meetings 10:00–11:00 and 11:00–12:00 should not clash, so a real calendar uses half-open intervals; only the overlap test changes (a < d and c < b).</p></div></details><details class='qa'><summary>Interval tree or segment tree?</summary><div class='qa-a'><p>An interval tree is dynamic (insert and delete in O(lg n)) and uses O(n) space. A segment tree suits a static set of intervals or fixed coordinates, answering stabbing queries in O(lg n + k).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python interval_tree.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac IntervalTree.java &amp;&amp; java IntervalTree ../data/bookings.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch17_interval_tree">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
