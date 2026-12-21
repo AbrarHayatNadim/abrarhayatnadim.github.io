@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Johnson&#x27;s algorithm: Freight costs with backhaul rebates | Abrar Hayat Nadim</title>
+  <meta name="description" content="Johnson&#x27;s algorithm (CLRS 23.3) in Python and Java: Freight costs with backhaul rebates. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Johnson&#x27;s algorithm</div>
+      <h1>Johnson&#x27;s algorithm: Freight costs with backhaul rebates</h1>
+      <div class="role">CLRS 4th ed., Section 23.3 &middot; reweighting + Bellman-Ford + Dijkstra &middot; Python and Java</div>
+      <p class="tagline">A freight broker prices lanes between 5 Malaysian hubs (Penang, Ipoh, Kuala Lumpur, Johor Bahru, Kuantan). Some lanes carry a <b>backhaul rebate</b> larger than the trip cost, so their net cost is <b>negative</b>. The broker needs the <b>cheapest net cost between every pair</b> of hubs.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch23_johnson">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="johnson.mp4" type="video/mp4">Your browser can't play this video. <a href="johnson.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Add s</h3><p>A new vertex s with a 0-cost edge to every vertex.</p></li><li><h3>Bellman-Ford</h3><p>h(v) = δ(s, v); stops if a negative cycle exists.</p></li><li><h3>Reweight</h3><p>w′(u, v) = w + h(u) − h(v) ≥ 0; every u → v path shifts by the same h(u) − h(v).</p></li><li><h3>Dijkstra × V</h3><p>Run Dijkstra from each u on w′, then D[u][v] = d′(u, v) − h(u) + h(v).</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Freight costs with backhaul rebates</h3><p>A freight broker prices lanes between 5 hubs (RM hundreds). Red lanes are <b>negative</b>: a backhaul rebate pays more than the trip costs. Find the <b>cheapest net cost for every pair</b> of hubs.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>2. Bellman-Ford: Potentials h(v) from one Bellman-Ford run</h3><p><b>Bellman-Ford</b> from s gives h(v) = cheapest cost from s: h(IPH) = -4 via s → JB → KL → IPH (0 − 3 − 1). It also checks for negative cycles: none, so we can continue.</p><figure class="fig"><img src="img/still_2.png" alt="2. Bellman-Ford" loading="lazy"></figure></li><li><h3>3. Reweight: w′(u, v) = w(u, v) + h(u) − h(v)</h3><p>Reweight every lane: w′ = w + h(u) − h(v). KL → IPH: -1 + (-3) − (-4) = <b>0</b>. Now <b>all lanes are ≥ 0</b> (triangle inequality), and every u → v route shifts by the same h(u) − h(v).</p><figure class="fig"><img src="img/still_3.png" alt="3. Reweight" loading="lazy"></figure></li><li><h3>Route: Cheapest route earns a rebate</h3><p>Best deal: <b>JB → KL → IPH</b> nets <b>-4</b> (RM 400 back): (-3) + (-1).</p><figure class="fig"><img src="img/still_4.png" alt="Route" loading="lazy"></figure></li><li><h3>Done: All-pairs net freight costs</h3><p>Done: all 20 pair costs with rebates handled. Cost: one Bellman-Ford O(VE) plus V Dijkstra runs, <b>O(VE lg V)</b> with a binary heap: much faster than Floyd-Warshall's Θ(V³) on large sparse networks.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Binary heap</td><td class="n">O(VE lg V)</td></tr><tr><td>Fibonacci heap</td><td class="n">O(V² lg V + VE)</td></tr><tr><td>Bellman-Ford part</td><td class="n">O(VE)</td></tr><tr><td>Space</td><td class="n">Θ(V²) output</td></tr></tbody></table></div>
+    <p class="note">Handles negative edges; detects negative cycles. Better than Floyd-Warshall&#x27;s Θ(V³) when E is much smaller than V².</p>
+    <p class="prose"><strong>Result:</strong> Potentials h = PEN 0, IPH −4, KL −3, JB 0, KTN 0; all reweighted lanes ≥ 0; best deal <b>JB → KL → IPH nets −4</b> (RM 400 back); Penang is unreachable from every other hub.</p>
+    <p class="note"><strong>Where it is used:</strong> All-pairs shortest paths on large sparse graphs with some negative weights, e.g. cost networks with credits or rebates; The same potential (reweighting) trick makes min-cost-flow algorithms (successive shortest paths) use Dijkstra on residual graphs with negative reduced costs; Precomputing distance tables for sparse road or transport networks in routing tools.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Johnson&#x27;s algorithm slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why does reweighting keep shortest paths?</summary><div class='qa-a'><p>Any u → v path's new weight is its old weight + h(u) − h(v): a constant for the pair, so the order of paths does not change.</p></div></details><details class='qa'><summary>Why is w′ non-negative?</summary><div class='qa-a'><p>h(v) = δ(s, v) satisfies the triangle inequality h(v) ≤ h(u) + w(u, v), so w + h(u) − h(v) ≥ 0.</p></div></details><details class='qa'><summary>Why add a new vertex s instead of starting Bellman-Ford at some hub?</summary><div class='qa-a'><p>s reaches every vertex with 0-weight edges, so every h(v) is finite, and since no edge enters s it creates no new cycles.</p></div></details><details class='qa'><summary>Why not just add a constant to every edge to make it non-negative?</summary><div class='qa-a'><p>That penalises paths with many edges more than paths with few, so shortest paths change.</p></div></details><details class='qa'><summary>When is Floyd-Warshall the better choice?</summary><div class='qa-a'><p>On dense graphs (E close to V²) Johnson costs about V³ lg V, worse than Floyd-Warshall's simple Θ(V³).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python johnson.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Johnson.java &amp;&amp; java Johnson ../data/freight_lanes.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch23_johnson">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

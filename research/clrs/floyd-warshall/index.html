@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floyd-Warshall: Truck travel-time matrix between warehouses | Abrar Hayat Nadim</title>
+  <meta name="description" content="Floyd-Warshall (CLRS 23.2) in Python and Java: Truck travel-time matrix between warehouses. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Floyd-Warshall</div>
+      <h1>Floyd-Warshall: Truck travel-time matrix between warehouses</h1>
+      <div class="role">CLRS 4th ed., Section 23.2 &middot; dynamic programming &middot; Python and Java</div>
+      <p class="tagline">A logistics firm runs trucks between <b>5 warehouses</b> in the Klang Valley (Port Klang, Shah Alam, Bangi, Nilai and the KLIA cargo hub) over 10 one-way routes. Dispatch planners need a full <b>travel-time matrix and the actual route</b> for every pair of warehouses.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch23_floyd_warshall">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="floyd_warshall.mp4" type="video/mp4">Your browser can't play this video. <a href="floyd_warshall.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Start</h3><p>D(0) = W: direct routes only; Π records the origin as predecessor of each direct route.</p></li><li><h3>Round k</h3><p>Allow warehouse k as an intermediate stop: d_ij = min(d_ij, d_ik + d_kj).</p></li><li><h3>Track routes</h3><p>When going through k is better, copy the predecessor: π_ij = π_kj.</p></li><li><h3>Read routes</h3><p>PRINT-ALL-PAIRS-SHORTEST-PATH follows π back from j to i.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Warehouse travel-time matrix</h3><p>A logistics firm runs trucks between <b>5 warehouses</b>. Arrows are one-way truck routes with minutes. Planners need the <b>fastest time and the route</b> for every pair of warehouses.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>k = PKG: Allow one more warehouse as a stop-over</h3><p>SA → PKG (35) + PKG → KLIA (125) = <b>160</b>, better than ∞: update the cell and copy π from PKG's row: <b>π PKG</b>.</p><figure class="fig"><img src="img/still_2.png" alt="k = PKG" loading="lazy"></figure></li><li><h3>k = NLI: Allow one more warehouse as a stop-over</h3><p>Round <b>NLI</b> (3 improvements): PKG→KLIA 115, SA→KLIA 85, BGI→KLIA 45. Trips into KLIA now go through Nilai.</p><figure class="fig"><img src="img/still_3.png" alt="k = NLI" loading="lazy"></figure></li><li><h3>Route: Rebuild a route from the predecessor matrix</h3><p>To rebuild PKG → KLIA, read row PKG backwards: π at KLIA is NLI, at NLI is BGI, at BGI is SA, at SA is PKG. Route <b>PKG → SA → BGI → NLI → KLIA</b>, 115 min.</p><figure class="fig"><img src="img/still_4.png" alt="Route" loading="lazy"></figure></li><li><h3>Done: All warehouse travel times and routes</h3><p>Done: a full travel-time matrix plus every route, e.g. PKG → KLIA <b>115 min</b> (the direct road takes 125). <b>5 rounds × 25 cells</b>: Θ(n³) time, Θ(n²) space.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">Θ(n³)</td></tr><tr><td>Space</td><td class="n">Θ(n²)</td></tr><tr><td>Negative edges</td><td class="n">allowed (no negative cycle)</td></tr></tbody></table></div>
+    <p class="note">A negative diagonal entry at the end reveals a negative-weight cycle. Works in place on one matrix.</p>
+    <p class="prose"><strong>Result:</strong> Full matrix, e.g. PKG → KLIA <b>115 min via SA, BGI, NLI</b> (the direct road takes 125) and KLIA → SA <b>75 min via BGI</b>; 17 improvements over 5 rounds, no negative cycle.</p>
+    <p class="note"><strong>Where it is used:</strong> Precomputing all-pairs distance and route tables for routing and logistics planning on small, dense networks; Transitive closure and reachability in databases and compilers (the Boolean version is Warshall&#x27;s algorithm); Distance matrices for clustering and network analysis, e.g. closeness centrality on small graphs.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Floyd-Warshall slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why must k be the outermost loop?</summary><div class='qa-a'><p>D(k) depends on D(k−1) for all pairs; the DP adds one allowed intermediate vertex per round. Putting k inside gives wrong answers.</p></div></details><details class='qa'><summary>Why can the update be done in place?</summary><div class='qa-a'><p>In round k the row and column of k do not change (d_kk = 0 without negative cycles), so overwriting entries never corrupts values still needed.</p></div></details><details class='qa'><summary>How do you detect a negative-weight cycle?</summary><div class='qa-a'><p>After the algorithm, a vertex with d_ii < 0 lies on a negative cycle.</p></div></details><details class='qa'><summary>How does Π let you print a route?</summary><div class='qa-a'><p>π_ij is the vertex before j on a shortest i → j path; recurse on (i, π_ij) and print j: O(length) per route.</p></div></details><details class='qa'><summary>Floyd-Warshall vs Johnson vs n × Dijkstra?</summary><div class='qa-a'><p>Floyd-Warshall Θ(V³) suits dense graphs; for sparse graphs Johnson's O(V E lg V) or V runs of Dijkstra (non-negative weights) are faster.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python floyd_warshall.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac FloydWarshall.java &amp;&amp; java FloydWarshall ../data/warehouse_routes.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch23_floyd_warshall">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

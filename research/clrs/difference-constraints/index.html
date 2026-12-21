@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Difference constraints: Timing a bank&#x27;s overnight batch jobs | Abrar Hayat Nadim</title>
+  <meta name="description" content="Difference constraints (CLRS 22.4) in Python and Java: Timing a bank&#x27;s overnight batch jobs. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Difference constraints</div>
+      <h1>Difference constraints: Timing a bank&#x27;s overnight batch jobs</h1>
+      <div class="role">CLRS 4th ed., Section 22.4 &middot; reduction to shortest paths (Bellman-Ford) &middot; Python and Java</div>
+      <p class="tagline">A bank's overnight batch runs 5 jobs: close ledger, interest accrual, reconciliation, backup and the regulatory report. Eight rules say how far apart their start times must be (e.g. accrual <b>at least 30 min after</b> ledger close, the report <b>within 120 min</b> of it). Find start times that satisfy every rule, or prove that none exist.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch22_difference_constraints">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="difference_constraints.mp4" type="video/mp4">Your browser can't play this video. <a href="difference_constraints.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Constraint graph</h3><p>One vertex per job plus a source v0; rule x_j − x_i ≤ b is the edge v_i → v_j of weight b.</p></li><li><h3>Source edges</h3><p>v0 has a 0-weight edge to every job, so every job is reachable.</p></li><li><h3>Bellman-Ford</h3><p>Run from v0. A negative cycle means the rules contradict each other.</p></li><li><h3>Read off</h3><p>Otherwise x_i = d(v_i) satisfies every rule; add a constant to start at 22:00.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Schedule the overnight batch</h3><p>A bank's overnight batch has 5 jobs with timing rules, e.g. <i>interest accrual starts at least 30 min after ledger close</i>, <i>the report starts within 120 min of it</i>. Is there a start time for every job that obeys all 8?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Build: The constraint graph</h3><p>Each rule x_j − x_i ≤ b becomes an edge i → j of weight b. An extra vertex <b>v0</b> gets a 0-weight edge to every job. CLRS Theorem 22.9: no negative cycle ⇒ x = shortest distances from v0 is a schedule.</p><figure class="fig"><img src="img/still_2.png" alt="Build" loading="lazy"></figure></li><li><h3>Pass 1: Pass 1: relax all 13 edges in order</h3><p>Rule <i>R − G ≤ -40</i>: RELAX G→R gives d(R) = 0 + (-40) = <b>-40</b>. R must move earlier to respect the rule.</p><figure class="fig"><img src="img/still_3.png" alt="Pass 1" loading="lazy"></figure></li><li><h3>Pass 3: Pass 3: changes ripple along the rules</h3><p>Pass 3: 1 relaxation (I→L). The earlier changes ripple along chains of rules: now d = L -90, I -60, R -40, G 0, B -50.</p><figure class="fig"><img src="img/still_4.png" alt="Pass 3" loading="lazy"></figure></li><li><h3>Done: A feasible batch schedule</h3><p>Shift every x by +90 (adding a constant keeps all differences) and start at 22:00: <b>L 22:00, I 22:30, B 22:40, R 22:50, G 23:30</b>. All 8 rules hold.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">O(n² + n m)</td></tr><tr><td>Graph size</td><td class="n">n + 1 vertices, n + m edges</td></tr><tr><td>Extra space</td><td class="n">Θ(n + m)</td></tr></tbody></table></div>
+    <p class="note">n variables, m constraints: Bellman-Ford&#x27;s O(V E) with V = n + 1 and E = n + m.</p>
+    <p class="prose"><strong>Result:</strong> Feasible. Bellman-Ford gives x = d: L −90, I −60, R −40, G 0, B −50. Shifted by +90 and started at 22:00: <b>L 22:00, I 22:30, B 22:40, R 22:50, G 23:30</b>; all 8 rules hold.</p>
+    <p class="note"><strong>Where it is used:</strong> Scheduling with minimum and maximum separations (batch jobs, shifts, exam timetables); Timing analysis and retiming of synchronous circuits; Temporal reasoning in planners (simple temporal networks) and layout compaction in VLSI design.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Difference constraints slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why does a shortest-path distance satisfy x_j − x_i ≤ b?</summary><div class='qa-a'><p>For every edge (v_i, v_j) the triangle inequality gives d(v_j) ≤ d(v_i) + w(v_i, v_j) = d(v_i) + b, which is exactly the constraint (CLRS Theorem 22.9).</p></div></details><details class='qa'><summary>Why does a negative cycle mean no solution exists?</summary><div class='qa-a'><p>Adding the constraints around the cycle makes every x cancel on the left, giving 0 ≤ (total weight) < 0, a contradiction.</p></div></details><details class='qa'><summary>Why add the extra vertex v0?</summary><div class='qa-a'><p>It reaches every variable, so Bellman-Ford from one source sees every constraint and every possible negative cycle, and it gives each x a finite value.</p></div></details><details class='qa'><summary>Why are all the values ≤ 0, and does that matter?</summary><div class='qa-a'><p>The 0-weight edges from v0 cap every distance at 0. It does not matter: adding the same constant to every x keeps every difference, so we shift to start at 22:00.</p></div></details><details class='qa'><summary>Is the solution special in any way?</summary><div class='qa-a'><p>Yes: among solutions with every x ≤ 0 it maximises the sum of the x's, and each x_i is as large as possible (a CLRS exercise in Section 22.4). For a schedule measured back from the last job, that means every job starts as late as possible.</p></div></details><details class='qa'><summary>What if a rule is &#x27;exactly 15 minutes apart&#x27; or &#x27;x ≥ 5&#x27;?</summary><div class='qa-a'><p>Equality is two constraints, x_j − x_i ≤ 15 and x_i − x_j ≤ −15. A bound on a single variable uses v0 as a variable fixed at 0: x ≤ 5 is the edge v0 → x of weight 5.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python difference_constraints.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac DifferenceConstraints.java &amp;&amp; java DifferenceConstraints ../data/batch_constraints.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch22_difference_constraints">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APSP by repeated squaring: Travel-time table between Klang Valley towns | Abrar Hayat Nadim</title>
+  <meta name="description" content="APSP by repeated squaring (CLRS 23.1) in Python and Java: Travel-time table between Klang Valley towns. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / APSP by repeated squaring</div>
+      <h1>APSP by repeated squaring: Travel-time table between Klang Valley towns</h1>
+      <div class="role">CLRS 4th ed., Section 23.1 &middot; dynamic programming (min-plus matrix products) &middot; Python and Java</div>
+      <p class="tagline">A commuter app needs the <b>fastest peak-hour travel time between every pair</b> of 5 Klang Valley towns (Kuala Lumpur, Petaling Jaya, Shah Alam, Klang, Putrajaya). Only 9 direct roads are known, and times differ by direction because of rush-hour traffic. Fill in the whole 5 × 5 table.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch23_apsp_repeated_squaring">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="apsp_repeated_squaring.mp4" type="video/mp4">Your browser can't play this video. <a href="apsp_repeated_squaring.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Start</h3><p>L(1) = W: 0 on the diagonal, road minutes for direct roads, ∞ elsewhere.</p></li><li><h3>Extend</h3><p>EXTEND-SHORTEST-PATHS: L'[i][j] = min over k of L[i][k] + W[k][j], a matrix product with (min, +) in place of (+, ×).</p></li><li><h3>Slow</h3><p>SLOW-APSP extends n − 2 times to reach L(n − 1).</p></li><li><h3>Square</h3><p>FASTER-APSP computes L(2), L(4), L(8), …: only ⌈lg(n − 1)⌉ products.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Travel-time table for the Klang Valley</h3><p>A commuter app needs the <b>fastest peak-hour travel time between every pair</b> of 5 Klang Valley towns. Arrows are direct roads with minutes; times differ by direction because of rush-hour traffic.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>L(2) = L(1)·L(1): Computing L(2): best trips with at most 2 roads</h3><p>Row <i>KLG</i> (blue) times column <i>PJ</i> (blue): try every middle town k. Best: via <b>SA</b>, 17 + 22 = <b>39 min</b>.</p><figure class="fig"><img src="img/still_2.png" alt="L(2) = L(1)·L(1)" loading="lazy"></figure></li><li><h3>L(4) = L(2)·L(2): Computing L(4): best trips with at most 4 roads</h3><p>Row <i>KLG</i> (blue) times column <i>PTJ</i> (blue): try every middle town k. Best: via <b>PJ</b>, 39 + 60 = <b>99 min</b>. Two 2-road trips glue together into one 4-road trip.</p><figure class="fig"><img src="img/still_3.png" alt="L(4) = L(2)·L(2)" loading="lazy"></figure></li><li><h3>Done: All-pairs travel times</h3><p>Done: every pair's fastest time, e.g. KL → KLG <b>53 min</b>, KLG → PTJ <b>99 min</b>. FASTER-APSP needed <b>2 products</b> instead of 3: Θ(n³ lg n) instead of Θ(n⁴).</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>EXTEND-SHORTEST-PATHS</td><td class="n">Θ(n³)</td></tr><tr><td>SLOW-APSP</td><td class="n">Θ(n⁴)</td></tr><tr><td>FASTER-APSP</td><td class="n">Θ(n³ lg n)</td></tr><tr><td>Extra space</td><td class="n">Θ(n²)</td></tr></tbody></table></div>
+    <p class="note">Assumes no negative-weight cycle. Floyd-Warshall (Θ(n³)) is faster; this method matters because it is matrix multiplication in disguise.</p>
+    <p class="prose"><strong>Result:</strong> Fastest times for all pairs, e.g. KL → KLG <b>53 min</b> and the longest, KLG → PTJ <b>99 min</b>; FASTER-APSP needed <b>2 products (250 min-plus steps)</b> vs SLOW-APSP's 3 (375), and both agree.</p>
+    <p class="note"><strong>Where it is used:</strong> Distance tables between all pairs of locations in route-planning and logistics tools; Min-plus (tropical) matrix products in graph libraries and GPU graph analytics, where shortest paths are written as matrix algebra (e.g. the GraphBLAS standard); Counting and bounding shortest paths by number of hops, e.g. routes with at most r transfers.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="APSP by repeated squaring slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is it correct to stop at L(n − 1)?</summary><div class='qa-a'><p>With no negative cycle, some shortest path is simple and has at most n − 1 edges, so L(r) = L(n − 1) for every r ≥ n − 1; overshooting with squaring is harmless.</p></div></details><details class='qa'><summary>Why may FASTER-APSP square L instead of multiplying by W?</summary><div class='qa-a'><p>The min-plus product is associative, so L(2r) = L(r) · L(r): a best path of at most 2r edges splits into two halves of at most r edges each.</p></div></details><details class='qa'><summary>What is the analogy with ordinary matrix multiplication?</summary><div class='qa-a'><p>Replace + by min and × by +: ∞ plays the role of 0 and 0 plays the role of 1.</p></div></details><details class='qa'><summary>Can this detect a negative-weight cycle?</summary><div class='qa-a'><p>Yes: compute one more product; if any diagonal entry becomes negative, or L(2m) differs from L(m) for m ≥ n − 1, there is a negative cycle.</p></div></details><details class='qa'><summary>Why not use Strassen&#x27;s algorithm to speed this up?</summary><div class='qa-a'><p>Strassen needs subtraction, an additive inverse, and min has none; min-plus products are not known to be truly subcubic in general.</p></div></details><details class='qa'><summary>When would you choose Floyd-Warshall instead?</summary><div class='qa-a'><p>Almost always for dense graphs: Θ(n³) with tiny constants; Johnson's algorithm for sparse graphs.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python apsp_repeated_squaring.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac ApspRepeatedSquaring.java &amp;&amp; java ApspRepeatedSquaring ../data/travel_minutes.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch23_apsp_repeated_squaring">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
