@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B-tree: A disk-based account index | Abrar Hayat Nadim</title>
+  <meta name="description" content="B-tree (CLRS 18.1–18.2) in Python and Java: A disk-based account index. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / B-tree</div>
+      <h1>B-tree: A disk-based account index</h1>
+      <div class="role">CLRS 4th ed., Section 18.1–18.2 &middot; data structure; external memory &middot; Python and Java</div>
+      <p class="tagline">A bank's core system must find any account by its number. The index is too large for memory and lives on disk, where <b>each page read is slow</b>. A binary search tree would read about lg n pages; a <b>B-tree</b> stores many keys per page and reads only about log<sub>t</sub> n.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch18_b_tree">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="b_tree.mp4" type="video/mp4">Your browser can't play this video. <a href="b_tree.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Search</h3><p>In each page, find the first key ≥ k; stop if equal, else read the child between the bounding keys.</p></li><li><h3>Split child</h3><p>A full page (2t − 1 keys) splits into two pages of t − 1 keys; its median moves up to the parent.</p></li><li><h3>Split root</h3><p>If the root is full, a new root is created first: the only way the tree grows taller.</p></li><li><h3>One pass</h3><p>Because full pages are split before entering them, the insert never has to walk back up.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: A disk-based account index</h3><p>A bank's core system indexes accounts by number. The index lives on disk, where a page read is slow, so it uses a <b>B-tree</b>: wide nodes, very short height. Insert 12 new accounts, then run 2 lookups.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Insert 1265: B-TREE-SPLIT-CHILD: split a full page</h3><p>The root page is full, so <i>B-TREE-SPLIT-ROOT</i> makes a new root and splits the old one: median <b>5021</b> moves up. This is the only way a B-tree gets taller, so all leaves stay level.</p><figure class="fig"><img src="img/still_2.png" alt="Insert 1265" loading="lazy"></figure></li><li><h3>Insert 5590: B-TREE-SPLIT-CHILD: split a full page</h3><p>The root page is full, so <i>B-TREE-SPLIT-ROOT</i> makes a new root and splits the old one: median <b>5021</b> moves up. This is the only way a B-tree gets taller, so all leaves stay level.</p><figure class="fig"><img src="img/still_3.png" alt="Insert 5590" loading="lazy"></figure></li><li><h3>Search 5590: B-TREE-SEARCH 5590</h3><p>Found account <b>5590</b> (Kuantan) after reading <b>3 pages</b>, height + 1. Each page holds up to 3 keys, so a real index with t ≈ 100 needs only 3 or 4 reads for millions of accounts.</p><figure class="fig"><img src="img/still_4.png" alt="Search 5590" loading="lazy"></figure></li><li><h3>Done: A balanced, shallow index</h3><p>12 accounts in <b>8 pages</b>, height 2. Building the index took 5 splits, 12 page reads and 28 page writes; every lookup reads at most 3 pages.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Height</td><td class="n">≤ log_t((n + 1)/2)</td></tr><tr><td>Search: disk reads</td><td class="n">O(log_t n)</td></tr><tr><td>Search: CPU time</td><td class="n">O(t log_t n)</td></tr><tr><td>Insert: disk accesses</td><td class="n">O(log_t n)</td></tr><tr><td>Insert: CPU time</td><td class="n">O(t log_t n)</td></tr></tbody></table></div>
+    <p class="note">t = 2 here so splits are visible; real indexes use t in the hundreds so that one node fills a disk page.</p>
+    <p class="prose"><strong>Result:</strong> 12 accounts stored in <b>8 pages of height 2</b> (root 5021). Building took 5 splits, 12 page reads and 28 page writes. Looking up account 5590 read <b>3 pages</b>; the missing account 4000 was ruled out after 3 pages.</p>
+    <p class="note"><strong>Where it is used:</strong> Relational database indexes (MySQL InnoDB, PostgreSQL and SQLite use B-tree or B+-tree indexes); File systems such as NTFS, HFS+, Btrfs and ext4&#x27;s directory index (B-tree family); Key-value stores and embedded databases that keep sorted keys on disk or SSD.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="B-tree slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why not use a red-black tree on disk?</summary><div class='qa-a'><p>Its height is about lg n, so each lookup reads about lg n pages. A B-tree with t in the hundreds needs only 3 or 4 reads for millions of keys.</p></div></details><details class='qa'><summary>Why must every non-root node have at least t − 1 keys?</summary><div class='qa-a'><p>It guarantees fan-out at least t, which bounds the height by log_t((n + 1)/2) (CLRS Theorem 18.1).</p></div></details><details class='qa'><summary>Why split full nodes on the way down?</summary><div class='qa-a'><p>So the parent always has room for a median that moves up; the insert finishes in one downward pass without backtracking.</p></div></details><details class='qa'><summary>How does a B-tree get taller?</summary><div class='qa-a'><p>Only by splitting the root: a new root with one key is created above it, so every leaf gets one level deeper at the same time.</p></div></details><details class='qa'><summary>What is a B+-tree and why do databases prefer it?</summary><div class='qa-a'><p>All records live in the leaves, which are linked; internal nodes hold only keys, giving higher fan-out and fast range scans.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python b_tree.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac BTree.java &amp;&amp; java BTree ../data/accounts.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch18_b_tree">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

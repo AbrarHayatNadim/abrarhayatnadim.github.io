@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic tables (doubling and halving): A transfer buffer that grows and shrinks | Abrar Hayat Nadim</title>
+  <meta name="description" content="Dynamic tables (doubling and halving) (CLRS 16.4) in Python and Java: A transfer buffer that grows and shrinks. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Dynamic tables (doubling and halving)</div>
+      <h1>Dynamic tables (doubling and halving): A transfer buffer that grows and shrinks</h1>
+      <div class="role">CLRS 4th ed., Section 16.4 &middot; amortized analysis; data structure &middot; Python and Java</div>
+      <p class="tagline">A bank keeps its pending instant transfers in an array in memory. Transfers arrive through the morning and are settled later, so the array must <b>grow and shrink</b>. Every resize copies all items. Is the total work still linear?</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch16_dynamic_table">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="dynamic_table.mp4" type="video/mp4">Your browser can't play this video. <a href="dynamic_table.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>TABLE-INSERT</h3><p>If the table is full, allocate twice the size and copy every item, then insert.</p></li><li><h3>TABLE-DELETE</h3><p>Remove the item; if α = num/size drops below 1/4, allocate half the size and copy.</p></li><li><h3>Potential</h3><p>Φ = 2·num − size when α ≥ 1/2, size/2 − num when α < 1/2. It is 0 just after a resize and pays for the next one.</p></li><li><h3>Bounds</h3><p>Amortized cost ≤ 3 per insert and ≤ 2 per delete, so n operations cost O(n).</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: A growing and shrinking transfer buffer</h3><p>A bank buffers pending instant transfers in an array. <b>9 arrive</b> in the morning and <b>8 are settled</b> later. The array must grow and shrink, but copying is expensive: how much work in total?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Op 9: expand: TABLE-INSERT T9: double 8 → 16</h3><p>The size-8 table is full: allocate a size-<b>16</b> table and <b>copy all 8 items</b>. This one operation costs 9. The potential Φ banked earlier pays for it.</p><figure class="fig"><img src="img/still_2.png" alt="Op 9: expand" loading="lazy"></figure></li><li><h3>Op 15: contract: TABLE-DELETE T5: halve 16 → 8</h3><p>The size-16 table is too empty: allocate a size-<b>8</b> table and <b>copy all 3 items</b>. This one operation costs 4. The potential Φ banked earlier pays for it.</p><figure class="fig"><img src="img/still_3.png" alt="Op 15: contract" loading="lazy"></figure></li><li><h3>Done: O(1) amortized, memory within 4× of use</h3><p>17 operations cost <b>36</b> in total, though single resizes cost up to 9. The buffer peaked at 16 slots and shrank to 4 for the one transfer left, T6.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>One TABLE-INSERT / DELETE, worst case</td><td class="n">Θ(n)</td></tr><tr><td>n operations, total</td><td class="n">O(n)</td></tr><tr><td>Amortized per operation</td><td class="n">O(1)</td></tr><tr><td>Memory</td><td class="n">size ≤ 4·num (non-empty)</td></tr></tbody></table></div>
+    <p class="note">Halving at 1/2 instead of 1/4 would allow Θ(n) per operation for alternating inserts and deletes at the boundary.</p>
+    <p class="prose"><strong>Result:</strong> 17 operations (9 inserts, 8 deletes) cost <b>36 units in total</b>, within the amortized bound 3·9 + 2·8 = 43, although one expansion alone cost 9. The table doubled 4 times (to a peak of 16 slots) and halved twice, ending at 4 slots for the one transfer left, T6.</p>
+    <p class="note"><strong>Where it is used:</strong> Python lists, Java ArrayList and C++ std::vector growth; Hash tables that rehash into a bigger table when the load factor gets too high; Buffers and queues backed by arrays (for example Java ArrayDeque).</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Dynamic tables (doubling and halving) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is append O(1) amortized for a doubling array?</summary><div class='qa-a'><p>Copies happen at sizes 1, 2, 4, …, so n appends copy fewer than 2n items in total: O(n) overall.</p></div></details><details class='qa'><summary>Why not halve when the table is half empty?</summary><div class='qa-a'><p>Then inserting and deleting at the boundary would alternately double and halve the table, costing Θ(n) every time.</p></div></details><details class='qa'><summary>What potential function proves the bounds?</summary><div class='qa-a'><p>Φ = 2·num − size when α ≥ 1/2 and size/2 − num when α < 1/2. It is never negative and is 0 right after every resize.</p></div></details><details class='qa'><summary>What if you grow by a factor of 1.5 instead of 2?</summary><div class='qa-a'><p>Still O(1) amortized (with a larger constant) and less wasted memory; some real implementations use factors near 1.5.</p></div></details><details class='qa'><summary>Can a single operation still be slow?</summary><div class='qa-a'><p>Yes: one resize costs Θ(n). Real-time systems use incremental copying (de-amortization) to bound every operation.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python dynamic_table.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac DynamicTable.java &amp;&amp; java DynamicTable ../data/transfers.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch16_dynamic_table">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multipop stack (amortized analysis): Cancel the last k orders | Abrar Hayat Nadim</title>
+  <meta name="description" content="Multipop stack (amortized analysis) (CLRS 16.1–16.3) in Python and Java: Cancel the last k orders. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Multipop stack (amortized analysis)</div>
+      <h1>Multipop stack (amortized analysis): Cancel the last k orders</h1>
+      <div class="role">CLRS 4th ed., Section 16.1–16.3 &middot; amortized analysis &middot; Python and Java</div>
+      <p class="tagline">A broker's order-entry desk keeps a session's open orders on a stack. Clients add orders, <b>undo</b> the latest one, or <b>cancel the last k</b> in one go. A single cancel-all may touch every order, so how much does a whole session cost?</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch16_multipop_stack">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="multipop_stack.mp4" type="video/mp4">Your browser can't play this video. <a href="multipop_stack.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Aggregate</h3><p>Each order is popped at most once, so pops ≤ pushes ≤ n and the total is ≤ 2n.</p></li><li><h3>Accounting</h3><p>Charge PUSH 2: 1 for the push and 1 credit stored on the order. POP and MULTIPOP are charged 0.</p></li><li><h3>Potential</h3><p>Φ = number of orders on the stack, never negative. Amortized cost = actual + ΔΦ = 2, 0, 0.</p></li><li><h3>Credit invariant</h3><p>Credits banked always equal the stack size, so they never run out.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Cancel the last k orders</h3><p>A broker's desk keeps the session's open orders on a stack. Clients add orders, <b>undo</b> the last one, or <b>cancel the last k</b> at once (MULTIPOP). Here are 12 requests.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Request 5: MULTIPOP(S, 3)</h3><p>The client cancels the last 3: MULTIPOP pops <b>O4, O3, O2</b>. Actual cost <b>3</b>, but each pop spends its order's credit: amortized cost <b>0</b>.</p><figure class="fig"><img src="img/still_2.png" alt="Request 5" loading="lazy"></figure></li><li><h3>Request 11: MULTIPOP(S, 10)</h3><p>End-of-day cancel-all: MULTIPOP(S, 10), but only 4 orders are open, so it pops min(s, k) = <b>4</b>. Again fully paid by stored credits.</p><figure class="fig"><img src="img/still_3.png" alt="Request 11" loading="lazy"></figure></li><li><h3>Done: O(1) amortized per request</h3><p>12 requests cost <b>17</b> units of work in total, never more than the amortized <b>18</b>: O(1) per request on average, even though one cancel-all cost 4.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>MULTIPOP worst case</td><td class="n">Θ(min(s, k))</td></tr><tr><td>n operations, total</td><td class="n">O(n)</td></tr><tr><td>Amortized per operation</td><td class="n">O(1)</td></tr><tr><td>Extra space</td><td class="n">Θ(1) beyond the stack</td></tr></tbody></table></div>
+    <p class="note">Amortized bounds hold for every sequence, with no probability involved.</p>
+    <p class="prose"><strong>Result:</strong> 12 requests (9 pushes, 1 undo, 2 multipops) cost <b>17 units in total</b>, under the amortized 18 and the bound 2n = 24, although one cancel-all alone cost 4. Order O9 is still open.</p>
+    <p class="note"><strong>Where it is used:</strong> Undo stacks that can roll back many steps at once (editors, order-entry screens); Monotonic-stack algorithms such as &#x27;next greater element&#x27; and largest rectangle in a histogram, which are linear for the same reason; Graham&#x27;s scan for convex hulls (CLRS 33.3), where each point is popped at most once.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Multipop stack (amortized analysis) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is n operations O(n) when MULTIPOP alone can be O(n)?</summary><div class='qa-a'><p>Every pop, inside MULTIPOP or not, removes an item that was pushed earlier; there are at most n pushes, so at most n pops in total.</p></div></details><details class='qa'><summary>What potential function works and why is it valid?</summary><div class='qa-a'><p>Φ = number of items on the stack. It starts at 0 and never goes negative, so the total amortized cost bounds the total actual cost.</p></div></details><details class='qa'><summary>How do the accounting and potential methods differ?</summary><div class='qa-a'><p>Accounting stores credit on specific objects; the potential method keeps it as one number for the whole structure. Here the stored credits equal Φ.</p></div></details><details class='qa'><summary>Is amortized cost the same as average-case cost?</summary><div class='qa-a'><p>No. Average case assumes a distribution over inputs; amortized bounds hold for the worst sequence, with no probability.</p></div></details><details class='qa'><summary>Would the bound survive a MULTIPUSH(k) operation?</summary><div class='qa-a'><p>No: MULTIPUSH costs k and can be repeated, so n operations could cost Θ(nk); the O(1) amortized bound depends on pushes being unit cost.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python multipop_stack.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac MultipopStack.java &amp;&amp; java MultipopStack ../data/session_orders.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch16_multipop_stack">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
