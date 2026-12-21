@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priority queue (binary max-heap): Emergency department triage queue | Abrar Hayat Nadim</title>
+  <meta name="description" content="Priority queue (binary max-heap) (CLRS 6.5) in Python and Java: Emergency department triage queue. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Priority queue (binary max-heap)</div>
+      <h1>Priority queue (binary max-heap): Emergency department triage queue</h1>
+      <div class="role">CLRS 4th ed., Section 6.5 &middot; data structure (heap) &middot; Python and Java</div>
+      <p class="tagline">An emergency department gives each arriving patient an <b>urgency score</b>. Whenever a doctor is free, the most urgent waiting patient must be seen next, and a patient who deteriorates must be moved up at once. A max-priority queue does each of these in <b>O(lg n)</b>.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch06_priority_queue">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="priority_queue.mp4" type="video/mp4">Your browser can't play this video. <a href="priority_queue.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Insert</h3><p>Put the newcomer in the next free slot and let it bubble up past smaller parents.</p></li><li><h3>Extract-max</h3><p>Take the root, move the last item to the root and let it sink (MAX-HEAPIFY).</p></li><li><h3>Increase-key</h3><p>Raise the key, then bubble up; a handle map finds the item in O(1).</p></li><li><h3>One path</h3><p>Each operation walks one root-to-leaf path: O(lg n) steps.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Triage queue in an emergency department</h3><p>An emergency department must always see the <b>most urgent</b> patient next, while new patients keep arriving and a waiting patient can suddenly get worse.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Serve #1: MAX-HEAP-EXTRACT-MAX</h3><p>Doctor free: MAX-HEAP-EXTRACT-MAX serves <b>P5</b> (urgency 90) from the root. The last patient moves to the root and sinks to restore the heap.</p><figure class="fig"><img src="img/still_2.png" alt="Serve #1" loading="lazy"></figure></li><li><h3>Increase key: MAX-HEAP-INCREASE-KEY</h3><p><b>P3</b> goes into anaphylaxis: urgency 20 &rarr; <b>85</b>. The handle map finds P3's slot A[2] in O(1); now it must bubble up.</p><figure class="fig"><img src="img/still_3.png" alt="Increase key" loading="lazy"></figure></li><li><h3>Done: Every patient seen in order of urgency</h3><p>Served in triage order <b>P5, P3, P2, P4</b>; P6, P1 and P7 still wait, P6 next. <b>18 comparisons, 9 swaps</b>: each operation costs O(lg n).</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>MAXIMUM</td><td class="n">Θ(1)</td></tr><tr><td>INSERT</td><td class="n">O(lg n)</td></tr><tr><td>EXTRACT-MAX</td><td class="n">O(lg n)</td></tr><tr><td>INCREASE-KEY</td><td class="n">O(lg n)</td></tr></tbody></table></div>
+    <p class="note">Space Θ(n). Building a queue from n items at once takes O(n) with BUILD-MAX-HEAP.</p>
+    <p class="prose"><strong>Result:</strong> Served <b>P5 (90), P3 (85), P2 (75), P4 (60)</b> in that order; P6 (55), P1 (40) and P7 (35) still waiting, with 18 comparisons and 9 swaps.</p>
+    <p class="note"><strong>Where it is used:</strong> Operating-system and job schedulers that run the highest-priority ready task; Dijkstra&#x27;s and Prim&#x27;s algorithms (as a min-priority queue); Event-driven simulation: always process the next event in time.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Priority queue (binary max-heap) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why not just keep the waiting list sorted?</summary><div class='qa-a'><p>Inserting into a sorted array costs O(n) shifts; a heap does it in O(lg n).</p></div></details><details class='qa'><summary>Why does MAX-HEAP-INSERT start the key at −∞?</summary><div class='qa-a'><p>So it can reuse INCREASE-KEY: a −∞ leaf never breaks the heap, and raising it bubbles it to the right place.</p></div></details><details class='qa'><summary>How do you find a patient for INCREASE-KEY quickly?</summary><div class='qa-a'><p>Store a handle: a map from object to its current slot, updated on every swap.</p></div></details><details class='qa'><summary>What breaks if two patients have the same urgency?</summary><div class='qa-a'><p>Nothing, but their order is arbitrary; add arrival time as a tie-breaker for fairness (first come, first served).</p></div></details><details class='qa'><summary>How would you support DECREASE-KEY or DELETE?</summary><div class='qa-a'><p>Decrease: set the key and MAX-HEAPIFY down. Delete: move the last item into the slot, then bubble up or sift down as needed.</p></div></details><details class='qa'><summary>Which algorithms need a min-priority queue?</summary><div class='qa-a'><p>Dijkstra's shortest paths, Prim's minimum spanning tree and Huffman coding.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python priority_queue.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac PriorityQueueHeap.java &amp;&amp; java PriorityQueueHeap ../data/er_triage.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch06_priority_queue">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

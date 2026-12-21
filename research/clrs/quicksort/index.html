@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quicksort: Sort a shop page by price | Abrar Hayat Nadim</title>
+  <meta name="description" content="Quicksort (CLRS 7.1) in Python and Java: Sort a shop page by price. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Quicksort</div>
+      <h1>Quicksort: Sort a shop page by price</h1>
+      <div class="role">CLRS 4th ed., Section 7.1 &middot; divide-and-conquer &middot; Python and Java</div>
+      <p class="tagline">An online shop shows 8 phone accessories. When a shopper taps <b>Sort by price: low to high</b>, the server must reorder the page's array quickly and <b>in place</b>. Quicksort is the classic in-memory choice: fast on average, with tiny extra memory.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch07_quicksort">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="quicksort.mp4" type="video/mp4">Your browser can't play this video. <a href="quicksort.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Pivot</h3><p>Take the last item, x = A[r], as the pivot.</p></li><li><h3>Partition</h3><p>Scan with j; each item ≤ x is swapped into the growing low side A[p..i].</p></li><li><h3>Place</h3><p>Swap the pivot into slot i+1: it is now in its final position.</p></li><li><h3>Recurse</h3><p>Quicksort the low side and the high side; no merge step is needed.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Sort a shop page by price</h3><p>A shopper taps <b>Sort by price: low to high</b> on a page of 8 phone accessories. The server sorts the page's array in place before sending it back.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Pivot placed: PARTITION A[0..7] around RM65</h3><p>Swap the pivot into slot 3: <b>RM65 is now in its final place</b>. 3 cheaper items on the left, 4 dearer on the right; sort each side recursively.</p><figure class="fig"><img src="img/still_2.png" alt="Pivot placed" loading="lazy"></figure></li><li><h3>Partition 2: PARTITION A[0..2] around RM49</h3><p>RM49 lands in slot 2. Every other item was cheaper: a lopsided split, the cause of quicksort's Θ(n²) worst case.</p><figure class="fig"><img src="img/still_3.png" alt="Partition 2" loading="lazy"></figure></li><li><h3>Done: Page sorted by price</h3><p>Sorted low to high: USB-C cable RM19 first, Smartwatch RM159 last. <b>14 comparisons, 5 partitions</b>, 13 exchanges (counting CLRS's exchanges of an item with itself).</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Best case</td><td class="n">Θ(n lg n)</td></tr><tr><td>Average case</td><td class="n">Θ(n lg n)</td></tr><tr><td>Worst case</td><td class="n">Θ(n²)</td></tr><tr><td>Extra space</td><td class="n">O(n) stack worst case, O(lg n) if recursing on the smaller side first</td></tr></tbody></table></div>
+    <p class="note">In place, not stable. PARTITION is Θ(n) on a subarray of n items.</p>
+    <p class="prose"><strong>Result:</strong> Sorted USB-C cable RM19, Phone case RM35, Charger RM49, Car mount RM65, Ring light RM79, Power bank RM89, Earbuds RM129, Smartwatch RM159 with <b>14 comparisons in 5 partitions</b> (13 exchanges).</p>
+    <p class="note"><strong>Where it is used:</strong> Standard library sorts: C&#x27;s qsort and Java&#x27;s Arrays.sort for primitives (dual-pivot quicksort); Introsort (C++ std::sort): quicksort with a heapsort fallback; Quickselect for medians and percentiles uses the same PARTITION.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Quicksort slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>When does Lomuto quicksort hit Θ(n²)?</summary><div class='qa-a'><p>When every partition is lopsided, e.g. already sorted input or all keys equal: n(n−1)/2 comparisons.</p></div></details><details class='qa'><summary>Why is it fast in practice despite the worst case?</summary><div class='qa-a'><p>The inner loop is tiny and scans memory sequentially, and any constant-fraction split (even 9-to-1) still gives O(n lg n).</p></div></details><details class='qa'><summary>How do you avoid the worst case?</summary><div class='qa-a'><p>Pick a random pivot (randomized quicksort), use median-of-three, or switch to heapsort when recursion is too deep (introsort).</p></div></details><details class='qa'><summary>What is PARTITION&#x27;s loop invariant?</summary><div class='qa-a'><p>A[p..i] ≤ x, A[i+1..j−1] > x, and A[r] = x; when j reaches r the pivot is swapped to i+1.</p></div></details><details class='qa'><summary>Is quicksort stable? In place?</summary><div class='qa-a'><p>In place (O(lg n) stack with care) but not stable: long-distance swaps can reorder equal keys.</p></div></details><details class='qa'><summary>Lomuto vs Hoare partition?</summary><div class='qa-a'><p>Hoare's scans from both ends, does about three times fewer swaps on average and handles equal keys better; Lomuto is simpler to prove correct.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python quicksort.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Quicksort.java &amp;&amp; java Quicksort ../data/products.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch07_quicksort">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heapsort: Sorting a vaccine fridge&#x27;s temperature log in place | Abrar Hayat Nadim</title>
+  <meta name="description" content="Heapsort (CLRS 6.4) in Python and Java: Sorting a vaccine fridge&#x27;s temperature log in place. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Heapsort</div>
+      <h1>Heapsort: Sorting a vaccine fridge&#x27;s temperature log in place</h1>
+      <div class="role">CLRS 4th ed., Section 6.4 &middot; heap (selection by data structure) &middot; Python and Java</div>
+      <p class="tagline">A cold-chain data logger in a vaccine delivery van stores the last 8 hourly fridge temperatures. Before each upload it must <b>sort them in place</b> (it has almost no spare RAM) to report the minimum, median and maximum, and flag any reading outside the safe <b>2–8 °C</b> range.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch06_heapsort">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="heapsort.mp4" type="video/mp4">Your browser can't play this video. <a href="heapsort.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Tree view</h3><p>Read the array as a complete binary tree: children of slot i are 2i+1 and 2i+2.</p></li><li><h3>MAX-HEAPIFY</h3><p>Let a too-small value sink, swapping with its larger child, until the subtree is a heap.</p></li><li><h3>BUILD-MAX-HEAP</h3><p>Heapify every internal node from the bottom up: the maximum reaches the root.</p></li><li><h3>Extract</h3><p>Swap the root to the end of the heap, shrink the heap, heapify the new root; repeat.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Sort a vaccine fridge&#x27;s temperature log in place</h3><p>A cold-chain logger holds 8 hourly fridge temperatures (°C). It must sort them <b>in place</b>, with no spare memory, to report min, median, max and excursions above 8 °C.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Heap ready: BUILD-MAX-HEAP done</h3><p>Max-heap built: every parent is at least as warm as its children, so the hottest reading, <b>8.3 °C</b>, sits at the root A[0].</p><figure class="fig"><img src="img/still_2.png" alt="Heap ready" loading="lazy"></figure></li><li><h3>Extract 1: Extract the max, then MAX-HEAPIFY the root</h3><p>Swap the root <b>8.3</b> into slot 7: that is its final place. The heap shrinks to 7, and the new root 3.1 is probably too small.</p><figure class="fig"><img src="img/still_3.png" alt="Extract 1" loading="lazy"></figure></li><li><h3>Done: Fridge log sorted</h3><p>Sorted in place: min 2.8, median 4.9, max <b>8.3 °C</b>, the one excursion (08:00, red). <b>28 comparisons, 21 swaps</b>, never more than O(n lg n).</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Best case</td><td class="n">Θ(n lg n) (distinct keys)</td></tr><tr><td>Worst case</td><td class="n">Θ(n lg n)</td></tr><tr><td>BUILD-MAX-HEAP</td><td class="n">O(n)</td></tr><tr><td>Extra space</td><td class="n">Θ(1)</td></tr></tbody></table></div>
+    <p class="note">In place but not stable. MAX-HEAPIFY is O(lg n) because it follows one root-to-leaf path.</p>
+    <p class="prose"><strong>Result:</strong> Sorted 2.8, 3.1, 4.0, 4.6, 5.2, 6.4, 7.9, 8.3 °C: min 2.8, median 4.9, max 8.3, one excursion at 08:00, with <b>28 comparisons and 21 swaps</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Introsort (C++ std::sort) falls back to heapsort when quicksort recurses too deep; Sorting on embedded or memory-limited systems that need a worst-case guarantee; The Linux kernel&#x27;s lib/sort.c uses heapsort for in-kernel sorting.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Heapsort slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why does BUILD-MAX-HEAP run in O(n), not O(n lg n)?</summary><div class='qa-a'><p>Most nodes are near the bottom: a node at height h costs O(h), and the sum over heights of n/2^(h+1) · h is O(n).</p></div></details><details class='qa'><summary>Why start BUILD-MAX-HEAP at slot floor(n/2) − 1 (0-based)?</summary><div class='qa-a'><p>Slots after it are leaves, and a single leaf is already a heap.</p></div></details><details class='qa'><summary>Is heapsort stable?</summary><div class='qa-a'><p>No: the swap of the root to the end can jump an item past equal keys.</p></div></details><details class='qa'><summary>Why is quicksort usually faster in practice?</summary><div class='qa-a'><p>Heapsort jumps around the array (poor cache locality) and does more comparisons per element; quicksort scans memory sequentially.</p></div></details><details class='qa'><summary>How would you find the k largest items of a stream?</summary><div class='qa-a'><p>Keep a min-heap of size k: each new item replaces the root if larger, O(n lg k) total.</p></div></details><details class='qa'><summary>What is the loop invariant of HEAPSORT?</summary><div class='qa-a'><p>A[0..i] is a max-heap of the i+1 smallest items, and A[i+1..n−1] holds the largest items in sorted order.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python heapsort.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Heapsort.java &amp;&amp; java Heapsort ../data/fridge_log.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch06_heapsort">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
