@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order-statistic tree: A live trading-challenge leaderboard | Abrar Hayat Nadim</title>
+  <meta name="description" content="Order-statistic tree (CLRS 17.1) in Python and Java: A live trading-challenge leaderboard. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Order-statistic tree</div>
+      <h1>Order-statistic tree: A live trading-challenge leaderboard</h1>
+      <div class="role">CLRS 4th ed., Section 17.1 &middot; augmented data structure &middot; Python and Java</div>
+      <p class="tagline">Eight university teams (Malaysia and Bangladesh) compete in a trading challenge. After every trade the screen must answer <b>who is k-th</b> (the top 6 reach the finals) and <b>what is team X's rank</b>. Re-sorting each time costs Θ(n lg n); an order-statistic tree answers both in <b>O(lg n)</b> and absorbs score updates in O(lg n) too.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch17_order_statistic_tree">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="order_statistic_tree.mp4" type="video/mp4">Your browser can't play this video. <a href="order_statistic_tree.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Size field</h3><p>x.size = x.left.size + x.right.size + 1, with T.nil.size = 0.</p></li><li><h3>OS-SELECT</h3><p>r = left size + 1; go left if i < r, right with i − r if i > r, stop if equal.</p></li><li><h3>OS-RANK</h3><p>Climb to the root; each time you come up from a right child, add the left sibling's size + 1.</p></li><li><h3>Maintenance</h3><p>Insert adds 1 on the way down, delete subtracts on the way up, a rotation fixes 2 sizes in O(1).</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: A live trading-challenge leaderboard</h3><p>A live leaderboard: teams' returns change all day, and the screen keeps asking <b>who is 6th?</b> (the last finals spot) and <b>what rank is DU?</b> Re-sorting each time costs Θ(n lg n).</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Rotate: RB-INSERT, adding 1 to size on the way down</h3><p>A rotation rebalances (red-black fixup). Only two sizes change: DU takes UTM's old size <b>3</b>, and UTM recomputes left + right + 1 = <b>1</b>. O(1) work.</p><figure class="fig"><img src="img/still_2.png" alt="Rotate" loading="lazy"></figure></li><li><h3>OS-SELECT: OS-SELECT(root, 6): who is 6th?</h3><p>At UTM: r = left size + 1 = <b>1</b> = i. Found: <b>UTM</b> is 6th, the last team into the finals.</p><figure class="fig"><img src="img/still_3.png" alt="OS-SELECT" loading="lazy"></figure></li><li><h3>OS-RANK: OS-RANK(DU): climb to the root</h3><p>At the root: <b>DU is 5th</b> of 8. Select and rank each cost O(lg n): one path, no sorting.</p><figure class="fig"><img src="img/still_4.png" alt="OS-RANK" loading="lazy"></figure></li><li><h3>Done: Leaderboard after the update</h3><p>UKM jumps to <b>#1</b>; DU slips to <b>#6</b>, so OS-SELECT(root, 6) now returns <b>DU</b>. Top 3: UKM, USM, NSU. Every update and query stayed O(lg n).</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>OS-SELECT / OS-RANK</td><td class="n">O(lg n)</td></tr><tr><td>Insert / delete with sizes</td><td class="n">O(lg n)</td></tr><tr><td>Extra space</td><td class="n">one integer per node</td></tr></tbody></table></div>
+    <p class="note">Theorem 17.1: any field computable from a node and its children can be maintained during red-black updates without changing their O(lg n) bound.</p>
+    <p class="prose"><strong>Result:</strong> The last finals spot (6th) is <b>UTM +8.70%</b> and DU ranks <b>5th of 8</b>; after UKM posts +16.20% it jumps to <b>#1</b>, DU falls to #6 (now the last finals spot) and the top 3 are UKM, USM, NSU (2 rotations in total).</p>
+    <p class="note"><strong>Where it is used:</strong> Ranking and leaderboards (Redis sorted sets answer ZRANK with a rank-augmented skip list, the same idea); Order-statistics trees in competitive programming (GNU pb_ds tree_order_statistics_node_update); Running medians and percentiles over a changing data set.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Order-statistic tree slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why store subtree size rather than each node&#x27;s rank?</summary><div class='qa-a'><p>A rank changes for many nodes when one key is inserted (Θ(n) updates). A size changes only on the insertion path, O(lg n) nodes.</p></div></details><details class='qa'><summary>How are sizes kept correct during a rotation?</summary><div class='qa-a'><p>Only the two rotated nodes change: y.size = x.size (y now heads the same set of nodes) and x.size = x.left.size + x.right.size + 1.</p></div></details><details class='qa'><summary>Walk through OS-RANK.</summary><div class='qa-a'><p>Start with r = x.left.size + 1. Climb to the root; whenever y is a right child, add y.p.left.size + 1, because the parent and its left subtree come first in order. The loop runs at most h times.</p></div></details><details class='qa'><summary>What does Theorem 17.1 say?</summary><div class='qa-a'><p>If a field f at x can be computed from x, x.left and x.right alone, it can be maintained in a red-black tree during insert and delete without changing the O(lg n) running time.</p></div></details><details class='qa'><summary>How do you handle ties in the leaderboard?</summary><div class='qa-a'><p>Make keys unique: here the key is (−return, team name), so equal returns break ties alphabetically and the tree has no duplicate keys.</p></div></details><details class='qa'><summary>Could you use a sorted array instead?</summary><div class='qa-a'><p>Select becomes O(1) and rank O(lg n) by binary search, but each score update shifts Θ(n) entries. The tree keeps every operation O(lg n).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python order_statistic_tree.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac OrderStatisticTree.java &amp;&amp; java OrderStatisticTree ../data/leaderboard.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch17_order_statistic_tree">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
