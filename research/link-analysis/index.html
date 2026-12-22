@@ -3,235 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Link Analysis: Finding a Person of Interest | Abrar Hayat Nadim</title>
-  <meta name="description" content="A data pipeline and i2-style link analysis notebook that finds who made a post viral and the hidden network behind it, on synthetic data.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Private project | Abrar Hayat Nadim</title>
   <link rel="stylesheet" href="../../css/site.css">
+  <style>#view{position:fixed;inset:0;width:100vw;height:100vh;border:0;background:#fff;display:none}body.open #view{display:block}body.open .shell{display:none}</style>
 </head>
 <body class="academic">
-  <nav class="nav" id="nav">
-    <div class="wrap">
-      <a class="brand" href="../../">Abrar Hayat Nadim<span>Research</span></a>
-      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
-      <ul>
-        <li><a href="#summary">Summary</a></li>
-        <li><a href="#method">Method</a></li>
-        <li><a href="#results">Results</a></li>
-        <li><a href="#notebook">Notebook</a></li>
-        <li><a href="#slides">Slides</a></li>
-        <li><a href="#" data-auth-link>Sign in</a></li>
-        <li class="switch-mobile"><a href="../../professional/">Professional portfolio &rarr;</a></li>
-      </ul>
-      <a class="switch" href="../../professional/">Professional &rarr;</a>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="wrap">
-      <div class="crumbs"><a href="../">Research projects</a> / Link analysis</div>
-      <h1>Link analysis: finding a person of interest, near real time</h1>
-      <div class="role">Data pipeline &middot; entity resolution &middot; time series &middot; graph analytics &middot; synthetic data</div>
-      <p class="tagline">A post goes viral with a call to violence. Who started it, and who is behind them? This project ingests social media,
-        call records, an ID registry, tip-line reports and speech-to-text transcripts of phone calls, links them into one graph,
-        and lets an analyst explore it in a notebook modelled on IBM i2 Analyst's Notebook and Kibana.</p>
-      <div class="btns">
-        <a class="btn" href="app/">Open the notebook</a>
-        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/link_analysis">Code on GitHub</a>
-        <a class="btn ghost" href="#video">Video (58 s)</a>
-        <a class="btn ghost" href="slides.html">Slides</a>
-        <a class="btn ghost" href="slides.pdf" download>Slides (PDF)</a>
-      </div>
-    </div>
-  </header>
-
-  <section class="block">
-    <div class="wrap">
-      <div class="stats">
-        <div class="stat"><div class="num">36</div><div class="lbl">replies within an hour to the comment that made the post go viral</div></div>
-        <div class="stat"><div class="num">8 / 0</div><div class="lbl">records flagged / false positives among the 430 other comments</div></div>
-        <div class="stat"><div class="num">4th</div><div class="lbl">rank of a hidden handler who never posts, found through calls and transcripts</div></div>
-        <div class="stat"><div class="num">5 hops</div><div class="lbl">from an ordinary commenter to the handler, yet she ranks 38th of 313</div></div>
-      </div>
-      <p class="note">All people, accounts, phone numbers and IDs are invented. The structure and volumes follow a real 2021 workflow. See <a href="#ethics">data and ethics</a>.</p>
-    </div>
-  </section>
-
-  <section class="block" id="video">
-    <div class="wrap">
-      <h2>Watch it work</h2>
-      <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
-        <source src="media/link_analysis_demo.mp4" type="video/mp4">
-        Your browser can't play this video. <a href="media/link_analysis_demo.mp4">Download the MP4</a>.
-      </video>
-      <p class="note">The pipeline, the analyst notebook, a search, the virality chart, a live replay of the evening with alerts, and the ordinary-citizen case study.</p>
-    </div>
-  </section>
-
-  <section class="block" id="summary">
-    <div class="wrap">
-      <h2>The project in three minutes</h2>
-      <div class="three-min">
-        <h3>The problem</h3>
-        <p>Analysts monitoring public posts for threats have to answer two questions quickly: which account turned a post into a
-          surge, and who is connected to it offline. The evidence is scattered across scraped comments, operator call records,
-          ID registries, tips from the public and recorded calls in Bangla.</p>
-        <h3>What I did at work</h3>
-        <p>Between 2021 and 2023 I worked on this with a law-enforcement analytics team: link charts in IBM i2 Analyst's Notebook
-          built from Facebook comment data and call records, time-series dashboards in Kibana, and Bangla speech recognition so that
-          phone-call audio could enter the same analysis. That work and its data are confidential.</p>
-        <h3>What I built here</h3>
-        <p>An open re-implementation on synthetic data. Six sources arrive in their real-world formats and pass through one
-          ingestion pipeline. The pipeline flags threat keywords in Bangla and English, resolves accounts to people and builds a
-          time-stamped graph. It then finds the viral trigger, ranks persons of interest with an explained score and replays
-          the stream in 5-minute batches. A browser notebook gives the i2-style chart and Kibana-style search.</p>
-        <h3>What it shows</h3>
-        <p>The pipeline finds the comment that set off the surge (36 replies in an hour), a second account run by one subject,
-          and a handler who never posts. It also shows the danger: a woman who replied once, asking for calm, is five hops from the
-          handler minutes later. Her score ranks her 38th of 313, but a careless analyst could read the path as guilt.</p>
-        <h3>Next</h3>
-        <p>The engineering is the easy part. The research questions are calibrated entity resolution, learned flags evaluated on
-          labelled data, and keeping uncertainty visible all the way to the analyst's decision. Real transcripts from my Bangla ASR
-          project will plug into the same interface.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="method">
-    <div class="wrap">
-      <h2>How I did it, step by step</h2>
-      <figure class="fig">
-        <img src="img/pipeline.svg" alt="Pipeline: six sources, ingest, flag, resolve and link, analyse, notebook; CI/CD below">
-        <figcaption>One event schema for six sources. Each box is a module in <code>pipeline/</code>.</figcaption>
-      </figure>
-      <ol class="steps">
-        <li><h3>Generate realistic, synthetic sources</h3>
-          <p>The real workflow used a spreadsheet of 10 news posts, about 370 comments from 333 commenters, and CDR and NID look-ups.
-            <code>synth.py</code> reproduces that shape: same posting dates, similar volumes, missing profile fields, duplicate
-            registry rows and name collisions. Every identity is invented. A small network is planted for the pipeline to find, and
-            its ground truth is read only by the tests.</p></li>
-        <li><h3>Ingest each source in its own format</h3>
-          <p>Comments arrive as a scraper CSV and as a streaming JSONL API, calls as an operator CSV, IDs as a registry
-            extract, tips as portal JSON, and call transcripts as the output of a Bangla ASR model on 8 kHz audio. Connectors turn
-            all of them into one event record. Phone numbers are normalised, including Excel's dropped leading zero, and so are
-            <code>dd/mm/yyyy</code> dates. Bad rows go to a quarantine list with a reason instead of stopping the run.
-            <code>connectors.py</code></p></li>
-        <li><h3>Flag threats transparently</h3>
-          <p>A lexicon of Bangla stems (<em>হামলা</em> matches <em>হামলার</em>) and English words. Each term has a category
-            (violence, weapon, arson, anti-state, mobilisation) and a weight, and every flag lists the terms that fired.
-            A unit test caught "gunny" matching "gun", so English matching allows only real word endings. <code>flagging.py</code></p></li>
-        <li><h3>Resolve entities and build the graph</h3>
-          <p>An account is linked to a registry person by name and home district (confidence 0.9) or a unique name (0.7).
-            Two accounts posting from the same mobile location are linked as a <em>possible</em> alias (0.6), never merged.
-            Phones come from the registry, and calls, transcripts and tip reports become links. Every link keeps the time it first appeared.
-            <code>graph.py</code></p></li>
-        <li><h3>Find the viral trigger</h3>
-          <p>Comments are counted in 5-minute bins. A bin is a burst when it exceeds the pooled mean + 3 standard deviations (and at
-            least 6). The trigger is the comment in the 30 minutes before the burst that drew the most replies within an hour.
-            <code>virality.py</code></p></li>
-        <li><h3>Rank persons of interest, with the reasons shown</h3>
-          <p>Four parts, each visible in the notebook: <b>content</b> (own flagged text or calls), <b>proximity</b> (hops to a flag),
-            <b>bridging</b> (Brandes betweenness) and <b>influence</b> (replies received). Co-commenting on the same post is deliberately
-            not counted as contact.</p></li>
-        <li><h3>Replay it as a stream</h3>
-          <p>Events are replayed in event-time order as 5-minute micro-batches. Each batch is flagged, the graph is rebuilt, and the
-            alert time is recorded. <code>run.py --stream</code></p></li>
-        <li><h3>Test, gate and publish automatically</h3>
-          <p>GitHub Actions runs 18 tests on every push and nightly: unit tests, a brute-force check of betweenness, and an end-to-end
-            test that the planted network is recovered. Then it runs the pipeline, applies a data-quality gate (no dangling links,
-            no flag without evidence, under 5% quarantined) and publishes the notebook. A Dockerfile reproduces the run.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="block" id="results">
-    <div class="wrap">
-      <h2>Results</h2>
-      <figure class="fig"><img src="img/virality.png" alt="Bar chart: comments per 5 minutes on POST10 jump above the burst threshold right after the trigger comment">
-        <figcaption><strong>Who made it viral.</strong> POST10's comment rate goes from 5 to 77 per half hour right after one comment at 18:22,
-          which drew 36 direct replies within an hour. The other nine posts never cross the threshold.</figcaption></figure>
-      <div class="fig-grid">
-        <figure class="fig"><img src="img/poi_ranking.png" alt="Stacked bars of person-of-interest scores">
-          <figcaption><strong>Persons of interest.</strong> The viral trigger ranks first. The handler (4th) has no social account: he is found
-            through calls to three flagged accounts and two flagged call transcripts.</figcaption></figure>
-        <figure class="fig"><img src="img/case_path.png" alt="Link chart with a highlighted five-hop path">
-          <figcaption><strong>The ordinary citizen.</strong> Reply &rarr; subject's account &rarr; subject &rarr; his phone &rarr; 9 calls &rarr; handler.
-            The path existed by 18:30, minutes after her reply.</figcaption></figure>
-      </div>
-      <div class="table-scroll">
-      <table class="data">
-        <thead><tr><th>Measure</th><th class="n">Value</th></tr></thead>
-        <tbody>
-          <tr><td>Records ingested (6 sources)</td><td class="n">1,131</td></tr>
-          <tr><td>Rows quarantined</td><td class="n">0</td></tr>
-          <tr><td>Entities / links</td><td class="n">960 / 1,427</td></tr>
-          <tr><td>Accounts resolved to registry persons</td><td class="n">224 of 225</td></tr>
-          <tr><td>Flagged records (comments + transcripts)</td><td class="n">6 + 2</td></tr>
-          <tr><td>Stream: median processing per 5-minute batch</td><td class="n">~3 ms</td></tr>
-          <tr><td>Stream: median time from flagged post to alert</td><td class="n">240 s</td></tr>
-          <tr><td>Full batch run</td><td class="n">~3.5 s</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <h3 style="margin-top:10px">Limitations</h3>
-      <ul class="prose">
-        <li>Synthetic data with a planted network: the pipeline is shown to work end to end, not evaluated against real labelled cases.</li>
-        <li>Lexicon flags miss coded language and sarcasm and can fire on news reporting. They are a triage signal.</li>
-        <li>Name-based resolution fails on common names, and one wrong link spreads to every path through it.</li>
-        <li>The score weights are illustrative. They are shown in the interface so that they can be questioned.</li>
-        <li>The stream replay rebuilds the graph per batch; a production system would update incrementally.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block" id="notebook">
-    <div class="wrap">
-      <h2>The analyst notebook</h2>
-      <figure class="fig"><img src="img/notebook_overview.png" alt="Screenshot of the notebook: ranking on the left, link chart in the middle, histogram on top">
-        <figcaption>Persons of interest on the left, the i2-style link chart in the middle, a Kibana-style search bar and time histogram on top.</figcaption></figure>
-      <ul class="prose">
-        <li><b>Link chart</b> with entity icons (person, social account, phone, post, news page, recorded call, tip report), labelled links, flags and alias links.
-          Drag, zoom, expand an entity's links, hide entities, focus, and switch between organic, circular and timeline layouts.</li>
-        <li><b>Search</b>: <code>flagged:true</code>, <code>kind:transcript</code>, <code>name:"Rakib"</code>, <code>phone:0171*</code>, <code>score&gt;=3</code>,
-          <code>NOT kind:call</code>, <code>a OR b</code>. The results table, histogram and chart all follow the query. Drag across the histogram to filter by date. Export the results as CSV.</li>
-        <li><b>Find path</b> between any two entities, with each hop's link type and date.</li>
-        <li><b>Live replay</b> of the evening: alerts pop up as batches close, and the chart grows in event time.</li>
-      </ul>
-      <div class="btns"><a class="btn" href="app/">Open the notebook</a></div>
-    </div>
-  </section>
-
-  <section class="block" id="ethics">
-    <div class="wrap">
-      <h2>Data and ethics</h2>
-      <div class="prose">
-        <p>The original workflow used real comments, real profile links, phone numbers and ID records. Publishing real people's names
-          next to a national-security analysis would harm them, whatever they wrote, so every identity here is generated. The news pages
-          and headlines are fictional, and the threat phrases were written for this project to test the detector.</p>
-        <p>The design limits harm. Co-commenting is not treated as contact, every flag shows its evidence, uncertain links stay dashed
-          and unmerged, and each score shows its parts. The case study exists to show that a path is a lead to verify, not evidence.
-          The full statement is in <a href="https://github.com/AbrarHayatNadim/link_analysis/blob/main/docs/ETHICS.md">ETHICS.md</a>.</p>
-        <p><b>Connection to my speech work:</b> call transcripts enter as a file of 8 kHz audio references, model name, confidence and
-          text. My Bangla ASR project produces exactly that file from real phone audio, so the two projects connect through one interface.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="slides">
-    <div class="wrap">
-      <h2>Slides</h2>
-      <p class="note">Ten slides with a three-minute script: the question, data, method, three results, speed, limitations and conclusion. Use the arrow keys; press <b>N</b> for the speaker script and <b>T</b> for a timer. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
-      <iframe class="slides-frame" src="slides.html" title="Link analysis slides"></iframe>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 Abrar Hayat Nadim</span>
-      <span><a href="../">Research projects</a> &middot; <a href="../../academic/">Academic profile</a></span>
-    </div>
-  </footer>
+  <div class="shell">
+    <nav class="nav" id="nav"><div class="wrap"><a class="brand" href="../../">Abrar Hayat Nadim<span>Research</span></a>
+      <ul><li><a href="../">Research projects</a></li><li><a href="#" data-auth-link>Sign in</a></li></ul></div></nav>
+    <header class="hero"><div class="wrap"><h1>Private project</h1><p class="tagline" id="msg">This page is visible to the owner only. <a href="#" data-auth-link>Sign in</a> to open it.</p></div></header>
+  </div>
+  <iframe id="view" title="Private project"></iframe>
   <script src="../../js/auth-config.js"></script>
   <script src="../../js/auth.js"></script>
+  <script>
+  /* Decrypts the owner-only bundles (AES-256-GCM). The server holds only ciphertext; the key exists
+     in the owner's browser after sign-in. */
+  (function () {
+    var msg = document.getElementById("msg");
+    function b64(b) { var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+    function open() {
+      var A = window.AHNAuth;
+      if (!A || !A.signedIn()) return;
+      var key = A.notesKey();
+      if (!key) { msg.innerHTML = 'Signed in, but this browser has no key yet. <a href="#" data-auth-link>Sign out</a> and sign in again.'; return; }
+      var v = new URLSearchParams(location.search).get("v") || "page";
+      if (["page", "app", "slides", "pdf"].indexOf(v) < 0) v = "page";
+      msg.textContent = "Decrypting…";
+      Promise.all([
+        fetch("enc/" + v + ".json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }),
+        crypto.subtle.importKey("raw", b64(key), { name: "AES-GCM" }, false, ["decrypt"])
+      ]).then(function (x) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(x[0].iv) }, x[1], b64(x[0].ct)); })
+        .then(function (buf) {
+          if (v === "pdf") {
+            var u = URL.createObjectURL(new Blob([buf], { type: "application/pdf" }));
+            msg.innerHTML = 'Slides PDF ready: <a href="' + u + '" download="link_analysis_slides.pdf">download</a> · <a href="?v=page">back to the project</a>';
+            location.href = u; return;
+          }
+          var url = URL.createObjectURL(new Blob([buf], { type: "text/html;charset=utf-8" }));
+          document.getElementById("view").src = url;
+          document.body.classList.add("open");
+          document.title = (v === "app" ? "Link Analysis Notebook" : v === "slides" ? "Link analysis slides" : "Link analysis") + " | Abrar Hayat Nadim";
+        }).catch(function () { msg.textContent = "Could not unlock this project in this browser. Sign out and sign in again."; });
+    }
+    document.addEventListener("ahn-signed-in", open);
+    open();
+  })();
+  </script>
 </body>
 </html>
