@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent-or-buy (waiting for an elevator): Rent or buy a GPU server without knowing the future | Abrar Hayat Nadim</title>
+  <meta name="description" content="Rent-or-buy (waiting for an elevator) (CLRS 27.1) in Python and Java: Rent or buy a GPU server without knowing the future. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Rent-or-buy (waiting for an elevator)</div>
+      <h1>Rent-or-buy (waiting for an elevator): Rent or buy a GPU server without knowing the future</h1>
+      <div class="role">CLRS 4th ed., Section 27.1 &middot; online algorithm, competitive analysis &middot; Python and Java</div>
+      <p class="tagline">An analytics team needs a GPU server for a project of unknown length. Renting costs <b>RM 400 a day</b>; buying costs <b>RM 4,000</b>. Each morning they learn only that the project needs one more day. Which rule keeps the cost close to what they would have paid with hindsight, however long the project turns out to be?</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch27_rent_or_buy">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="rent_or_buy.mp4" type="video/mp4">Your browser can't play this video. <a href="rent_or_buy.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Rent</h3><p>Rent while the total rent paid stays below the purchase price.</p></li><li><h3>Buy</h3><p>On day t = ⌈B/r⌉ (day 10 here), buy.</p></li><li><h3>Worst case</h3><p>The project ends right after buying: paid (t − 1)·r + B = 7,600 against OPT 4,000.</p></li><li><h3>Guarantee</h3><p>Ratio 2 − r/B = 1.9; no deterministic rule can do better.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Rent or buy a GPU server without knowing the future</h3><p>A team needs a GPU server for a project of <b>unknown length</b>. Each morning they only learn that one more day is needed. Rent at RM 400 a day, or buy for RM 4,000?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Day 10: Online run: Loan-pricing study</h3><p>Day 10: rent paid would hit RM 4,000, so <b>buy</b>. Total RM 7,600: the hedge is now in place.</p><figure class="fig"><img src="img/still_2.png" alt="Day 10" loading="lazy"></figure></li><li><h3>All rules: Worst-case ratio of each buying day</h3><p>Every rule is 'buy on day t', and an adversary can end the project on that day. Buying early or late is punished; day <b>10</b> gives the smallest worst case, <b>1.9</b>. No deterministic rule does better.</p><figure class="fig"><img src="img/still_3.png" alt="All rules" loading="lazy"></figure></li><li><h3>Done: Break-even on past projects</h3><p>On five past projects (green = matched hindsight), break-even is never worse than <b>1.9×</b> the hindsight cost; always renting reaches 4× and buying at once 3.33×. It is the safe rule when the future is unknown.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Decision per day</td><td class="n">O(1)</td></tr><tr><td>Competitive ratio</td><td class="n">2 − r/B &lt; 2</td></tr><tr><td>Deterministic lower bound</td><td class="n">2 − r/B</td></tr></tbody></table></div>
+    <p class="note">Always renting or buying at once has no bounded ratio (they lose 4× and 3.3× on these projects; more as projects get longer or shorter). Randomising the buying day gives an expected ratio of about e/(e − 1) ≈ 1.58.</p>
+    <p class="prose"><strong>Result:</strong> Break-even buys on <b>day 10</b> and is <b>1.9-competitive</b>. On 5 past projects its cost is never more than 1.9× hindsight (always renting: up to 4×, buying at once: up to 3.33×).</p>
+    <p class="note"><strong>Where it is used:</strong> Cloud capacity: on-demand vs reserved instances, or renting vs buying hardware; Spin-blocking in operating systems: spin while waiting is cheaper than a context switch, then block; Turning off idle machines or disks (power management) and TCP acknowledgment delays.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Rent-or-buy (waiting for an elevator) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>What is a competitive ratio?</summary><div class='qa-a'><p>The worst case, over all inputs, of the online algorithm's cost divided by the optimal offline cost on the same input.</p></div></details><details class='qa'><summary>Why is the worst case d = t?</summary><div class='qa-a'><p>Before day t the rule pays the same as OPT. Ending right after buying makes it pay (t − 1)r + B while OPT pays min(tr, B); longer projects add nothing for it while OPT stays B.</p></div></details><details class='qa'><summary>Prove no deterministic rule beats 2 − r/B.</summary><div class='qa-a'><p>Any rule is 'buy on day t'. The adversary ends the project on day t. If t ≤ B/r the ratio is ((t−1)r + B)/(tr) ≥ 2 − r/B; if t > B/r it is ((t−1)r + B)/B ≥ 2 − r/B.</p></div></details><details class='qa'><summary>Can randomisation help?</summary><div class='qa-a'><p>Yes: choosing the buying day from a suitable distribution gives an expected ratio of about e/(e − 1) ≈ 1.58 against an oblivious adversary.</p></div></details><details class='qa'><summary>Where does this appear in systems?</summary><div class='qa-a'><p>Spin-then-block locks, reserved vs on-demand cloud instances, and powering down idle devices all trade a rent-like cost against a one-time cost.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python rent_or_buy.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac RentOrBuy.java &amp;&amp; java RentOrBuy ../data/gpu_projects.json</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch27_rent_or_buy">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

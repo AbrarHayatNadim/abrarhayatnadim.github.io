@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel matrix multiplication: Multi-core portfolio risk: covariance × weights | Abrar Hayat Nadim</title>
+  <meta name="description" content="Parallel matrix multiplication (CLRS 26.2) in Python and Java: Multi-core portfolio risk: covariance × weights. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Parallel matrix multiplication</div>
+      <h1>Parallel matrix multiplication: Multi-core portfolio risk: covariance × weights</h1>
+      <div class="role">CLRS 4th ed., Section 26.2 &middot; parallel (parallel loops, fork-join divide-and-conquer) &middot; Python and Java</div>
+      <p class="tagline">A risk engine multiplies an asset <b>covariance matrix Σ</b> by a matrix <b>W</b> whose columns are model portfolios; each portfolio's variance is then wᵀ(Σw). Compare the two CLRS parallel algorithms on the 4 × 4 case, and predict which one scales better on many cores for the large matrices used in production.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch26_parallel_matrix_multiply">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="parallel_matrix_multiply.mp4" type="video/mp4">Your browser can't play this video. <a href="parallel_matrix_multiply.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Parallel loops</h3><p>All n² cells c_ij are independent: parallel for over i and j; each runs its k-loop serially.</p></li><li><h3>Divide</h3><p>Split each matrix into four n/2 × n/2 blocks.</p></li><li><h3>Spawn 8</h3><p>Compute 4 block products into C and 4 into a temporary D, all in parallel, then sync.</p></li><li><h3>Add</h3><p>A parallel for adds D into C: span Θ(lg n) per level, Θ(lg² n) in total.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Portfolio risk: multiply covariance by weights</h3><p>A risk engine needs each model portfolio's variance wᵀΣw. The heavy step is the matrix product <b>C = Σ·W</b>: covariance of 4 asset classes times the weights of 4 portfolios.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Parallel loops: P-MATRIX-MULTIPLY: 16 cells at once</h3><p>Step 2: every cell adds σ_i2·w_2j. The k-loop cannot be parallel: all 4 steps write the same cell.</p><figure class="fig"><img src="img/still_2.png" alt="Parallel loops" loading="lazy"></figure></li><li><h3>Spawn 8: Spawn 8 block products in parallel</h3><p>All <b>8 half-size products run in parallel</b> (each recursively the same way). The left blocks of Σ with the top blocks of W go into C; the others go into a temporary D, so no two products write the same cell.</p><figure class="fig"><img src="img/still_3.png" alt="Spawn 8" loading="lazy"></figure></li><li><h3>Scaling: Span as the matrices grow</h3><p>Production matrices are much larger. The loop span grows like <b>n</b>, the recursive span like <b>lg² n</b>: from n = 256 recursion wins, and at n = 4096 its span is 373 against 4,120.</p><figure class="fig"><img src="img/still_4.png" alt="Scaling" loading="lazy"></figure></li><li><h3>Done: Portfolio volatilities</h3><p>Each variance is wⱼᵀ(Σwⱼ), read off C = Σ·W. Growth is the riskiest at <b>12.52%</b>, Cautious the safest at <b>5.47%</b>. Both algorithms give the same C; loops suit small matrices, recursion large ones.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Work (both)</td><td class="n">Θ(n³)</td></tr><tr><td>Span, parallel loops</td><td class="n">Θ(n)</td></tr><tr><td>Span, recursive</td><td class="n">Θ(lg² n)</td></tr><tr><td>Parallelism</td><td class="n">Θ(n²) vs Θ(n³ / lg² n)</td></tr></tbody></table></div>
+    <p class="note">Exact under the model: loops T1 = n³ + n² − 1, Tinf = n + 2⌈lg n⌉; recursive T1 = (40n³ − 28n² − 5)/7, Tinf = 1 + 2L(L+1) + 5L with L = lg n. The recursive version uses Θ(n²) extra space for D.</p>
+    <p class="prose"><strong>Result:</strong> Σ·W gives portfolio volatilities Cautious <b>5.47%</b>, Balanced 8.45%, Growth <b>12.52%</b>, Equal 8.85%. For n = 4: loops work 79, span 8; recursive work 301, span 23. From n = 256 the recursive span is smaller (185 vs 272), and at n = 4096 it is 373 vs 4120.</p>
+    <p class="note"><strong>Where it is used:</strong> Covariance and factor-model calculations in portfolio risk engines (e.g. variance wᵀΣw for many portfolios); Blocked, multithreaded matrix multiply in BLAS libraries (OpenBLAS, Intel MKL) behind NumPy and MATLAB; Dense layers of neural networks, which are batches of matrix multiplications on many cores.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Parallel matrix multiplication slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why not make the k-loop parallel too?</summary><div class='qa-a'><p>All k iterations write the same c_ij, so they would race. A parallel reduction would need a tree of additions; CLRS instead keeps the k-loop serial or uses the recursive algorithm.</p></div></details><details class='qa'><summary>Why does the recursive version need the temporary D?</summary><div class='qa-a'><p>C11 = A11·B11 + A12·B21: two products write the same block. Writing one into D lets all 8 products run in parallel without a race, at Θ(n²) extra space.</p></div></details><details class='qa'><summary>Derive the recursive span.</summary><div class='qa-a'><p>M∞(n) = M∞(n/2) + Θ(lg n): one level of parallel recursion plus the parallel-for add of D, so M∞(n) = Θ(lg² n).</p></div></details><details class='qa'><summary>What is the parallelism of each?</summary><div class='qa-a'><p>Loops: Θ(n³)/Θ(n) = Θ(n²). Recursive: Θ(n³ / lg² n).</p></div></details><details class='qa'><summary>How would Strassen parallelise?</summary><div class='qa-a'><p>Spawn its 7 products and do its matrix additions with parallel loops: work Θ(n^lg 7) and span Θ(lg² n) (CLRS Section 26.2).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python parallel_matrix_multiply.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac ParallelMatrixMultiply.java &amp;&amp; java ParallelMatrixMultiply ../data/portfolio_risk.json</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch26_parallel_matrix_multiply">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

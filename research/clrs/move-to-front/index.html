@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Move-to-front self-organising list: Ordering a banking app&#x27;s saved payees | Abrar Hayat Nadim</title>
+  <meta name="description" content="Move-to-front self-organising list (CLRS 27.2) in Python and Java: Ordering a banking app&#x27;s saved payees. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Move-to-front self-organising list</div>
+      <h1>Move-to-front self-organising list: Ordering a banking app&#x27;s saved payees</h1>
+      <div class="role">CLRS 4th ed., Section 27.2 &middot; online algorithm, amortized competitive analysis &middot; Python and Java</div>
+      <p class="tagline">A mobile-banking app shows a customer's <b>5 saved payees</b> in a list; reaching the payee at position i costs i (rows scrolled), and reordering costs 1 per adjacent swap. The app cannot know next month's transfers. Does <b>MOVE-TO-FRONT</b> keep the cost close to the best schedule chosen with hindsight?</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch27_move_to_front">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="move_to_front.mp4" type="video/mp4">Your browser can't play this video. <a href="move_to_front.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Search</h3><p>Scan from the top until the requested payee is found at position i.</p></li><li><h3>Move</h3><p>Move it to the front with i − 1 adjacent swaps.</p></li><li><h3>Adapt</h3><p>Recently used payees stay near the top; bursts of repeated use become cheap.</p></li><li><h3>Guarantee</h3><p>Potential Φ = 2 × inversions against OPT's list proves cost ≤ 4 × OPT.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Order a banking app&#x27;s saved payees</h3><p>A banking app lists 5 saved payees; reaching position i costs i, each adjacent swap costs 1. Next month's 12 transfers (top) arrive one at a time. How should the list reorder itself?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Transfer 1: Serve each transfer as it arrives</h3><p>Transfer 1: <b>Family</b>. MTF scrolls to position 5 (cost 5); the fixed list pays 5; the optimum pays 2.</p><figure class="fig"><img src="img/still_2.png" alt="Transfer 1" loading="lazy"></figure></li><li><h3>Transfer 8: Serve each transfer as it arrives</h3><p>Transfer 8: <b>Car loan</b> at position 5: MTF pays 5 + 4 swaps and moves it up. Fixed list pays 4.</p><figure class="fig"><img src="img/still_3.png" alt="Transfer 8" loading="lazy"></figure></li><li><h3>Done: One month of transfers: total cost</h3><p>MOVE-TO-FRONT paid <b>36</b>, far below the fixed list's 51 and only <b>1.5×</b> the optimum's 24, without seeing the future. The guarantee is 4× on any month.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Per request</td><td class="n">Θ(i) for an item at position i</td></tr><tr><td>Competitive ratio</td><td class="n">4 (CLRS 27.2)</td></tr><tr><td>Offline optimum</td><td class="n">NP-hard in general; exact DP over n! orders here</td></tr></tbody></table></div>
+    <p class="note">With free moves of the accessed item (the Sleator–Tarjan model) MTF is 2-competitive. Here MTF also pays for its swaps.</p>
+    <p class="prose"><strong>Result:</strong> MOVE-TO-FRONT costs <b>36</b> (24 rows scrolled + 12 swaps) against 51 for the fixed list, 27 for the best fixed list with hindsight and <b>24 for the offline optimum</b>: ratio 1.5, well inside the guarantee of 4.</p>
+    <p class="note"><strong>Where it is used:</strong> Recently used lists: contacts, payees, files and commands in user interfaces; Move-to-front transform in data compression (bzip2 applies it after the Burrows–Wheeler transform); Self-adjusting hash-table chains and caches that keep hot keys near the head.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Move-to-front self-organising list slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why not just sort by frequency?</summary><div class='qa-a'><p>Frequencies must be counted and change over time; MTF adapts to recent bursts at no bookkeeping cost, and frequency ordering has no constant competitive ratio against a dynamic optimum.</p></div></details><details class='qa'><summary>Sketch the 4-competitive proof.</summary><div class='qa-a'><p>Let Φ = 2 × (inversions between MTF's list and OPT's). When MTF moves x from position i to the front, the inversions it creates are at most those involving elements ahead of x in OPT's list; amortized cost ≤ 4 × (OPT's access + OPT's swaps).</p></div></details><details class='qa'><summary>What does OPT do differently here?</summary><div class='qa-a'><p>Knowing the future, it puts Family and TNB on top before the first transfer and moves Car loan up only just before its burst.</p></div></details><details class='qa'><summary>Why is the offline optimum hard?</summary><div class='qa-a'><p>Computing it is NP-hard in general (Ambühl, 2000); here the DP over all 5! = 120 orders is exact and fast.</p></div></details><details class='qa'><summary>Is there a lower bound for online algorithms?</summary><div class='qa-a'><p>Yes: any deterministic online list algorithm has competitive ratio at least about 2, so MTF is within a constant factor of the best possible.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python move_to_front.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac MoveToFront.java &amp;&amp; java MoveToFront ../data/payees.json</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch27_move_to_front">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

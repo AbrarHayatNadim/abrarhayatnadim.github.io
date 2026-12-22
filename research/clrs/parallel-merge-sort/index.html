@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel merge sort (P-MERGE-SORT): Time-ordering a payment gateway&#x27;s logs on many cores | Abrar Hayat Nadim</title>
+  <meta name="description" content="Parallel merge sort (P-MERGE-SORT) (CLRS 26.3) in Python and Java: Time-ordering a payment gateway&#x27;s logs on many cores. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Parallel merge sort (P-MERGE-SORT)</div>
+      <h1>Parallel merge sort (P-MERGE-SORT): Time-ordering a payment gateway&#x27;s logs on many cores</h1>
+      <div class="role">CLRS 4th ed., Section 26.3 &middot; parallel divide-and-conquer &middot; Python and Java</div>
+      <p class="tagline">Two servers of a payment gateway write their log events out of order. Before fraud checks can replay a payment's history, the events must be sorted by time on a multi-core machine. Plain parallel merge sort still merges serially (span Θ(n)); <b>P-MERGE-SORT</b> also splits each merge into independent pieces.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch26_parallel_merge_sort">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="parallel_merge_sort.mp4" type="video/mp4">Your browser can't play this video. <a href="parallel_merge_sort.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Divide</h3><p>Spawn P-MERGE-SORT on the left half, call it on the right half, sync.</p></li><li><h3>Median</h3><p>Take x, the median of the longer sorted run.</p></li><li><h3>Split point</h3><p>Binary search finds where x belongs in the shorter run; x's final slot is known.</p></li><li><h3>Recurse</h3><p>Merge the parts below x and above x in parallel, then copy B back with a parallel for.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Sort gateway log events by time</h3><p>A payment gateway's two servers wrote 8 events of one payment second out of order. Fraud checks need them in <b>time order</b>, sorted on a multi-core machine.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Merge halves: Merge runs of 2 into runs of 4</h3><p>Both halves sorted (green). One merge is left, and it is the expensive one: 8 events.</p><figure class="fig"><img src="img/still_2.png" alt="Merge halves" loading="lazy"></figure></li><li><h3>Parallel merge: P-MERGE: split the merge, not just the sort</h3><p>Round 2: the 2 sub-merges left and right of earlier medians are independent, so they run <b>in parallel</b>: 87 → B[0], 506 → B[5].</p><figure class="fig"><img src="img/still_3.png" alt="Parallel merge" loading="lazy"></figure></li><li><h3>Done: Events in time order</h3><p>Time order restored: 87 ms (S2 auth) first, 918 ms (S1 settle) last. With 16,384 events the span is only <b>849</b> against work 1,194,890: parallelism ≈ 1407, growing as n / lg² n.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Work</td><td class="n">Θ(n lg n)</td></tr><tr><td>Span of P-MERGE</td><td class="n">Θ(lg² n)</td></tr><tr><td>Span of P-MERGE-SORT</td><td class="n">Θ(lg³ n)</td></tr><tr><td>Parallelism</td><td class="n">Θ(n / lg² n)</td></tr></tbody></table></div>
+    <p class="note">Each recursive merge gets at most 3/4 of the elements, so P-MERGE has Θ(lg n) levels, each with a Θ(lg n) binary search. Uses Θ(n) extra space; not stable.</p>
+    <p class="prose"><strong>Result:</strong> Time order 87 S2 auth, 143 S2 risk, 230 S2 3DS, 371 S1 3DS, 412 S1 auth, 506 S2 capture, 655 S1 capture, 918 S1 settle: <b>work 138, span 40</b>, parallelism 3.45. For 16,384 events: work 1,194,890, span <b>849</b>, parallelism ≈ 1407.</p>
+    <p class="note"><strong>Where it is used:</strong> Parallel sorting in multicore libraries (e.g. GNU libstdc++ parallel mode, Intel oneTBB / Cilk sort samples); Java&#x27;s Arrays.parallelSort, which uses a parallel sort-merge with ForkJoinPool; Sorting and merging time-stamped logs, trades and events before replay or analysis.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Parallel merge sort (P-MERGE-SORT) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is naive parallel merge sort limited?</summary><div class='qa-a'><p>Its serial merge has span Θ(n), so Tinf(n) = Tinf(n/2) + Θ(n) = Θ(n) and parallelism is only Θ(lg n).</p></div></details><details class='qa'><summary>Why take the median of the longer run?</summary><div class='qa-a'><p>It guarantees that each recursive merge gets at most 3/4 of the elements, so the recursion depth is O(lg n).</p></div></details><details class='qa'><summary>What is the span of P-MERGE?</summary><div class='qa-a'><p>PM∞(n) = PM∞(3n/4) + Θ(lg n) = Θ(lg² n): Θ(lg n) levels, each with a Θ(lg n) binary search.</p></div></details><details class='qa'><summary>And of P-MERGE-SORT?</summary><div class='qa-a'><p>PMS∞(n) = PMS∞(n/2) + Θ(lg² n) = Θ(lg³ n).</p></div></details><details class='qa'><summary>Is P-MERGE stable?</summary><div class='qa-a'><p>No: swapping the runs so the longer comes first can reorder equal keys. A stable variant breaks ties by original position.</p></div></details><details class='qa'><summary>Why coarsen in practice?</summary><div class='qa-a'><p>Spawning tiny tasks costs more than it saves; real implementations switch to a serial sort below a few thousand elements.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python parallel_merge_sort.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac ParallelMergeSort.java &amp;&amp; java ParallelMergeSort ../data/gateway_events.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch26_parallel_merge_sort">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

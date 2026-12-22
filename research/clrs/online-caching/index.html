@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online caching (LRU, randomized marking): Which pages should a CDN edge cache keep? | Abrar Hayat Nadim</title>
+  <meta name="description" content="Online caching (LRU, randomized marking) (CLRS 27.3) in Python and Java: Which pages should a CDN edge cache keep?. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Online caching (LRU, randomized marking)</div>
+      <h1>Online caching (LRU, randomized marking): Which pages should a CDN edge cache keep?</h1>
+      <div class="role">CLRS 4th ed., Section 27.3 &middot; online algorithm, randomized, competitive analysis &middot; Python and Java</div>
+      <p class="tagline">A CDN edge node near Kuala Lumpur keeps <b>3 pages</b> of a bank's mobile web app; any other page must be fetched from the origin server. Requests arrive one at a time, so the cache cannot see the future. Compare <b>LRU</b> and <b>RANDOMIZED-MARKING</b> with the offline optimum on a trace where users cycle through 4 pages.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch27_online_caching">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="online_caching.mp4" type="video/mp4">Your browser can't play this video. <a href="online_caching.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Mark on use</h3><p>Every requested page is marked as recently used in the current phase.</p></li><li><h3>New phase</h3><p>On a miss with all cached pages marked, unmark them all: a new phase starts.</p></li><li><h3>Random eviction</h3><p>Evict a uniformly random unmarked page, so no fixed pattern can always hit the wrong one.</p></li><li><h3>Compare</h3><p>LRU evicts the least recently used page; a cycle of k + 1 pages defeats it every time.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Which pages should a CDN edge cache keep?</h3><p>A CDN edge node keeps <b>3 pages</b> of a bank's mobile web app; any other page means a slow fetch from the origin. Requests arrive one by one, and here users keep cycling through 4 pages.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Request #7: Request #7: promo</h3><p>#7 <b>promo</b>: all 3 cached pages are marked, so MARKING starts <b>phase 3</b>: unmark all, then evict a random one (login). LRU evicts login, the very next request.</p><figure class="fig"><img src="img/still_2.png" alt="Request #7" loading="lazy"></figure></li><li><h3>Request #13: Request #13: faq</h3><p>#13 <b>faq</b>: all 3 cached pages are marked, so MARKING starts <b>phase 5</b>: unmark all, then evict a random one (login). LRU evicts rates, needed again at #15.</p><figure class="fig"><img src="img/still_3.png" alt="Request #13" loading="lazy"></figure></li><li><h3>Done: Misses: LRU vs randomized marking vs optimum</h3><p>LRU misses <b>every</b> request: cycling through 4 pages with room for 3 defeats it. Random eviction averages <b>12.24</b> misses, ratio 1.53 to the optimum's 8: the adversary cannot predict it.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Per request</td><td class="n">O(k) here (O(1) with hashing and lists)</td></tr><tr><td>LRU competitive ratio</td><td class="n">k (best possible for deterministic)</td></tr><tr><td>RANDOMIZED-MARKING</td><td class="n">2H_k = O(lg k) expected</td></tr></tbody></table></div>
+    <p class="note">H_k = 1 + 1/2 + ... + 1/k; for k = 3, 2H_k = 11/3 ≈ 3.67. No randomized online algorithm can beat H_k.</p>
+    <p class="prose"><strong>Result:</strong> On the 16-request cycle the optimum misses <b>8</b> times, LRU <b>16</b> (every request, ratio 2.0), RANDOMIZED-MARKING 12 with seed 2021 and <b>12.24 on average</b> over 1,000 seeds (ratio 1.53).</p>
+    <p class="note"><strong>Where it is used:</strong> Web-browser, CDN and reverse-proxy caches (LRU and its variants are the default eviction policies); Operating-system page replacement (CLOCK, an approximation of LRU, is a marking-style algorithm); Database buffer pools and key-value caches such as Redis&#x27;s approximated LRU.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Online caching (LRU, randomized marking) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is LRU k-competitive?</summary><div class='qa-a'><p>Split the requests into phases of k distinct pages. LRU misses at most k times per phase, while the optimum misses at least once per phase boundary, so LRU ≤ k × OPT.</p></div></details><details class='qa'><summary>Can a deterministic algorithm do better than k?</summary><div class='qa-a'><p>No: an adversary always requests the one page among k + 1 that the algorithm just evicted, so it misses every time while the optimum misses only once every k requests.</p></div></details><details class='qa'><summary>What does randomisation buy?</summary><div class='qa-a'><p>The adversary cannot know which page was evicted. RANDOMIZED-MARKING's expected misses are at most 2H_k × OPT, i.e. O(lg k)-competitive.</p></div></details><details class='qa'><summary>Is LRU a marking algorithm?</summary><div class='qa-a'><p>Yes: LRU never evicts a page marked in the current phase, so it also has at most k misses per phase. RANDOMIZED-MARKING differs only by choosing among unmarked pages at random.</p></div></details><details class='qa'><summary>Why does the optimum help in practice?</summary><div class='qa-a'><p>It is the yardstick: the gap between LRU and furthest-in-future on real traces shows how much a smarter policy could save.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python online_caching.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac OnlineCaching.java &amp;&amp; java OnlineCaching ../data/cdn_requests.json</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch27_online_caching">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

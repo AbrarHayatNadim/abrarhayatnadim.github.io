@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel Fibonacci (fork-join P-FIB): How many cores can a fork-join job use? | Abrar Hayat Nadim</title>
+  <meta name="description" content="Parallel Fibonacci (fork-join P-FIB) (CLRS 26.1) in Python and Java: How many cores can a fork-join job use?. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Parallel Fibonacci (fork-join P-FIB)</div>
+      <h1>Parallel Fibonacci (fork-join P-FIB): How many cores can a fork-join job use?</h1>
+      <div class="role">CLRS 4th ed., Section 26.1 &middot; parallel (fork-join) &middot; Python and Java</div>
+      <p class="tagline">A risk team will port a recursive pricing routine to a fork-join framework and must decide how many cores to rent. Using CLRS's benchmark job <b>P-FIB</b>, measure its <b>work</b> (total effort) and <b>span</b> (longest chain of dependent steps), then simulate a greedy scheduler on 1 to 1024 cores to see where extra cores stop paying off.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch26_parallel_fibonacci">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="parallel_fibonacci.mp4" type="video/mp4">Your browser can't play this video. <a href="parallel_fibonacci.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Spawn</h3><p>x = spawn P-FIB(n−1): the child may run in parallel with what follows.</p></li><li><h3>Call</h3><p>y = P-FIB(n−2) runs in the parent at the same time.</p></li><li><h3>Sync</h3><p>Wait for the spawned child, then return x + y.</p></li><li><h3>Measure</h3><p>Work = number of strands; span = longest path through the DAG; parallelism = work / span.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: How many cores can a fork-join job use?</h3><p>A risk team will port a recursive pricing routine to a fork-join framework. Before renting cores they benchmark CLRS's <b>P-FIB</b>: the <i>spawn</i>ed call may run in parallel with the next line until <i>sync</i>.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Work and span: Work T1 and span Tinf</h3><p><b>Span</b> Tinf = longest path = <b>8</b> strands (red): even infinitely many cores need 8 steps. Parallelism T1/Tinf = 2.125: on average about 2 strands can run at once.</p><figure class="fig"><img src="img/still_2.png" alt="Work and span" loading="lazy"></figure></li><li><h3>Greedy, P = 2: Greedy schedule on 2 cores</h3><p>Step 5: a <b>complete step</b>, both cores busy (orange): P-FIB(0) base and P-FIB(1) base. Green strands are finished.</p><figure class="fig"><img src="img/still_3.png" alt="Greedy, P = 2" loading="lazy"></figure></li><li><h3>Done: Speedup on 1 to 1024 cores</h3><p>Benchmark P-FIB(20): speedup stays almost linear up to 64 cores (green) but only <b>608×</b> on 1024 cores, because P approaches the parallelism ≈ 1094. Rent cores well below T1/Tinf.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Work T1</td><td class="n">Θ(φⁿ)</td></tr><tr><td>Span Tinf</td><td class="n">Θ(n)</td></tr><tr><td>Parallelism</td><td class="n">Θ(φⁿ / n)</td></tr><tr><td>Greedy time</td><td class="n">T_P ≤ T1/P + Tinf</td></tr></tbody></table></div>
+    <p class="note">With one unit per strand: T1 = 4F(n+1) − 3 and Tinf = 2n for n ≥ 2. P-FIB is a teaching example; a real program would compute Fibonacci numbers in Θ(n) serial time.</p>
+    <p class="prose"><strong>Result:</strong> P-FIB(4): work <b>17</b>, span <b>8</b>, parallelism 2.125; greedy on 2 cores takes <b>11</b> steps (bound 16). P-FIB(20): work 43,781, span 40, parallelism ≈ 1094; 16 cores give speedup <b>15.91</b>, 1024 cores only 608.</p>
+    <p class="note"><strong>Where it is used:</strong> Java&#x27;s ForkJoinPool and parallel streams, which use the same spawn/sync model with work stealing; Cilk, OpenCilk and Intel oneTBB task parallelism for recursive scientific and financial codes; Capacity planning: estimating how many cores a recursive job can keep busy from its work and span.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Parallel Fibonacci (fork-join P-FIB) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>What are work and span?</summary><div class='qa-a'><p>Work T1 is the total time on one processor (the number of unit strands); span Tinf is the length of the longest path in the computation DAG, the time on unlimited processors.</p></div></details><details class='qa'><summary>Why is the span of P-FIB only Θ(n)?</summary><div class='qa-a'><p>The two recursive calls run in parallel, so Tinf(n) = max(Tinf(n−1), Tinf(n−2)) + Θ(1) = Θ(n), while the work grows like φⁿ.</p></div></details><details class='qa'><summary>State the greedy scheduling bound.</summary><div class='qa-a'><p>Any greedy scheduler achieves T_P ≤ T1/P + Tinf: each complete step does P units of work and each incomplete step shortens the remaining span by one (CLRS Theorem 26.1).</p></div></details><details class='qa'><summary>Why did 1024 cores give only about 608× speedup?</summary><div class='qa-a'><p>P is close to the parallelism (≈ 1094), so the span term Tinf = 40 is no longer small next to T1/P ≈ 43; there is not enough slack.</p></div></details><details class='qa'><summary>Is the speedup real on hardware?</summary><div class='qa-a'><p>Real runtimes add scheduling and memory overhead, so frameworks stop spawning below a cutoff size (coarsening); the DAG model ignores those constants.</p></div></details><details class='qa'><summary>What does sync guarantee?</summary><div class='qa-a'><p>That all children spawned by this procedure instance have finished, so x is safe to read.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python parallel_fibonacci.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac ParallelFibonacci.java &amp;&amp; java ParallelFibonacci ../data/job.json</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch26_parallel_fibonacci">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
