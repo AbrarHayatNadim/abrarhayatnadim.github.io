@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online hiring (secretary problem): Accepting a tenant&#x27;s offer on the spot | Abrar Hayat Nadim</title>
+  <meta name="description" content="Online hiring (secretary problem) (CLRS 5.4.4) in Python and Java: Accepting a tenant&#x27;s offer on the spot. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Online hiring (secretary problem)</div>
+      <h1>Online hiring (secretary problem): Accepting a tenant&#x27;s offer on the spot</h1>
+      <div class="role">CLRS 4th ed., Section 5.4.4 &middot; online algorithm; probabilistic analysis &middot; Python and Java</div>
+      <p class="tagline">A landlord in Petaling Jaya lists a condo. Over <b>10 days</b> one prospective tenant a day makes a monthly rent offer and wants an answer immediately; a refused tenant rents elsewhere. The landlord wants the <b>single best offer</b> but cannot see the future.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch05_online_hiring">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="online_hiring.mp4" type="video/mp4">Your browser can't play this video. <a href="online_hiring.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Observe</h3><p>Reject the first k offers but remember the best of them: the benchmark.</p></li><li><h3>Leap</h3><p>Accept the first later offer above the benchmark (or the last offer if none is).</p></li><li><h3>Analysis</h3><p>Pr{best} = (k/n) Σ_{i=k+1..n} 1/(i−1) ≥ (k/n)(ln n − ln k).</p></li><li><h3>Tune k</h3><p>The bound peaks at k = n/e, where it equals 1/e ≈ 0.368.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Accept the best offer, online</h3><p>A landlord gets <b>one rent offer a day for 10 days</b>. Each tenant wants an answer on the spot; a refused tenant rents elsewhere. Goal: accept the <b>single best offer</b> without seeing the future.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Leap: Accept the first offer that beats the benchmark</h3><p>Day 6: <b>RM 2,600</b> beats every earlier offer. <b>Accept T6</b> and stop.</p><figure class="fig"><img src="img/still_2.png" alt="Leap" loading="lazy"></figure></li><li><h3>Analyse: Why k = n/e?</h3><p>Over 10,000 seeded random orders, k = 3 picks the best <b>40.0%</b> of the time (exact 39.87%). Too small a k leaps too early; too large a k lets the best go by.</p><figure class="fig"><img src="img/still_3.png" alt="Analyse" loading="lazy"></figure></li><li><h3>Done: Learn first, then leap</h3><p>Done. Observing 3 offers and then leaping got the landlord <b>RM 2,600 from T6</b>, the best offer, in one Θ(n) pass. The rule guarantees at least a <b>1/e</b> chance in random order.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">Θ(n) worst case (one pass)</td></tr><tr><td>Success probability</td><td class="n">≥ 1/e ≈ 0.368 with k = n/e</td></tr><tr><td>Exact for n = 10, k = 3</td><td class="n">0.3987</td></tr></tbody></table></div>
+    <p class="note">Assumes the offers arrive in uniformly random order; no strategy that only compares offers can do better than about 1/e as n grows.</p>
+    <p class="prose"><strong>Result:</strong> Observe days 1–3 (benchmark RM 2,350), reject 2,200 and 2,300, <b>accept T6 at RM 2,600 on day 6: the best offer</b>. Over 10,000 random orders k = 3 wins <b>39.97%</b> (exact 39.87%); n = 100, k = 36: 37.60% vs exact 37.10% and 1/e = 36.79%.</p>
+    <p class="note"><strong>Where it is used:</strong> Optimal stopping: house selling, apartment hunting, accepting job offers; Online auctions and posted-price mechanisms (prophet and secretary variants); Choosing when to stop exploring and start exploiting in sequential decisions.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Online hiring (secretary problem) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is the success probability (k/n) Σ 1/(i−1)?</summary><div class='qa-a'><p>The best is at position i with probability 1/n; for i > k it is chosen iff the best of the first i−1 lies among the first k, probability k/(i−1). Sum over i > k.</p></div></details><details class='qa'><summary>Why k = n/e?</summary><div class='qa-a'><p>Bounding the sum by integrals gives Pr ≥ (k/n)(ln n − ln k); differentiating in k gives ln k = ln n − 1, so k = n/e and Pr ≥ 1/e.</p></div></details><details class='qa'><summary>What happens with k = 0 or k = n − 1?</summary><div class='qa-a'><p>k = 0 always takes the first offer: success 1/n. k = n − 1 is forced to the last one: also 1/n.</p></div></details><details class='qa'><summary>What if the order is not random?</summary><div class='qa-a'><p>An adversary could put the best offer first so the rule always misses it; the analysis needs random order (or the algorithm can randomize if it controls the order).</p></div></details><details class='qa'><summary>How do you check the formula in code?</summary><div class='qa-a'><p>Enumerate all n! orders for small n and compare with the formula exactly, then simulate many seeded random orders for larger n.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python online_hiring.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac OnlineHiring.java &amp;&amp; java OnlineHiring ../data/offers.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch05_online_hiring">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

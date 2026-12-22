@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hungarian algorithm (assignment problem): Assigning auditors to client sites | Abrar Hayat Nadim</title>
+  <meta name="description" content="Hungarian algorithm (assignment problem) (CLRS 25.3) in Python and Java: Assigning auditors to client sites. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Hungarian algorithm (assignment problem)</div>
+      <h1>Hungarian algorithm (assignment problem): Assigning auditors to client sites</h1>
+      <div class="role">CLRS 4th ed., Section 25.3 &middot; primal-dual; augmenting paths with vertex labels &middot; Python and Java</div>
+      <p class="tagline">An audit firm sends five auditors to five client sites in Klang, Shah Alam, Seremban, Ipoh and Melaka this week, one auditor per site. Each auditor has a different travel cost to each site. Find the assignment with the <b>minimum total travel cost</b>.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch25_hungarian">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="hungarian.mp4" type="video/mp4">Your browser can't play this video. <a href="hungarian.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Feasible labels</h3><p>y(auditor) + y(site) ≤ cost for every pair; pairs with equality are tight.</p></li><li><h3>Match tight pairs</h3><p>Grow a matching using only tight pairs, by augmenting paths (BFS).</p></li><li><h3>Relabel</h3><p>When stuck, shift labels by δ, the smallest slack, to create a new tight pair.</p></li><li><h3>Stop</h3><p>A perfect matching on tight pairs costs exactly the label sum, so it is optimal.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Assign auditors to client sites</h3><p>Five auditors must each visit one client site this week. The table shows each auditor's travel cost (RM). Assign one auditor per site so that the <b>total travel cost is as small as possible</b>.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Relabel 1: No tight path: adjust the labels</h3><p>The search from the free auditors (orange rows, reaching orange sites) is stuck. Smallest slack to an unreached site: <b>δ = 20</b>. Add δ to orange rows, subtract it from orange columns: new tight pair Bryan–Klang.</p><figure class="fig"><img src="img/still_2.png" alt="Relabel 1" loading="lazy"></figure></li><li><h3>Augment 2: Augment along tight edges</h3><p>Augmenting path through tight pairs: the new assignments <b>Esther→Seremban, Chitra→Shah Alam</b> (orange) replace Chitra→Seremban. M ⊕ P places one more auditor: now all 5.</p><figure class="fig"><img src="img/still_3.png" alt="Augment 2" loading="lazy"></figure></li><li><h3>Done: Minimum total travel cost: RM 390</h3><p>Optimal: <b>RM 390</b> (40 + 80 + 100 + 50 + 120). Proof: labels sum to 390 and every assignment costs at least the label sum, because y(l) + y(r) ≤ cost on every pair.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Worst case</td><td class="n">O(n³)</td></tr><tr><td>One augmentation</td><td class="n">O(n²)</td></tr><tr><td>Brute force</td><td class="n">Θ(n · n!)</td></tr></tbody></table></div>
+    <p class="note">n augmentations, each with O(n) relabels whose σ updates cost O(n) each. CLRS states it for maximum weight; minimum cost uses w = −cost.</p>
+    <p class="prose"><strong>Result:</strong> Minimum total travel cost <b>RM 390</b>: Aida→Melaka 40, Bryan→Klang 80, Chitra→Shah Alam 100, Darren→Ipoh 50, Esther→Seremban 120, after 3 relabels and 2 augmentations. The final labels also sum to <b>390</b>, proving optimality.</p>
+    <p class="note"><strong>Where it is used:</strong> Assigning staff, vehicles or machines to jobs at minimum total cost; Multi-object tracking: matching detections between video frames; Solving linear-assignment subproblems in operations research and logistics.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Hungarian algorithm (assignment problem) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is the final matching optimal?</summary><div class='qa-a'><p>Any perfect matching M′ has cost Σ cost ≥ Σ (y(l) + y(r)) = Σ y by feasibility. The algorithm's matching uses only tight pairs, so its cost equals Σ y.</p></div></details><details class='qa'><summary>Why does relabelling keep the labelling feasible?</summary><div class='qa-a'><p>δ is the smallest slack from explored auditors to unexplored sites. Raising explored rows and lowering explored columns by δ keeps pairs inside the explored set unchanged, lowers slack only on explored-row/unexplored-column pairs (by at most their slack), and raises it elsewhere.</p></div></details><details class='qa'><summary>Why do matched pairs stay tight after relabelling?</summary><div class='qa-a'><p>A matched site is explored exactly when its auditor is, so both labels move by δ in opposite directions.</p></div></details><details class='qa'><summary>How does it relate to linear programming?</summary><div class='qa-a'><p>The labels are dual variables of the assignment LP; the algorithm keeps dual feasibility and grows a primal matching on tight constraints until complementary slackness holds.</p></div></details><details class='qa'><summary>How do you handle a rectangular or maximisation problem?</summary><div class='qa-a'><p>Pad with dummy rows or columns of cost 0 for rectangular inputs; for maximisation use cost = −weight (or CLRS's form with h directly).</p></div></details><details class='qa'><summary>What is the running time?</summary><div class='qa-a'><p>n augmentations, each with O(n) label changes whose slack updates cost O(n), plus O(n²) BFS work: O(n³).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python hungarian.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Hungarian.java &amp;&amp; java Hungarian ../data/travel_cost.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch25_hungarian">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

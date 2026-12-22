@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gale-Shapley stable matching: Matching new doctors to hospitals | Abrar Hayat Nadim</title>
+  <meta name="description" content="Gale-Shapley stable matching (CLRS 25.2) in Python and Java: Matching new doctors to hospitals. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Gale-Shapley stable matching</div>
+      <h1>Gale-Shapley stable matching: Matching new doctors to hospitals</h1>
+      <div class="role">CLRS 4th ed., Section 25.2 &middot; greedy; deferred acceptance &middot; Python and Java</div>
+      <p class="tagline">Five newly graduated doctors must each be placed at one of five hospitals with one house-officer post each. Doctors rank hospitals and hospitals rank doctors. Find a <b>stable</b> matching: no doctor and hospital who would both rather be with each other than with their assigned partners.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch25_gale_shapley">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="gale_shapley.mp4" type="video/mp4">Your browser can't play this video. <a href="gale_shapley.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Propose</h3><p>A free resident proposes to the best hospital not yet tried.</p></li><li><h3>Hold</h3><p>A free hospital accepts provisionally; a holding hospital keeps whichever resident it ranks higher.</p></li><li><h3>Reject</h3><p>The other resident becomes free and moves down their list.</p></li><li><h3>Stop</h3><p>When nobody is free the matching is perfect and stable.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Match residents to hospitals</h3><p>Five new doctors and five hospitals, each with one house-officer post. Everyone ranks the other side. Find a matching that is <b>stable</b>: no doctor and hospital who both prefer each other to their match.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Proposal 4: Residents propose in order of preference</h3><p><b>Dinesh</b> proposes to 1st choice <b>HQE</b>. HQE ranks Dinesh #1, above Chong (#4): it <b>trades up</b> and Chong is free again.</p><figure class="fig"><img src="img/still_2.png" alt="Proposal 4" loading="lazy"></figure></li><li><h3>Proposal 6: Residents propose in order of preference</h3><p><b>Chong</b> tries 2nd choice <b>HUSM</b>, but HUSM ranks its current resident Eliza #2, above Chong (#3): <b>rejected</b>. Chong will try the next hospital on the list.</p><figure class="fig"><img src="img/still_3.png" alt="Proposal 6" loading="lazy"></figure></li><li><h3>Done: Stable, resident-optimal matching</h3><p>Stable matching after <b>10 proposals</b>: Amira→HKL, Ben→HSA, Chong→HPP, Dinesh→HQE, Eliza→HUSM. It is <b>resident-optimal</b>: no stable matching gives any resident a better hospital (hospital-proposing would favour the hospitals instead).</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Worst case</td><td class="n">O(n²)</td></tr><tr><td>Proposals</td><td class="n">at most n²</td></tr><tr><td>Each proposal</td><td class="n">O(1) with a rank table</td></tr></tbody></table></div>
+    <p class="note">Each resident proposes to each hospital at most once. A hospital&#x27;s partner only ever improves, a resident&#x27;s only ever gets worse.</p>
+    <p class="prose"><strong>Result:</strong> Stable matching after <b>10 proposals</b> (3 trade-ups, 2 rejections): Amira→HKL, Ben→HSA, Chong→HPP, Dinesh→HQE, Eliza→HUSM, with <b>no blocking pair</b>. Residents get their 3rd, 2nd, 3rd, 1st and 1st choices: the best any stable matching can give them.</p>
+    <p class="note"><strong>Where it is used:</strong> Residency and medical-intern matching (the US NRMP uses an applicant-proposing extension); School choice in cities such as New York and Boston (student-proposing deferred acceptance); Assigning students to courses or projects, and workers to firms, when both sides have preferences.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Gale-Shapley stable matching slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why does the algorithm terminate?</summary><div class='qa-a'><p>Each resident proposes to each hospital at most once, so there are at most n² proposals.</p></div></details><details class='qa'><summary>Why is the result perfect?</summary><div class='qa-a'><p>If a resident were left free, they proposed to every hospital; a hospital that received a proposal stays matched, so all n hospitals are matched, contradicting that one of n residents is free.</p></div></details><details class='qa'><summary>Why is it stable?</summary><div class='qa-a'><p>If resident r prefers hospital h to their match, r proposed to h earlier and was rejected or later dropped, which happens only for someone h ranks higher; a hospital's partner only improves, so h prefers its final partner to r.</p></div></details><details class='qa'><summary>What does proposer-optimal mean?</summary><div class='qa-a'><p>Every resident gets the best hospital they have in any stable matching, and every hospital gets its worst stable partner. Here, hospital-proposing gives a different stable matching.</p></div></details><details class='qa'><summary>Does the order of proposals matter?</summary><div class='qa-a'><p>No: any order of free proposers yields the same proposer-optimal matching.</p></div></details><details class='qa'><summary>Can a resident gain by lying?</summary><div class='qa-a'><p>Not when residents propose: truthful ranking is a dominant strategy for the proposing side (Dubins-Freedman, Roth), but hospitals can sometimes gain by misreporting.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python gale_shapley.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac GaleShapley.java &amp;&amp; java GaleShapley ../data/preferences.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch25_gale_shapley">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
