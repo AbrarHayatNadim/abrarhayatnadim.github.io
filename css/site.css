@@ -246,3 +246,5 @@ details.qa[open] summary { border-bottom: 1px solid var(--line); }
 .qa-a { padding: 10px 14px 4px 50px; }
 .qa-a p { margin: 0 0 10px; }
 .qa-angle { background: #fff8e6; border-left: 3px solid #e0a800; padding: 8px 10px; border-radius: 0 6px 6px 0; font-size: .93rem; }
+
+.tagline-sm { margin: 2px 0 6px; color: var(--accent, #1f5f8b); font-size: .95rem; }

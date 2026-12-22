@@ -12,7 +12,7 @@ window.CV_DEFAULT = {
   },
   sections: [
     { id: "interests", title: "Research Interests", type: "paragraph", include: true,
-      text: "Robotic process automation and intelligent process automation; business process mining; finance process automation and analytics; anomaly and fraud detection in financial data; intelligent document processing; computational pathology and medical image analysis." },
+      text: "Computational pathology and AI \"virtual markers\" for immunohistochemistry; speech recognition for low-resource languages and narrow-band telephone audio; conversational AI and agentic automation; graph-based link analysis and time-series analysis of social and call data; anomaly and fraud detection in imbalanced financial data; robotic and intelligent process automation, process mining and intelligent document processing." },
 
     { id: "education", title: "Education", type: "entries", include: true, items: [
       { title: "B.Sc. in Engineering, Computer Science and Engineering", date: "2018",
@@ -25,16 +25,43 @@ window.CV_DEFAULT = {
     ]},
 
     { id: "research", title: "Research Experience", type: "entries", include: true, items: [
-      { title: "Research Assistant", date: "",
+      { title: "Research Assistant, Quantitative Analysis: CHL vs. NLPHL using GATA3", date: "Ongoing",
         org: "Department of Pathology, Bangladesh Medical University (BMU)", location: "Dhaka, Bangladesh",
         bullets: [
-          "Developed a machine learning model to distinguish classical Hodgkin lymphoma (CHL) from nodular lymphocyte-predominant Hodgkin lymphoma (NLPHL) using GATA3 immunohistochemical staining.",
-          "Worked with a dataset of 53 pathology slide cases in collaboration with clinical pathologists."
+          "*An AI \"virtual marker\" for Hodgkin lymphoma subtyping.*",
+          "Led the quantitative and statistical analysis of an MD thesis study that distinguishes classical Hodgkin lymphoma (CHL) from nodular lymphocyte-predominant Hodgkin lymphoma (NLPHL) by GATA3 immunohistochemistry, on 53 cases with clinical pathologists.",
+          "Developed a machine learning model on GATA3 expression and clinicopathologic features to classify the two subtypes.",
+          "Extending the study into an AI virtual-marker approach that aims to reproduce the GATA3-based distinction from digitised slide images (ongoing). Slide images are restricted to protect patient privacy."
+        ] },
+      { title: "Applied Researcher, Bangla Speech Recognition for Low-Bandwidth Phone Calls", date: "2021 – 2023",
+        org: "Technometrics", location: "Dhaka, Bangladesh",
+        bullets: [
+          "*Speech recognition where both the language and the channel are low-resource.*",
+          "Built a Bangla automatic speech recognition (ASR) system for narrow-band telephone audio, a setting with little labelled data and heavy channel degradation.",
+          "Collected the speech data myself by recording calls made on keypad (feature) phones, stored as .wav files.",
+          "Fed the speech-to-text output into the link-analysis workflow, so phone-call and online audio could be searched for flagged keywords alongside text data."
+        ] },
+      { title: "Applied Researcher, Speech-Driven IVR with Agentic Ticket Automation", date: "2021 – 2023",
+        org: "Technometrics, for an internet service provider", location: "Dhaka, Bangladesh",
+        bullets: [
+          "*From keypad menus to an IVR that listens and acts.*",
+          "Designed a voice-driven IVR in which callers describe their problem in speech instead of pressing keypad options, and the system answers from the recognised message.",
+          "Built an agentic automation that reads caller recordings saved by FreePBX (.wav files), transcribes them, and creates support tickets automatically."
+        ] },
+      { title: "Applied Researcher, Link and Time-Series Analysis for Law Enforcement", date: "2021 – 2023",
+        org: "Technometrics", location: "Dhaka, Bangladesh",
+        bullets: [
+          "*From a viral post to the person of interest behind it.*",
+          "Built link charts in IBM i2 Analyst's Notebook from Facebook posts and comments, call records and ID records, with people as nodes and comments and calls as links, to identify persons of interest.",
+          "Built Kibana (ELK) dashboards for keyword search and time-series analysis to find who made a post go viral.",
+          "Re-implemented the workflow in 2026 on synthetic data: multi-source ingestion (CSV, API, portal, speech-to-text), entity resolution, burst detection, an i2-style analyst notebook, and CI/CD. Demo available on request."
         ] },
       { title: "Researcher, Machine Learning for Fraud Detection", date: "2019",
         org: "Dept. of Computer Science and Engineering, University of Chittagong", location: "Chattogram, Bangladesh",
         bullets: [
-          "Compared Logistic Regression, Random Forest, Decision Tree, and SVM classifiers for credit card fraud detection on a highly imbalanced transaction dataset, applying sampling methods to handle class skew; results published at IEEE iCMLDE 2019 (first author)."
+          "*Why accuracy misleads on imbalanced data.*",
+          "Compared Logistic Regression, Random Forest, Decision Tree, and SVM classifiers for credit card fraud detection on a highly imbalanced transaction dataset, applying sampling methods to handle class skew; results published at IEEE iCMLDE 2019 (first author).",
+          "Re-implemented in 2026 with time-based evaluation and a cost model: a model that looks 97% precise on balanced data is 8% precise on real traffic (code and project page on my website)."
         ] }
     ]},
 
@@ -63,12 +90,14 @@ window.CV_DEFAULT = {
         ] }
     ]},
 
-    { id: "projects", title: "Selected Projects", type: "list", include: true, lines: [
+    { id: "projects", title: "Selected Automation Projects (RPA and Intelligent Automation)", type: "list", include: true, lines: [
+      "*Enterprise processes as research data: what is worth automating, and how to measure it.*",
       "**End-to-End Invoice Automation.** Extracted, validated, and processed over 64,000 trade and non-trade invoices per month with UiPath and Dynamics 365, reducing manual effort by about 95%.",
       "**Financial Reconciliation Automation (Retail).** Integrated bank statements, POS data, card-processor data, and ERP records into an automated reconciliation pipeline (UiPath, SQL, PDF extraction), reducing reconciliation from hours to minutes.",
       "**Purchase Order and Approval Automation.** Automated PO creation from SharePoint to Dynamics 365 with real-time inventory updates, reducing overstock and stockout issues by 30–40%; cut non-trade invoice approval cycle time by 60–70%.",
       "**Internal Audit and Compliance Portal.** Built a portal with UiPath, Node.js, Express.js, MySQL, and REST APIs to automate audit remediation and customer-service workflows across 55 outlets.",
-      "**CapEx and Asset Approval Workflow.** Designed multi-level approval routing with validation and audit logging, reducing approval cycle time by 50%."
+      "**CapEx and Asset Approval Workflow.** Designed multi-level approval routing with validation and audit logging, reducing approval cycle time by 50%.",
+      "**Banking and Insurance Reconciliation.** Automated End-of-Day and Beginning-of-Day processing across all branches of Mutual Trust Bank (over 80% faster) and insurance claims and premium reconciliation (70% less manual effort)."
     ]},
 
     { id: "teaching", title: "Teaching and Mentoring", type: "list", include: true, lines: [
@@ -78,6 +107,8 @@ window.CV_DEFAULT = {
     { id: "skills", title: "Skills", type: "list", include: true, lines: [
       "**Programming:** Python, C#, VB.NET, JavaScript (Node.js, Express.js), PHP, SQL",
       "**Machine Learning:** Logistic Regression, Random Forest, Decision Trees, SVM, imbalanced-data sampling, model evaluation",
+      "**Speech and Conversational AI:** Bangla ASR, narrow-band (8 kHz) telephone audio, speech-to-text pipelines, voice IVR, FreePBX call recordings, agentic ticket automation",
+      "**Graph and Data Engineering:** link analysis, entity resolution, time-series burst detection, data ingestion pipelines, CI/CD (GitHub Actions)",
       "**Automation and Document AI:** UiPath (Orchestrator, Document Understanding), Power Automate, OCR, Excel VBA, REST APIs, Selenium",
       "**Data and Visualization:** MySQL, Microsoft SQL Server, Power BI, Power Query, ELK Stack (Kibana), IBM i2",
       "**Enterprise Systems:** Microsoft Dynamics 365, Oracle ERP, SAP",
@@ -106,14 +137,14 @@ window.CV_PRESETS = {
   biomedical: {
     label: "Biomedical",
     file: "Abrar_Hayat_Nadim_CV_Biomedical",
-    interests: "Computational pathology and medical image analysis; machine learning on small, expert-labelled clinical datasets; quantitative immunohistochemistry; reliable and explainable clinical AI and its integration into hospital workflows; learning from imbalanced data.",
+    interests: "Computational pathology and medical image analysis; AI virtual markers that predict immunohistochemistry from slide images; machine learning on small, expert-labelled clinical datasets; quantitative immunohistochemistry; reliable and explainable clinical AI and its integration into hospital workflows; learning from imbalanced data.",
     order: ["interests", "education", "research", "publications", "professional", "skills", "projects", "teaching", "languages", "references"],
     off: ["projects"]
   },
   cs: {
     label: "Computer Science",
     file: "Abrar_Hayat_Nadim_CV_Computer_Science",
-    interests: "Machine learning for robust automation; intelligent document understanding; learning from imbalanced and limited labels; anomaly and fraud detection; medical image analysis as an application domain.",
+    interests: "Speech recognition for low-resource languages and narrow-band telephone audio; conversational AI and agentic automation; graph-based link analysis and time-series analysis; learning from imbalanced and limited labels; anomaly and fraud detection; medical image analysis and AI virtual markers as an application domain.",
     order: ["interests", "education", "publications", "research", "professional", "projects", "skills", "teaching", "languages", "references"],
     off: []
   },
