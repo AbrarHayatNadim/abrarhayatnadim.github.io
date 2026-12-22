@@ -25,43 +25,39 @@ window.CV_DEFAULT = {
     ]},
 
     { id: "research", title: "Research Experience", type: "entries", include: true, items: [
-      { title: "Research Assistant, Quantitative Analysis: CHL vs. NLPHL using GATA3", date: "Ongoing",
+      { title: "Research Assistant: CHL vs. NLPHL using GATA3", date: "Ongoing",
         org: "Department of Pathology, Bangladesh Medical University (BMU)", location: "Dhaka, Bangladesh",
         bullets: [
           "*An AI \"virtual marker\" for Hodgkin lymphoma subtyping.*",
-          "Led the quantitative and statistical analysis of an MD thesis study that distinguishes classical Hodgkin lymphoma (CHL) from nodular lymphocyte-predominant Hodgkin lymphoma (NLPHL) by GATA3 immunohistochemistry, on 53 cases with clinical pathologists.",
-          "Developed a machine learning model on GATA3 expression and clinicopathologic features to classify the two subtypes.",
-          "Extending the study into an AI virtual-marker approach that aims to reproduce the GATA3-based distinction from digitised slide images (ongoing). Slide images are restricted to protect patient privacy."
+          "Led the quantitative analysis of an MD thesis study separating classical Hodgkin lymphoma from NLPHL by GATA3 immunohistochemistry (53 cases), and built an ML classifier on GATA3 and clinicopathologic features.",
+          "Extending it into an AI virtual marker that aims to reach the same distinction from slide images."
         ] },
-      { title: "Applied Researcher, Bangla Speech Recognition for Low-Bandwidth Phone Calls", date: "2021 – 2023",
-        org: "Technometrics", location: "Dhaka, Bangladesh",
+      { title: "Bangla Speech Recognition for Low-Bandwidth Phone Calls", date: "2021 – 2023",
+        org: "Technometrics (applied research in industry)", location: "Dhaka, Bangladesh",
         bullets: [
           "*Speech recognition where both the language and the channel are low-resource.*",
-          "Built a Bangla automatic speech recognition (ASR) system for narrow-band telephone audio, a setting with little labelled data and heavy channel degradation.",
-          "Collected the speech data myself by recording calls made on keypad (feature) phones, stored as .wav files.",
-          "Fed the speech-to-text output into the link-analysis workflow, so phone-call and online audio could be searched for flagged keywords alongside text data."
+          "Built a Bangla ASR system for 8 kHz telephone audio, on a dataset I recorded on keypad phones (.wav).",
+          "Fed its transcripts into keyword flagging and link analysis, so phone calls became searchable evidence."
         ] },
-      { title: "Applied Researcher, Speech-Driven IVR with Agentic Ticket Automation", date: "2021 – 2023",
+      { title: "Speech-Driven IVR with Agentic Ticket Automation", date: "2021 – 2023",
         org: "Technometrics, for an internet service provider", location: "Dhaka, Bangladesh",
         bullets: [
           "*From keypad menus to an IVR that listens and acts.*",
-          "Designed a voice-driven IVR in which callers describe their problem in speech instead of pressing keypad options, and the system answers from the recognised message.",
-          "Built an agentic automation that reads caller recordings saved by FreePBX (.wav files), transcribes them, and creates support tickets automatically."
+          "Callers describe their problem by voice instead of pressing keys; an agent transcribes FreePBX call recordings (.wav) and opens support tickets automatically."
         ] },
-      { title: "Applied Researcher, Link and Time-Series Analysis for Law Enforcement", date: "2021 – 2023",
+      { title: "Link and Time-Series Analysis for Law Enforcement", date: "2021 – 2023",
         org: "Technometrics", location: "Dhaka, Bangladesh",
         bullets: [
           "*From a viral post to the person of interest behind it.*",
-          "Built link charts in IBM i2 Analyst's Notebook from Facebook posts and comments, call records and ID records, with people as nodes and comments and calls as links, to identify persons of interest.",
-          "Built Kibana (ELK) dashboards for keyword search and time-series analysis to find who made a post go viral.",
-          "Re-implemented the workflow in 2026 on synthetic data: multi-source ingestion (CSV, API, portal, speech-to-text), entity resolution, burst detection, an i2-style analyst notebook, and CI/CD. Demo available on request."
+          "Linked people across Facebook comments, call records and ID records in IBM i2 Analyst's Notebook, and built Kibana dashboards to find who made a post go viral.",
+          "2026 open rebuild on synthetic data (6 sources, 1,131 records): finds the viral trigger (36 replies in an hour) and a hidden handler, with 0 false flags among 430 comments and a median alert time of 4 minutes."
         ] },
-      { title: "Researcher, Machine Learning for Fraud Detection", date: "2019",
+      { title: "Machine Learning for Credit Card Fraud Detection", date: "2019",
         org: "Dept. of Computer Science and Engineering, University of Chittagong", location: "Chattogram, Bangladesh",
         bullets: [
           "*Why accuracy misleads on imbalanced data.*",
-          "Compared Logistic Regression, Random Forest, Decision Tree, and SVM classifiers for credit card fraud detection on a highly imbalanced transaction dataset, applying sampling methods to handle class skew; results published at IEEE iCMLDE 2019 (first author).",
-          "Re-implemented in 2026 with time-based evaluation and a cost model: a model that looks 97% precise on balanced data is 8% precise on real traffic (code and project page on my website)."
+          "Compared LR, RF, DT and SVM with sampling on 284,807 transactions (0.17% fraud); first-author IEEE paper.",
+          "2026 re-evaluation on time-ordered data: a model 97% precise on balanced data is 8% precise on real traffic; a random forest trained on the real imbalance catches 57 of 75 frauds with 11 false alarms."
         ] }
     ]},
 
