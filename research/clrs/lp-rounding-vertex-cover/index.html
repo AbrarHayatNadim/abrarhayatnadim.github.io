@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weighted vertex cover by LP rounding: Cheapest monitoring stations for a pipe network | Abrar Hayat Nadim</title>
+  <meta name="description" content="Weighted vertex cover by LP rounding (CLRS 35.4) in Python and Java: Cheapest monitoring stations for a pipe network. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Weighted vertex cover by LP rounding</div>
+      <h1>Weighted vertex cover by LP rounding: Cheapest monitoring stations for a pipe network</h1>
+      <div class="role">CLRS 4th ed., Section 35.4 &middot; approximation; linear programming &middot; Python and Java</div>
+      <p class="tagline">A water utility must monitor all <b>10 pipe segments</b> of a district network. A station at a junction watches every segment that meets there, but station costs differ from RM 4k at the pump station to RM 15k at the treatment plant. Choose junctions so every segment is watched at the <b>lowest total cost</b>: the NP-hard <b>minimum-weight vertex cover</b>.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch35_lp_rounding_vertex_cover">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="lp_rounding_vertex_cover.mp4" type="video/mp4">Your browser can't play this video. <a href="lp_rounding_vertex_cover.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Relax</h3><p>Replace x(v) ∈ {0, 1} by 0 ≤ x(v) ≤ 1, keeping x(u) + x(v) ≥ 1 for every edge.</p></li><li><h3>Solve</h3><p>Run SIMPLEX (here on the dual edge-pricing LP, in exact fractions) to get an optimal x̄.</p></li><li><h3>Round</h3><p>C = {v : x̄(v) ≥ ½}: every edge has an endpoint at ½ or more, so C is a cover.</p></li><li><h3>Bound</h3><p>w(C) ≤ Σ 2·w(v)·x̄(v) = 2·z*_LP ≤ 2·w(C*).</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Monitor every pipe segment at low cost</h3><p>A water utility must monitor all <b>10 pipe segments</b>. A station at a junction watches every segment meeting there, but station costs differ (RM thousand). Find a <b>cheap set of junctions</b> covering every segment.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Simplex: SIMPLEX on the dual: pivot 4</h3><p>Pivot 4: price on <b>TPL–PMP</b> enters the basis, junction <b>PMP</b> becomes tight. Total price = <b>23</b>.</p><figure class="fig"><img src="img/still_2.png" alt="Simplex" loading="lazy"></figure></li><li><h3>Fractional cover: The LP&#x27;s fractional cover x̄</h3><p>Reading the primal from the final slack form gives x̄: PMP = 1, SCH = IND = 0, and the odd cycle TPL–HOS–MKT plus RSV sit at <b>½</b>. Cost Σ w·x̄ = 30.5, the same value.</p><figure class="fig"><img src="img/still_3.png" alt="Fractional cover" loading="lazy"></figure></li><li><h3>Exact check: Brute-force optimum: RM 31k</h3><p>Brute force over all 2^7 = 128 subsets: the cheapest cover is <b>TPL, MKT, PMP</b> for <b>RM 31k</b>. The ½ values also pulled in HOS and RSV (RM 26k extra).</p><figure class="fig"><img src="img/still_4.png" alt="Exact check" loading="lazy"></figure></li><li><h3>Done: RM 57k, 1.84× the optimum</h3><p>LP rounding cost <b>RM 57k</b> vs the optimum RM 31k: ratio <b>1.84</b>, inside the guaranteed 2 (and the LP proves no cover is below 30.5). Polynomial: one LP solve plus O(V) rounding.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>LP solve</td><td class="n">polynomial (ellipsoid or interior point); simplex is fast in practice</td></tr><tr><td>Rounding</td><td class="n">O(V)</td></tr><tr><td>Approximation ratio</td><td class="n">2</td></tr><tr><td>Exact (brute force)</td><td class="n">O(2^V · E)</td></tr></tbody></table></div>
+    <p class="note">Basic optimal solutions of this LP are half-integral (every x̄ is 0, ½ or 1), which the tests check against an enumeration of {0, ½, 1}^V.</p>
+    <p class="prose"><strong>Result:</strong> LP optimum <b>30.5</b> after 8 simplex pivots: x̄ = TPL ½, HOS ½, MKT ½, PMP 1, SCH 0, IND 0, RSV ½. Rounded cover TPL, HOS, MKT, PMP, RSV costs <b>RM 57k</b>. Brute-force optimum TPL, MKT, PMP costs <b>RM 31k</b>. Ratio <b>1.84 ≤ 2</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Placing monitoring or inspection equipment with site-dependent costs on networks (pipelines, roads, links); The LP-relaxation and rounding pattern used across operations research for set cover, facility location and scheduling; Lower bounds from the LP prune the search tree in branch-and-bound solvers for exact vertex cover.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Weighted vertex cover by LP rounding slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is the rounded set a vertex cover?</summary><div class='qa-a'><p>Every edge satisfies x̄(u) + x̄(v) ≥ 1, so at least one endpoint has x̄ ≥ ½ and is kept.</p></div></details><details class='qa'><summary>Prove the factor 2.</summary><div class='qa-a'><p>The LP optimum z* is at most the cost of the best cover, since any cover is a feasible 0-1 solution. For each kept v, w(v) ≤ 2w(v)x̄(v), so w(C) ≤ 2Σ w(v)x̄(v) = 2z* ≤ 2w(C*).</p></div></details><details class='qa'><summary>How did you solve the LP without a library?</summary><div class='qa-a'><p>With positive weights the bounds x ≤ 1 never bind, so I solve the dual 'edge pricing' LP, max Σy(e) subject to the prices at each vertex summing to at most w(v), with CLRS SIMPLEX and Bland's rule in exact fractions. Its all-zero start is feasible, and the primal x̄ is read from the slack coefficients of the final objective (CLRS 29.91).</p></div></details><details class='qa'><summary>Why are the LP values only 0, ½ or 1?</summary><div class='qa-a'><p>Every vertex (basic solution) of the vertex-cover polytope is half-integral (Nemhauser and Trotter). Odd cycles such as the triangle TPL–HOS–MKT are what force halves; on bipartite graphs the LP is integral by König's theorem.</p></div></details><details class='qa'><summary>What does the dual mean here?</summary><div class='qa-a'><p>Each pipe segment is charged a price; a junction's segments may pay at most its station cost. Any cover must pay for every priced segment at some endpoint, so total price is a lower bound: the primal-dual view behind 2-approximations that need no LP solver at all.</p></div></details><details class='qa'><summary>Can rounding with a threshold other than ½ help?</summary><div class='qa-a'><p>Not in the worst case: thresholds above ½ can leave edges uncovered, and below ½ keep more vertices. Improving on 2 would beat the best known bound for vertex cover.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python lp_rounding_vertex_cover.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac LpRoundingVertexCover.java &amp;&amp; java LpRoundingVertexCover ../data/junctions.csv ../data/pipe_segments.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch35_lp_rounding_vertex_cover">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

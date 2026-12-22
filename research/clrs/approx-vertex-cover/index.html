@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approximate vertex cover: Placing security cameras in a mall | Abrar Hayat Nadim</title>
+  <meta name="description" content="Approximate vertex cover (CLRS 35.1) in Python and Java: Placing security cameras in a mall. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Approximate vertex cover</div>
+      <h1>Approximate vertex cover: Placing security cameras in a mall</h1>
+      <div class="role">CLRS 4th ed., Section 35.1 &middot; approximation; graphs &middot; Python and Java</div>
+      <p class="tagline">A shopping mall's security team must watch <b>10 corridors</b> joining 8 junctions (entrance, atrium, food court, cinema, ATM lobby...). A camera at a junction sees every corridor that ends there. Finding the <b>fewest cameras</b> is the NP-hard minimum vertex cover problem, so we accept a fast answer that is provably within <b>2×</b> of the best.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch35_approx_vertex_cover">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="approx_vertex_cover.mp4" type="video/mp4">Your browser can't play this video. <a href="approx_vertex_cover.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Pick</h3><p>Take any edge (u, v) still in E' (here: the first in file order).</p></li><li><h3>Cover both</h3><p>Add u and v to C: one of them must be in any cover, we just do not know which.</p></li><li><h3>Discard</h3><p>Delete from E' every edge incident on u or v; they are now covered.</p></li><li><h3>Bound</h3><p>Picked edges form a matching, so |C| = 2·|matching| ≤ 2·|C*|.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Place cameras so every corridor is watched</h3><p>A mall's security team must watch all <b>10 corridors</b>. A camera at a junction sees every corridor that ends there. What is the <b>fewest cameras</b> that leave no corridor unwatched?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Round 1: Pick an unwatched corridor: ATR–ENT</h3><p>Cameras at <b>ATR</b> and <b>ENT</b>: ATR–ENT and <b>4 more</b> corridors touching them are now watched (green) and leave E'. The picked corridor stays blue.</p><figure class="fig"><img src="img/still_2.png" alt="Round 1" loading="lazy"></figure></li><li><h3>Exact check: Brute-force optimum: 4 cameras</h3><p>Brute force over all 2^8 = 256 junction subsets finds the true optimum: <b>4 cameras</b> at ATM, CIN, ENT, FDC. No camera is needed at the busy atrium.</p><figure class="fig"><img src="img/still_3.png" alt="Exact check" loading="lazy"></figure></li><li><h3>Done: 6 cameras, within 1.50× of optimal</h3><p>APPROX-VERTEX-COVER used <b>6 cameras</b> against the optimum 4: ratio <b>1.50</b>, inside the guaranteed 2. It runs in <b>O(V + E)</b> time; the exact search needs exponential time.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">O(V + E)</td></tr><tr><td>Approximation ratio</td><td class="n">2</td></tr><tr><td>Exact (brute force)</td><td class="n">O(2^V · E)</td></tr></tbody></table></div>
+    <p class="note">Theorem 35.1. The bound is tight: on a single edge, or a perfect matching, the algorithm takes both ends of every edge. O(V + E) uses adjacency lists; this short version rescans the edge list each round (O(V·E), fine for a floor plan).</p>
+    <p class="prose"><strong>Result:</strong> Corridors picked: ATR–ENT, FDC–WC, PRK–ATM, giving <b>6 cameras</b> (ATM, ATR, ENT, FDC, PRK, WC). Brute-force optimum: <b>4 cameras</b> (ATM, CIN, ENT, FDC). Ratio <b>6/4 = 1.50 ≤ 2</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Placing monitors or sensors so every link of a communication network is observed; Choosing a small set of proteins or genes that touches every interaction in a conflict graph (removing conflicts in sequence data); A building block in kernelisation and branch-and-bound solvers for exact vertex cover.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Approximate vertex cover slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is the result at most twice the optimum?</summary><div class='qa-a'><p>The picked edges share no endpoint, so they form a matching A. Any cover contains at least one endpoint of each edge of A, so |C*| ≥ |A|, while the algorithm returns exactly 2|A| vertices.</p></div></details><details class='qa'><summary>Is the factor 2 tight for this algorithm?</summary><div class='qa-a'><p>Yes. On a graph that is a perfect matching (for example one edge), it takes both ends of every edge while the optimum takes one.</p></div></details><details class='qa'><summary>Why not just pick the vertex of highest degree each time?</summary><div class='qa-a'><p>That greedy heuristic has no constant guarantee: there are graphs where it is Θ(lg V) times the optimum.</p></div></details><details class='qa'><summary>Can we do better than 2 in polynomial time?</summary><div class='qa-a'><p>No algorithm with ratio 2 − ε for a constant ε > 0 is known, and under the Unique Games Conjecture none exists. The best known algorithms achieve 2 − o(1).</p></div></details><details class='qa'><summary>How does vertex cover relate to independent set?</summary><div class='qa-a'><p>C is a vertex cover exactly when V − C is an independent set, so the optimum problems are equivalent, but the 2-approximation does not carry over to independent set.</p></div></details><details class='qa'><summary>What changes if junctions have different camera costs?</summary><div class='qa-a'><p>Use the weighted version: solve the LP relaxation and take every vertex with x ≥ 1/2, which is also a 2-approximation (APPROX-MIN-WEIGHT-VC, Section 35.4).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python approx_vertex_cover.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac ApproxVertexCover.java &amp;&amp; java ApproxVertexCover ../data/mall_corridors.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch35_approx_vertex_cover">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approximate TSP tour (metric): A delivery van&#x27;s round trip | Abrar Hayat Nadim</title>
+  <meta name="description" content="Approximate TSP tour (metric) (CLRS 35.2.1) in Python and Java: A delivery van&#x27;s round trip. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Approximate TSP tour (metric)</div>
+      <h1>Approximate TSP tour (metric): A delivery van&#x27;s round trip</h1>
+      <div class="role">CLRS 4th ed., Section 35.2.1 &middot; approximation; graphs &middot; Python and Java</div>
+      <p class="tagline">A pharmacy wholesaler's van leaves its Petaling Jaya hub, must call once at each of <b>7 clinics and pharmacies</b> in the Klang Valley, and return. The exact travelling-salesperson problem is NP-hard, so we build a tour from a <b>minimum spanning tree</b> that is guaranteed to be at most <b>twice</b> the shortest round trip.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch35_approx_tsp">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="approx_tsp.mp4" type="video/mp4">Your browser can't play this video. <a href="approx_tsp.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>MST</h3><p>MST-PRIM from the depot: c(T) ≤ c(H*), since deleting a leg of the best tour leaves a spanning tree.</p></li><li><h3>Full walk</h3><p>Walking around T crosses every tree edge twice: cost 2·c(T).</p></li><li><h3>Preorder</h3><p>List stops in preorder, i.e. the full walk with repeat visits skipped.</p></li><li><h3>Shortcut</h3><p>By the triangle inequality, skipping never adds length: c(H) ≤ 2·c(T) ≤ 2·c(H*).</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Plan the delivery van&#x27;s round trip</h3><p>A pharmacy wholesaler's van leaves the <b>depot</b> (blue), must call at all <b>7 clinics and pharmacies</b> once and return. Which round trip is short? Trying every order grows as (n − 1)!.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Lower bound: MST = 55.2 km ≤ optimal tour</h3><p>The tree joins all 8 stops with <b>55.2 km</b> of links. Remove one leg of the best round trip and you get a spanning tree, so the optimum is <b>at least 55.2 km</b>.</p><figure class="fig"><img src="img/still_2.png" alt="Lower bound" loading="lazy"></figure></li><li><h3>Close the tour: Step 2: visit stops in preorder</h3><p>All stops visited: drive straight back to the depot (10.6 km). Tour H = <b>101.2 km</b>, within the 110.4 km of the full walk.</p><figure class="fig"><img src="img/still_3.png" alt="Close the tour" loading="lazy"></figure></li><li><h3>Exact check: Brute-force optimum: 72.0 km</h3><p>For checking only: brute force over all 7! = 5040 orders finds the best trip, <b>72.0 km</b> (blue): DEP → PCH → KLG → SBH → KPG → KLS → CHR → SRD → DEP.</p><figure class="fig"><img src="img/still_4.png" alt="Exact check" loading="lazy"></figure></li><li><h3>Done: Van route 101.2 km, 1.41× the optimum</h3><p>The MST tour is <b>101.2 km</b> against the optimum 72.0 km: ratio <b>1.41</b>, inside the guaranteed 2 (bound: 2 × MST = 110.4 km). It costs one MST, <b>Θ(V²)</b> on a complete graph.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Time</td><td class="n">Θ(V²) on a complete graph (array MST-PRIM)</td></tr><tr><td>Approximation ratio</td><td class="n">2 (metric costs)</td></tr><tr><td>Exact (brute force)</td><td class="n">Θ(V!)</td></tr></tbody></table></div>
+    <p class="note">Without the triangle inequality no polynomial-time constant-factor approximation exists unless P = NP (Theorem 35.3).</p>
+    <p class="prose"><strong>Result:</strong> MST 55.2 km. Preorder tour DEP → KLS → KPG → SBH → CHR → PCH → KLG → SRD → DEP = <b>101.2 km</b>. Brute-force optimum <b>72.0 km</b>. Ratio <b>1.41 ≤ 2</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> First-cut routes for delivery, courier and field-service vehicles before local improvement (2-opt); Ordering drill holes or plotter strokes in PCB and CNC manufacturing; A starting tour for heuristic TSP solvers; Christofides&#x27; algorithm refines the same MST idea to a 3/2 ratio.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Approximate TSP tour (metric) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is c(T) ≤ c(H*)?</summary><div class='qa-a'><p>Removing any one edge from an optimal tour leaves a Hamiltonian path, which is a spanning tree; the MST weighs no more than any spanning tree, and costs are nonnegative.</p></div></details><details class='qa'><summary>Where exactly is the triangle inequality used?</summary><div class='qa-a'><p>When the preorder list skips vertices the full walk revisits: the direct edge u → w is no longer than the path u → … → w it replaces, so c(H) ≤ c(W) = 2c(T).</p></div></details><details class='qa'><summary>What happens without the triangle inequality?</summary><div class='qa-a'><p>Theorem 35.3: if P ≠ NP, no polynomial-time algorithm achieves any constant ratio ρ for general TSP, because such an algorithm would decide Hamiltonian cycle.</p></div></details><details class='qa'><summary>How does Christofides improve the ratio to 3/2?</summary><div class='qa-a'><p>Instead of doubling the whole tree, it adds a minimum-weight perfect matching on the odd-degree vertices of the MST, takes an Euler tour and shortcuts it. The matching costs at most half the optimum.</p></div></details><details class='qa'><summary>Is the factor 2 tight for this algorithm?</summary><div class='qa-a'><p>Essentially yes: there are metric instances where the preorder tour approaches twice the optimum. On this data the ratio is 1.41, driven by the 18 km jump SBH → CHR.</p></div></details><details class='qa'><summary>What is the running time?</summary><div class='qa-a'><p>Dominated by the MST: Θ(V²) with the array version of Prim on a complete graph, which is optimal for dense input; the preorder walk is Θ(V).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python approx_tsp.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac ApproxTsp.java &amp;&amp; java ApproxTsp ../data/delivery_stops.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch35_approx_tsp">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

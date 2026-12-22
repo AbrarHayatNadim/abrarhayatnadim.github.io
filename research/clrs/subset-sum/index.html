@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subset sum: exact and approximation scheme: Matching a bank deposit to open invoices | Abrar Hayat Nadim</title>
+  <meta name="description" content="Subset sum: exact and approximation scheme (CLRS 35.5) in Python and Java: Matching a bank deposit to open invoices. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Subset sum: exact and approximation scheme</div>
+      <h1>Subset sum: exact and approximation scheme: Matching a bank deposit to open invoices</h1>
+      <div class="role">CLRS 4th ed., Section 35.5 &middot; approximation; DP &middot; Python and Java</div>
+      <p class="tagline">A customer pays <b>RM 7,990</b> into the company account in one lump sum, with no remittance note. Accounts receivable has <b>6 open invoices</b> for that customer and must find the combination the payment settles: the subset whose total is as large as possible but <b>not above the deposit</b>. Subset sum is NP-complete; listing all totals doubles with every invoice.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch35_subset_sum">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="subset_sum.mp4" type="video/mp4">Your browser can't play this video. <a href="subset_sum.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Extend</h3><p>L_i = MERGE-LISTS(L_{i−1}, L_{i−1} + x_i): each total either skips or includes invoice i.</p></li><li><h3>Trim</h3><p>Drop a total y if a kept total z has z ≤ y ≤ z(1 + δ), with δ = ε/2n.</p></li><li><h3>Cut</h3><p>Remove totals above the deposit t.</p></li><li><h3>Bound</h3><p>Errors compound at most n times: (1 + ε/2n)^n ≤ e^{ε/2} ≤ 1 + ε, so y*/z* ≤ 1 + ε.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Which invoices does this deposit pay?</h3><p>A customer paid one lump sum of <b>RM 7990</b> with no remittance note. Accounts receivable must find which of the 6 open invoices it settles: the subset with the <b>largest total not above RM 7990</b>.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Invoice 5 of 6: TRIM, then remove sums above the deposit</h3><p>TRIM drops <b>2760, 3690, 5560, 6490</b>: each is within 3.3% above a kept sum (e.g. 2760 ≤ 2750 × (1 + δ)); <b>8320, 9250</b> exceed the deposit. L keeps <b>6</b> sums; the exact list would hold 22.</p><figure class="fig"><img src="img/still_2.png" alt="Invoice 5 of 6" loading="lazy"></figure></li><li><h3>Approximate answer: APPROX-SUBSET-SUM: RM 7890</h3><p>The largest sum left is <b>RM 7890</b> = INV-103 + INV-104 + INV-105 + INV-106 (blue), RM 100 short of the deposit. The guarantee: RM 7890 ≥ best match ÷ (1 + ε), whatever the invoices.</p><figure class="fig"><img src="img/still_3.png" alt="Approximate answer" loading="lazy"></figure></li><li><h3>Done: Within 1.3% of the perfect match</h3><p>Approximation: RM 7890 vs optimum RM 7990, ratio <b>1.0127 ≤ 1 + ε = 1.4</b>, never above the deposit. Trimmed lists stay polynomial, so the time is <b>polynomial in n and 1/ε</b>: an FPTAS.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Exact (worst case)</td><td class="n">O(2^n)</td></tr><tr><td>Exact, integer amounts</td><td class="n">O(n·t) (pseudo-polynomial)</td></tr><tr><td>Approximation scheme</td><td class="n">O(n² ln t / ε) (polynomial in n, lg t and 1/ε)</td></tr></tbody></table></div>
+    <p class="note">Theorem 35.8. Each trimmed list has at most log_{1+ε/2n} t + 2 elements, so APPROX-SUBSET-SUM is a fully polynomial-time approximation scheme.</p>
+    <p class="prose"><strong>Result:</strong> Approximation (ε = 2/5): <b>RM 7,890</b> = INV-103 + INV-104 + INV-105 + INV-106, lists of at most 12 totals. Exact and brute force: <b>RM 7,990</b> = INV-102 + INV-104 + INV-105 + INV-106, a perfect match, with lists up to 43 totals. Ratio <b>1.0127 ≤ 1.4</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Payment reconciliation: matching deposits and bank lines to open invoices in accounts-receivable software; Budgeting and knapsack-style selection: fitting projects or orders into a fixed amount; The trimming technique underlies FPTAS algorithms for knapsack and scheduling problems.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Subset sum: exact and approximation scheme slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why is APPROX-SUBSET-SUM a fully polynomial-time approximation scheme?</summary><div class='qa-a'><p>For any ε > 0 it returns z* with y*/z* ≤ 1 + ε, and its running time is polynomial in both the input size and 1/ε, because each trimmed list has at most log_{1+ε/2n} t + 2 = O(n ln t / ε) elements.</p></div></details><details class='qa'><summary>Where does δ = ε/2n come from?</summary><div class='qa-a'><p>Each of the n trims can lose a factor (1 + δ). After n rounds the loss is (1 + ε/2n)^n ≤ e^{ε/2} ≤ 1 + ε for 0 < ε < 1, which is exactly the guarantee.</p></div></details><details class='qa'><summary>Why did the approximation miss the perfect match here?</summary><div class='qa-a'><p>Trimming dropped 2,850 (INV-102) after the second invoice because 2,810 was within 3.3% of it, so no later total could include INV-102. The best total left, RM 7,890, is RM 100 short, well within the 1 + ε guarantee.</p></div></details><details class='qa'><summary>Isn&#x27;t subset sum solvable by dynamic programming?</summary><div class='qa-a'><p>Yes, in O(n·t) time for integer amounts, but t can be exponential in the number of bits, so that is pseudo-polynomial, not polynomial. The problem is NP-complete.</p></div></details><details class='qa'><summary>Why must sums above t be removed after trimming, not before?</summary><div class='qa-a'><p>Either order works for correctness; the point is that totals above t can never lead to a feasible answer, so dropping them keeps lists short. CLRS removes them after trimming.</p></div></details><details class='qa'><summary>How is this used in reconciliation software?</summary><div class='qa-a'><p>Matching engines try exact combinations for small candidate sets and fall back to tolerance-based or heuristic matching when the number of open items is large.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python subset_sum.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac SubsetSum.java &amp;&amp; java SubsetSum ../data/open_invoices.csv ../data/deposit.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch35_subset_sum">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
