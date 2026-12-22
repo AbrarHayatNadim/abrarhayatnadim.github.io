@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knuth-Morris-Pratt matching: Detecting a flapping network link | Abrar Hayat Nadim</title>
+  <meta name="description" content="Knuth-Morris-Pratt matching (CLRS 32.4) in Python and Java: Detecting a flapping network link. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Knuth-Morris-Pratt matching</div>
+      <h1>Knuth-Morris-Pratt matching: Detecting a flapping network link</h1>
+      <div class="role">CLRS 4th ed., Section 32.4 &middot; precomputed failure function (amortized analysis) &middot; Python and Java</div>
+      <p class="tagline">A network operations team polls an uplink once a minute (U = up, D = down). A link that alternates <b>U D U D U</b> is flapping and should raise an alert. The log arrives poll by poll, so the matcher must read each poll once and still catch <b>overlapping</b> flaps.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch32_kmp">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="kmp.mp4" type="video/mp4">Your browser can't play this video. <a href="kmp.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Prefix function</h3><p>π[q] = length of the longest proper prefix of P[1..q] that is also a suffix of it.</p></li><li><h3>Match</h3><p>If the next pattern character equals T[i], increase q.</p></li><li><h3>Fall back</h3><p>On a mismatch set q = π[q] and retry with the same T[i]; the text index never decreases.</p></li><li><h3>Report</h3><p>When q = m report shift i − m and continue from q = π[m].</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Detect a flapping network link</h3><p>The network team wants an alert whenever an uplink is <b>flapping</b>: the status log shows <b>U D U D U</b>, up and down in alternation. The log arrives poll by poll.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Prefix function: π[5] = 3</h3><p>q = 5: in "UDUDU" the prefix "UDU" is also a suffix (green / orange), so π[5] = <b>3</b>: after matching "UDUDU", the last 3 characters already start a new match.</p><figure class="fig"><img src="img/still_2.png" alt="Prefix function" loading="lazy"></figure></li><li><h3>Poll 7: Alert at 10:07</h3><p>10:07: q = 5, the whole pattern matched at shift <b>3</b>: <b>flapping alert</b>. Then q = π[5] = 3: "UDU" is kept for an overlapping match.</p><figure class="fig"><img src="img/still_3.png" alt="Poll 7" loading="lazy"></figure></li><li><h3>Poll 8: Mismatch at 10:08: fall back q = π[3] = 1</h3><p>10:08: T = U but the pattern expects D. Do not re-read the log: π[3] = <b>1</b>, so keep "U" matched and slide the pattern 2 places right.</p><figure class="fig"><img src="img/still_4.png" alt="Poll 8" loading="lazy"></figure></li><li><h3>Done: Flapping detected three times</h3><p><b>3 flapping alerts</b> at 10:05, 10:07, 10:13 (shifts 1, 3, 9; the first two overlap). The log pointer never moved back over the 18 polls: Θ(n) matching after Θ(m) preprocessing.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Prefix function</td><td class="n">Θ(m)</td></tr><tr><td>Matching</td><td class="n">Θ(n)</td></tr><tr><td>Total</td><td class="n">Θ(n + m)</td></tr><tr><td>Extra space</td><td class="n">Θ(m)</td></tr></tbody></table></div>
+    <p class="note">Amortized (potential) argument: q rises by at most 1 per text character, and each fallback lowers it, so there are at most n fallbacks in total.</p>
+    <p class="prose"><strong>Result:</strong> π = [0, 0, 1, 2, 3]. Flapping found at <b>shifts 1, 3 and 9</b>: alerts at <b>10:05, 10:07 and 10:13</b> (the first two overlap). 42 character comparisons, 10 fallbacks, and the log pointer never moved back.</p>
+    <p class="note"><strong>Where it is used:</strong> Streaming search in logs and network data where input cannot be rewound; Text editors and command-line search for single patterns with guaranteed linear time; Finding periods and borders of strings (e.g. the shortest repeating unit of a sequence) via the prefix function.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Knuth-Morris-Pratt matching slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>What does π[q] mean?</summary><div class='qa-a'><p>The length of the longest proper prefix of P[1..q] that is also a suffix of P[1..q]: how much of the pattern is still matched after shifting past a mismatch.</p></div></details><details class='qa'><summary>Why is the matcher Θ(n) even though it has a nested while loop?</summary><div class='qa-a'><p>Potential argument: q increases by at most 1 per text character and each while iteration strictly decreases it, so the total number of fallbacks is at most n.</p></div></details><details class='qa'><summary>How does KMP relate to the finite-automaton matcher?</summary><div class='qa-a'><p>π is a compressed automaton: δ(q, a) can be computed from π on demand, so KMP avoids the Θ(m|Σ|) table.</p></div></details><details class='qa'><summary>How are overlapping matches found?</summary><div class='qa-a'><p>After a full match KMP sets q = π[m], keeping the longest border matched, e.g. UDU after UDUDU.</p></div></details><details class='qa'><summary>Give a use of the prefix function beyond matching.</summary><div class='qa-a'><p>The smallest period of a string is m − π[m]; this detects repeating units in sequences.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python kmp.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac KMP.java &amp;&amp; java KMP ../data</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch32_kmp">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finite-automaton string matching: Detecting a brute-force login signature | Abrar Hayat Nadim</title>
+  <meta name="description" content="Finite-automaton string matching (CLRS 32.3) in Python and Java: Detecting a brute-force login signature. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Finite-automaton string matching</div>
+      <h1>Finite-automaton string matching: Detecting a brute-force login signature</h1>
+      <div class="role">CLRS 4th ed., Section 32.3 &middot; automata (precomputed transitions) &middot; Python and Java</div>
+      <p class="tagline">A login monitor watches one account's event stream (F = failed login, S = success, L = logout) for the signature <b>FFFS</b>: three failures in a row and then a success, a sign that a guessed password worked. Events arrive one at a time and must never be re-read.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch32_finite_automaton">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="finite_automaton.mp4" type="video/mp4">Your browser can't play this video. <a href="finite_automaton.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>States</h3><p>State q = the last q events equal the first q characters of the pattern; m is accepting.</p></li><li><h3>Transition</h3><p>δ(q, a) = length of the longest prefix of P that is a suffix of P_q·a.</p></li><li><h3>Build</h3><p>COMPUTE-TRANSITION-FUNCTION fills δ once for every state and every symbol.</p></li><li><h3>Scan</h3><p>FINITE-AUTOMATON-MATCHER sets q = δ(q, T[i]) per character and reports when q = m.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Detect a brute-force login signature</h3><p>A login monitor watches each account for the brute-force signature <b>FFFS</b>: three failed logins in a row, then a success, so a guessed password may have worked.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Build δ: COMPUTE-TRANSITION-FUNCTION: row q = 3</h3><p>Row 3 ("FFF"): S completes the signature, state <b>4</b>. A 4th F gives "FFFF", whose longest suffix that starts FFFS is "FFF": stay in <b>3</b>. L resets to 0.</p><figure class="fig"><img src="img/still_2.png" alt="Build δ" loading="lazy"></figure></li><li><h3>Event 8: Alert at 09:04</h3><p>09:04: success after three failures. δ(3, S) = <b>4</b>, the accepting state: signature at shift <b>5</b>. Alert: lock the account and ask for 2FA.</p><figure class="fig"><img src="img/still_3.png" alt="Event 8" loading="lazy"></figure></li><li><h3>Done: Two brute-force alerts</h3><p>15 events, 15 table lookups, no event read twice: <b>2 alerts</b> at <b>09:04 and 13:12</b> (shifts 5, 10). The 08:16 success after only two failures is correctly ignored.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Preprocessing (CLRS simple)</td><td class="n">O(m³ |Σ|)</td></tr><tr><td>Preprocessing (with prefix function)</td><td class="n">O(m |Σ|)</td></tr><tr><td>Matching</td><td class="n">Θ(n)</td></tr><tr><td>Space</td><td class="n">Θ(m |Σ|)</td></tr></tbody></table></div>
+    <p class="note">Each text character is read once with no backtracking, which suits streams. The table grows with the alphabet, which is why KMP stores only the prefix function.</p>
+    <p class="prose"><strong>Result:</strong> Signature FFFS found at <b>shifts 5 and 10</b>: alerts at <b>09:04 and 13:12</b>. δ took 43 suffix checks to build; the scan took exactly <b>15 transitions for 15 events</b>.</p>
+    <p class="note"><strong>Where it is used:</strong> Lexical analysers such as lex/flex, which compile token patterns into DFAs; Network intrusion detection (Snort, Suricata) matching many signatures with Aho-Corasick automata, a multi-pattern generalisation; Regular-expression engines such as RE2 that scan input in linear time with DFAs.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Finite-automaton string matching slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>What does state q mean?</summary><div class='qa-a'><p>That the longest suffix of the text read so far that is also a prefix of P has length q.</p></div></details><details class='qa'><summary>Why is δ(3, F) = 3 for FFFS and not 0?</summary><div class='qa-a'><p>After FFF + F the last three events are FFF again, which is the longest prefix of FFFS that is a suffix of FFFF.</p></div></details><details class='qa'><summary>How does it handle overlapping matches?</summary><div class='qa-a'><p>From the accepting state δ moves to the longest proper border, so a match can start inside the previous one without re-reading.</p></div></details><details class='qa'><summary>How fast can δ be built?</summary><div class='qa-a'><p>CLRS's direct method is O(m³|Σ|); using the prefix function it drops to O(m|Σ|) (Exercise 32.4-8).</p></div></details><details class='qa'><summary>When would you prefer KMP?</summary><div class='qa-a'><p>When the alphabet is large: KMP stores only m numbers and still matches in Θ(n) amortized time.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python finite_automaton.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac FiniteAutomatonMatcher.java &amp;&amp; java FiniteAutomatonMatcher ../data</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch32_finite_automaton">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

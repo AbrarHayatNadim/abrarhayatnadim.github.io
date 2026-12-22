@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suffix array and LCP array: Finding the longest repeated motif in a DNA read | Abrar Hayat Nadim</title>
+  <meta name="description" content="Suffix array and LCP array (CLRS 32.5) in Python and Java: Finding the longest repeated motif in a DNA read. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Suffix array and LCP array</div>
+      <h1>Suffix array and LCP array: Finding the longest repeated motif in a DNA read</h1>
+      <div class="role">CLRS 4th ed., Section 32.5 &middot; sorting by prefix doubling &middot; Python and Java</div>
+      <p class="tagline">A lab has a 12-letter DNA read <b>ACGTTGCACGTA</b>. Repeated motifs matter for primer design and genome assembly: which motif repeats <b>longest</b>, and where? Comparing every pair of positions costs O(n²) pairs; a sorted list of suffixes answers it with one linear scan.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch32_suffix_array">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="suffix_array.mp4" type="video/mp4">Your browser can't play this video. <a href="suffix_array.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Pairs</h3><p>Describe suffix i by (rank of its first l letters, rank of the l letters starting at i + l).</p></li><li><h3>Sort and re-rank</h3><p>Sort the pairs; MAKE-RANKS gives equal pairs equal ranks. Now prefixes of length 2l are ordered.</p></li><li><h3>Double</h3><p>Repeat with l = 2l until l ≥ n: about lg n rounds.</p></li><li><h3>LCP</h3><p>COMPUTE-LCP visits suffixes in text order; each answer is at least the previous one minus 1.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Find the longest repeated motif in a DNA read</h3><p>A lab has a short DNA read <b>ACGTTGCACGTA</b>. Repeated motifs matter for primer design and assembly. Which motif repeats longest, and where? Sorting all suffixes answers it.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Round 2: Pairs describe the first 4 letters</h3><p>Doubling: the first 4 letters of suffix i are its first 2 plus the first 2 of suffix i + 2. Both already have ranks, so pair (rank[i], rank[i+2]) orders 4 letters in one sort.</p><figure class="fig"><img src="img/still_2.png" alt="Round 2" loading="lazy"></figure></li><li><h3>Suffix array: The suffix array of the read</h3><p>After 4 sorts every suffix has its own rank: the <b>suffix array</b> SA lists the starts in alphabetical order. Any motif's occurrences now sit in adjacent rows.</p><figure class="fig"><img src="img/still_3.png" alt="Suffix array" loading="lazy"></figure></li><li><h3>Done: Longest repeated motif: ACGT</h3><p>The largest lcp is <b>4</b>, between suffixes 7 and 0: the longest repeated motif is <b>ACGT</b>, at positions 0 and 7. Every repeat shows up as a pair of adjacent rows.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Suffix array (comparison sort)</td><td class="n">O(n lg² n)</td></tr><tr><td>Suffix array (radix sort)</td><td class="n">O(n lg n)</td></tr><tr><td>LCP array</td><td class="n">Θ(n)</td></tr><tr><td>Motif lookup</td><td class="n">O(m lg n)</td></tr><tr><td>Space</td><td class="n">Θ(n)</td></tr></tbody></table></div>
+    <p class="note">lg n doubling rounds, each one sort of n pairs. COMPUTE-LCP is linear because l falls by at most 1 per step and never exceeds n.</p>
+    <p class="prose"><strong>Result:</strong> SA = [11, 7, 0, 6, 8, 1, 5, 9, 2, 10, 4, 3], LCP = [0, 1, 4, 0, 1, 3, 0, 1, 2, 0, 1, 1]. Longest repeated motif <b>ACGT</b> (length 4) at <b>positions 0 and 7</b>; motif CG at positions 1 and 8. 4 sorting rounds, 18 LCP comparisons.</p>
+    <p class="note"><strong>Where it is used:</strong> Genome analysis and read alignment (BWA and Bowtie build on the related Burrows-Wheeler transform, computed from a suffix array); Full-text indexes for fast substring search over large document collections; Data compression with the Burrows-Wheeler transform (bzip2), and finding repeated phrases or duplicated code.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Suffix array and LCP array slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why does prefix doubling work?</summary><div class='qa-a'><p>The first 2l letters of suffix i are its first l letters followed by the first l letters of suffix i + l; both already have ranks, so a pair of ranks orders 2l letters.</p></div></details><details class='qa'><summary>How many rounds are needed?</summary><div class='qa-a'><p>About lg n: after round r the order is correct for prefixes of length 2^r, and once that reaches n all suffixes are distinct.</p></div></details><details class='qa'><summary>Why is COMPUTE-LCP linear?</summary><div class='qa-a'><p>If suffix i shares h letters with its predecessor, suffix i + 1 shares at least h − 1 with its own predecessor, so l drops by at most 1 per step and rises at most 2n times in total.</p></div></details><details class='qa'><summary>How do you find the longest repeated substring?</summary><div class='qa-a'><p>It is the largest value in the LCP array: two suffixes sharing that many letters start the two copies.</p></div></details><details class='qa'><summary>Suffix array or suffix tree?</summary><div class='qa-a'><p>Both support the same queries; suffix arrays use a few integers per character instead of tens of bytes, and are simpler to build and store.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python suffix_array.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac SuffixArray.java &amp;&amp; java SuffixArray ../data/dna_read.txt</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch32_suffix_array">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
