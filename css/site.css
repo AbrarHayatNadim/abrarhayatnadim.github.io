@@ -207,7 +207,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 figure.fig { margin: 18px 0 26px; }
 figure.fig img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
 figure.fig figcaption { font-size: .9rem; color: var(--ink-soft); margin-top: 6px; }
-.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
 .fig-grid figure.fig { margin: 0; }
 ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
 ol.steps > li { counter-increment: s; position: relative; padding: 0 0 22px 52px; }

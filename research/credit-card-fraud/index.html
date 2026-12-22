@@ -15,14 +15,15 @@
       <a class="brand" href="../../">Abrar Hayat Nadim<span>Research</span></a>
       <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
       <ul>
-        <li><a href="#summary">3-minute summary</a></li>
+        <li><a href="explained/">Explanation</a></li>
+        <li><a href="#summary">Summary</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#results">Results</a></li>
         <li><a href="#paper-figures">2019 figures</a></li>
         <li><a href="#blog">Blog</a></li>
         <li><a href="#slides">Slides</a></li>
         <li><a href="../">All projects</a></li>
-        <li><a href="../../academic/">Academic profile</a></li>
+        <li><a href="../../academic/">Academic</a></li>
         <li><a href="#" data-auth-link>Sign in</a></li>
         <li class="switch-mobile"><a href="../../professional/">Professional portfolio &rarr;</a></li>
       </ul>
@@ -39,7 +40,8 @@
         and send analysts 12 false alarms for every real fraud in production. This project measures that gap
         and evaluates models the way a bank would use them.</p>
       <div class="btns">
-        <a class="btn" href="https://github.com/AbrarHayatNadim/credit-card-fraud-detection">Code on GitHub</a>
+        <a class="btn" href="explained/">Explanation: every image and method</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/credit-card-fraud-detection">Code on GitHub</a>
         <a class="btn ghost" href="https://doi.org/10.1109/iCMLDE49015.2019.00019">2019 paper (DOI)</a>
         <a class="btn ghost" href="slides.html">Slides</a>
         <a class="btn ghost" href="slides.pdf" download>Slides (PDF)</a>
@@ -170,21 +172,21 @@
         plus 492 random legitimate transactions. Fig. 2 is the original workflow, redrawn.</p>
       <div class="fig-grid">
         <figure class="fig"><img src="img/paper2019/fig1_class_share.png" alt="Donut chart: 0.17% of transactions are fraud">
-          <figcaption><strong>Fig. 1</strong> Legitimate vs. fraudulent transactions. A donut replaces the original pie, whose 0.17% slice was too thin to see.</figcaption></figure>
+          <figcaption><strong>Fig. 1</strong> Legitimate vs. fraudulent transactions. A donut replaces the original pie, whose 0.17% slice was too thin to see. <a href="explained/#fig-1">What does this image mean?</a></figcaption></figure>
         <figure class="fig"><img src="img/paper2019/fig2_system_progress.svg" alt="Workflow: previous transactions, feature extraction, sampling, feature modeling, training, testing, classification">
-          <figcaption><strong>Fig. 2</strong> System progress: the 2019 fraud detection workflow.</figcaption></figure>
+          <figcaption><strong>Fig. 2</strong> System progress: the 2019 fraud detection workflow. <a href="explained/#fig-2">What does this image mean?</a></figcaption></figure>
       </div>
       <figure class="fig"><img src="img/paper2019/fig3_heatmap.png" alt="Two correlation heatmaps, full data and balanced sample">
         <figcaption><strong>Fig. 3</strong> Correlation heatmap. On the full data, features barely correlate with Class; on the balanced sample the
-          relationships appear. Both panels are shown because the paper's point needs the comparison.</figcaption></figure>
+          relationships appear. Both panels are shown because the paper's point needs the comparison. <a href="explained/#fig-3">What does this image mean?</a></figcaption></figure>
       <div class="fig-grid">
         <figure class="fig"><img src="img/paper2019/fig4_tsne.png" alt="t-SNE scatter plot of fraud and legitimate transactions">
-          <figcaption><strong>Fig. 4</strong> t-SNE of the balanced sample: fraud forms its own clusters, with some overlap.</figcaption></figure>
+          <figcaption><strong>Fig. 4</strong> t-SNE of the balanced sample: fraud forms its own clusters, with some overlap. <a href="explained/#fig-4">What does this image mean?</a></figcaption></figure>
         <figure class="fig"><img src="img/paper2019/fig5_algorithm_comparison.png" alt="Box plots of ROC-AUC across folds for seven classifiers">
-          <figcaption><strong>Fig. 5</strong> Comparison of algorithms: ROC-AUC across 10 folds. Gradient boosting stands in for XGBoost.</figcaption></figure>
+          <figcaption><strong>Fig. 5</strong> Comparison of algorithms: ROC-AUC across 10 folds. Gradient boosting stands in for XGBoost. <a href="explained/#fig-5">What does this image mean?</a></figcaption></figure>
       </div>
       <figure class="fig"><img src="img/paper2019/fig6_decision_tree.png" alt="Depth-2 decision tree splitting first on V14">
-        <figcaption><strong>Fig. 6</strong> Decision visualisation: a depth-2 decision tree. V14 is the first split, as in the paper.</figcaption></figure>
+        <figcaption><strong>Fig. 6</strong> Decision visualisation: a depth-2 decision tree. V14 is the first split, as in the paper. <a href="explained/#fig-6">What does this image mean?</a></figcaption></figure>
       <p class="note">Differences from the paper: outlier removal (2.5 &times; IQR) is not applied, because removing hard cases from evaluation
         data inflates results, and the exact sample and folds of 2019 were not recorded.</p>
     </div>
