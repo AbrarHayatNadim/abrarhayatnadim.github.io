@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Design, made easy | Abrar Hayat Nadim</title>
+  <meta name="description" content="System Design in very simple English and Bangla: 20 topics, each with an everyday example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../dsa/">DSA</a></li>
+        <li><a href="../system-design/">System Design</a></li>
+        <li><a href="../sql/">SQL</a></li>
+        <li><a href="../apis/">APIs</a></li>
+        <li><a href="../microservices/">Microservices</a></li>
+        <li><a href="../computer-networks/">Networks</a></li>
+        <li><a href="../linux/">Linux</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">Software, made easy</a> / Chapter 2</div>
+      <h1>System Design</h1>
+      <div class="role" lang="bn">সিস্টেম ডিজাইন</div>
+      <p class="for-en">System design is planning how the parts of a big app work together, so it stays fast and keeps running with many users. Think of it as planning a wedding kitchen, not cooking one dinner.</p>
+      <p class="for-bn" lang="bn">সিস্টেম ডিজাইন মানে বড় একটা অ্যাপের অংশগুলো কীভাবে একসঙ্গে চলবে তার পরিকল্পনা, যাতে অনেক মানুষ এলেও অ্যাপ না থামে। এটা এক বেলার রান্না নয়, পুরো বিয়েবাড়ির রান্নার আয়োজন।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <details class="toc" open><summary>20 topics · <span lang="bn">২০টি বিষয়</span></summary><ol><li><a href="#t1"><span class="t-en">Vertical vs Horizontal Scaling</span><span class="t-bn" lang="bn">ভার্টিক্যাল বনাম হরাইজন্টাল স্কেলিং</span></a></li><li><a href="#t2"><span class="t-en">Load Balancing</span><span class="t-bn" lang="bn">লোড ব্যালেন্সিং</span></a></li><li><a href="#t3"><span class="t-en">Caching</span><span class="t-bn" lang="bn">ক্যাশিং</span></a></li><li><a href="#t4"><span class="t-en">CDN</span><span class="t-bn" lang="bn">সিডিএন</span></a></li><li><a href="#t5"><span class="t-en">Database Sharding</span><span class="t-bn" lang="bn">ডেটাবেস শার্ডিং</span></a></li><li><a href="#t6"><span class="t-en">Replication</span><span class="t-bn" lang="bn">রেপ্লিকেশন</span></a></li><li><a href="#t7"><span class="t-en">CAP Theorem</span><span class="t-bn" lang="bn">ক্যাপ থিওরেম</span></a></li><li><a href="#t8"><span class="t-en">Consistency Models</span><span class="t-bn" lang="bn">কনসিস্টেন্সি মডেল</span></a></li><li><a href="#t9"><span class="t-en">Consistent Hashing</span><span class="t-bn" lang="bn">কনসিস্টেন্ট হ্যাশিং</span></a></li><li><a href="#t10"><span class="t-en">Message Queues</span><span class="t-bn" lang="bn">মেসেজ কিউ</span></a></li><li><a href="#t11"><span class="t-en">Rate Limiting</span><span class="t-bn" lang="bn">রেট লিমিটিং</span></a></li><li><a href="#t12"><span class="t-en">API Gateway</span><span class="t-bn" lang="bn">এপিআই গেটওয়ে</span></a></li><li><a href="#t13"><span class="t-en">Monolith vs Microservices</span><span class="t-bn" lang="bn">মনোলিথ বনাম মাইক্রোসার্ভিস</span></a></li><li><a href="#t14"><span class="t-en">SQL vs NoSQL</span><span class="t-bn" lang="bn">এসকিউএল বনাম নোএসকিউএল</span></a></li><li><a href="#t15"><span class="t-en">Indexing</span><span class="t-bn" lang="bn">ইনডেক্সিং</span></a></li><li><a href="#t16"><span class="t-en">Forward &amp; Reverse Proxy</span><span class="t-bn" lang="bn">ফরোয়ার্ড ও রিভার্স প্রক্সি</span></a></li><li><a href="#t17"><span class="t-en">Heartbeats &amp; Health Checks</span><span class="t-bn" lang="bn">হার্টবিট ও হেলথ চেক</span></a></li><li><a href="#t18"><span class="t-en">Idempotency</span><span class="t-bn" lang="bn">আইডেমপোটেন্সি</span></a></li><li><a href="#t19"><span class="t-en">Bloom Filters</span><span class="t-bn" lang="bn">ব্লুম ফিল্টার</span></a></li><li><a href="#t20"><span class="t-en">Distributed Transactions</span><span class="t-bn" lang="bn">ডিস্ট্রিবিউটেড ট্রানজ্যাকশন</span></a></li></ol></details>
+    <article class="topic" id="t1">
+      <h2><span class="num">1</span><span><span class="t-en">Vertical vs Horizontal Scaling</span><span class="t-bn" lang="bn">ভার্টিক্যাল বনাম হরাইজন্টাল স্কেলিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ব্যবহারকারী বাড়লে দুটো উপায়। ভার্টিক্যাল মানে একটাই কম্পিউটার, কিন্তু আরও শক্তিশালী। হরাইজন্টাল মানে সাধারণ কম্পিউটারই, কিন্তু সংখ্যায় বেশি।</p>
+          <h3>উদাহরণ</h3><p class="story">বাড়িতে ১০০ মেহমান। একটা বিশাল ডেকচি কিনবেন, নাকি পাঁচটা সাধারণ হাঁড়িতে রাঁধবেন? বিশাল ডেকচি ফুটো হলে সব শেষ। পাঁচ হাঁড়ির একটা নষ্ট হলেও বাকি চারটায় রান্না চলবে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>More users are coming. Vertical scaling means buying one bigger, stronger computer. Horizontal scaling means adding more ordinary computers.</p>
+          <h3>Easy example</h3><p class="story">Many guests are coming. You can buy one giant pot (vertical), or cook in five normal pots (horizontal). If the giant pot breaks, nobody eats.</p>
+          <h3>Real example</h3><p>A small shop website starts on one server and moves to a bigger one. Later, on sale days, it runs on many servers at once.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Vertical:    [ small server ]  -&gt;  [ BIG SERVER ]
+Horizontal:  [ server ]        -&gt;  [ server ] [ server ] [ server ]</pre></details>
+    </article>
+    <article class="topic" id="t2">
+      <h2><span class="num">2</span><span><span class="t-en">Load Balancing</span><span class="t-bn" lang="bn">লোড ব্যালেন্সিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>লোড ব্যালেন্সার অনেকগুলো সার্ভারের সামনে দাঁড়িয়ে কাজ ভাগ করে দেয়, যাতে একজনের ওপর সব চাপ না পড়ে।</p>
+          <h3>উদাহরণ</h3><p class="story">ব্যাংকে ঢুকলে দারোয়ান বলেন, "তিন নম্বর কাউন্টার খালি, ওখানে যান।" তিনি না থাকলে সবাই এক নম্বরেই ভিড় করত, আর বাকি কাউন্টার বসে থাকত।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A load balancer stands in front of many servers and shares the visitors among them, so no single server gets tired.</p>
+          <h3>Easy example</h3><p class="story">A bank guard who says, "Counter 3 is free, please go there."</p>
+          <h3>Real example</h3><p>Nginx and HAProxy are popular programs that do this job for websites.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>from itertools import cycle
+
+servers = cycle([&quot;server-A&quot;, &quot;server-B&quot;, &quot;server-C&quot;])
+for visitor in range(1, 6):
+    print(&quot;visitor&quot;, visitor, &quot;-&gt;&quot;, next(servers))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">visitor 1 -&gt; server-A
+visitor 2 -&gt; server-B
+visitor 3 -&gt; server-C
+visitor 4 -&gt; server-A
+visitor 5 -&gt; server-B</pre></details>
+    </article>
+    <article class="topic" id="t3">
+      <h2><span class="num">3</span><span><span class="t-en">Caching</span><span class="t-bn" lang="bn">ক্যাশিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>যেটা বারবার লাগে, তার একটা কপি হাতের কাছে রাখা। তবে কপিটা পুরোনো হয়ে যেতে পারে, তাই মাঝে মাঝে বদলে নিতে হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">লবণ খাবার টেবিলেই রাখেন, প্রতিবার দোকানে দৌড়ান না। টেবিলের লবণদানি হলো ক্যাশ, আর দোকান হলো আসল ডেটাবেস।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Keep a copy of things you need often in a place that is quick to reach. The copy can become old, so you must refresh it sometimes.</p>
+          <h3>Easy example</h3><p class="story">You keep salt on the dining table, not in the shop. You don't go to the market each time you need a pinch.</p>
+          <h3>Real example</h3><p>Redis is widely used to keep popular data in memory so the main database is asked less often.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>cache = {}
+
+def price(item):
+    if item in cache:
+        return &quot;from cache&quot;
+    cache[item] = 60               # pretend this was a slow database trip
+    return &quot;from database&quot;
+
+print(price(&quot;rice&quot;))
+print(price(&quot;rice&quot;))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">from database
+from cache</pre></details>
+    </article>
+    <article class="topic" id="t4">
+      <h2><span class="num">4</span><span><span class="t-en">CDN</span><span class="t-bn" lang="bn">সিডিএন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সিডিএন ছবি, ভিডিও আর পাতার কপি নানা শহরে রেখে দেয়। আপনি পান সবচেয়ে কাছের কপিটা, তাই তাড়াতাড়ি আসে।</p>
+          <h3>উদাহরণ</h3><p class="story">সাবানের কারখানা চট্টগ্রামে, কিন্তু আপনি কেনেন পাড়ার দোকান থেকে। একটা সাবানের জন্য কেউ চট্টগ্রাম যায় না। পাড়ার দোকানটাই হলো সিডিএন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>CDN means Content Delivery Network. It keeps copies of pictures, videos and pages in many cities. You get the copy nearest to you, so it loads faster.</p>
+          <h3>Easy example</h3><p class="story">A soap factory is in one city, but you buy the soap at your corner shop.</p>
+          <h3>Real example</h3><p>Netflix places its own video boxes, called Open Connect, near internet providers around the world.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Without CDN:  Dhaka  ------------ very far ------------&gt;  main server in USA
+With CDN:     Dhaka  -- near --&gt;  copy kept close by</pre></details>
+    </article>
+    <article class="topic" id="t5">
+      <h2><span class="num">5</span><span><span class="t-en">Database Sharding</span><span class="t-bn" lang="bn">ডেটাবেস শার্ডিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একটা ডেটাবেসে আর জায়গা না হলে তথ্য ভাগ করে আলাদা আলাদা কম্পিউটারে রাখা হয়। কোন তথ্য কোথায় আছে, একটা নিয়ম তা বলে দেয়।</p>
+          <h3>উদাহরণ</h3><p class="story">স্কুলে দুই হাজার ছাত্রের নাম এক খাতায় রাখলে খুঁজতেই দিন শেষ। তাই প্রতিটা ক্লাসের আলাদা খাতা। ক্লাস ফাইভের রিনাকে খুঁজতে শুধু ক্লাস ফাইভের খাতাটাই খোলেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>When one database is too full, split the data into parts and keep each part on a different machine. A rule tells you which part holds what.</p>
+          <h3>Easy example</h3><p class="story">A school with 2,000 students keeps separate registers for each class, not one giant book.</p>
+          <h3>Real example</h3><p>A big app may keep users 1 to 1,000,000 on one database and the next million on another.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>def shard_for(user_id):
+    return &quot;database-&quot; + str(user_id % 3)
+
+for user in [10, 11, 12]:
+    print(user, &quot;-&gt;&quot;, shard_for(user))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">10 -&gt; database-1
+11 -&gt; database-2
+12 -&gt; database-0</pre></details>
+    </article>
+    <article class="topic" id="t6">
+      <h2><span class="num">6</span><span><span class="t-en">Replication</span><span class="t-bn" lang="bn">রেপ্লিকেশন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একই তথ্য কয়েকটা কম্পিউটারে রাখা, যাতে একটা নষ্ট হলেও অন্যটায় সব পাওয়া যায়। শার্ডিং মানে ভাগ করা, রেপ্লিকেশন মানে কপি করা।</p>
+          <h3>উদাহরণ</h3><p class="story">জমির দলিলের এক কপি আপনার আলমারিতে, এক কপি ভাইয়ের বাড়িতে। আপনার আলমারিতে পানি ঢুকলেও দলিল হারায় না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Keep the <strong>same</strong> data on several machines. If one breaks, another has everything. Sharding splits data; replication copies it.</p>
+          <h3>Easy example</h3><p class="story">You keep photocopies of your land papers at your brother's house too.</p>
+          <h3>Real example</h3><p>In PostgreSQL and MySQL, one main database accepts changes and its copies answer read requests.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>write -&gt; [ MAIN ]  --copies to--&gt;  [ replica 1 ]   &lt;- read
+                   --copies to--&gt;  [ replica 2 ]   &lt;- read</pre></details>
+    </article>
+    <article class="topic" id="t7">
+      <h2><span class="num">7</span><span><span class="t-en">CAP Theorem</span><span class="t-bn" lang="bn">ক্যাপ থিওরেম</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>তথ্য কয়েকটা কম্পিউটারে আছে, হঠাৎ তাদের যোগাযোগ কেটে গেল। তখন দুটোর একটা বেছে নিতে হয়: নিশ্চিত না হয়ে উত্তর দেব না, অথবা উত্তর দেব কিন্তু সেটা পুরোনো হতে পারে।</p>
+          <h3>উদাহরণ</h3><p class="story">দুই ভাইয়ের দুই দোকান, মাল একটাই গুদামে। ফোন নষ্ট, আর শেষ ফ্যানটার ক্রেতা হাজির। "একটু দাঁড়ান, জেনে বলি" বললে ভুল হবে না, কিন্তু ক্রেতা বিরক্ত হবেন। এখনই বেচলে ক্রেতা খুশি, কিন্তু অন্য ভাইও হয়তো ওটাই বেচে ফেলেছেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Your data lives on several machines. One day the link between them breaks. Now you must choose. Either refuse to answer until you are sure (consistency), or answer now with data that may be old (availability).</p>
+          <h3>Easy example</h3><p class="story">Two brothers run two shops with one shared stock book, and the phone line is dead. A customer wants the last fan. Do you say "please wait", or sell it and risk selling it twice?</p>
+          <h3>Real example</h3><p>For a bank balance, giving an error is better than a wrong number. For a "likes" count, a slightly old number is fine.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>C = Consistency          everyone sees the same latest data
+A = Availability         every request gets an answer
+P = Partition tolerance  keeps working when the link is cut
+
+When the link is cut: choose C or A. You cannot have both.</pre></details>
+    </article>
+    <article class="topic" id="t8">
+      <h2><span class="num">8</span><span><span class="t-en">Consistency Models</span><span class="t-bn" lang="bn">কনসিস্টেন্সি মডেল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একটা তথ্য বদলালে অন্যরা কত তাড়াতাড়ি নতুনটা দেখবে, এটা তারই প্রতিশ্রুতি। স্ট্রং মানে সবাই সঙ্গে সঙ্গে দেখবে। ইভেনচুয়াল মানে একটু পরে হলেও সবাই দেখবে।</p>
+          <h3>উদাহরণ</h3><p class="story">মসজিদের মাইকে ঘোষণা দিলে পুরো পাড়া একসঙ্গে শোনে, এটা স্ট্রং। আর খবরটা মুখে মুখে ছড়ালে কেউ সকালে শোনে, কেউ বিকেলে, এটা ইভেনচুয়াল।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>These are promises about how soon everyone sees a change. Strong: everyone sees it at once. Eventual: everyone sees it after a little while.</p>
+          <h3>Easy example</h3><p class="story">Strong is an announcement on the mosque loudspeaker: everyone hears it together. Eventual is news passed from house to house.</p>
+          <h3>Real example</h3><p>Money transfer needs strong consistency. A new profile picture can be eventual, so a friend may see the old one for a minute.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Strong:    write &quot;5&quot;  -&gt;  everyone reads 5 immediately
+Eventual:  write &quot;5&quot;  -&gt;  some still read 4  -&gt;  soon all read 5</pre></details>
+    </article>
+    <article class="topic" id="t9">
+      <h2><span class="num">9</span><span><span class="t-en">Consistent Hashing</span><span class="t-bn" lang="bn">কনসিস্টেন্ট হ্যাশিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সার্ভার আর তথ্যকে একটা গোল চক্রে সাজানো হয়। প্রতিটা তথ্য যায় সামনের প্রথম সার্ভারে। একটা সার্ভার চলে গেলে শুধু তার তথ্যটুকুই সরে, বাকিরা যেখানে ছিল সেখানেই থাকে।</p>
+          <h3>উদাহরণ</h3><p class="story">গোল টেবিলে মেহমান বসেছেন, তিনজন পরিবেশন করছেন, প্রত্যেকে নিজের দিকটা দেখেন। একজন চলে গেলে শুধু পাশের জন তাঁর মেহমানদের দায়িত্ব নেন। সবাইকে নতুন করে বসাতে হয় না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Put servers and data around a circle. Each piece of data belongs to the next server clockwise. If a server leaves, only its own data moves. Everything else stays where it was.</p>
+          <h3>Easy example</h3><p class="story">Guests sit around a round table and each helper serves the guests just before them. If one helper goes home, only the next helper gets extra guests.</p>
+          <h3>Real example</h3><p>Apache Cassandra and Amazon's Dynamo design use this to spread data over many machines.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>servers = {10: &quot;A&quot;, 40: &quot;B&quot;, 80: &quot;C&quot;}     # places on a circle of 0 to 99
+
+def owner(key, ring):
+    later = [p for p in sorted(ring) if p &gt;= key]
+    return ring[later[0]] if later else ring[min(ring)]
+
+keys = [5, 25, 60, 95]
+print([owner(k, servers) for k in keys])
+del servers[40]                            # server B breaks
+print([owner(k, servers) for k in keys])</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;A&#x27;]
+[&#x27;A&#x27;, &#x27;C&#x27;, &#x27;C&#x27;, &#x27;A&#x27;]</pre></details>
+    </article>
+    <article class="topic" id="t10">
+      <h2><span class="num">10</span><span><span class="t-en">Message Queues</span><span class="t-bn" lang="bn">মেসেজ কিউ</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একজন কাজটা লাইনে রেখে চলে যায়, আরেকজন সময়মতো তুলে নিয়ে করে। প্রথমজনকে দাঁড়িয়ে থাকতে হয় না।</p>
+          <h3>উদাহরণ</h3><p class="story">হোটেলের ওয়েটার আপনার অর্ডার কাগজে লিখে রান্নাঘরের বোর্ডে গেঁথে দেন, তারপর অন্য টেবিলে যান। বাবুর্চি একটার পর একটা কাগজ দেখে রাঁধেন। ওই বোর্ডটাই মেসেজ কিউ।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>One program leaves a job in a line. Another program picks it up when it is free. The first one does not have to wait.</p>
+          <h3>Easy example</h3><p class="story">A restaurant waiter pins your order on the kitchen board and goes back to serve others. The cook takes orders one by one.</p>
+          <h3>Real example</h3><p>You upload a video and see "Processing…". Your upload is finished; the conversion job is waiting in a queue. RabbitMQ and Amazon SQS are such queues.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>from queue import Queue
+
+board = Queue()
+board.put(&quot;2 tea&quot;)          # waiter leaves the order and walks away
+board.put(&quot;1 biryani&quot;)
+while not board.empty():    # cook works at his own speed
+    print(&quot;cooking&quot;, board.get())</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">cooking 2 tea
+cooking 1 biryani</pre></details>
+    </article>
+    <article class="topic" id="t11">
+      <h2><span class="num">11</span><span><span class="t-en">Rate Limiting</span><span class="t-bn" lang="bn">রেট লিমিটিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>নির্দিষ্ট সময়ে একজন কতবার চাইতে পারবে তার সীমা। এতে সিস্টেম অতিরিক্ত চাপ আর দুষ্টু লোকের হাত থেকে বাঁচে।</p>
+          <h3>উদাহরণ</h3><p class="story">টিসিবির ট্রাকে নিয়ম, "একজন দুই লিটারের বেশি তেল পাবেন না।" নিয়ম না থাকলে প্রথম কয়েকজনই সব তুলে নিত, পেছনের মানুষ খালি হাতে ফিরত।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A rule on how many requests one person may make in a given time. It keeps the system safe from overload and abuse.</p>
+          <h3>Easy example</h3><p class="story">"Only two packets of oil per customer." Everyone gets some, and nobody empties the shop.</p>
+          <h3>Real example</h3><p>Enter the wrong password too many times and the app says "Try again later."</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>limit = 3
+count = {}
+
+def ask(user):
+    count[user] = count.get(user, 0) + 1
+    return &quot;ok&quot; if count[user] &lt;= limit else &quot;too many, wait&quot;
+
+for _ in range(4):
+    print(ask(&quot;Karim&quot;))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">ok
+ok
+ok
+too many, wait</pre></details>
+    </article>
+    <article class="topic" id="t12">
+      <h2><span class="num">12</span><span><span class="t-en">API Gateway</span><span class="t-bn" lang="bn">এপিআই গেটওয়ে</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>পুরো সিস্টেমের একটাই সদর দরজা। সে আগে দেখে আপনি কে, তারপর আপনাকে ঠিক জায়গায় পাঠায়।</p>
+          <h3>উদাহরণ</h3><p class="story">হাসপাতালের রিসেপশন। রোগী নিজে ঘরে ঘরে ডাক্তার খোঁজেন না। রিসেপশনে কার্ড দেখান, তারা বলে দেয়, "১২ নম্বর রুমে যান।"</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>One front door for the whole system. It checks who you are and sends your request to the right place inside.</p>
+          <h3>Easy example</h3><p class="story">The reception desk of a hospital. You don't wander looking for the right doctor. Reception checks your card and sends you to room 12.</p>
+          <h3>Real example</h3><p>Amazon API Gateway and Kong are ready-made products for this.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>phone app -&gt;  [ API GATEWAY ]  -&gt; /orders    -&gt; order service
+              checks login     -&gt; /payments  -&gt; payment service
+              counts requests  -&gt; /users     -&gt; user service</pre></details>
+    </article>
+    <article class="topic" id="t13">
+      <h2><span class="num">13</span><span><span class="t-en">Monolith vs Microservices</span><span class="t-bn" lang="bn">মনোলিথ বনাম মাইক্রোসার্ভিস</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>মনোলিথ মানে একটা বড় প্রোগ্রামেই সব কাজ। মাইক্রোসার্ভিস মানে অনেকগুলো ছোট প্রোগ্রাম, একেকটার একেক কাজ। শুরুতে একটাই সহজ, বড় হলে ভাগ করলে সুবিধা।</p>
+          <h3>উদাহরণ</h3><p class="story">পাড়ার ছোট দোকানে একজনই চাল, ডাল, ওষুধ, খাতা সব বেচেন। বড় বাজারে মাছের দোকান আলাদা, কাপড়ের দোকান আলাদা। মাছের দোকান বন্ধ থাকলেও কাপড় কেনা যায়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A monolith is one big program that does everything. Microservices are many small programs, each doing one job. Big is simple to start; small pieces are easier to change separately but harder to manage.</p>
+          <h3>Easy example</h3><p class="story">One shopkeeper who sells, cooks and delivers, compared with a market where each stall does one thing.</p>
+          <h3>Real example</h3><p>Most new products sensibly start as a monolith and split later, only if the team and traffic grow.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Monolith:       [ login + orders + payment + delivery ]
+Microservices:  [ login ]  [ orders ]  [ payment ]  [ delivery ]</pre></details>
+    </article>
+    <article class="topic" id="t14">
+      <h2><span class="num">14</span><span><span class="t-en">SQL vs NoSQL</span><span class="t-bn" lang="bn">এসকিউএল বনাম নোএসকিউএল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এসকিউএল ডেটাবেসে তথ্য থাকে ছক কাটা টেবিলে, সবার জন্য একই ঘর। নোএসকিউএলে নিয়ম ঢিলা, একেকজনের তথ্য একেক রকম হতে পারে।</p>
+          <h3>উদাহরণ</h3><p class="story">এসকিউএল হলো ভর্তি ফরম: নাম, বাবার নাম, ঠিকানা, সবার একই ঘর। নোএসকিউএল হলো ডায়েরি: এক পাতায় বাজারের হিসাব, আরেক পাতায় রান্নার রেসিপি।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>SQL databases keep data in neat tables with fixed columns. NoSQL databases are more flexible, and each record can look different.</p>
+          <h3>Easy example</h3><p class="story">SQL is a printed form where everyone fills the same boxes. NoSQL is a diary where every page can be written differently.</p>
+          <h3>Real example</h3><p>PostgreSQL and MySQL are SQL, good for money and orders. MongoDB is NoSQL and stores flexible documents.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>SQL table                     NoSQL documents
+id | name  | phone            {&quot;name&quot;: &quot;Karim&quot;, &quot;phone&quot;: &quot;017&quot;}
+1  | Karim | 017              {&quot;name&quot;: &quot;Rina&quot;, &quot;likes&quot;: [&quot;tea&quot;, &quot;books&quot;]}</pre></details>
+    </article>
+    <article class="topic" id="t15">
+      <h2><span class="num">15</span><span><span class="t-en">Indexing</span><span class="t-bn" lang="bn">ইনডেক্সিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ইনডেক্স হলো ছোট একটা সাজানো তালিকা, যেটা বলে দেয় কোন জিনিস কোথায়। খোঁজা তাড়াতাড়ি হয়, তবে নতুন কিছু যোগ করলে তালিকাটাও ঠিক করতে হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">বইয়ের সূচিপত্র। "আম" কোথায় আছে জানতে পুরো বই পড়েন না। সূচিপত্রে দেখেন ৮৪ পৃষ্ঠা, সোজা সেখানে যান।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>An index is a small sorted list that tells the database where each thing is. Searching becomes quick. In return it takes some space, and saving new data gets a little slower.</p>
+          <h3>Easy example</h3><p class="story">The index pages at the back of a book. Look up "mango", see page 84, go there.</p>
+          <h3>Real example</h3><p>A shop's website finds your order by phone number at once because that column has an index.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>rows = [(&quot;Jamal&quot;, 40), (&quot;Rina&quot;, 25), (&quot;Karim&quot;, 33)]
+index = {name: place for place, (name, age) in enumerate(rows)}
+print(index[&quot;Karim&quot;])
+print(rows[index[&quot;Karim&quot;]])</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">2
+(&#x27;Karim&#x27;, 33)</pre></details>
+    </article>
+    <article class="topic" id="t16">
+      <h2><span class="num">16</span><span><span class="t-en">Forward &amp; Reverse Proxy</span><span class="t-bn" lang="bn">ফরোয়ার্ড ও রিভার্স প্রক্সি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্রক্সি মানে মাঝখানের লোক। ফরোয়ার্ড প্রক্সি কাজ করে ব্যবহারকারীর হয়ে। রিভার্স প্রক্সি দাঁড়ায় সার্ভারের সামনে।</p>
+          <h3>উদাহরণ</h3><p class="story">ভাগ্নেকে মাছ কিনতে পাঠালেন, মাছওয়ালা জানলই না আসল ক্রেতা কে: এটা ফরোয়ার্ড প্রক্সি। আবার অফিসে ফোন করলে অপারেটর ধরে ভেতরে লাইন দেন, ভেতরের লোকের নম্বর আপনি জানেন না: এটা রিভার্স প্রক্সি।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A proxy is a go-between. A forward proxy speaks for the <strong>users</strong>. A reverse proxy stands in front of the <strong>servers</strong>.</p>
+          <h3>Easy example</h3><p class="story">Forward: you send your nephew to buy fish, and the seller never sees you. Reverse: you phone a company's one number, and the operator passes you to someone inside you never see.</p>
+          <h3>Real example</h3><p>An office may send all staff browsing through a forward proxy. Nginx and Cloudflare are used as reverse proxies in front of websites.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Forward:  you -&gt; [ proxy ] -&gt; internet            hides YOU
+Reverse:  internet -&gt; [ proxy ] -&gt; real servers   hides the SERVERS</pre></details>
+    </article>
+    <article class="topic" id="t17">
+      <h2><span class="num">17</span><span><span class="t-en">Heartbeats &amp; Health Checks</span><span class="t-bn" lang="bn">হার্টবিট ও হেলথ চেক</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>হার্টবিট মানে সার্ভার কয়েক সেকেন্ড পরপর জানায়, "আমি ঠিক আছি।" হেলথ চেক মানে কেউ গিয়ে জিজ্ঞেস করে, "ঠিক আছ তো?" উত্তর না এলে তাকে কাজ থেকে সরিয়ে রাখা হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">বিদেশে থাকা ছেলে রোজ রাত ৯টায় ফোন করে। দুদিন ফোন না এলে মা চিন্তায় পড়েন আর কাউকে খোঁজ নিতে পাঠান।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A heartbeat is a server saying "I am alive" every few seconds. A health check is someone asking it "are you alright?" If no good answer comes, the server is taken out of work.</p>
+          <h3>Easy example</h3><p class="story">Your son calls every night at 9. If two nights pass with no call, you worry and send someone to look.</p>
+          <h3>Real example</h3><p>Load balancers often ask a page such as <code>/health</code>. If it fails several times, visitors are sent to other servers.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>last_call = {&quot;server-A&quot;: 2, &quot;server-B&quot;: 45}   # seconds since last heartbeat
+
+for name, seconds in last_call.items():
+    print(name, &quot;alive&quot; if seconds &lt; 30 else &quot;not answering&quot;)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">server-A alive
+server-B not answering</pre></details>
+    </article>
+    <article class="topic" id="t18">
+      <h2><span class="num">18</span><span><span class="t-en">Idempotency</span><span class="t-bn" lang="bn">আইডেমপোটেন্সি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একই কাজ একবার করলে যা ফল, দশবার করলেও তাই। তাই ভুলে দুবার চাপ পড়লেও ক্ষতি নেই।</p>
+          <h3>উদাহরণ</h3><p class="story">লিফটের বোতাম পাঁচবার চাপলেও লিফট একবারই আসে। তেমনি মোবাইলে টাকা পাঠাতে গিয়ে নেট চলে গেল, আবার চাপলেন। ভালো সিস্টেম বোঝে এটা একই লেনদেন, টাকা একবারই কাটে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Doing the same thing twice gives the same result as doing it once. So it is safe to try again.</p>
+          <h3>Easy example</h3><p class="story">Pressing a lift button five times. The lift still comes once.</p>
+          <h3>Real example</h3><p>You press "Pay" and the internet drops, so you press again. A good payment system knows it is the same payment and takes money only once.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>balance = 1000
+done = set()
+
+def pay(payment_id, amount):
+    global balance
+    if payment_id not in done:
+        done.add(payment_id)
+        balance -= amount
+    return balance
+
+print(pay(&quot;pay-77&quot;, 200))
+print(pay(&quot;pay-77&quot;, 200))     # pressed twice by mistake</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">800
+800</pre></details>
+    </article>
+    <article class="topic" id="t19">
+      <h2><span class="num">19</span><span><span class="t-en">Bloom Filters</span><span class="t-bn" lang="bn">ব্লুম ফিল্টার</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>খুব অল্প জায়গায় মনে রাখার কৌশল। "আগে দেখেছ?" জিজ্ঞেস করলে বলে, "একদম না" অথবা "সম্ভবত হ্যাঁ"। "না" বললে সেটা সবসময় ঠিক।</p>
+          <h3>উদাহরণ</h3><p class="story">দারোয়ান শুধু জামার রং মনে রাখেন। "আজ সবুজ জামার কেউ আসেনি" বললে নিশ্চিত। কিন্তু "লাল জামার একজন এসেছে" মানেই যে আপনার ভাই এসেছেন তা নয়, অন্য কেউও হতে পারেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A tiny memory that answers "have I seen this before?" It says either "definitely no" or "probably yes". It is never wrong when it says no.</p>
+          <h3>Easy example</h3><p class="story">A guard who remembers only shirt colours. "Nobody in green came today" is certain. "Someone in red came" does not prove it was your friend.</p>
+          <h3>Real example</h3><p>Cassandra uses Bloom filters to avoid searching files that surely do not hold the data.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>bits = [0] * 20
+
+def places(word):
+    return [sum(map(ord, word)) % 20, len(word) * 7 % 20]
+
+for word in [&quot;tea&quot;, &quot;rice&quot;]:
+    for p in places(word):
+        bits[p] = 1
+
+for word in [&quot;tea&quot;, &quot;mango&quot;]:
+    print(word, &quot;probably yes&quot; if all(bits[p] for p in places(word)) else &quot;definitely no&quot;)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">tea probably yes
+mango definitely no</pre></details>
+    </article>
+    <article class="topic" id="t20">
+      <h2><span class="num">20</span><span><span class="t-en">Distributed Transactions</span><span class="t-bn" lang="bn">ডিস্ট্রিবিউটেড ট্রানজ্যাকশন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একটা কাজে কয়েকটা সিস্টেম জড়িত। হয় সবাই কাজটা শেষ করবে, নয়তো কেউই করবে না। আধাআধি চলবে না।</p>
+          <h3>উদাহরণ</h3><p class="story">আপনার ব্যাংক থেকে ৫০০ টাকা কাটল, কিন্তু মেয়ের ব্যাংকে পৌঁছাল না। এটা হতে দেওয়া যায় না। তাই আগে দুই ব্যাংককেই জিজ্ঞেস করা হয়, "তৈরি?" দুজনই হ্যাঁ বললে তবেই টাকা নড়ে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>One job touches several systems. Either <strong>all</strong> of them finish, or <strong>none</strong> do. Half-done is not allowed.</p>
+          <h3>Easy example</h3><p class="story">Swapping goods with a stranger. Both must hand over together. If one steps back, both keep their own things.</p>
+          <h3>Real example</h3><p>Sending money between two banks. It must leave one account and reach the other, never only one of the two.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Two-phase commit
+1. Ask all:   &quot;Can you do it?&quot;   Bank A: yes    Bank B: yes
+2. Tell all:  &quot;Do it now.&quot;       both do it
+
+If even one says no:  &quot;Cancel.&quot;  nobody does anything</pre></details>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../dsa/">&larr; Data Structures &amp; Algorithms</a><a class="btn" href="../sql/">Next: SQL &rarr;</a></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/softwaredev_madeeasy">Docs on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../easy.js"></script>
+</body>
+</html>

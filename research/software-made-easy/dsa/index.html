@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Structures &amp; Algorithms, made easy | Abrar Hayat Nadim</title>
+  <meta name="description" content="Data Structures &amp; Algorithms in very simple English and Bangla: 20 topics, each with an everyday example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../dsa/">DSA</a></li>
+        <li><a href="../system-design/">System Design</a></li>
+        <li><a href="../sql/">SQL</a></li>
+        <li><a href="../apis/">APIs</a></li>
+        <li><a href="../microservices/">Microservices</a></li>
+        <li><a href="../computer-networks/">Networks</a></li>
+        <li><a href="../linux/">Linux</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">Software, made easy</a> / Chapter 1</div>
+      <h1>Data Structures &amp; Algorithms</h1>
+      <div class="role" lang="bn">ডেটা স্ট্রাকচার ও অ্যালগরিদম</div>
+      <p class="for-en">A data structure is a way to <strong>keep</strong> things tidy. An algorithm is a <strong>step-by-step way</strong> to get something done with them. A kitchen has both: shelves and jars (data structure), and a recipe (algorithm).</p>
+      <p class="for-bn" lang="bn">ডেটা স্ট্রাকচার মানে জিনিস <strong>গুছিয়ে রাখার</strong> নিয়ম। অ্যালগরিদম মানে কাজ করার <strong>ধাপে ধাপে</strong> নিয়ম। রান্নাঘরে দুটোই আছে: তাক আর বয়াম হলো ডেটা স্ট্রাকচার, আর রান্নার রেসিপি হলো অ্যালগরিদম।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <details class="toc" open><summary>20 topics · <span lang="bn">২০টি বিষয়</span></summary><ol><li><a href="#t1"><span class="t-en">Arrays</span><span class="t-bn" lang="bn">অ্যারে</span></a></li><li><a href="#t2"><span class="t-en">Strings</span><span class="t-bn" lang="bn">স্ট্রিং</span></a></li><li><a href="#t3"><span class="t-en">Hashing</span><span class="t-bn" lang="bn">হ্যাশিং</span></a></li><li><a href="#t4"><span class="t-en">Two Pointers</span><span class="t-bn" lang="bn">টু পয়েন্টার</span></a></li><li><a href="#t5"><span class="t-en">Sliding Window</span><span class="t-bn" lang="bn">স্লাইডিং উইন্ডো</span></a></li><li><a href="#t6"><span class="t-en">Binary Search</span><span class="t-bn" lang="bn">বাইনারি সার্চ</span></a></li><li><a href="#t7"><span class="t-en">Recursion</span><span class="t-bn" lang="bn">রিকার্শন</span></a></li><li><a href="#t8"><span class="t-en">Backtracking</span><span class="t-bn" lang="bn">ব্যাকট্র্যাকিং</span></a></li><li><a href="#t9"><span class="t-en">Linked Lists</span><span class="t-bn" lang="bn">লিংকড লিস্ট</span></a></li><li><a href="#t10"><span class="t-en">Stacks &amp; Queues</span><span class="t-bn" lang="bn">স্ট্যাক ও কিউ</span></a></li><li><a href="#t11"><span class="t-en">Heaps / Priority Queue</span><span class="t-bn" lang="bn">হিপ বা অগ্রাধিকার সারি</span></a></li><li><a href="#t12"><span class="t-en">Binary Trees</span><span class="t-bn" lang="bn">বাইনারি ট্রি</span></a></li><li><a href="#t13"><span class="t-en">Binary Search Trees</span><span class="t-bn" lang="bn">বাইনারি সার্চ ট্রি</span></a></li><li><a href="#t14"><span class="t-en">Tries</span><span class="t-bn" lang="bn">ট্রাই</span></a></li><li><a href="#t15"><span class="t-en">Graphs: BFS &amp; DFS</span><span class="t-bn" lang="bn">গ্রাফ: বিএফএস ও ডিএফএস</span></a></li><li><a href="#t16"><span class="t-en">Topological Sort</span><span class="t-bn" lang="bn">টপোলজিক্যাল সর্ট</span></a></li><li><a href="#t17"><span class="t-en">Dijkstra&#x27;s Shortest Path</span><span class="t-bn" lang="bn">ডাইকস্ট্রার সবচেয়ে ছোট পথ</span></a></li><li><a href="#t18"><span class="t-en">Union-Find</span><span class="t-bn" lang="bn">ইউনিয়ন-ফাইন্ড</span></a></li><li><a href="#t19"><span class="t-en">Dynamic Programming</span><span class="t-bn" lang="bn">ডায়নামিক প্রোগ্রামিং</span></a></li><li><a href="#t20"><span class="t-en">Greedy</span><span class="t-bn" lang="bn">গ্রিডি</span></a></li></ol></details>
+    <article class="topic" id="t1">
+      <h2><span class="num">1</span><span><span class="t-en">Arrays</span><span class="t-bn" lang="bn">অ্যারে</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>অ্যারে মানে পাশাপাশি রাখা এক সারি বাক্স। প্রতিটা বাক্সের একটা নম্বর আছে, আর গোনা শুরু হয় ০ থেকে। নম্বর জানলে সোজা সেই বাক্সটাই খোলা যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">ডিমের ট্রের কথা ভাবুন। "তিন নম্বর ঘরের ডিমটা দাও" বললে সরাসরি সেটাই তোলা যায়, বাকিগুলো ধরতে হয় না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>An array is a row of boxes placed side by side. Every box has a number, and the counting starts from 0. If you know the number, you can open that box at once.</p>
+          <h3>Easy example</h3><p class="story">An egg tray. You can say "give me the egg in the third hole" and pick it straight away, without touching the others.</p>
+          <h3>Real example</h3><p>The photos in your phone gallery are shown from a list. Tap the 5th photo and the app opens item number 4, because it counts from 0.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>eggs = [&quot;white&quot;, &quot;brown&quot;, &quot;white&quot;, &quot;spotted&quot;]
+print(eggs[0])
+print(eggs[3])</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">white
+spotted</pre></details>
+    </article>
+    <article class="topic" id="t2">
+      <h2><span class="num">2</span><span><span class="t-en">Strings</span><span class="t-bn" lang="bn">স্ট্রিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>স্ট্রিং মানে লেখা, অর্থাৎ একটার পর একটা অক্ষর সাজানো। নাম, মেসেজ, পাসওয়ার্ড সবই স্ট্রিং।</p>
+          <h3>উদাহরণ</h3><p class="story">ফুলের মালার মতো। প্রতিটা ফুল একটা অক্ষর, সুতা তাদের পরপর ধরে রাখে। "মালা" শব্দের অক্ষর উল্টে দিলে হয়ে যায় "লামা", মানেই বদলে গেল।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A string is text: letters joined one after another. A name, a phone message and a password are all strings.</p>
+          <h3>Easy example</h3><p class="story">A flower garland. Each flower is one letter, and the thread holds them in order. Change the order and it becomes a different garland.</p>
+          <h3>Real example</h3><p>When you type a name in your phone contacts, the app compares your letters with every saved name.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>name = &quot;Rahima&quot;
+print(len(name))
+print(name[0])
+print(name.upper())</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">6
+R
+RAHIMA</pre></details>
+    </article>
+    <article class="topic" id="t3">
+      <h2><span class="num">3</span><span><span class="t-en">Hashing</span><span class="t-bn" lang="bn">হ্যাশিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>হ্যাশিং একটা নির্দিষ্ট নিয়মে নামকে জায়গার নম্বরে বদলে দেয়। পরে একই নিয়মে হিসাব করলেই সোজা সেই জায়গায় পৌঁছানো যায়, খুঁজতে হয় না।</p>
+          <h3>উদাহরণ</h3><p class="story">রান্নাঘরে বয়ামের গায়ে লেখা "হলুদ", "মরিচ", "জিরা"। হলুদ লাগলে সব বয়াম খুলে দেখেন না, লেখা দেখে একবারেই হলুদেরটা নেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Hashing turns a name into a place number by a fixed rule. Next time, you use the same rule and go straight to that place. No searching.</p>
+          <h3>Easy example</h3><p class="story">Spice jars with labels. You don't open every jar to find turmeric. You read the label and take the right one.</p>
+          <h3>Real example</h3><p>Python's <code>dict</code> and Java's <code>HashMap</code> work this way. Websites also store a hash of your password instead of the password itself.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>phone_book = {&quot;Karim&quot;: &quot;01711&quot;, &quot;Salma&quot;: &quot;01822&quot;}
+print(phone_book[&quot;Salma&quot;])</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">01822</pre></details>
+    </article>
+    <article class="topic" id="t4">
+      <h2><span class="num">4</span><span><span class="t-en">Two Pointers</span><span class="t-bn" lang="bn">টু পয়েন্টার</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ছোট থেকে বড় সাজানো তালিকার দুই মাথায় দুই আঙুল রাখুন। যোগফল কম হলে বাঁ আঙুল এগোবে, বেশি হলে ডান আঙুল পেছাবে। এভাবে মাঝখানে আসতে আসতে উত্তর মিলে যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">৮৫ টাকায় ঠিক দুটো জিনিস কিনবেন। দাম সাজানো আছে ১০, ২০, ৩৫, ৫০, ৭০। সবচেয়ে সস্তা আর সবচেয়ে দামিটা ধরে শুরু করলেন, একটু একটু সরিয়ে পেলেন ৩৫ + ৫০ = ৮৫।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Use two fingers on a sorted list, one at the start and one at the end. Move them towards each other until you find what you need.</p>
+          <h3>Easy example</h3><p class="story">Two people clean a long corridor, starting from opposite ends. They meet in the middle and the job is done in one pass.</p>
+          <h3>Real example</h3><p>Finding two items in a sorted price list that together cost exactly your budget, without trying every pair.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>prices = [10, 20, 35, 50, 70]
+budget = 85
+left, right = 0, len(prices) - 1
+while left &lt; right:
+    total = prices[left] + prices[right]
+    if total == budget:
+        print(prices[left], &quot;+&quot;, prices[right])
+        break
+    if total &lt; budget:
+        left += 1     # need more money, move left finger
+    else:
+        right -= 1    # too much, move right finger</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">35 + 50</pre></details>
+    </article>
+    <article class="topic" id="t5">
+      <h2><span class="num">5</span><span><span class="t-en">Sliding Window</span><span class="t-bn" lang="bn">স্লাইডিং উইন্ডো</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ছোট একটা জানালা দিয়ে একসঙ্গে কয়েকটা জিনিস দেখা। জানালা একঘর সরলে পেছনের একটা বাদ যায়, সামনের একটা যোগ হয়। পুরোটা আবার গুনতে হয় না।</p>
+          <h3>উদাহরণ</h3><p class="story">চলন্ত বাসের জানালা দিয়ে একসঙ্গে তিনটা গাছ দেখা যায়। বাস এগোলে পেছনের গাছটা চলে যায়, সামনে নতুন একটা আসে। এভাবেই বের করা যায় কোন টানা তিন দিনে দোকানে বিক্রি সবচেয়ে বেশি ছিল।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Look at a few neighbours at a time through a small window. To move on, drop one from the back and add one at the front. You don't count everything again.</p>
+          <h3>Easy example</h3><p class="story">Looking out of a bus window. As the bus moves, one tree leaves your view and a new tree enters.</p>
+          <h3>Real example</h3><p>A health app finding your best 3 days of walking in a row.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>steps = [2, 5, 1, 8, 6, 3]     # thousands of steps per day
+window = sum(steps[:3])
+best = window
+for i in range(3, len(steps)):
+    window = window + steps[i] - steps[i - 3]
+    best = max(best, window)
+print(best)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">17</pre></details>
+    </article>
+    <article class="topic" id="t6">
+      <h2><span class="num">6</span><span><span class="t-en">Binary Search</span><span class="t-bn" lang="bn">বাইনারি সার্চ</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সাজানো তালিকার প্রথমে মাঝখানে দেখুন। যা খুঁজছেন তা পরে হলে আগের অর্ধেক বাদ, আগে হলে পরের অর্ধেক বাদ। বারবার অর্ধেক করলে খুব তাড়াতাড়ি পাওয়া যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">অভিধানে "মধু" শব্দটা খুঁজবেন। প্রথম পাতা থেকে পড়েন না, মাঝখানে খোলেন। দেখলেন "প" চলছে, তাহলে "ম" আরও পরে। তাই আগের অর্ধেক আর দেখার দরকার নেই।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>In a sorted list, look at the middle first. If your item comes later, throw away the first half. If it comes earlier, throw away the second half. Repeat.</p>
+          <h3>Easy example</h3><p class="story">Finding a word in a paper dictionary. You open the middle, then go left or right. You never read from page 1.</p>
+          <h3>Real example</h3><p>Among 1,000,000 sorted names, this finds one in about 20 looks. Databases use the same halving idea.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>pages = [3, 8, 15, 22, 40, 57, 91]
+target = 57
+low, high, looks = 0, len(pages) - 1, 0
+while low &lt;= high:
+    looks += 1
+    mid = (low + high) // 2
+    if pages[mid] == target:
+        print(&quot;found after&quot;, looks, &quot;looks&quot;)
+        break
+    if pages[mid] &lt; target:
+        low = mid + 1
+    else:
+        high = mid - 1</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">found after 2 looks</pre></details>
+    </article>
+    <article class="topic" id="t7">
+      <h2><span class="num">7</span><span><span class="t-en">Recursion</span><span class="t-bn" lang="bn">রিকার্শন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>রিকার্শন মানে একটা কাজ নিজেরই ছোট সংস্করণকে ডাকে, বারবার। কাজটা যখন একদম ছোট হয়ে যায়, তখন থামে। থামার নিয়ম না থাকলে কাজ কোনোদিন শেষ হবে না।</p>
+          <h3>উদাহরণ</h3><p class="story">বাক্সের ভেতর বাক্স, তার ভেতর আরও ছোট বাক্স। একটার পর একটা খুলতে খুলতে শেষ ছোট বাক্সে পেলেন আংটিটা। আর খোলার কিছু নেই, তাই থামলেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Recursion is when a job calls a smaller copy of itself, again and again, until the job is so small that the answer is obvious.</p>
+          <h3>Easy example</h3><p class="story">Nested dolls. Open one and there is a smaller one inside. You stop when you reach the doll that does not open.</p>
+          <h3>Real example</h3><p>Counting all files in a folder that has folders inside it, which have more folders inside.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>def countdown(n):
+    if n == 0:            # the smallest doll: stop here
+        print(&quot;done&quot;)
+        return
+    print(n)
+    countdown(n - 1)      # same job, a little smaller
+
+countdown(3)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">3
+2
+1
+done</pre></details>
+    </article>
+    <article class="topic" id="t8">
+      <h2><span class="num">8</span><span><span class="t-en">Backtracking</span><span class="t-bn" lang="bn">ব্যাকট্র্যাকিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একটা পথ ধরে এগোন। পথ বন্ধ দেখলে এক ধাপ পেছনে এসে অন্য পথ ধরুন। ঠিক পথ না পাওয়া পর্যন্ত এভাবেই চলে।</p>
+          <h3>উদাহরণ</h3><p class="story">অচেনা গলিতে বন্ধুর বাড়ি খুঁজছেন। ডানের গলি শেষ হলো দেয়ালে। মোড়ে ফিরে এসে এবার বাঁয়ের গলি ধরলেন, আর বাড়িটা পেয়ে গেলেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Try one path. If it is a dead end, go back one step and try another. Continue until something works.</p>
+          <h3>Easy example</h3><p class="story">Walking in a maze. You hit a wall, return to the last turn and take the other road.</p>
+          <h3>Real example</h3><p>A Sudoku app fills a number, finds it causes a problem later, erases it and tries the next number.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>def pick(coins, target, chosen=()):
+    if target == 0:
+        print(chosen)
+        return True
+    for i, c in enumerate(coins):
+        if c &lt;= target and pick(coins[i + 1:], target - c, chosen + (c,)):
+            return True
+    return False          # dead end, go back
+
+pick([5, 4, 3], 7)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">(4, 3)</pre></details>
+    </article>
+    <article class="topic" id="t9">
+      <h2><span class="num">9</span><span><span class="t-en">Linked Lists</span><span class="t-bn" lang="bn">লিংকড লিস্ট</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এখানে প্রত্যেকে শুধু জানে তার পরে কে আছে। মাঝখানে নতুন কাউকে ঢোকানো সহজ, কিন্তু দশ নম্বর জনের কাছে যেতে হলে আগের নয়জনকে পার হতে হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">বাচ্চারা হাত ধরে লাইন করে দাঁড়িয়েছে। প্রত্যেকে শুধু পরের জনের হাত ধরে আছে। মাঝখানে নতুন কেউ এলে দুজন হাত ছেড়ে তাকে ধরে নেয়, বাকি কাউকে নড়তে হয় না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Each item knows only who comes next. The items can live anywhere. Adding one in the middle is easy, but to reach the 10th you must walk through the first nine.</p>
+          <h3>Easy example</h3><p class="story">A treasure hunt. Every note tells you only where the next note is.</p>
+          <h3>Real example</h3><p>The "next song" and "previous song" buttons in a music player.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>class Node:
+    def __init__(self, name, next=None):
+        self.name, self.next = name, next
+
+chain = Node(&quot;Karim&quot;, Node(&quot;Rina&quot;, Node(&quot;Salma&quot;)))
+person = chain
+while person:
+    print(person.name)
+    person = person.next</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Karim
+Rina
+Salma</pre></details>
+    </article>
+    <article class="topic" id="t10">
+      <h2><span class="num">10</span><span><span class="t-en">Stacks &amp; Queues</span><span class="t-bn" lang="bn">স্ট্যাক ও কিউ</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>স্ট্যাকে যে শেষে ঢোকে সে আগে বের হয়। কিউতে যে আগে আসে সে আগে যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">ধোয়া প্লেট একটার ওপর একটা রাখলে ওপরেরটাই আগে নিতে হয়, এটা স্ট্যাক। আর ট্রেনের টিকিটের লাইনে যে আগে দাঁড়িয়েছে সে আগে টিকিট পায়, এটা কিউ।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>In a stack, the last one in comes out first. In a queue, the first one in comes out first.</p>
+          <h3>Easy example</h3><p class="story">Stack: a pile of plates, where you take the top one. Queue: people in a ticket line, where the first person is served first.</p>
+          <h3>Real example</h3><p>The Undo button is a stack, because it removes your latest change. A printer uses a queue, because the first document sent prints first.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>from collections import deque
+
+plates = [&quot;red&quot;, &quot;blue&quot;, &quot;green&quot;]
+print(&quot;stack gives:&quot;, plates.pop())
+
+line = deque([&quot;Karim&quot;, &quot;Rina&quot;, &quot;Salma&quot;])
+print(&quot;queue gives:&quot;, line.popleft())</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">stack gives: green
+queue gives: Karim</pre></details>
+    </article>
+    <article class="topic" id="t11">
+      <h2><span class="num">11</span><span><span class="t-en">Heaps / Priority Queue</span><span class="t-bn" lang="bn">হিপ বা অগ্রাধিকার সারি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>হিপ সবচেয়ে জরুরি জিনিসটাকে সবসময় সবার ওপরে রাখে। এখানে কে আগে এসেছে সেটা নয়, কার দরকার বেশি সেটাই আসল।</p>
+          <h3>উদাহরণ</h3><p class="story">হাসপাতালের জরুরি বিভাগে হাত কাটা রোগী আগে এসেছেন, পরে এলেন হার্টের রোগী। ডাক্তার আগে হার্টের রোগীকেই দেখবেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A heap always keeps the most important item ready on top. It is a line where urgency matters, not who came first.</p>
+          <h3>Easy example</h3><p class="story">A hospital emergency room. A heart patient is seen before someone with a small cut, even if the cut came first.</p>
+          <h3>Real example</h3><p>An operating system uses priorities to choose which task to run next.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>import heapq
+
+patients = []
+heapq.heappush(patients, (3, &quot;small cut&quot;))
+heapq.heappush(patients, (1, &quot;heart attack&quot;))
+heapq.heappush(patients, (2, &quot;broken arm&quot;))
+while patients:
+    print(heapq.heappop(patients)[1])</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">heart attack
+broken arm
+small cut</pre></details>
+    </article>
+    <article class="topic" id="t12">
+      <h2><span class="num">12</span><span><span class="t-en">Binary Trees</span><span class="t-bn" lang="bn">বাইনারি ট্রি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ওপরে একজন, তার নিচে বড়জোর দুজন, তাদের প্রত্যেকের নিচে আবার বড়জোর দুজন। এই গাছটা উল্টো, শিকড় থাকে ওপরে।</p>
+          <h3>উদাহরণ</h3><p class="story">ওপরে দাদি, নিচে তাঁর দুই ছেলে: বাবা আর চাচা। তাঁদের নিচে তাঁদের সন্তান। কারও যদি দুজনের বেশি সন্তান না থাকে, তাহলে এই বংশতালিকাটাই একটা বাইনারি ট্রি।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A binary tree starts from one item at the top. Each item can have at most two children below it, a left and a right.</p>
+          <h3>Easy example</h3><p class="story">A knockout tournament chart. The winner is on top, and every match below has two sides.</p>
+          <h3>Real example</h3><p>When a calculator reads <code>(2 + 3) * 4</code>, it can store the sum as a tree, with <code>*</code> on top.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>tree = (&quot;Dadi&quot;, (&quot;Baba&quot;, None, None), (&quot;Chacha&quot;, None, None))
+
+def show(node, depth=0):
+    if node:
+        name, left, right = node
+        print(&quot;  &quot; * depth + name)
+        show(left, depth + 1)
+        show(right, depth + 1)
+
+show(tree)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Dadi
+  Baba
+  Chacha</pre></details>
+    </article>
+    <article class="topic" id="t13">
+      <h2><span class="num">13</span><span><span class="t-en">Binary Search Trees</span><span class="t-bn" lang="bn">বাইনারি সার্চ ট্রি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এটা এমন গাছ যেখানে ছোট সংখ্যা যায় বাঁয়ে, বড় সংখ্যা যায় ডানে। তাই খোঁজার সময় প্রতি ধাপে বোঝা যায় কোন দিকে যেতে হবে।</p>
+          <h3>উদাহরণ</h3><p class="story">জুতার দোকানে দোকানি বললেন, "৪০-এর ছোট মাপ বাঁয়ের তাকে, বড় মাপ ডানের তাকে।" আপনার লাগবে ৩৮। সোজা বাঁয়ে গেলেন, ডানের তাক দেখারই দরকার হলো না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>This is a binary tree with one rule: smaller goes left, bigger goes right. So at each step you know which way to walk.</p>
+          <h3>Easy example</h3><p class="story">Guess my number. "Is it more than 50?" Each answer sends you to one side only.</p>
+          <h3>Real example</h3><p>Java's <code>TreeMap</code> keeps its keys sorted with a self-balancing tree of this kind.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>def insert(node, value):
+    if node is None:
+        return [value, None, None]
+    side = 1 if value &lt; node[0] else 2      # 1 = left, 2 = right
+    node[side] = insert(node[side], value)
+    return node
+
+def in_order(node):
+    return in_order(node[1]) + [node[0]] + in_order(node[2]) if node else []
+
+root = None
+for v in [50, 30, 70, 20, 40]:
+    root = insert(root, v)
+print(in_order(root))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">[20, 30, 40, 50, 70]</pre></details>
+    </article>
+    <article class="topic" id="t14">
+      <h2><span class="num">14</span><span><span class="t-en">Tries</span><span class="t-bn" lang="bn">ট্রাই</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ট্রাই শব্দ জমা রাখে অক্ষর ধরে ধরে। যে শব্দগুলোর শুরু এক, তারা একই পথ ভাগ করে নেয়।</p>
+          <h3>উদাহরণ</h3><p class="story">মোবাইলে "বাং" লিখলেই নিচে আসে "বাংলা", "বাংলাদেশ"। কারণ দুটো শব্দ একই পথে শুরু, পরে গিয়ে আলাদা হয়েছে। ফোনকে সব শব্দ খুঁজতে হয় না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A trie stores words letter by letter. Words that begin the same share the same path. It is made for "words starting with…".</p>
+          <h3>Easy example</h3><p class="story">Walking down a road where each turn is a letter. "Ban" is one road. From there one turn leads to "Bank" and another to "Bangla".</p>
+          <h3>Real example</h3><p>Suggestions that appear when you type the first few letters of a word can be built with a trie.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>trie = {}
+for word in [&quot;bank&quot;, &quot;bangla&quot;, &quot;tea&quot;]:
+    node = trie
+    for letter in word:
+        node = node.setdefault(letter, {})
+    node[&quot;end&quot;] = True
+
+def words(node, prefix):
+    for key, child in node.items():
+        if key == &quot;end&quot;:
+            print(prefix)
+        else:
+            words(child, prefix + key)
+
+words(trie[&quot;b&quot;][&quot;a&quot;][&quot;n&quot;], &quot;ban&quot;)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">bank
+bangla</pre></details>
+    </article>
+    <article class="topic" id="t15">
+      <h2><span class="num">15</span><span><span class="t-en">Graphs: BFS &amp; DFS</span><span class="t-bn" lang="bn">গ্রাফ: বিএফএস ও ডিএফএস</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>গ্রাফ মানে কিছু বিন্দু, আর তাদের মধ্যে যোগাযোগের দাগ। বিএফএস আগে কাছের সবাইকে দেখে, তারপর দূরে যায়। ডিএফএস এক পথ ধরে শেষ পর্যন্ত যায়, তারপর ফিরে এসে অন্য পথ ধরে।</p>
+          <h3>উদাহরণ</h3><p class="story">বিয়ের দাওয়াত দিচ্ছেন। আগে পাশের সব বাড়ি, তারপর একটু দূরের বাড়ি: এটা বিএফএস। আর এক চাচার বাড়ি গিয়ে তাঁর ছেলে, তারপর তাঁর নাতির বাড়ি পর্যন্ত শেষ করে ফেরা: এটা ডিএফএস।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A graph is dots joined by lines, such as people and friendships. BFS visits the nearest ones first, ring by ring. DFS follows one path to its end, then comes back.</p>
+          <h3>Easy example</h3><p class="story">You lost your keys. BFS: check every room quickly, then check deeper. DFS: search one room completely, down to the last drawer, before the next room.</p>
+          <h3>Real example</h3><p>"People you may know" suggestions come from looking at friends of friends, which is a BFS idea.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>from collections import deque
+friends = {&quot;You&quot;: [&quot;Rina&quot;, &quot;Karim&quot;], &quot;Rina&quot;: [&quot;Salma&quot;], &quot;Karim&quot;: [&quot;Jamal&quot;],
+           &quot;Salma&quot;: [], &quot;Jamal&quot;: []}
+
+def bfs(start):
+    seen, line = [start], deque([start])
+    while line:
+        for f in friends[line.popleft()]:
+            if f not in seen:
+                seen.append(f)
+                line.append(f)
+    return seen
+
+def dfs(person, seen):
+    seen.append(person)
+    for f in friends[person]:
+        if f not in seen:
+            dfs(f, seen)
+    return seen
+
+print(&quot;BFS:&quot;, bfs(&quot;You&quot;))
+print(&quot;DFS:&quot;, dfs(&quot;You&quot;, []))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">BFS: [&#x27;You&#x27;, &#x27;Rina&#x27;, &#x27;Karim&#x27;, &#x27;Salma&#x27;, &#x27;Jamal&#x27;]
+DFS: [&#x27;You&#x27;, &#x27;Rina&#x27;, &#x27;Salma&#x27;, &#x27;Karim&#x27;, &#x27;Jamal&#x27;]</pre></details>
+    </article>
+    <article class="topic" id="t16">
+      <h2><span class="num">16</span><span><span class="t-en">Topological Sort</span><span class="t-bn" lang="bn">টপোলজিক্যাল সর্ট</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>কিছু কাজ অন্য কাজের আগে করতেই হয়। টপোলজিক্যাল সর্ট এমন একটা ক্রম বানায়, যাতে কোনো কাজ সময়ের আগে এসে না পড়ে।</p>
+          <h3>উদাহরণ</h3><p class="story">ভাত খেতে হলে আগে চাল কেনা, তারপর ধোয়া, তারপর রান্না, শেষে খাওয়া। আগে রান্না করে পরে চাল কেনা তো যায় না!</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Some jobs must be done before others. Topological sort gives you an order where nothing is done too early.</p>
+          <h3>Easy example</h3><p class="story">Getting dressed. Socks before shoes, always. The watch can go on any time.</p>
+          <h3>Real example</h3><p>When you install software, the installer first installs the other pieces it depends on.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>from graphlib import TopologicalSorter
+
+needs = {
+    &quot;cook rice&quot;: [&quot;wash rice&quot;],
+    &quot;wash rice&quot;: [&quot;buy rice&quot;],
+    &quot;eat&quot;: [&quot;cook rice&quot;],
+}
+print(list(TopologicalSorter(needs).static_order()))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">[&#x27;buy rice&#x27;, &#x27;wash rice&#x27;, &#x27;cook rice&#x27;, &#x27;eat&#x27;]</pre></details>
+    </article>
+    <article class="topic" id="t17">
+      <h2><span class="num">17</span><span><span class="t-en">Dijkstra&#x27;s Shortest Path</span><span class="t-bn" lang="bn">ডাইকস্ট্রার সবচেয়ে ছোট পথ</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এক জায়গা থেকে বাকি সব জায়গায় সবচেয়ে কম খরচে যাওয়ার পথ বের করে। প্রতিবার সবচেয়ে কাছের জায়গাটা আগে ধরে, তারপর সেখান থেকে হিসাব করে।</p>
+          <h3>উদাহরণ</h3><p class="story">বাড়ি থেকে স্কুলে সোজা রাস্তায় জ্যাম, লাগে ৪০ মিনিট। বাজার হয়ে ঘুরে গেলে ১০ + ১০ = ২০ মিনিট। দেখতে ঘোরা পথ হলেও আসলে এটাই তাড়াতাড়ি।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>It finds the cheapest way from one place to all others. It always goes next to the nearest place not yet finished. It works when no road has a negative cost.</p>
+          <h3>Easy example</h3><p class="story">Two buses at 10 minutes each may be quicker than one direct bus that takes 40 minutes.</p>
+          <h3>Real example</h3><p>Map and navigation apps build on this idea to find the quickest route.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>import heapq
+roads = {&quot;Home&quot;: {&quot;Market&quot;: 10, &quot;School&quot;: 40}, &quot;Market&quot;: {&quot;School&quot;: 10}, &quot;School&quot;: {}}
+
+best = {&quot;Home&quot;: 0}
+heap = [(0, &quot;Home&quot;)]
+while heap:
+    time, place = heapq.heappop(heap)
+    if time &gt; best[place]:
+        continue
+    for nxt, minutes in roads[place].items():
+        if time + minutes &lt; best.get(nxt, float(&quot;inf&quot;)):
+            best[nxt] = time + minutes
+            heapq.heappush(heap, (best[nxt], nxt))
+print(best)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">{&#x27;Home&#x27;: 0, &#x27;Market&#x27;: 10, &#x27;School&#x27;: 20}</pre></details>
+    </article>
+    <article class="topic" id="t18">
+      <h2><span class="num">18</span><span><span class="t-en">Union-Find</span><span class="t-bn" lang="bn">ইউনিয়ন-ফাইন্ড</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>কে কোন দলে আছে তার হিসাব রাখে। কাজ দুটো: দুই দলকে এক করা, আর দুজন একই দলের কি না তা বলা।</p>
+          <h3>উদাহরণ</h3><p class="story">করিমের পরিবারে রিনার বিয়ে হলো, দুই পরিবার এক হলো। পরে রিনার বোনের বিয়েতে আরেক পরিবার যোগ হলো। এখন কেউ যদি জিজ্ঞেস করে "করিম আর সালমা কি আত্মীয়?", দুজনের মুরুব্বি এক কি না দেখলেই উত্তর মেলে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>It keeps track of groups. It does two things: join two groups, and tell if two people are in the same group.</p>
+          <h3>Easy example</h3><p class="story">Two families become one through a wedding. Now every cousin on both sides belongs to one big family.</p>
+          <h3>Real example</h3><p>Checking whether two computers in a network are connected to each other, directly or through others.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>leader = {p: p for p in [&quot;Karim&quot;, &quot;Rina&quot;, &quot;Salma&quot;, &quot;Jamal&quot;]}
+
+def find(p):
+    while leader[p] != p:
+        p = leader[p]
+    return p
+
+def union(a, b):
+    leader[find(a)] = find(b)
+
+union(&quot;Karim&quot;, &quot;Rina&quot;)
+union(&quot;Rina&quot;, &quot;Salma&quot;)
+print(find(&quot;Karim&quot;) == find(&quot;Salma&quot;))
+print(find(&quot;Karim&quot;) == find(&quot;Jamal&quot;))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">True
+False</pre></details>
+    </article>
+    <article class="topic" id="t19">
+      <h2><span class="num">19</span><span><span class="t-en">Dynamic Programming</span><span class="t-bn" lang="bn">ডায়নামিক প্রোগ্রামিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>বড় সমস্যাকে ছোট ছোট ভাগ করুন, আর প্রতিটা ছোট উত্তর খাতায় লিখে রাখুন। একই হিসাব আবার এলে নতুন করে না কষে খাতা দেখে বলে দিন।</p>
+          <h3>উদাহরণ</h3><p class="story">দোকানি জানেন ৫ কেজি চালের দাম ৩০০ টাকা। কেউ ৬ কেজি চাইলে শুরু থেকে গোনেন না, ৩০০-র সঙ্গে আর ১ কেজির ৬০ টাকা যোগ করে বলেন ৩৬০।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Break a big problem into small ones, and write down each small answer. When the same small problem comes again, read the note instead of working it out again.</p>
+          <h3>Easy example</h3><p class="story">What is 1+1+1+1+1? Five. Add one more +1. You say six at once, because you remembered five.</p>
+          <h3>Real example</h3><p><code>git diff</code> and spell checkers compare two texts using this kind of idea.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre># In how many ways can you climb 10 stairs, taking 1 or 2 at a time?
+ways = [1, 1]
+for step in range(2, 11):
+    ways.append(ways[step - 1] + ways[step - 2])
+print(ways[10])</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">89</pre></details>
+    </article>
+    <article class="topic" id="t20">
+      <h2><span class="num">20</span><span><span class="t-en">Greedy</span><span class="t-bn" lang="bn">গ্রিডি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্রতি ধাপে এই মুহূর্তে যেটা সবচেয়ে ভালো মনে হয় সেটাই নিন, পেছনে তাকাবেন না। কাজ তাড়াতাড়ি হয়, তবে সবসময় সেরা উত্তর মেলে না।</p>
+          <h3>উদাহরণ</h3><p class="story">দোকানি ৮০ টাকা ফেরত দেবেন। আগে সবচেয়ে বড় নোট ৫০, তারপর ২০, তারপর ১০। তিনটা নোটেই কাজ শেষ, খুচরা গুনতে হলো না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>At each step, take what looks best right now, and never look back. It is fast and simple. But it is not always right, so you must check that it fits the problem.</p>
+          <h3>Easy example</h3><p class="story">Giving change with the biggest notes first: for 80 taka, a 50, a 20 and a 10.</p>
+          <h3>Real example</h3><p>Huffman coding, used inside ZIP files, builds short codes greedily for the letters used most.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>def change(amount, notes):
+    given = []
+    for note in notes:             # biggest first
+        while amount &gt;= note:
+            given.append(note)
+            amount -= note
+    return given
+
+print(change(80, [50, 20, 10]))
+print(change(6, [4, 3, 1]))        # greedy fails: 3 + 3 is better</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">[50, 20, 10]
+[4, 1, 1]</pre></details>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../">&larr; All chapters</a><a class="btn" href="../system-design/">Next: System Design &rarr;</a></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/softwaredev_madeeasy">Docs on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../easy.js"></script>
+</body>
+</html>

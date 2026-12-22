@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux, made easy | Abrar Hayat Nadim</title>
+  <meta name="description" content="Linux in very simple English and Bangla: 20 topics, each with an everyday example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../dsa/">DSA</a></li>
+        <li><a href="../system-design/">System Design</a></li>
+        <li><a href="../sql/">SQL</a></li>
+        <li><a href="../apis/">APIs</a></li>
+        <li><a href="../microservices/">Microservices</a></li>
+        <li><a href="../computer-networks/">Networks</a></li>
+        <li><a href="../linux/">Linux</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">Software, made easy</a> / Chapter 7</div>
+      <h1>Linux</h1>
+      <div class="role" lang="bn">লিনাক্স</div>
+      <p class="for-en">Linux is an operating system, like Windows. It runs most web servers, and Android phones are built on it. You control it by typing short commands. Think of it as a house where you give instructions by note.</p>
+      <p class="for-bn" lang="bn">লিনাক্স হলো উইন্ডোজের মতোই একটা অপারেটিং সিস্টেম। বেশিরভাগ ওয়েব সার্ভার এতে চলে, অ্যান্ড্রয়েড ফোনও এর ওপর বানানো। এখানে ছোট ছোট কমান্ড লিখে কাজ করাতে হয়, যেন বাড়ির কাজের জন্য চিরকুট লিখে দিচ্ছেন।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <details class="toc" open><summary>20 topics · <span lang="bn">২০টি বিষয়</span></summary><ol><li><a href="#t1"><span class="t-en">File System Hierarchy</span><span class="t-bn" lang="bn">ফাইল সিস্টেমের গঠন</span></a></li><li><a href="#t2"><span class="t-en">ls · cd · pwd</span><span class="t-bn" lang="bn">এলএস, সিডি, পিডব্লিউডি</span></a></li><li><a href="#t3"><span class="t-en">cp · mv · rm</span><span class="t-bn" lang="bn">সিপি, এমভি, আরএম</span></a></li><li><a href="#t4"><span class="t-en">mkdir · touch</span><span class="t-bn" lang="bn">এমকেডিআর ও টাচ</span></a></li><li><a href="#t5"><span class="t-en">cat · less · head · tail</span><span class="t-bn" lang="bn">ফাইল পড়া</span></a></li><li><a href="#t6"><span class="t-en">Permissions (chmod)</span><span class="t-bn" lang="bn">পারমিশন</span></a></li><li><a href="#t7"><span class="t-en">Ownership (chown)</span><span class="t-bn" lang="bn">মালিকানা</span></a></li><li><a href="#t8"><span class="t-en">Users &amp; Groups</span><span class="t-bn" lang="bn">ইউজার ও গ্রুপ</span></a></li><li><a href="#t9"><span class="t-en">grep</span><span class="t-bn" lang="bn">গ্রেপ (লেখা খোঁজা)</span></a></li><li><a href="#t10"><span class="t-en">find</span><span class="t-bn" lang="bn">ফাইন্ড (ফাইল খোঁজা)</span></a></li><li><a href="#t11"><span class="t-en">Pipes &amp; Redirection</span><span class="t-bn" lang="bn">পাইপ ও রিডাইরেকশন</span></a></li><li><a href="#t12"><span class="t-en">Processes (ps · top)</span><span class="t-bn" lang="bn">প্রসেস</span></a></li><li><a href="#t13"><span class="t-en">kill &amp; Signals</span><span class="t-bn" lang="bn">কিল ও সিগন্যাল</span></a></li><li><a href="#t14"><span class="t-en">Package Managers</span><span class="t-bn" lang="bn">প্যাকেজ ম্যানেজার</span></a></li><li><a href="#t15"><span class="t-en">Environment Variables</span><span class="t-bn" lang="bn">এনভায়রনমেন্ট ভ্যারিয়েবল</span></a></li><li><a href="#t16"><span class="t-en">Bash Scripting</span><span class="t-bn" lang="bn">ব্যাশ স্ক্রিপ্ট</span></a></li><li><a href="#t17"><span class="t-en">cron Jobs</span><span class="t-bn" lang="bn">ক্রন জব</span></a></li><li><a href="#t18"><span class="t-en">SSH</span><span class="t-bn" lang="bn">এসএসএইচ</span></a></li><li><a href="#t19"><span class="t-en">curl · ping · netstat</span><span class="t-bn" lang="bn">নেটওয়ার্ক দেখার কমান্ড</span></a></li><li><a href="#t20"><span class="t-en">systemd &amp; Services</span><span class="t-bn" lang="bn">সিস্টেমডি ও সার্ভিস</span></a></li></ol></details>
+    <article class="topic" id="t1">
+      <h2><span class="num">1</span><span><span class="t-en">File System Hierarchy</span><span class="t-bn" lang="bn">ফাইল সিস্টেমের গঠন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>লিনাক্সে সবকিছু শুরু হয় এক জায়গা থেকে, যার নাম রুট, লেখা হয় <code>/</code>। বাকি সব ফোল্ডার তার ভেতরে।</p>
+          <h3>উদাহরণ</h3><p class="story">একটাই বাড়ি, একটাই সদর দরজা। ভেতরে শোবার ঘর (/home), নিয়মকানুনের আলমারি (/etc), হিসাবের খাতা (/var/log), আর হাবিজাবি রাখার কোণা (/tmp)।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>In Linux everything starts from one place called root, written <code>/</code>. All folders branch out from it.</p>
+          <h3>Easy example</h3><p class="story">One house with one main door. Inside, each room has its own purpose: kitchen, bedroom, store.</p>
+          <h3>Real example</h3><p>When a website breaks, engineers often look in <code>/var/log</code> first, because the logs are kept there.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>/        the main door, everything is inside
+/home    people&#x27;s own rooms (your files)
+/etc     settings
+/var     things that keep changing, such as logs
+/tmp     temporary things
+/bin     basic commands
+/root    the admin&#x27;s own room</pre></details>
+    </article>
+    <article class="topic" id="t2">
+      <h2><span class="num">2</span><span><span class="t-en">ls · cd · pwd</span><span class="t-bn" lang="bn">এলএস, সিডি, পিডব্লিউডি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p><code>pwd</code> বলে আপনি এখন কোথায়। <code>ls</code> দেখায় এখানে কী কী আছে। <code>cd</code> দিয়ে অন্য ফোল্ডারে যান।</p>
+          <h3>উদাহরণ</h3><p class="story">"আমি কোন ঘরে?" হলো pwd। "এই ঘরে কী কী আছে?" হলো ls। "রান্নাঘরে চলো" হলো cd। রান্নাঘরে গিয়ে দেখলেন চাল আর লবণ আছে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>pwd</code> tells where you are. <code>ls</code> shows what is here. <code>cd</code> takes you to another folder.</p>
+          <h3>Easy example</h3><p class="story">"Which room am I in?" "What is in this room?" "Go to the kitchen."</p>
+          <h3>Real example</h3><p>These are the first commands anyone types after logging in to a server.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>mkdir -p house/kitchen &amp;&amp; touch house/kitchen/salt house/kitchen/rice
+cd house/kitchen
+basename &quot;$(pwd)&quot;
+ls</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">kitchen
+rice
+salt</pre></details>
+    </article>
+    <article class="topic" id="t3">
+      <h2><span class="num">3</span><span><span class="t-en">cp · mv · rm</span><span class="t-bn" lang="bn">সিপি, এমভি, আরএম</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p><code>cp</code> কপি বানায়। <code>mv</code> সরায় বা নাম বদলায়। <code>rm</code> চিরতরে মুছে দেয়, ফেরত আনার ঝুড়ি নেই, তাই চাপার আগে দুবার দেখুন।</p>
+          <h3>উদাহরণ</h3><p class="story">রেসিপির কাগজ ফটোকপি করলেন (cp), কপিটা অন্য ড্রয়ারে রাখলেন (mv), পুরোনোটা চুলায় দিলেন (rm)। চুলায় গেলে কিন্তু আর ফেরত আসে না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>cp</code> makes a copy. <code>mv</code> moves or renames. <code>rm</code> deletes for good, with no recycle bin, so read twice before pressing Enter.</p>
+          <h3>Easy example</h3><p class="story">Photocopy a paper, put it in another drawer, or burn it.</p>
+          <h3>Real example</h3><p>Before changing a settings file, careful people first run <code>cp settings.conf settings.conf.bak</code>.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>echo &quot;fish curry&quot; &gt; recipe.txt
+cp recipe.txt copy.txt
+mv copy.txt backup.txt
+rm recipe.txt
+ls</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">backup.txt</pre></details>
+    </article>
+    <article class="topic" id="t4">
+      <h2><span class="num">4</span><span><span class="t-en">mkdir · touch</span><span class="t-bn" lang="bn">এমকেডিআর ও টাচ</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p><code>mkdir</code> নতুন ফোল্ডার বানায়। <code>touch</code> নতুন ফাঁকা ফাইল বানায়।</p>
+          <h3>উদাহরণ</h3><p class="story">বিয়ের কাজ শুরু। একটা নতুন ফাইল-ফোল্ডার কিনলেন (mkdir), ভেতরে একটা সাদা কাগজ রাখলেন (touch), পরে তাতে মেহমানের নাম লিখবেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>mkdir</code> makes a new folder. <code>touch</code> makes a new empty file.</p>
+          <h3>Easy example</h3><p class="story">Buying a new drawer, and putting a blank paper in it.</p>
+          <h3>Real example</h3><p>Starting a new project: one folder and a few empty files.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>mkdir -p wedding/guests
+touch wedding/guests/list.txt
+find wedding | sort</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">wedding
+wedding/guests
+wedding/guests/list.txt</pre></details>
+    </article>
+    <article class="topic" id="t5">
+      <h2><span class="num">5</span><span><span class="t-en">cat · less · head · tail</span><span class="t-bn" lang="bn">ফাইল পড়া</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p><code>cat</code> পুরো ফাইল দেখায়। <code>less</code> পাতা উল্টে উল্টে দেখায়। <code>head</code> শুধু শুরুটা, <code>tail</code> শুধু শেষটা।</p>
+          <h3>উদাহরণ</h3><p class="story">লম্বা চিঠি এল। পুরোটা একটানে পড়লেন (cat), বা পাতা উল্টে পড়লেন (less), বা শুধু "প্রিয় মা" অংশটুকু (head), বা শুধু শেষের "ইতি" অংশটুকু (tail)।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>cat</code> shows the whole file. <code>less</code> lets you scroll page by page. <code>head</code> shows the beginning. <code>tail</code> shows the end.</p>
+          <h3>Easy example</h3><p class="story">Read the full letter, turn it page by page, read only the first lines, or only the last lines.</p>
+          <h3>Real example</h3><p><code>tail -f app.log</code> keeps showing new log lines as they arrive.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>printf &quot;Mon\nTue\nWed\nThu\nFri\n&quot; &gt; days.txt
+head -n 2 days.txt
+echo &quot;...&quot;
+tail -n 1 days.txt</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Mon
+Tue
+...
+Fri</pre></details>
+    </article>
+    <article class="topic" id="t6">
+      <h2><span class="num">6</span><span><span class="t-en">Permissions (chmod)</span><span class="t-bn" lang="bn">পারমিশন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্রতিটা ফাইলে লেখা থাকে কে পড়তে (r), লিখতে (w) আর চালাতে (x) পারবে। দল তিনটা: মালিক, তাঁর গ্রুপ, আর বাকি সবাই। <code>chmod</code> দিয়ে এটা বদলানো যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">আপনার ডায়েরি। আপনি পড়তেও পারেন, লিখতেও পারেন (৬)। বোন শুধু পড়তে পারে (৪)। বাইরের কেউ ছুঁতেও পারে না (০)। একসঙ্গে লিখলে 640।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Every file says who may read (r), write (w) and run (x) it. There are three groups: the owner, the group, and everyone else. <code>chmod</code> changes this.</p>
+          <h3>Easy example</h3><p class="story">Your diary: you may read and write, your sister may only read, others may not touch it.</p>
+          <h3>Real example</h3><p>SSH refuses to use your private key if other people are able to read it. The fix is <code>chmod 600</code>.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>touch diary.txt
+chmod 640 diary.txt
+ls -l diary.txt | cut -c1-10
+# 6 = read+write (owner), 4 = read (group), 0 = nothing (others)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">-rw-r-----</pre></details>
+    </article>
+    <article class="topic" id="t7">
+      <h2><span class="num">7</span><span><span class="t-en">Ownership (chown)</span><span class="t-bn" lang="bn">মালিকানা</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্রতিটা ফাইলের একজন মালিক আর একটা গ্রুপ থাকে। <code>chown</code> দিয়ে মালিক বদলানো হয়। সাধারণত শুধু অ্যাডমিন এটা পারেন।</p>
+          <h3>উদাহরণ</h3><p class="story">জমির দলিলে নাম বদলানো। নিজে কলম দিয়ে নাম কেটে লিখলে হয় না, ভূমি অফিসে গিয়ে করতে হয়। এখানে ভূমি অফিস হলো <code>sudo</code>।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Every file has an owner and a group. <code>chown</code> changes them. Usually only the admin can do it.</p>
+          <h3>Easy example</h3><p class="story">Changing the name on land papers. You cannot just write in a new name; it goes through the office.</p>
+          <h3>Real example</h3><p>A website cannot save uploaded photos because the folder belongs to another user. <code>chown</code> fixes it.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>sudo chown rina:family photo.jpg
+
+rina     the new owner
+family   the new group
+sudo     do it as admin</pre></details>
+    </article>
+    <article class="topic" id="t8">
+      <h2><span class="num">8</span><span><span class="t-en">Users &amp; Groups</span><span class="t-bn" lang="bn">ইউজার ও গ্রুপ</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্রতিটা মানুষ বা প্রোগ্রামের আলাদা ইউজার থাকে। একই অধিকার যাদের, তাদের নিয়ে গ্রুপ। <code>root</code> নামের ইউজার সব করতে পারে।</p>
+          <h3>উদাহরণ</h3><p class="story">স্কুলে প্রতিটা ছাত্রের নাম আছে, আর "ক্লাস ফাইভ" একটা গ্রুপ। ক্লাস ফাইভের ঘরে শুধু ওরাই ঢোকে। হেডমাস্টারের কাছে সব ঘরের চাবি, তিনি হলেন root।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Each person or program gets its own user. A group is a set of users who share the same rights. The user <code>root</code> can do anything.</p>
+          <h3>Easy example</h3><p class="story">At school each student has a name, and "Class 5" is a group. Only Class 5 may enter the Class 5 room. The headmaster has every key.</p>
+          <h3>Real example</h3><p>A website's program runs as its own weak user, so if it is hacked the damage stays small.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>whoami                          who am I?
+id                              my number and my groups
+sudo useradd -m rina            add a user called rina
+sudo usermod -aG family rina    add rina to the group family</pre></details>
+    </article>
+    <article class="topic" id="t9">
+      <h2><span class="num">9</span><span><span class="t-en">grep</span><span class="t-bn" lang="bn">গ্রেপ (লেখা খোঁজা)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p><code>grep</code> ফাইলের ভেতরে একটা শব্দ খোঁজে, আর যে যে লাইনে শব্দটা আছে সেগুলো দেখায়।</p>
+          <h3>উদাহরণ</h3><p class="story">বাকির খাতায় আঙুল বুলিয়ে দেখলেন কোথায় কোথায় "করিম" লেখা। পেলেন দুই লাইন: চাল ৬০, চা ১০। রিনার লাইনটা বাদ।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>grep</code> searches inside files and shows the lines that contain your word.</p>
+          <h3>Easy example</h3><p class="story">Running a finger down a long guest list to find every "Karim".</p>
+          <h3>Real example</h3><p><code>grep "ERROR" app.log</code> pulls out only the error lines from a huge log.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>printf &quot;Karim rice 60\nRina oil 180\nKarim tea 10\n&quot; &gt; bill.txt
+grep &quot;Karim&quot; bill.txt</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Karim rice 60
+Karim tea 10</pre></details>
+    </article>
+    <article class="topic" id="t10">
+      <h2><span class="num">10</span><span><span class="t-en">find</span><span class="t-bn" lang="bn">ফাইন্ড (ফাইল খোঁজা)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p><code>find</code> নাম, আকার বা তারিখ দিয়ে ফাইল খোঁজে, ভেতরের সব ফোল্ডারসহ। <code>grep</code> খোঁজে ফাইলের ভেতরের লেখা, আর <code>find</code> খোঁজে ফাইলটাকেই।</p>
+          <h3>উদাহরণ</h3><p class="story">চশমা কোথায় রেখেছেন মনে নেই। ঘরে ঘরে খুঁজে পাওয়া গেল রান্নাঘরে! <code>find</code> ঠিক এভাবেই পুরো বাড়ি খুঁজে দেয়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>find</code> looks for files by name, size or date, also inside all the inner folders. <code>grep</code> searches the words inside files; <code>find</code> searches for the files themselves.</p>
+          <h3>Easy example</h3><p class="story">Searching the whole house for the glasses you put down somewhere.</p>
+          <h3>Real example</h3><p><code>find / -size +1G</code> helps when a disk is full and you want the giant files.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>mkdir -p home/bedroom home/kitchen
+touch home/kitchen/glasses.txt home/bedroom/book.txt
+find home -name &quot;glasses*&quot;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">home/kitchen/glasses.txt</pre></details>
+    </article>
+    <article class="topic" id="t11">
+      <h2><span class="num">11</span><span><span class="t-en">Pipes &amp; Redirection</span><span class="t-bn" lang="bn">পাইপ ও রিডাইরেকশন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>পাইপ <code>|</code> এক কমান্ডের ফল পরের কমান্ডের হাতে তুলে দেয়। <code>&gt;</code> ফলটা ফাইলে রাখে, আগের লেখা মুছে। <code>&gt;&gt;</code> আগের লেখার নিচে যোগ করে।</p>
+          <h3>উদাহরণ</h3><p class="story">দাওয়াত শেষে থালা ধোয়া। একজন মাজে, একজন ধোয়, একজন মোছে, হাতে হাতে এগোয়। এটা পাইপ। শেষে আলমারিতে তুলে রাখা হলো <code>&gt;</code>।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>The pipe <code>|</code> gives one command's answer to the next command. <code>&gt;</code> saves the answer to a file, replacing what was there. <code>&gt;&gt;</code> adds to the end.</p>
+          <h3>Easy example</h3><p class="story">Washing dishes in a line: one washes, one rinses, one dries. Then the plates go into the cupboard (<code>&gt;</code>).</p>
+          <h3>Real example</h3><p>Small commands joined by pipes can answer big questions, such as "which visitor came most often?"</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>printf &quot;tea\nrice\ntea\noil\ntea\n&quot; &gt; sales.txt
+sort sales.txt | uniq -c | sort -rn | head -n 1 | awk &#x27;{print $2, $1}&#x27; &gt; best.txt
+cat best.txt</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">tea 3</pre></details>
+    </article>
+    <article class="topic" id="t12">
+      <h2><span class="num">12</span><span><span class="t-en">Processes (ps · top)</span><span class="t-bn" lang="bn">প্রসেস</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>যে প্রোগ্রাম এখন চলছে সেটাই প্রসেস। প্রত্যেকের একটা নম্বর আছে, নাম পিআইডি। <code>ps</code> একবার ছবি তুলে দেখায়, <code>top</code> সরাসরি দেখাতে থাকে।</p>
+          <h3>উদাহরণ</h3><p class="story">বইয়ের রেসিপিটা প্রোগ্রাম, আর চুলায় যে তরকারি ফুটছে সেটা প্রসেস। রান্নাঘরের ছবি তুললে ps, দাঁড়িয়ে দেখতে থাকলে top। দেখলেন কোন হাঁড়ি বেশি গ্যাস খাচ্ছে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A process is a program that is running now. Each has a number called a PID. <code>ps</code> takes a snapshot of them; <code>top</code> shows them live.</p>
+          <h3>Easy example</h3><p class="story">A recipe in the book is a program. The curry cooking on the stove is a process. <code>ps</code> is a photo of the kitchen, <code>top</code> is watching it.</p>
+          <h3>Real example</h3><p>The server is slow. Run <code>top</code> and see which program is using all the CPU.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>ps aux        photo of everything that is running
+top           live view, press q to leave
+
+  PID  USER  %CPU  COMMAND
+ 4312  rina  97.0  video-maker      &lt;- here is the greedy one
+  880  root   0.3  sshd</pre></details>
+    </article>
+    <article class="topic" id="t13">
+      <h2><span class="num">13</span><span><span class="t-en">kill &amp; Signals</span><span class="t-bn" lang="bn">কিল ও সিগন্যাল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p><code>kill</code> চলন্ত প্রোগ্রামকে একটা সংকেত পাঠায়। সাধারণ সংকেত ভদ্রভাবে বলে, "কাজ গুছিয়ে বন্ধ করো।" <code>kill -9</code> সঙ্গে সঙ্গে থামিয়ে দেয়, না রাখা কাজ হারিয়ে যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">ছেলেকে বললেন, "টিভি বন্ধ করে খেতে এসো।" এটা সাধারণ kill। অনেকবার বলেও কাজ না হলে গিয়ে সুইচটাই বন্ধ করে দিলেন, এটা kill -9।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>kill</code> sends a message, called a signal, to a process. The normal one (TERM) asks politely: "please finish and close." The strong one (<code>kill -9</code>) stops it at once, and unsaved work is lost.</p>
+          <h3>Easy example</h3><p class="story">First you tell the child, "Finish and come to eat." If he ignores you for long, you switch off the TV.</p>
+          <h3>Real example</h3><p>Pressing Ctrl+C sends a signal too, one called INT.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>sleep 100 &amp;
+pid=$!
+kill $pid
+wait $pid 2&gt;/dev/null || true
+kill -0 $pid 2&gt;/dev/null &amp;&amp; echo &quot;still running&quot; || echo &quot;stopped&quot;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">stopped</pre></details>
+    </article>
+    <article class="topic" id="t14">
+      <h2><span class="num">14</span><span><span class="t-en">Package Managers</span><span class="t-bn" lang="bn">প্যাকেজ ম্যানেজার</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্যাকেজ ম্যানেজার এক কমান্ডেই সফটওয়্যার বসায়, হালনাগাদ করে বা সরায়। সঙ্গে যা যা লাগে তাও নিয়ে আসে।</p>
+          <h3>উদাহরণ</h3><p class="story">বিশ্বস্ত দোকানিকে বললেন, "বিরিয়ানির সব জিনিস দিন।" তিনি চাল, মাংস, মসলা, ঘি সব একসঙ্গে দিলেন। একটা একটা করে মনে করতে হলো না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A package manager installs, updates and removes software with one command, and also brings the other pieces that software needs.</p>
+          <h3>Easy example</h3><p class="story">You tell a trusted grocer, "Everything for biryani." He brings rice, meat and spices together.</p>
+          <h3>Real example</h3><p>Ubuntu and Debian use <code>apt</code>, Fedora uses <code>dnf</code>, Alpine uses <code>apk</code>.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>sudo apt update            get the newest price list
+sudo apt install nginx     bring nginx and what it needs
+sudo apt upgrade           renew everything installed
+sudo apt remove nginx      take it away</pre></details>
+    </article>
+    <article class="topic" id="t15">
+      <h2><span class="num">15</span><span><span class="t-en">Environment Variables</span><span class="t-bn" lang="bn">এনভায়রনমেন্ট ভ্যারিয়েবল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এগুলো নাম দেওয়া ছোট ছোট চিরকুট, যা চলন্ত প্রোগ্রাম পড়তে পারে। এতে সেটিং কোডের ভেতরে লিখতে হয় না।</p>
+          <h3>উদাহরণ</h3><p class="story">ফ্রিজের গায়ে চিরকুট: "আজ দুধ নিচের তাকে।" রান্নাঘরে যে আসে সে-ই পড়ে কাজ করে। কাল জায়গা বদলালে শুধু চিরকুটটা বদলালেই হয়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Small named notes that programs can read while running. They keep settings out of the code.</p>
+          <h3>Easy example</h3><p class="story">A note on the fridge: "Milk is in the lower shelf." Anyone in the kitchen can read it.</p>
+          <h3>Real example</h3><p>The same app uses a test database on your laptop and the real one on the server, just by a different <code>DATABASE_URL</code>.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>export SHOP_NAME=&quot;Nani Tea Stall&quot;
+echo &quot;Welcome to $SHOP_NAME&quot;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Welcome to Nani Tea Stall</pre></details>
+    </article>
+    <article class="topic" id="t16">
+      <h2><span class="num">16</span><span><span class="t-en">Bash Scripting</span><span class="t-bn" lang="bn">ব্যাশ স্ক্রিপ্ট</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>অনেকগুলো কমান্ড একটা ফাইলে লিখে রাখা, তারপর একবারেই সব চালানো।</p>
+          <h3>উদাহরণ</h3><p class="story">সকালের কাজের তালিকা: পানি গরম করো, চা বানাও, বাচ্চাদের ডাকো। তালিকা দেখে যে কেউ রোজ একইভাবে করতে পারে। কম্পিউটারের জন্য এমন তালিকাই স্ক্রিপ্ট।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Write several commands in one file, and run them all together with one word.</p>
+          <h3>Easy example</h3><p class="story">A written morning list: boil water, make tea, wake the children. Anyone can follow it, the same way each day.</p>
+          <h3>Real example</h3><p>A backup script that runs every night, copying important files.</p>
+        </div>
+      </div>
+      <details><summary>See it in Linux shell · <span lang="bn">কোড দেখুন</span></summary><pre>cat &gt; greet.sh &lt;&lt;&#x27;EOF&#x27;
+#!/bin/bash
+for name in Karim Rina Salma; do
+  echo &quot;Salam, $name&quot;
+done
+EOF
+chmod +x greet.sh
+./greet.sh</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Salam, Karim
+Salam, Rina
+Salam, Salma</pre></details>
+    </article>
+    <article class="topic" id="t17">
+      <h2><span class="num">17</span><span><span class="t-en">cron Jobs</span><span class="t-bn" lang="bn">ক্রন জব</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ক্রন ঠিক সময়ে নিজে থেকেই একটা কমান্ড চালায়: রোজ রাতে, প্রতি শুক্রবার, বা প্রতি ৫ মিনিটে।</p>
+          <h3>উদাহরণ</h3><p class="story">অ্যালার্ম ঘড়ি শুধু ডাকে, কিন্তু ক্রন কাজটাও করে দেয়। যেমন রোজ রাত ২টায় সবাই ঘুমালে নিজেই জরুরি ফাইলের কপি রেখে দেয়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>cron</code> runs a command by itself at a fixed time: every night, every Friday, every 5 minutes.</p>
+          <h3>Easy example</h3><p class="story">An alarm clock for your computer. It doesn't just ring; it does the work.</p>
+          <h3>Real example</h3><p>Nightly backups and monthly reports are often cron jobs.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>0 2 * * *  /home/rina/backup.sh       every night at 2:00
+
+minute  hour  day  month  weekday
+  0      2     *     *      *          (* means &quot;every&quot;)</pre></details>
+    </article>
+    <article class="topic" id="t18">
+      <h2><span class="num">18</span><span><span class="t-en">SSH</span><span class="t-bn" lang="bn">এসএসএইচ</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এসএসএইচ দিয়ে দূরের কম্পিউটার নিরাপদে চালানো যায়, শুধু লিখে লিখে। মাঝপথে কেউ কথাগুলো পড়তে পারে না।</p>
+          <h3>উদাহরণ</h3><p class="story">ঢাকায় বসে গ্রামের বাড়িতে ফোন করে বললেন, "পানির পাম্পটা বন্ধ করো।" কাজ হলো গ্রামে, হুকুম গেল ঢাকা থেকে। আর এই ফোনের কথা বাইরের কেউ শুনতে পায় না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>SSH lets you control a far-away computer safely by typing. Everything sent between you is locked.</p>
+          <h3>Easy example</h3><p class="story">Phoning home and telling your son, "Switch off the pump." You are far away, but the work gets done there.</p>
+          <h3>Real example</h3><p>Developers log in to cloud servers with SSH. A key pair is safer than a password: you keep the private key, the server gets only the public one.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>ssh-keygen -t ed25519              make a key pair, once
+ssh rina@203.0.113.7               log in to the far computer
+scp photo.jpg rina@203.0.113.7:    copy a file there
+exit                               come back</pre></details>
+    </article>
+    <article class="topic" id="t19">
+      <h2><span class="num">19</span><span><span class="t-en">curl · ping · netstat</span><span class="t-bn" lang="bn">নেটওয়ার্ক দেখার কমান্ড</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p><code>ping</code> জিজ্ঞেস করে, "আছ?" আর সময় মাপে। <code>curl</code> ওয়েবপেজ বা এপিআই থেকে উত্তর আনে। <code>netstat</code> দেখায় কোন কোন সংযোগ খোলা, নতুন সিস্টেমে এর জায়গায় <code>ss</code>।</p>
+          <h3>উদাহরণ</h3><p class="story">কারও দরজায় টোকা দিলেন, এটা ping। দরজায় দাঁড়িয়ে বললেন, "একটু চিনি দিন," এটা curl। আর নিজের বাড়ির কোন কোন দরজা খোলা আছে ঘুরে দেখলেন, এটা netstat।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p><code>ping</code> asks "are you there?" and measures the time. <code>curl</code> fetches a web page or calls an API. <code>netstat</code> shows open connections; newer systems use <code>ss</code>.</p>
+          <h3>Easy example</h3><p class="story">Knocking on a door, asking for something at the door, and checking which doors of your own house are open.</p>
+          <h3>Real example</h3><p>The website does not open. First <code>ping</code>, then <code>curl</code>, then check on the server that something is listening on port 443. A missing ping reply alone proves little, because some servers ignore pings.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>ping -c 3 example.com          knock three times
+curl -I https://example.com    ask for the headers only
+ss -tlnp                       which doors (ports) are open here?</pre></details>
+    </article>
+    <article class="topic" id="t20">
+      <h2><span class="num">20</span><span><span class="t-en">systemd &amp; Services</span><span class="t-bn" lang="bn">সিস্টেমডি ও সার্ভিস</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সার্ভিস হলো এমন প্রোগ্রাম যা পেছনে চুপচাপ চলতে থাকে। কম্পিউটার চালু হলে <code>systemd</code> এগুলো চালু করে, আর বলে দিলে বন্ধ হয়ে গেলেও আবার চালায়।</p>
+          <h3>উদাহরণ</h3><p class="story">বাড়ির ম্যানেজার রোজ সকালে পানির পাম্প চালু করেন, থেমে গেলে আবার চালান। আপনি শুধু জিজ্ঞেস করেন, "পাম্প চলছে তো?" এটাই <code>systemctl status</code>।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A service is a program that runs quietly in the background. <code>systemd</code> starts services when the computer turns on and can restart them if they crash. <code>systemctl</code> is how you talk to it.</p>
+          <h3>Easy example</h3><p class="story">A house manager who switches on the water pump each morning, and restarts it if it stops.</p>
+          <h3>Real example</h3><p>Most big Linux systems, such as Ubuntu, Debian and Fedora, use systemd.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>systemctl status nginx          how is it doing?
+sudo systemctl start nginx      start now
+sudo systemctl enable nginx     start by itself after every reboot
+journalctl -u nginx             read its diary (logs)</pre></details>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../computer-networks/">&larr; Computer Networks</a><a class="btn" href="../">All chapters</a></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/softwaredev_madeeasy">Docs on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../easy.js"></script>
+</body>
+</html>

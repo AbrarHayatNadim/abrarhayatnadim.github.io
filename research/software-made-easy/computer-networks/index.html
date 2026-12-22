@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer Networks, made easy | Abrar Hayat Nadim</title>
+  <meta name="description" content="Computer Networks in very simple English and Bangla: 20 topics, each with an everyday example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../dsa/">DSA</a></li>
+        <li><a href="../system-design/">System Design</a></li>
+        <li><a href="../sql/">SQL</a></li>
+        <li><a href="../apis/">APIs</a></li>
+        <li><a href="../microservices/">Microservices</a></li>
+        <li><a href="../computer-networks/">Networks</a></li>
+        <li><a href="../linux/">Linux</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">Software, made easy</a> / Chapter 6</div>
+      <h1>Computer Networks</h1>
+      <div class="role" lang="bn">কম্পিউটার নেটওয়ার্ক</div>
+      <p class="for-en">A network is computers joined together so they can send messages. The easiest way to understand it is the post office: addresses, envelopes, sorting centres and postmen.</p>
+      <p class="for-bn" lang="bn">নেটওয়ার্ক মানে অনেক কম্পিউটার জোড়া লাগানো, যাতে একে অন্যকে খবর পাঠাতে পারে। সবচেয়ে সহজে বোঝা যায় ডাকঘরের সঙ্গে মিলিয়ে: ঠিকানা, খাম, ডাকঘর আর ডাকপিয়ন।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <details class="toc" open><summary>20 topics · <span lang="bn">২০টি বিষয়</span></summary><ol><li><a href="#t1"><span class="t-en">OSI Model</span><span class="t-bn" lang="bn">ওএসআই মডেল</span></a></li><li><a href="#t2"><span class="t-en">TCP/IP Model</span><span class="t-bn" lang="bn">টিসিপি/আইপি মডেল</span></a></li><li><a href="#t3"><span class="t-en">IP Addressing</span><span class="t-bn" lang="bn">আইপি অ্যাড্রেস</span></a></li><li><a href="#t4"><span class="t-en">Subnetting &amp; CIDR</span><span class="t-bn" lang="bn">সাবনেটিং ও সিআইডিআর</span></a></li><li><a href="#t5"><span class="t-en">MAC Address &amp; ARP</span><span class="t-bn" lang="bn">ম্যাক অ্যাড্রেস ও এআরপি</span></a></li><li><a href="#t6"><span class="t-en">DNS</span><span class="t-bn" lang="bn">ডিএনএস</span></a></li><li><a href="#t7"><span class="t-en">DHCP</span><span class="t-bn" lang="bn">ডিএইচসিপি</span></a></li><li><a href="#t8"><span class="t-en">TCP vs UDP</span><span class="t-bn" lang="bn">টিসিপি বনাম ইউডিপি</span></a></li><li><a href="#t9"><span class="t-en">3-Way Handshake</span><span class="t-bn" lang="bn">থ্রি-ওয়ে হ্যান্ডশেক</span></a></li><li><a href="#t10"><span class="t-en">Ports &amp; Sockets</span><span class="t-bn" lang="bn">পোর্ট ও সকেট</span></a></li><li><a href="#t11"><span class="t-en">HTTP &amp; HTTPS</span><span class="t-bn" lang="bn">এইচটিটিপি ও এইচটিটিপিএস</span></a></li><li><a href="#t12"><span class="t-en">TLS / SSL</span><span class="t-bn" lang="bn">টিএলএস / এসএসএল</span></a></li><li><a href="#t13"><span class="t-en">NAT</span><span class="t-bn" lang="bn">ন্যাট</span></a></li><li><a href="#t14"><span class="t-en">Routing</span><span class="t-bn" lang="bn">রাউটিং</span></a></li><li><a href="#t15"><span class="t-en">Switches vs Routers</span><span class="t-bn" lang="bn">সুইচ বনাম রাউটার</span></a></li><li><a href="#t16"><span class="t-en">Firewalls</span><span class="t-bn" lang="bn">ফায়ারওয়াল</span></a></li><li><a href="#t17"><span class="t-en">Proxies &amp; VPN</span><span class="t-bn" lang="bn">প্রক্সি ও ভিপিএন</span></a></li><li><a href="#t18"><span class="t-en">Load Balancers</span><span class="t-bn" lang="bn">নেটওয়ার্কে লোড ব্যালেন্সার</span></a></li><li><a href="#t19"><span class="t-en">Latency</span><span class="t-bn" lang="bn">ল্যাটেন্সি</span></a></li><li><a href="#t20"><span class="t-en">Bandwidth &amp; Throughput</span><span class="t-bn" lang="bn">ব্যান্ডউইথ ও থ্রুপুট</span></a></li></ol></details>
+    <article class="topic" id="t1">
+      <h2><span class="num">1</span><span><span class="t-en">OSI Model</span><span class="t-bn" lang="bn">ওএসআই মডেল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ওএসআই মডেল নেটওয়ার্কের কাজকে ৭টা স্তরে ভাগ করে বোঝায়। প্রতিটা স্তর ছোট একটা কাজ করে পরের স্তরকে দেয়।</p>
+          <h3>উদাহরণ</h3><p class="story">বিদেশে ছেলের কাছে আচার পাঠাবেন। কেউ বয়ামে ভরল, কেউ মোড়াল, কেউ ঠিকানা লিখল, কেউ গাড়িতে তুলল। ওপারে উল্টো ক্রমে খুলে ছেলে আচার পেল।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>The OSI model explains network communication as 7 layers. Each layer does one small job and passes the message to the next.</p>
+          <h3>Easy example</h3><p class="story">Sending a gift abroad. One person writes the note, another wraps it, another writes the address, another drives the van. At the other end it all happens in reverse.</p>
+          <h3>Real example</h3><p>Engineers say "it's a layer 1 problem" when a cable is unplugged, and "layer 7" when the app itself is wrong.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>7 Application    what you see: web, email
+6 Presentation   format, encryption
+5 Session        keeping the conversation open
+4 Transport      TCP, UDP: whole delivery
+3 Network        IP: finding the route
+2 Data Link      MAC: next device on the same network
+1 Physical       cable, radio waves</pre></details>
+    </article>
+    <article class="topic" id="t2">
+      <h2><span class="num">2</span><span><span class="t-en">TCP/IP Model</span><span class="t-bn" lang="bn">টিসিপি/আইপি মডেল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>আসল ইন্টারনেট এই সহজ মডেলেই চলে। এখানে ৭টার বদলে ৪টা স্তর।</p>
+          <h3>উদাহরণ</h3><p class="story">চিঠি পাঠানোর চার ধাপ ভাবুন: চিঠি লেখা, রেজিস্ট্রি করা, ঠিকানা দেখে পথ ঠিক করা, আর গাড়িতে করে নেওয়া। ইন্টারনেটেও ঠিক এই চারটা কাজ।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>This is the simpler model that the real internet is built on. It has 4 layers instead of 7.</p>
+          <h3>Easy example</h3><p class="story">OSI is the full cookbook with 7 chapters. TCP/IP is the short recipe that people really cook from.</p>
+          <h3>Real example</h3><p>When you open a website: HTTP writes the message, TCP makes sure it arrives, IP finds the way, and Wi-Fi carries it.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Application   HTTP, DNS, email     the letter
+Transport     TCP, UDP             registered or ordinary post
+Internet      IP                   the address and the route
+Link          Wi-Fi, Ethernet      the van and the road</pre></details>
+    </article>
+    <article class="topic" id="t3">
+      <h2><span class="num">3</span><span><span class="t-en">IP Addressing</span><span class="t-bn" lang="bn">আইপি অ্যাড্রেস</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>আইপি অ্যাড্রেস হলো নেটওয়ার্কে একটা যন্ত্রের ঠিকানা, সংখ্যায় লেখা। এটা দেখেই তথ্য ঠিক জায়গায় পৌঁছায়।</p>
+          <h3>উদাহরণ</h3><p class="story">বাড়ির ঠিকানা: "১২ নম্বর বাড়ি, ৫ নম্বর রোড, ধানমন্ডি।" এটা না থাকলে ডাকপিয়ন চিঠি দিতে পারতেন না। আপনার ফোনেরও এমন একটা ঠিকানা আছে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>An IP address is the number that shows where a device is on a network, so data knows where to go.</p>
+          <h3>Easy example</h3><p class="story">A house address. Without it the postman cannot find you.</p>
+          <h3>Real example</h3><p>IPv4 looks like <code>192.168.0.10</code>. Those are running short, so there is also the much longer IPv6.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>import ipaddress
+
+for text in [&quot;192.168.0.10&quot;, &quot;8.8.8.8&quot;]:
+    ip = ipaddress.ip_address(text)
+    print(text, &quot;home/office only&quot; if ip.is_private else &quot;public internet&quot;)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">192.168.0.10 home/office only
+8.8.8.8 public internet</pre></details>
+    </article>
+    <article class="topic" id="t4">
+      <h2><span class="num">4</span><span><span class="t-en">Subnetting &amp; CIDR</span><span class="t-bn" lang="bn">সাবনেটিং ও সিআইডিআর</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সাবনেটিং মানে বড় নেটওয়ার্ককে ছোট ছোট পাড়ায় ভাগ করা। শেষের /24 বলে দেয় ঠিকানার কতটুকু "পাড়ার নাম"। সংখ্যা যত বড়, পাড়া তত ছোট।</p>
+          <h3>উদাহরণ</h3><p class="story">বড় গ্রামকে ভাগ করলেন উত্তরপাড়া আর দক্ষিণপাড়ায়। উত্তরপাড়ার ঘোষণা দক্ষিণপাড়ায় গিয়ে কারও ঘুম ভাঙায় না। /24 পাড়ায় ২৫৬টা ঠিকানা, /26 পাড়ায় ৬৪টা।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Subnetting cuts a big network into small ones. The <code>/24</code> at the end (CIDR) says how much of the address is the "street" part. A bigger number means a smaller street.</p>
+          <h3>Easy example</h3><p class="story">A big village split into neighbourhoods, so news for one does not disturb the others.</p>
+          <h3>Real example</h3><p>An office puts guests' Wi-Fi in one subnet and the accounts department in another.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>import ipaddress
+
+street = ipaddress.ip_network(&quot;192.168.1.0/24&quot;)
+print(&quot;addresses in /24:&quot;, street.num_addresses)
+print(&quot;addresses in /26:&quot;, ipaddress.ip_network(&quot;192.168.1.0/26&quot;).num_addresses)
+print(ipaddress.ip_address(&quot;192.168.1.77&quot;) in street)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">addresses in /24: 256
+addresses in /26: 64
+True</pre></details>
+    </article>
+    <article class="topic" id="t5">
+      <h2><span class="num">5</span><span><span class="t-en">MAC Address &amp; ARP</span><span class="t-bn" lang="bn">ম্যাক অ্যাড্রেস ও এআরপি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ম্যাক অ্যাড্রেস হলো যন্ত্রের নেটওয়ার্ক কার্ডের পরিচয় নম্বর। এআরপি হলো ঘরের নেটওয়ার্কে ডাক দেওয়া, "এই আইপি কার? তোমার ম্যাক নম্বর বলো।"</p>
+          <h3>উদাহরণ</h3><p class="story">ক্লাসে সিট নম্বর হলো আইপি, কাল বদলাতে পারে। নাম হলো ম্যাক। স্যার জিজ্ঞেস করলেন, "১২ নম্বর সিটে কে?" একজন দাঁড়িয়ে বলল, "আমি রিনা।" এই প্রশ্ন-উত্তরটাই এআরপি।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A MAC address is an identity number of a device's network card. ARP is asking on the local network, "Who has this IP? Tell me your MAC."</p>
+          <h3>Easy example</h3><p class="story">IP is your seat number in class, which can change. MAC is your name. ARP is the teacher asking, "Who is sitting in seat 12?"</p>
+          <h3>Real example</h3><p>Many phones now show a random MAC address to each Wi-Fi network, to protect your privacy.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Laptop shouts:    Who has 192.168.0.1? Tell 192.168.0.10
+Router replies:   Me! My MAC is a4:2b:b0:11:22:33
+Laptop:           Thanks, I will remember that.</pre></details>
+    </article>
+    <article class="topic" id="t6">
+      <h2><span class="num">6</span><span><span class="t-en">DNS</span><span class="t-bn" lang="bn">ডিএনএস</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ডিএনএস ওয়েবসাইটের নামকে আইপি নম্বরে বদলে দেয়। মানুষ মনে রাখে নাম, কম্পিউটারের লাগে নম্বর।</p>
+          <h3>উদাহরণ</h3><p class="story">ফোনের কন্টাক্ট লিস্ট। আপনি চাপেন "রিনা", ফোন নিজেই তার নম্বরে কল দেয়। নম্বরটা আপনার মুখস্থ থাকার দরকার নেই।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>DNS turns a website name into its IP address. People remember names; computers need numbers.</p>
+          <h3>Easy example</h3><p class="story">The contacts list in your phone. You tap "Rina" and the phone dials her number.</p>
+          <h3>Real example</h3><p>Each time you open a site, a DNS lookup may happen first. <code>8.8.8.8</code> is a free DNS server run by Google.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>dns = {&quot;teashop.example&quot;: &quot;203.0.113.7&quot;}      # pretend phone book
+
+def open_site(name):
+    return &quot;going to &quot; + dns.get(name, &quot;nowhere: name not found&quot;)
+
+print(open_site(&quot;teashop.example&quot;))
+print(open_site(&quot;teashoop.example&quot;))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">going to 203.0.113.7
+going to nowhere: name not found</pre></details>
+    </article>
+    <article class="topic" id="t7">
+      <h2><span class="num">7</span><span><span class="t-en">DHCP</span><span class="t-bn" lang="bn">ডিএইচসিপি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>নেটওয়ার্কে নতুন কেউ এলে ডিএইচসিপি নিজে থেকেই তাকে একটা আইপি ঠিকানা দেয়, তবে কিছু সময়ের জন্য।</p>
+          <h3>উদাহরণ</h3><p class="story">হোটেলে গেলে রিসেপশন বলে, "আপনার রুম ২০৩।" আপনি চলে গেলে ওই রুম অন্য অতিথি পান। বাসার ওয়াইফাইও মেহমানের ফোনকে এভাবেই ঠিকানা দেয়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>DHCP automatically gives an IP address to each device that joins the network, and lends it for a limited time.</p>
+          <h3>Easy example</h3><p class="story">A hotel reception gives you a free room number when you arrive. After you leave, another guest gets it.</p>
+          <h3>Real example</h3><p>You join a café's Wi-Fi and it just works. DHCP gave your phone its address.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Phone:   Hello, any address for me?          (Discover)
+Router:  You can have 192.168.0.23           (Offer)
+Phone:   Yes please, I take that one         (Request)
+Router:  Done, it is yours for 24 hours      (Acknowledge)</pre></details>
+    </article>
+    <article class="topic" id="t8">
+      <h2><span class="num">8</span><span><span class="t-en">TCP vs UDP</span><span class="t-bn" lang="bn">টিসিপি বনাম ইউডিপি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>টিসিপি নিশ্চিত করে সব ঠিকমতো, ঠিক ক্রমে পৌঁছেছে, হারালে আবার পাঠায়। ইউডিপি শুধু পাঠিয়ে দেয়, খোঁজ নেয় না, তাই দেরি কম।</p>
+          <h3>উদাহরণ</h3><p class="story">রেজিস্ট্রি চিঠিতে সই নিয়ে তবে দেয়, এটা টিসিপি। হকার সাইকেল থেকে বারান্দায় পত্রিকা ছুড়ে চলে যান, ঠিক পড়ল কি না দেখেন না, এটা ইউডিপি। ভিডিও কলে একটু কথা কাটলেও চলে, তাই সেখানে ইউডিপি।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>TCP checks that everything arrives, in order, and sends lost parts again. UDP just sends and doesn't check, so it has less delay.</p>
+          <h3>Easy example</h3><p class="story">TCP is registered post with a signature. UDP is throwing newspapers onto balconies from a bicycle.</p>
+          <h3>Real example</h3><p>File downloads and email use TCP. Live calls and many online games use UDP, because a late word is worse than a lost one.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>             TCP                     UDP
+Checks       yes, sends again        no
+Order kept   yes                     no
+Used for     files, email, payments  video calls, games, DNS lookups</pre></details>
+    </article>
+    <article class="topic" id="t9">
+      <h2><span class="num">9</span><span><span class="t-en">3-Way Handshake</span><span class="t-bn" lang="bn">থ্রি-ওয়ে হ্যান্ডশেক</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>টিসিপিতে তথ্য পাঠানোর আগে দুই পক্ষ তিনটা ছোট কথায় দেখে নেয়, একে অন্যকে শুনতে পাচ্ছে কি না।</p>
+          <h3>উদাহরণ</h3><p class="story">ফোনে বলেন, "হ্যালো, শুনতে পাচ্ছ?" ওপাশ থেকে, "পাচ্ছি, তুমি পাচ্ছ?" আপনি, "হ্যাঁ, পাচ্ছি।" এই তিন কথার পর আসল গল্প শুরু।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Before TCP sends data, both sides check that they can hear each other. It takes three short messages: SYN, SYN-ACK, ACK.</p>
+          <h3>Easy example</h3><p class="story">On the phone: "Hello, can you hear me?" "Yes, can you hear me?" "Yes." Then the real talk begins.</p>
+          <h3>Real example</h3><p>This happens before a normal HTTPS page starts loading. It is one reason why far-away servers feel slow to start.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>You     -- SYN ------&gt;  Server    Can you hear me?
+You     &lt;-- SYN-ACK --  Server    Yes. Can you hear me?
+You     -- ACK ------&gt;  Server    Yes. Let&#x27;s start.</pre></details>
+    </article>
+    <article class="topic" id="t10">
+      <h2><span class="num">10</span><span><span class="t-en">Ports &amp; Sockets</span><span class="t-bn" lang="bn">পোর্ট ও সকেট</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>আইপি দিয়ে কম্পিউটারটা পাওয়া যায়, পোর্ট নম্বর দিয়ে পাওয়া যায় ভেতরের ঠিক প্রোগ্রামটা। আইপি আর পোর্ট মিলে সংযোগের এক মাথা, আর প্রোগ্রাম সেই মাথাটা ধরে রাখে সকেট দিয়ে।</p>
+          <h3>উদাহরণ</h3><p class="story">আইপি হলো দালানের ঠিকানা, পোর্ট হলো ফ্ল্যাট নম্বর। শুধু দালানে পৌঁছালে হবে না, ৪৪৩ নম্বর ফ্ল্যাটে গেলে তবেই নিরাপদ ওয়েবসাইটের লোকটাকে পাবেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>The IP address finds the computer. The port number finds the right program inside it. An IP and a port together make one end of a connection, and the program holds that end through a socket.</p>
+          <h3>Easy example</h3><p class="story">The IP is the building's address. The port is the flat number.</p>
+          <h3>Real example</h3><p>HTTPS normally uses port 443, HTTP port 80 and SSH port 22.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>import socket
+
+server = socket.create_server((&quot;127.0.0.1&quot;, 0))      # 0 = any free port
+client = socket.create_connection(server.getsockname())
+connection, _ = server.accept()
+client.sendall(b&quot;one tea please&quot;)
+print(connection.recv(100).decode())
+for s in (client, connection, server):
+    s.close()</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">one tea please</pre></details>
+    </article>
+    <article class="topic" id="t11">
+      <h2><span class="num">11</span><span><span class="t-en">HTTP &amp; HTTPS</span><span class="t-bn" lang="bn">এইচটিটিপি ও এইচটিটিপিএস</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ব্রাউজার আর ওয়েবসাইট যে ভাষায় কথা বলে সেটা এইচটিটিপি। এইচটিটিপিএস একই ভাষা, তবে তালা দেওয়া, মাঝপথে কেউ পড়তে বা বদলাতে পারে না।</p>
+          <h3>উদাহরণ</h3><p class="story">খোলা পোস্টকার্ড ডাকপিয়নও পড়তে পারেন, এটা এইচটিটিপি। মুখ আঁটা খাম এইচটিটিপিএস। তবে ঠগও খামে চিঠি পাঠাতে পারে, তাই প্রেরকের নামটাও দেখে নেবেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>HTTP is the language browsers and websites speak. HTTPS is the same, but locked, so people in between cannot read or change it.</p>
+          <h3>Easy example</h3><p class="story">HTTP is a postcard that every postman can read. HTTPS is a sealed envelope.</p>
+          <h3>Real example</h3><p>Look for <code>https://</code> before entering a password. But remember: a cheating website can have HTTPS too, so check the name as well.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>HTTP    password=1234        anyone on the way can read it
+HTTPS   x8#kQ2!vLp9          on the way it is only nonsense</pre></details>
+    </article>
+    <article class="topic" id="t12">
+      <h2><span class="num">12</span><span><span class="t-en">TLS / SSL</span><span class="t-bn" lang="bn">টিএলএস / এসএসএল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এইচটিটিপিএসের ভেতরের তালাটাই টিএলএস। আগে দেখে ওয়েবসাইটটা সত্যিই ওই নামের মালিক কি না, তারপর দুজনে একটা গোপন চাবি ঠিক করে। এসএসএল এর পুরোনো নাম, এখন আর নিরাপদ নয়।</p>
+          <h3>উদাহরণ</h3><p class="story">ব্যাংকের লোক বাড়িতে এলেন। আগে তাঁর পরিচয়পত্র দেখলেন। তারপর দুজনে একটা সংকেত ঠিক করলেন, যা অন্য কেউ বুঝবে না। এবার নিশ্চিন্তে কথা।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>TLS is the lock inside HTTPS. It checks that the website is really the owner of that name, and then agrees on a secret key. SSL is the old name; the old SSL versions are no longer safe.</p>
+          <h3>Easy example</h3><p class="story">First you check the bank officer's ID card. Then the two of you agree on a secret code and speak only in it.</p>
+          <h3>Real example</h3><p>Let's Encrypt gives websites free TLS certificates.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>1. Browser:  Hello, show me your ID.
+2. Website:  Here is my certificate, signed by a trusted authority.
+3. Both:     Now we make a shared secret key.
+4. Both:     Everything from here is locked.</pre></details>
+    </article>
+    <article class="topic" id="t13">
+      <h2><span class="num">13</span><span><span class="t-en">NAT</span><span class="t-bn" lang="bn">ন্যাট</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>বাসার সব যন্ত্র বাইরের দুনিয়ায় একটাই ঠিকানা ব্যবহার করে। রাউটার মনে রাখে কে কী চেয়েছিল, আর উত্তর এলে ঠিক তাকেই দেয়।</p>
+          <h3>উদাহরণ</h3><p class="story">পুরো বাড়ির একটাই ঠিকানা, ডাকপিয়ন চিঠি দেন দারোয়ানের হাতে। দারোয়ান জানেন কোনটা দোতলার, কোনটা তিনতলার। তিনিই ঘরে ঘরে পৌঁছে দেন। দারোয়ান এখানে রাউটার।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>All the devices at home share one public address. The router remembers who asked for what and gives each answer to the right device.</p>
+          <h3>Easy example</h3><p class="story">An office has one phone number. The operator knows who inside made each call, and passes the reply to that person.</p>
+          <h3>Real example</h3><p>Your phone, TV and laptop all look like one address to the outside world.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>table = {}
+
+def go_out(device, port):
+    outside = 40000 + len(table)
+    table[outside] = (device, port)
+    return outside
+
+phone = go_out(&quot;phone 192.168.0.23&quot;, 5000)
+tv = go_out(&quot;tv 192.168.0.40&quot;, 5000)
+print(&quot;reply on&quot;, tv, &quot;goes to&quot;, table[tv][0])</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">reply on 40001 goes to tv 192.168.0.40</pre></details>
+    </article>
+    <article class="topic" id="t14">
+      <h2><span class="num">14</span><span><span class="t-en">Routing</span><span class="t-bn" lang="bn">রাউটিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>তথ্য কোন পথে যাবে তা ঠিক করাই রাউটিং। প্রতিটা রাউটার পুরো পথ জানে না, শুধু জানে এরপর কার কাছে পাঠাতে হবে।</p>
+          <h3>উদাহরণ</h3><p class="story">অচেনা শহরে রাস্তা জিজ্ঞেস করলেন। একজন বললেন, "ওই মোড়ে গিয়ে আবার জিজ্ঞেস করুন।" এভাবে মোড়ে মোড়ে জিজ্ঞেস করেই পৌঁছে গেলেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Routing is choosing the path for data from one network to another. Each router knows only the next good step, not the whole trip.</p>
+          <h3>Easy example</h3><p class="story">Asking the way in a new town. Each person says, "Go to that corner and ask again."</p>
+          <h3>Real example</h3><p>If an undersea cable is cut, routers can send traffic another way. The internet gets slower but often keeps working.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Your phone -&gt; home router -&gt; internet provider -&gt; big exchange -&gt; website
+On Linux, see each step with:   traceroute example.com</pre></details>
+    </article>
+    <article class="topic" id="t15">
+      <h2><span class="num">15</span><span><span class="t-en">Switches vs Routers</span><span class="t-bn" lang="bn">সুইচ বনাম রাউটার</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সুইচ এক নেটওয়ার্কের ভেতরের যন্ত্রগুলো জোড়ে। রাউটার জোড়ে আলাদা আলাদা নেটওয়ার্ক, যেমন বাসা আর ইন্টারনেট।</p>
+          <h3>উদাহরণ</h3><p class="story">সুইচ হলো বাড়ির ভেতরের বারান্দা, এক ঘর থেকে আরেক ঘরে যাওয়া যায়। রাউটার হলো সদর দরজা, ওটা দিয়ে বাইরের রাস্তায় যেতে হয়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A switch joins devices <strong>inside</strong> one network. A router joins <strong>different</strong> networks, such as your home and the internet.</p>
+          <h3>Easy example</h3><p class="story">The switch is the corridor joining rooms in your house. The router is the front gate to the road.</p>
+          <h3>Real example</h3><p>The "Wi-Fi router" at home is usually several things in one box: router, switch and Wi-Fi antenna.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>             Switch               Router
+Joins        devices              networks
+Looks at     MAC address          IP address
+At home      TV &lt;-&gt; computer      home &lt;-&gt; internet</pre></details>
+    </article>
+    <article class="topic" id="t16">
+      <h2><span class="num">16</span><span><span class="t-en">Firewalls</span><span class="t-bn" lang="bn">ফায়ারওয়াল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ফায়ারওয়াল ঢোকা আর বের হওয়া সব তথ্য দেখে, আর নিয়মের তালিকা মেনে কাউকে ছাড়ে, কাউকে আটকায়।</p>
+          <h3>উদাহরণ</h3><p class="story">দালানের দারোয়ানের হাতে তালিকা। বাসিন্দারা ঢুকবেন, অচেনা লোক ঢুকবে না। তালিকায় নাম না থাকলে গেট খোলে না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A firewall checks traffic coming in and going out, and follows a list of rules: let this through, stop that.</p>
+          <h3>Easy example</h3><p class="story">A building guard with a list. Residents may enter. Unknown people may not.</p>
+          <h3>Real example</h3><p>Windows, macOS and Linux all have a firewall built in or available. Companies put stronger ones at the edge of their network.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>allowed_ports = {443, 22}
+
+for port in [443, 3389]:
+    print(port, &quot;allow&quot; if port in allowed_ports else &quot;block&quot;)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">443 allow
+3389 block</pre></details>
+    </article>
+    <article class="topic" id="t17">
+      <h2><span class="num">17</span><span><span class="t-en">Proxies &amp; VPN</span><span class="t-bn" lang="bn">প্রক্সি ও ভিপিএন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্রক্সি আপনার হয়ে গিয়ে জিনিস এনে দেয়। ভিপিএন আপনার যন্ত্র থেকে ভিপিএন সার্ভার পর্যন্ত একটা তালা দেওয়া সুড়ঙ্গ বানায়, সব তথ্য তার ভেতর দিয়ে যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">পাশের বাসার ছেলেকে দিয়ে দোকান থেকে জিনিস আনালেন, এটা প্রক্সি। আর ঢাকা সুড়ঙ্গ দিয়ে নিজে হেঁটে গেলেন, রাস্তার কেউ দেখল না, এটা ভিপিএন। তবে সুড়ঙ্গের মালিক কিন্তু দেখেন, তাই বিশ্বস্ত ভিপিএন বাছুন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A proxy goes and fetches things for you. A VPN builds a locked tunnel from your device to a VPN server, and your traffic goes through it.</p>
+          <h3>Easy example</h3><p class="story">A proxy is asking a neighbour to buy something for you. A VPN is travelling through a private covered tunnel, so people on the road cannot see you.</p>
+          <h3>Real example</h3><p>People working from home use a company VPN to reach office systems. Note that the VPN company itself can see where your traffic goes, so choose one you trust.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>Proxy:  you ------&gt; [ proxy ] ------&gt; website
+VPN:    you ==locked tunnel==&gt; [ VPN server ] ------&gt; website or office</pre></details>
+    </article>
+    <article class="topic" id="t18">
+      <h2><span class="num">18</span><span><span class="t-en">Load Balancers</span><span class="t-bn" lang="bn">নেটওয়ার্কে লোড ব্যালেন্সার</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>লেয়ার ৪ ব্যালেন্সার শুধু ঠিকানা আর পোর্ট দেখে কাজ ভাগ করে। লেয়ার ৭ ব্যালেন্সার অনুরোধটা পড়ে দেখে, তারপর ঠিক জায়গায় পাঠায়।</p>
+          <h3>উদাহরণ</h3><p class="story">এক দারোয়ান শুধু মাথা গুনে লোক ভাগ করেন, এটা লেয়ার ৪। আরেকজন জিজ্ঞেস করেন, "কী কাজে এসেছেন?" টাকা তুলতে হলে এক কাউন্টার, অ্যাকাউন্ট খুলতে হলে আরেক কাউন্টার, এটা লেয়ার ৭।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>In networking, a layer 4 load balancer shares connections by looking only at address and port. A layer 7 one reads the request itself, so it can choose by page.</p>
+          <h3>Easy example</h3><p class="story">L4 is a guard who only counts people and sends them to doors. L7 asks "What do you need?" and sends you to the right desk.</p>
+          <h3>Real example</h3><p>On Amazon's cloud, the Network Load Balancer works at layer 4 and the Application Load Balancer at layer 7.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>def layer7(path):
+    return &quot;video servers&quot; if path.startswith(&quot;/video&quot;) else &quot;normal servers&quot;
+
+print(layer7(&quot;/video/cat&quot;))
+print(layer7(&quot;/home&quot;))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">video servers
+normal servers</pre></details>
+    </article>
+    <article class="topic" id="t19">
+      <h2><span class="num">19</span><span><span class="t-en">Latency</span><span class="t-bn" lang="bn">ল্যাটেন্সি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>কিছু চাওয়ার পর উত্তর আসতে যে সময় লাগে, সেটাই ল্যাটেন্সি। যত কম, তত ভালো।</p>
+          <h3>উদাহরণ</h3><p class="story">পাশের ঘর থেকে "মা!" ডাকলে সঙ্গে সঙ্গে সাড়া পান। নদীর ওপার থেকে ডাকলে সাড়া আসতে দেরি। বিদেশে ভিডিও কলে দুজন একসঙ্গে কথা বলে ফেলেন এই দেরির কারণেই।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Latency is the waiting time before an answer comes back. It is measured in milliseconds; smaller is better.</p>
+          <h3>Easy example</h3><p class="story">You call "Mother!" from the next room and she answers at once. Call from across the river and the answer takes longer.</p>
+          <h3>Real example</h3><p>On an overseas video call, two people often start talking at the same moment. That is latency.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>distance_km = 13000              # roughly Dhaka to New York
+speed_in_cable = 200000          # km per second, light in glass fibre
+round_trip = 2 * distance_km / speed_in_cable * 1000
+print(round(round_trip), &quot;ms at the very least&quot;)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">130 ms at the very least</pre></details>
+    </article>
+    <article class="topic" id="t20">
+      <h2><span class="num">20</span><span><span class="t-en">Bandwidth &amp; Throughput</span><span class="t-bn" lang="bn">ব্যান্ডউইথ ও থ্রুপুট</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ব্যান্ডউইথ মানে সেকেন্ডে সবচেয়ে বেশি কতটা তথ্য যেতে পারে। থ্রুপুট মানে আসলে কতটা যাচ্ছে। সাধারণত থ্রুপুট কম হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">রাস্তা আট লেনের, এটা ব্যান্ডউইথ। কিন্তু জ্যামের কারণে গাড়ি যাচ্ছে অল্প, এটা থ্রুপুট। প্যাকেজ ১০০ এমবিপিএস হলেও পরীক্ষা করলে ৭০ দেখায়, কারণটা এখানেই।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Bandwidth is the most data that <strong>can</strong> pass each second. Throughput is how much <strong>really</strong> passes. Throughput is usually lower.</p>
+          <h3>Easy example</h3><p class="story">An 8-lane road (bandwidth) can still have a traffic jam. The number of cars really getting through is the throughput.</p>
+          <h3>Real example</h3><p>Your plan says 100 Mbps, but the speed test shows 70. Also, 8 bits make 1 byte, so 100 Mbps is at most 12.5 megabytes a second.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>file_megabytes = 700
+for name, mbps in [(&quot;bandwidth&quot;, 100), (&quot;throughput&quot;, 70)]:
+    print(name, round(file_megabytes * 8 / mbps), &quot;seconds&quot;)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">bandwidth 56 seconds
+throughput 80 seconds</pre></details>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../microservices/">&larr; Microservices</a><a class="btn" href="../linux/">Next: Linux &rarr;</a></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/softwaredev_madeeasy">Docs on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../easy.js"></script>
+</body>
+</html>

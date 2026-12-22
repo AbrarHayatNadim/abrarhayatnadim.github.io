@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL, made easy | Abrar Hayat Nadim</title>
+  <meta name="description" content="SQL in very simple English and Bangla: 20 topics, each with an everyday example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../dsa/">DSA</a></li>
+        <li><a href="../system-design/">System Design</a></li>
+        <li><a href="../sql/">SQL</a></li>
+        <li><a href="../apis/">APIs</a></li>
+        <li><a href="../microservices/">Microservices</a></li>
+        <li><a href="../computer-networks/">Networks</a></li>
+        <li><a href="../linux/">Linux</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">Software, made easy</a> / Chapter 3</div>
+      <h1>SQL</h1>
+      <div class="role" lang="bn">এসকিউএল</div>
+      <p class="for-en">SQL is the language for asking questions to a database. A database is a set of tables, like the ruled pages of a shopkeeper's notebook. All the examples below use one tea shop with two tables: <code>customers</code> (1 Karim, Dhaka; 2 Rina, Sylhet; 3 Salma, Dhaka; 4 Jamal, Khulna) and <code>orders</code> (Karim: Tea 10, Samosa 20; Rina: Tea 10; Salma: Biryani 150, Tea 10).</p>
+      <p class="for-bn" lang="bn">এসকিউএল হলো ডেটাবেসকে প্রশ্ন করার ভাষা। ডেটাবেস মানে অনেকগুলো ছক, দোকানির হিসাবের খাতার মতো। নিচের সব উদাহরণ একটা চায়ের দোকানের: একটা খাতায় ক্রেতাদের নাম, আরেকটায় কে কী কিনেছেন।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <details class="toc" open><summary>20 topics · <span lang="bn">২০টি বিষয়</span></summary><ol><li><a href="#t1"><span class="t-en">SELECT</span><span class="t-bn" lang="bn">সিলেক্ট (দেখাও)</span></a></li><li><a href="#t2"><span class="t-en">WHERE</span><span class="t-bn" lang="bn">হোয়্যার (শর্ত)</span></a></li><li><a href="#t3"><span class="t-en">ORDER BY</span><span class="t-bn" lang="bn">অর্ডার বাই (সাজাও)</span></a></li><li><a href="#t4"><span class="t-en">GROUP BY</span><span class="t-bn" lang="bn">গ্রুপ বাই (ভাগ করো)</span></a></li><li><a href="#t5"><span class="t-en">HAVING</span><span class="t-bn" lang="bn">হ্যাভিং (ভাগের ওপর শর্ত)</span></a></li><li><a href="#t6"><span class="t-en">DISTINCT</span><span class="t-bn" lang="bn">ডিস্টিংক্ট (একবার করে)</span></a></li><li><a href="#t7"><span class="t-en">LIMIT / OFFSET</span><span class="t-bn" lang="bn">লিমিট / অফসেট</span></a></li><li><a href="#t8"><span class="t-en">INNER JOIN</span><span class="t-bn" lang="bn">ইনার জয়েন</span></a></li><li><a href="#t9"><span class="t-en">LEFT JOIN</span><span class="t-bn" lang="bn">লেফট জয়েন</span></a></li><li><a href="#t10"><span class="t-en">COUNT · SUM · AVG</span><span class="t-bn" lang="bn">কাউন্ট, সাম, অ্যাভারেজ</span></a></li><li><a href="#t11"><span class="t-en">CASE WHEN</span><span class="t-bn" lang="bn">কেস হোয়েন (যদি-তবে)</span></a></li><li><a href="#t12"><span class="t-en">WITH (CTE)</span><span class="t-bn" lang="bn">উইথ (সিটিই)</span></a></li><li><a href="#t13"><span class="t-en">ROW_NUMBER() OVER</span><span class="t-bn" lang="bn">রো নাম্বার ওভার</span></a></li><li><a href="#t14"><span class="t-en">INSERT INTO</span><span class="t-bn" lang="bn">ইনসার্ট ইনটু (যোগ করো)</span></a></li><li><a href="#t15"><span class="t-en">UPDATE</span><span class="t-bn" lang="bn">আপডেট (বদলাও)</span></a></li><li><a href="#t16"><span class="t-en">DELETE</span><span class="t-bn" lang="bn">ডিলিট (মুছে ফেলো)</span></a></li><li><a href="#t17"><span class="t-en">CREATE TABLE</span><span class="t-bn" lang="bn">ক্রিয়েট টেবিল (ছক বানাও)</span></a></li><li><a href="#t18"><span class="t-en">ALTER TABLE</span><span class="t-bn" lang="bn">অল্টার টেবিল (ছক বদলাও)</span></a></li><li><a href="#t19"><span class="t-en">CREATE INDEX</span><span class="t-bn" lang="bn">ক্রিয়েট ইনডেক্স (সূচি বানাও)</span></a></li><li><a href="#t20"><span class="t-en">DROP TABLE</span><span class="t-bn" lang="bn">ড্রপ টেবিল (ছকই ফেলে দাও)</span></a></li></ol></details>
+    <article class="topic" id="t1">
+      <h2><span class="num">1</span><span><span class="t-en">SELECT</span><span class="t-bn" lang="bn">সিলেক্ট (দেখাও)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>SELECT মানে "দেখাও"। কোন খাতা থেকে কোন ঘরটা দেখতে চান, সেটা বলে দেন।</p>
+          <h3>উদাহরণ</h3><p class="story">দোকানের ছেলেকে বললেন, "ক্রেতাদের খাতা থেকে শুধু নামগুলো পড়ে শোনাও।" সে ঠিকানা বাদ দিয়ে শুধু নাম পড়ল।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>SELECT means "show me". You say which columns you want and from which table.</p>
+          <h3>Easy example</h3><p class="story">"Show me the names in the customer notebook." You don't ask for the addresses.</p>
+          <h3>Real example</h3><p>Every time an app shows a list, such as contacts, products or messages, a SELECT often runs behind it.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT name FROM customers;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Karim
+Rina
+Salma
+Jamal</pre></details>
+    </article>
+    <article class="topic" id="t2">
+      <h2><span class="num">2</span><span><span class="t-en">WHERE</span><span class="t-bn" lang="bn">হোয়্যার (শর্ত)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>WHERE মানে শর্ত দেওয়া। যেগুলো শর্তে মেলে, শুধু সেগুলোই দেখাবে।</p>
+          <h3>উদাহরণ</h3><p class="story">"সব ক্রেতা না, শুধু যাঁরা ঢাকার, তাঁদের নাম বলো।" উত্তর এল করিম আর সালমা।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>WHERE adds a condition. Only the rows that match are shown.</p>
+          <h3>Easy example</h3><p class="story">"Show me customers, but only those from Dhaka."</p>
+          <h3>Real example</h3><p>A shopping app showing only items under 500 taka.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT name FROM customers WHERE city = &#x27;Dhaka&#x27;;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Karim
+Salma</pre></details>
+    </article>
+    <article class="topic" id="t3">
+      <h2><span class="num">3</span><span><span class="t-en">ORDER BY</span><span class="t-bn" lang="bn">অর্ডার বাই (সাজাও)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ORDER BY উত্তরটা সাজিয়ে দেয়। ASC মানে ছোট থেকে বড়, DESC মানে বড় থেকে ছোট।</p>
+          <h3>উদাহরণ</h3><p class="story">স্কুলে ছবি তোলার সময় বাচ্চাদের উচ্চতা অনুযায়ী দাঁড় করানো হয়। এখানে সবচেয়ে দামি খাবার আগে: বিরিয়ানি ১৫০, তারপর সমুচা ২০।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>ORDER BY sorts the answer. <code>ASC</code> is small to big, <code>DESC</code> is big to small.</p>
+          <h3>Easy example</h3><p class="story">Arranging children by height for a school photo.</p>
+          <h3>Real example</h3><p>"Sort by price: high to low" in an online shop.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT item, price FROM orders ORDER BY price DESC LIMIT 2;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Biryani | 150
+Samosa | 20</pre></details>
+    </article>
+    <article class="topic" id="t4">
+      <h2><span class="num">4</span><span><span class="t-en">GROUP BY</span><span class="t-bn" lang="bn">গ্রুপ বাই (ভাগ করো)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একই রকম জিনিস এক এক ভাগে রাখা, তারপর প্রতিটা ভাগের হিসাব করা।</p>
+          <h3>উদাহরণ</h3><p class="story">মাটির ব্যাংক ভেঙে পয়সা আলাদা করলেন: এক টাকার স্তূপ, দুই টাকার স্তূপ, পাঁচ টাকার স্তূপ। তারপর একেকটা গুনলেন। দোকানেও তাই: চা বিক্রি ৩ বার, সমুচা ১ বার।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>GROUP BY puts similar rows into piles, then lets you count or add up each pile.</p>
+          <h3>Easy example</h3><p class="story">Sorting coins into piles of 1, 2 and 5 taka, then counting each pile.</p>
+          <h3>Real example</h3><p>A monthly report of sales for each branch.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT item, COUNT(*) FROM orders GROUP BY item ORDER BY item;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Biryani | 1
+Samosa | 1
+Tea | 3</pre></details>
+    </article>
+    <article class="topic" id="t5">
+      <h2><span class="num">5</span><span><span class="t-en">HAVING</span><span class="t-bn" lang="bn">হ্যাভিং (ভাগের ওপর শর্ত)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>WHERE শর্ত দেয় ভাগ করার আগে, একেকটা সারির ওপর। HAVING শর্ত দেয় ভাগ করার পরে, পুরো ভাগটার ওপর।</p>
+          <h3>উদাহরণ</h3><p class="story">পয়সার স্তূপ বানানোর পর বললেন, "যে স্তূপে একটার বেশি পয়সা, শুধু সেগুলো দেখাও।" দোকানের হিসাবে শুধু চা একবারের বেশি বিক্রি হয়েছে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>WHERE filters single rows before grouping. HAVING filters the piles after grouping.</p>
+          <h3>Easy example</h3><p class="story">After making the coin piles, you say, "Show only piles with more than one coin."</p>
+          <h3>Real example</h3><p>Finding customers who ordered more than 10 times, to send them a thank-you gift.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT item, COUNT(*) FROM orders GROUP BY item HAVING COUNT(*) &gt; 1;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Tea | 3</pre></details>
+    </article>
+    <article class="topic" id="t6">
+      <h2><span class="num">6</span><span><span class="t-en">DISTINCT</span><span class="t-bn" lang="bn">ডিস্টিংক্ট (একবার করে)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একই জিনিস বারবার থাকলেও একবারই দেখাবে।</p>
+          <h3>উদাহরণ</h3><p class="story">দাওয়াতে দশজন এসেছেন তিন গ্রাম থেকে। "কোন কোন গ্রাম থেকে এসেছেন?" জিজ্ঞেস করলে তিনটা নামই বলেন, দশবার বলেন না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>DISTINCT removes repeats and shows each value once.</p>
+          <h3>Easy example</h3><p class="story">Ten guests came from three villages. "Which villages?" has only three answers.</p>
+          <h3>Real example</h3><p>Filling a drop-down list of cities, with each city shown once.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT DISTINCT city FROM customers ORDER BY city;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Dhaka
+Khulna
+Sylhet</pre></details>
+    </article>
+    <article class="topic" id="t7">
+      <h2><span class="num">7</span><span><span class="t-en">LIMIT / OFFSET</span><span class="t-bn" lang="bn">লিমিট / অফসেট</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>LIMIT মানে কয়টা দেখাবে। OFFSET মানে শুরুর কয়টা বাদ দিয়ে দেখাবে।</p>
+          <h3>উদাহরণ</h3><p class="story">বই পড়ছেন, প্রতি পাতায় দুজনের নাম। দ্বিতীয় পাতা দেখতে চাইলে প্রথম দুজন বাদ, পরের দুজন: সালমা আর জামাল।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>LIMIT says how many rows to show. OFFSET says how many to skip first.</p>
+          <h3>Easy example</h3><p class="story">"Skip the first two mangoes and give me the next two."</p>
+          <h3>Real example</h3><p>Page 2 of search results skips the first page's results and shows the next ones.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT name FROM customers ORDER BY id LIMIT 2 OFFSET 2;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Salma
+Jamal</pre></details>
+    </article>
+    <article class="topic" id="t8">
+      <h2><span class="num">8</span><span><span class="t-en">INNER JOIN</span><span class="t-bn" lang="bn">ইনার জয়েন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>দুটো খাতা মিলিয়ে দেখা, আর যাদের নাম দুই খাতাতেই আছে শুধু তাদের রাখা।</p>
+          <h3>উদাহরণ</h3><p class="story">এক খাতায় ক্রেতার নাম, আরেক খাতায় কেনাকাটা। মিলিয়ে দেখলেন কে কী কিনেছেন। জামাল কিছু কেনেননি, তাই তাঁর নাম এলই না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>INNER JOIN puts two tables together and keeps only the rows that match in <strong>both</strong>.</p>
+          <h3>Easy example</h3><p class="story">One list has guests, another has gifts. You read out only the guests who brought a gift.</p>
+          <h3>Real example</h3><p>An order page showing the customer's name (one table) next to what they bought (another table).</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT customers.name, orders.item
+FROM customers
+INNER JOIN orders ON orders.customer_id = customers.id
+ORDER BY orders.id;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Karim | Tea
+Karim | Samosa
+Rina | Tea
+Salma | Biryani
+Salma | Tea</pre></details>
+    </article>
+    <article class="topic" id="t9">
+      <h2><span class="num">9</span><span><span class="t-en">LEFT JOIN</span><span class="t-bn" lang="bn">লেফট জয়েন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্রথম খাতার সবাই থাকবে, দ্বিতীয় খাতায় মিল না পেলেও। যেখানে মিল নেই সেখানে ঘর ফাঁকা (NULL)।</p>
+          <h3>উদাহরণ</h3><p class="story">সব ক্রেতার নাম ডাকলেন। জামালের পাশে কেনাকাটার ঘরটা ফাঁকা। বোঝা গেল জামাল এখনো কিছু কেনেননি, তাঁকে একটা ছাড়ের খবর দেওয়া যায়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>LEFT JOIN keeps <strong>everyone</strong> from the first table, even if nothing matches in the second. The missing part stays empty (NULL).</p>
+          <h3>Easy example</h3><p class="story">Read out all guests. If someone brought no gift, say "nothing" next to the name.</p>
+          <h3>Real example</h3><p>Finding customers who have never ordered, so you can send them an offer.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT customers.name, orders.item
+FROM customers
+LEFT JOIN orders ON orders.customer_id = customers.id
+WHERE orders.id IS NULL;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Jamal | NULL</pre></details>
+    </article>
+    <article class="topic" id="t10">
+      <h2><span class="num">10</span><span><span class="t-en">COUNT · SUM · AVG</span><span class="t-bn" lang="bn">কাউন্ট, সাম, অ্যাভারেজ</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>COUNT মানে কয়টা, SUM মানে মোট কত, AVG মানে গড়ে কত।</p>
+          <h3>উদাহরণ</h3><p class="story">রাতে দোকান বন্ধের আগে হিসাব: আজ ৫টা বিক্রি, মোট ২০০ টাকা, গড়ে প্রতি বিক্রিতে ৪০ টাকা।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>COUNT tells how many, SUM adds everything, AVG gives the average.</p>
+          <h3>Easy example</h3><p class="story">At the end of the day: how many sales, how much money in total, and how much per sale.</p>
+          <h3>Real example</h3><p>The figures at the top of any sales dashboard.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT COUNT(*), SUM(price), AVG(price) FROM orders;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">5 | 200 | 40.0</pre></details>
+    </article>
+    <article class="topic" id="t11">
+      <h2><span class="num">11</span><span><span class="t-en">CASE WHEN</span><span class="t-bn" lang="bn">কেস হোয়েন (যদি-তবে)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>"যদি এটা হয় তবে ওটা বলো", প্রশ্নের ভেতরেই এই নিয়ম বসানো।</p>
+          <h3>উদাহরণ</h3><p class="story">দাম ১০০ টাকা বা বেশি হলে লেখো "দামি", না হলে লেখো "সস্তা"। বিরিয়ানি দামি, চা সস্তা।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>CASE WHEN is "if this, then say that" inside a query.</p>
+          <h3>Easy example</h3><p class="story">If the mango is soft, put it in "eat today". Otherwise put it in "eat later".</p>
+          <h3>Real example</h3><p>Showing "Pass" or "Fail" beside each exam mark.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT item, CASE WHEN price &gt;= 100 THEN &#x27;costly&#x27; ELSE &#x27;cheap&#x27; END
+FROM orders WHERE customer_id = 3 ORDER BY id;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Biryani | costly
+Tea | cheap</pre></details>
+    </article>
+    <article class="topic" id="t12">
+      <h2><span class="num">12</span><span><span class="t-en">WITH (CTE)</span><span class="t-bn" lang="bn">উইথ (সিটিই)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>আগে ছোট একটা কাজ সেরে ফলটার একটা নাম দেওয়া, তারপর সেই নাম ব্যবহার করে আসল প্রশ্নটা করা।</p>
+          <h3>উদাহরণ</h3><p class="story">আগে মসলা বেটে বাটিতে রাখলেন, পরে রান্নায় দিলেন। এখানেও আগে হিসাব হলো কে মোট কত খরচ করেছেন, তারপর জিজ্ঞেস করা হলো কার খরচ ৫০ টাকার বেশি। উত্তর: সালমা, ১৬০ টাকা।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>WITH lets you do a small step first, give the result a name, and use that name in the main question. CTE means Common Table Expression.</p>
+          <h3>Easy example</h3><p class="story">First make the spice paste and put it in a bowl. Then use the bowl while cooking.</p>
+          <h3>Real example</h3><p>Long reports are written in named steps so that other people can read them.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>WITH spending AS (
+  SELECT customer_id, SUM(price) AS total
+  FROM orders
+  GROUP BY customer_id
+)
+SELECT customers.name, spending.total
+FROM spending
+JOIN customers ON customers.id = spending.customer_id
+WHERE spending.total &gt; 50;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Salma | 160</pre></details>
+    </article>
+    <article class="topic" id="t13">
+      <h2><span class="num">13</span><span><span class="t-en">ROW_NUMBER() OVER</span><span class="t-bn" lang="bn">রো নাম্বার ওভার</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>প্রতিটা সারিকে ১, ২, ৩ করে নম্বর দেয়। PARTITION BY দিলে প্রতিটা দলে আবার ১ থেকে গোনা শুরু হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">স্কুলে প্রতিটা ক্লাসে আলাদা করে প্রথম, দ্বিতীয়, তৃতীয় হয়। ক্লাস ফাইভেও একজন প্রথম, ক্লাস সিক্সেও একজন প্রথম। এখানে প্রতিটা ক্রেতার সবচেয়ে দামি জিনিসটা ১ নম্বর।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>It gives each row a number: 1, 2, 3. With PARTITION BY, the counting starts again for each group.</p>
+          <h3>Easy example</h3><p class="story">Giving 1st, 2nd and 3rd place separately in each class of a school.</p>
+          <h3>Real example</h3><p>Showing only the latest order of every customer: number them by date and keep number 1.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>SELECT customer_id, item,
+       ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY price DESC) AS place
+FROM orders
+ORDER BY customer_id, place;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">1 | Samosa | 1
+1 | Tea | 2
+2 | Tea | 1
+3 | Biryani | 1
+3 | Tea | 2</pre></details>
+    </article>
+    <article class="topic" id="t14">
+      <h2><span class="num">14</span><span><span class="t-en">INSERT INTO</span><span class="t-bn" lang="bn">ইনসার্ট ইনটু (যোগ করো)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>INSERT মানে খাতায় নতুন একটা লাইন যোগ করা।</p>
+          <h3>উদাহরণ</h3><p class="story">দোকানে নতুন ক্রেতা মিনা এলেন, বাড়ি বগুড়া। খাতার পরের ফাঁকা লাইনে তাঁর নাম লিখে রাখলেন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>INSERT adds a new row to a table.</p>
+          <h3>Easy example</h3><p class="story">Writing a new customer's name on the next empty line of the notebook.</p>
+          <h3>Real example</h3><p>When you press "Sign up", the app inserts a row with your details.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>INSERT INTO customers (id, name, city) VALUES (5, &#x27;Mina&#x27;, &#x27;Bogura&#x27;);
+SELECT name, city FROM customers WHERE id = 5;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Mina | Bogura</pre></details>
+    </article>
+    <article class="topic" id="t15">
+      <h2><span class="num">15</span><span><span class="t-en">UPDATE</span><span class="t-bn" lang="bn">আপডেট (বদলাও)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>UPDATE মানে আগের লেখা বদলানো। সঙ্গে WHERE দিতেই হবে, নইলে সবার তথ্য একসঙ্গে বদলে যাবে।</p>
+          <h3>উদাহরণ</h3><p class="story">রিনা সিলেট থেকে ঢাকায় এলেন। খাতায় শুধু রিনার ঠিকানা কেটে নতুনটা লিখলেন। "রিনার" কথাটা না বললে ছেলেটা সবার ঠিকানাই ঢাকা করে দিত!</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>UPDATE changes data that is already there. Always add WHERE. Without it, <strong>every</strong> row changes.</p>
+          <h3>Easy example</h3><p class="story">Rina moved house, so you cross out her old address and write the new one, only beside Rina's name.</p>
+          <h3>Real example</h3><p>Changing your phone number in an app's settings.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>UPDATE customers SET city = &#x27;Dhaka&#x27; WHERE name = &#x27;Rina&#x27;;
+SELECT name, city FROM customers ORDER BY id;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Karim | Dhaka
+Rina | Dhaka
+Salma | Dhaka
+Jamal | Khulna</pre></details>
+    </article>
+    <article class="topic" id="t16">
+      <h2><span class="num">16</span><span><span class="t-en">DELETE</span><span class="t-bn" lang="bn">ডিলিট (মুছে ফেলো)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>DELETE খাতা থেকে লাইন মুছে দেয়, কিন্তু খাতাটা থেকে যায়। WHERE ভুলে গেলে সব লাইনই মুছে যাবে।</p>
+          <h3>উদাহরণ</h3><p class="story">দাওয়াতের তালিকা থেকে জামালের নাম কেটে দিলেন, কারণ তিনি আসবেন না। বাকি তিনজনের নাম আগের মতোই রইল।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>DELETE removes rows, but the table itself stays. Again, never forget WHERE.</p>
+          <h3>Easy example</h3><p class="story">Crossing one name off a guest list. The list is still there.</p>
+          <h3>Real example</h3><p>Removing an item from your shopping cart.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>DELETE FROM customers WHERE name = &#x27;Jamal&#x27;;
+SELECT COUNT(*) FROM customers;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">3</pre></details>
+    </article>
+    <article class="topic" id="t17">
+      <h2><span class="num">17</span><span><span class="t-en">CREATE TABLE</span><span class="t-bn" lang="bn">ক্রিয়েট টেবিল (ছক বানাও)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>CREATE TABLE মানে নতুন একটা ফাঁকা ছক বানানো। কোন ঘরে কী লেখা হবে, সেটাও আগে ঠিক করে দেওয়া।</p>
+          <h3>উদাহরণ</h3><p class="story">নতুন খাতায় স্কেল দিয়ে দাগ টেনে ঘর করলেন: নম্বর, নাম, ফোন। এবার যাঁদের কাছ থেকে চা-পাতা কেনেন, তাঁদের নাম লেখা যাবে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>CREATE TABLE makes a new empty table. You name each column and say what kind of data goes in it.</p>
+          <h3>Easy example</h3><p class="story">Ruling a fresh page into columns: name, amount, date.</p>
+          <h3>Real example</h3><p>It is the first thing developers do when they build a new feature that needs to store something.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>CREATE TABLE suppliers (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  phone TEXT
+);
+INSERT INTO suppliers (name, phone) VALUES (&#x27;Tea Garden&#x27;, &#x27;01700&#x27;);
+SELECT * FROM suppliers;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">1 | Tea Garden | 01700</pre></details>
+    </article>
+    <article class="topic" id="t18">
+      <h2><span class="num">18</span><span><span class="t-en">ALTER TABLE</span><span class="t-bn" lang="bn">অল্টার টেবিল (ছক বদলাও)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ALTER TABLE পুরোনো ছকের গঠন বদলায়, যেমন নতুন একটা ঘর যোগ করা।</p>
+          <h3>উদাহরণ</h3><p class="story">খাতায় নাম আর শহর ছিল। এখন ফোন নম্বরও লাগবে, তাই পাশে আরেকটা দাগ টেনে নতুন ঘর বানালেন। আগের ক্রেতাদের ফোনের ঘর আপাতত ফাঁকা।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>ALTER TABLE changes the shape of a table that already exists, for example by adding a column.</p>
+          <h3>Easy example</h3><p class="story">Drawing one more column in the notebook for "phone number". Old lines have it empty for now.</p>
+          <h3>Real example</h3><p>An app adds "profile picture" years after launch.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>ALTER TABLE customers ADD COLUMN phone TEXT;
+SELECT name, phone FROM customers WHERE id = 1;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Karim | NULL</pre></details>
+    </article>
+    <article class="topic" id="t19">
+      <h2><span class="num">19</span><span><span class="t-en">CREATE INDEX</span><span class="t-bn" lang="bn">ক্রিয়েট ইনডেক্স (সূচি বানাও)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একটা ঘরের জন্য আলাদা সূচি বানিয়ে রাখা, যাতে ওই ঘর ধরে খুঁজলে তাড়াতাড়ি পাওয়া যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">মোটা ফোনবইয়ের পাশে ক, খ, গ লেখা ট্যাগ লাগালেন। "সালমা" খুঁজতে সোজা "স" লেখা জায়গায় খুললেন, পুরো বই উল্টাতে হলো না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>CREATE INDEX builds a quick look-up list for a column, so searching by it becomes fast.</p>
+          <h3>Easy example</h3><p class="story">Sticking alphabet tabs on the side of a thick phone book.</p>
+          <h3>Real example</h3><p>Login pages search by email, so the email column nearly always has an index.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>CREATE INDEX idx_customers_name ON customers (name);
+SELECT city FROM customers WHERE name = &#x27;Salma&#x27;;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Dhaka</pre></details>
+    </article>
+    <article class="topic" id="t20">
+      <h2><span class="num">20</span><span><span class="t-en">DROP TABLE</span><span class="t-bn" lang="bn">ড্রপ টেবিল (ছকই ফেলে দাও)</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>DROP TABLE পুরো ছকটাই ফেলে দেয়, লেখা আর খাতা দুটোই। সাধারণত আর ফেরত আসে না, তাই আগে কপি রাখুন।</p>
+          <h3>উদাহরণ</h3><p class="story">DELETE মানে খাতার লাইন কেটে দেওয়া। DROP মানে খাতাটাই চুলায় দিয়ে দেওয়া!</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>DROP TABLE throws away the whole table, both the data and the structure. There is usually no undo, so take a backup first.</p>
+          <h3>Easy example</h3><p class="story">DELETE crosses out lines in the notebook. DROP burns the notebook.</p>
+          <h3>Real example</h3><p>Developers drop old test tables. Dropping the wrong one in a live system is a famous kind of disaster.</p>
+        </div>
+      </div>
+      <details><summary>See it in SQL · <span lang="bn">কোড দেখুন</span></summary><pre>DROP TABLE orders;
+SELECT name FROM sqlite_master WHERE type = &#x27;table&#x27;;</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">customers</pre></details>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../system-design/">&larr; System Design</a><a class="btn" href="../apis/">Next: APIs &rarr;</a></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/softwaredev_madeeasy">Docs on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../easy.js"></script>
+</body>
+</html>

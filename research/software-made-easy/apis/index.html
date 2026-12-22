@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APIs, made easy | Abrar Hayat Nadim</title>
+  <meta name="description" content="APIs in very simple English and Bangla: 20 topics, each with an everyday example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../dsa/">DSA</a></li>
+        <li><a href="../system-design/">System Design</a></li>
+        <li><a href="../sql/">SQL</a></li>
+        <li><a href="../apis/">APIs</a></li>
+        <li><a href="../microservices/">Microservices</a></li>
+        <li><a href="../computer-networks/">Networks</a></li>
+        <li><a href="../linux/">Linux</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">Software, made easy</a> / Chapter 4</div>
+      <h1>APIs</h1>
+      <div class="role" lang="bn">এপিআই</div>
+      <p class="for-en">An API is how one program asks another program for something. This chapter follows one small tea shop app, from its first request to its full documentation.</p>
+      <p class="for-bn" lang="bn">এপিআই হলো এক প্রোগ্রামের আরেক প্রোগ্রামের কাছে কিছু চাওয়ার নিয়ম। এই অধ্যায়ে একটা চায়ের দোকানের অ্যাপ ধরে সব বোঝানো হয়েছে।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <details class="toc" open><summary>20 topics · <span lang="bn">২০টি বিষয়</span></summary><ol><li><a href="#t1"><span class="t-en">What is an API</span><span class="t-bn" lang="bn">এপিআই কী</span></a></li><li><a href="#t2"><span class="t-en">REST</span><span class="t-bn" lang="bn">রেস্ট</span></a></li><li><a href="#t3"><span class="t-en">HTTP Methods</span><span class="t-bn" lang="bn">এইচটিটিপি মেথড</span></a></li><li><a href="#t4"><span class="t-en">Status Codes</span><span class="t-bn" lang="bn">স্ট্যাটাস কোড</span></a></li><li><a href="#t5"><span class="t-en">Request &amp; Response</span><span class="t-bn" lang="bn">রিকোয়েস্ট ও রেসপন্স</span></a></li><li><a href="#t6"><span class="t-en">Headers</span><span class="t-bn" lang="bn">হেডার</span></a></li><li><a href="#t7"><span class="t-en">JSON</span><span class="t-bn" lang="bn">জেসন</span></a></li><li><a href="#t8"><span class="t-en">Endpoints &amp; Resources</span><span class="t-bn" lang="bn">এন্ডপয়েন্ট ও রিসোর্স</span></a></li><li><a href="#t9"><span class="t-en">Query &amp; Path Params</span><span class="t-bn" lang="bn">কোয়েরি ও পাথ প্যারামিটার</span></a></li><li><a href="#t10"><span class="t-en">API Keys</span><span class="t-bn" lang="bn">এপিআই কি</span></a></li><li><a href="#t11"><span class="t-en">OAuth 2.0 &amp; JWT</span><span class="t-bn" lang="bn">ওঅথ ২.০ ও জেডব্লিউটি</span></a></li><li><a href="#t12"><span class="t-en">Rate Limiting</span><span class="t-bn" lang="bn">এপিআই রেট লিমিটিং</span></a></li><li><a href="#t13"><span class="t-en">Pagination</span><span class="t-bn" lang="bn">পেজিনেশন</span></a></li><li><a href="#t14"><span class="t-en">Versioning</span><span class="t-bn" lang="bn">ভার্সনিং</span></a></li><li><a href="#t15"><span class="t-en">Idempotency</span><span class="t-bn" lang="bn">এপিআই আইডেমপোটেন্সি</span></a></li><li><a href="#t16"><span class="t-en">CORS</span><span class="t-bn" lang="bn">কর্স</span></a></li><li><a href="#t17"><span class="t-en">GraphQL</span><span class="t-bn" lang="bn">গ্রাফকিউএল</span></a></li><li><a href="#t18"><span class="t-en">gRPC</span><span class="t-bn" lang="bn">জিআরপিসি</span></a></li><li><a href="#t19"><span class="t-en">Webhooks</span><span class="t-bn" lang="bn">ওয়েবহুক</span></a></li><li><a href="#t20"><span class="t-en">OpenAPI Docs</span><span class="t-bn" lang="bn">ওপেনএপিআই ডকস</span></a></li></ol></details>
+    <article class="topic" id="t1">
+      <h2><span class="num">1</span><span><span class="t-en">What is an API</span><span class="t-bn" lang="bn">এপিআই কী</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এপিআই হলো এক প্রোগ্রামের আরেক প্রোগ্রামের কাছে কিছু চাওয়ার বাঁধা নিয়ম। ভেতরে কাজটা কীভাবে হয়, তা জানার দরকার পড়ে না।</p>
+          <h3>উদাহরণ</h3><p class="story">হোটেলের ওয়েটার। মেনু দেখে তাঁকে বললেন, "এক প্লেট খিচুড়ি।" তিনি রান্নাঘর থেকে এনে দিলেন। আপনি রান্নাঘরে ঢোকেনইনি। এই ওয়েটারই এপিআই।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>API means Application Programming Interface. It is a fixed way for one program to ask another for something, without knowing how the work is done inside.</p>
+          <h3>Easy example</h3><p class="story">A waiter. You read the menu and order. He goes to the kitchen and returns with food. You never enter the kitchen.</p>
+          <h3>Real example</h3><p>A weather app on your phone does not own satellites. It asks a weather company's API and shows you the answer.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>your app  -- &quot;weather in Dhaka?&quot; --&gt;  weather API
+your app  &lt;-- &quot;31 degrees, rain&quot; --   weather API</pre></details>
+    </article>
+    <article class="topic" id="t2">
+      <h2><span class="num">2</span><span><span class="t-en">REST</span><span class="t-bn" lang="bn">রেস্ট</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>রেস্ট হলো ওয়েব এপিআই বানানোর একটা জনপ্রিয় ধরন। প্রতিটা জিনিসের একটা ঠিকানা থাকে, আর কাজ মাত্র কয়েকটা: দেখা, যোগ করা, বদলানো, মোছা। সার্ভার আগের কথা মনে রাখে না, তাই প্রতিবার পুরো কথাটা বলতে হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">লাইব্রেরিতে প্রতিটা বইয়ের তাক নম্বর আছে। আপনি বলেন, "৫ নম্বর বইটা দেখান" বা "৫ নম্বর বইটা সরান।" নম্বর আর কাজ, এই দুটো বললেই হয়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>REST is a popular style for making web APIs. Every thing has its own address, and you use a few standard actions on it: read, add, change, remove. The server does not remember your last request, so each request carries everything needed.</p>
+          <h3>Easy example</h3><p class="story">A library where every book has a shelf number, and there are only a few actions: read, add, replace, remove.</p>
+          <h3>Real example</h3><p>GitHub offers a REST API, so other programs can read projects and create issues.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>GET    /teas        show all teas
+GET    /teas/5      show tea number 5
+POST   /teas        add a new tea
+DELETE /teas/5      remove tea number 5</pre></details>
+    </article>
+    <article class="topic" id="t3">
+      <h2><span class="num">3</span><span><span class="t-en">HTTP Methods</span><span class="t-bn" lang="bn">এইচটিটিপি মেথড</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>মেথড বলে দেয় কী কাজ করতে চান। GET মানে দেখা, POST মানে নতুন যোগ, PUT মানে পুরোটা বদল, PATCH মানে একটু অংশ বদল, DELETE মানে মোছা।</p>
+          <h3>উদাহরণ</h3><p class="story">খাতার সঙ্গে মেলান। পাতা পড়া GET, নতুন পাতা লেখা POST, পুরো পাতা নতুন করে লেখা PUT, একটা বানান ঠিক করা PATCH, আর পাতা ছিঁড়ে ফেলা DELETE।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>The method is the verb of a request. GET reads, POST adds, PUT replaces, PATCH changes a part, DELETE removes.</p>
+          <h3>Easy example</h3><p class="story">With a notebook you can read a page, write a new page, rewrite a page, fix one word, or tear it out.</p>
+          <h3>Real example</h3><p>Opening a post sends GET. Writing a comment usually sends POST.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>GET    /orders/7     read order 7
+POST   /orders       create a new order
+PUT    /orders/7     replace the whole order 7
+PATCH  /orders/7     change only one part, such as the quantity
+DELETE /orders/7     cancel order 7</pre></details>
+    </article>
+    <article class="topic" id="t4">
+      <h2><span class="num">4</span><span><span class="t-en">Status Codes</span><span class="t-bn" lang="bn">স্ট্যাটাস কোড</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>তিন অঙ্কের একটা নম্বর, যেটা বলে কাজটা হলো কি না। ২ দিয়ে শুরু মানে হয়েছে, ৩ মানে অন্য ঠিকানায় দেখো, ৪ মানে আপনার দিকে ভুল, ৫ মানে সার্ভারের দিকে সমস্যা।</p>
+          <h3>উদাহরণ</h3><p class="story">দোকানে চিনি চাইলেন। "এই নিন" হলো ২০০। "চিনি নেই" হলো ৪০৪। "আপনাকে বাকি দেব না" হলো ৪০৩। আর "দোকানেই আগুন লেগেছে" হলো ৫০০।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A three-digit number that tells how the request went. 2xx is success, 3xx is "look elsewhere", 4xx is your mistake, 5xx is the server's problem.</p>
+          <h3>Easy example</h3><p class="story">You ask a shopkeeper for sugar. "Here you go" is 200. "We don't have it" is 404. "The shop is on fire" is 500.</p>
+          <h3>Real example</h3><p>The "404 Not Found" page you see after opening an old link.</p>
+        </div>
+      </div>
+      <details><summary>See it in Sketch · <span lang="bn">কোড দেখুন</span></summary><pre>200 OK             here it is
+201 Created        your new thing is made
+301 Moved          it lives at a new address now
+400 Bad Request    I don&#x27;t understand you
+401 Unauthorized   first tell me who you are
+403 Forbidden      I know you, but you are not allowed
+404 Not Found      there is no such thing
+500 Server Error   something broke on my side</pre></details>
+    </article>
+    <article class="topic" id="t5">
+      <h2><span class="num">5</span><span><span class="t-en">Request &amp; Response</span><span class="t-bn" lang="bn">রিকোয়েস্ট ও রেসপন্স</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>রিকোয়েস্ট মানে আপনি যা চাইলেন। রেসপন্স মানে যা ফেরত এল। ইন্টারনেটের কথাবার্তা এই চাওয়া আর পাওয়া দিয়েই চলে।</p>
+          <h3>উদাহরণ</h3><p class="story">ভাইকে চিঠি লিখলেন, "ধান কেমন হলো?" কদিন পর উত্তর এল, "ভালো হয়েছে।" আপনার চিঠি রিকোয়েস্ট, ভাইয়ের চিঠি রেসপন্স।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>The request is what you ask. The response is what you get back. Every web conversation is this pair.</p>
+          <h3>Easy example</h3><p class="story">You send a letter with a question. A letter with the answer comes back.</p>
+          <h3>Real example</h3><p>Opening one web page can cause dozens of these pairs: the text, each picture and each style file.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>REQUEST                         RESPONSE
+GET /teas/5 HTTP/1.1            HTTP/1.1 200 OK
+Host: teashop.example           Content-Type: application/json
+
+                                {&quot;id&quot;: 5, &quot;name&quot;: &quot;Milk tea&quot;}</pre></details>
+    </article>
+    <article class="topic" id="t6">
+      <h2><span class="num">6</span><span><span class="t-en">Headers</span><span class="t-bn" lang="bn">হেডার</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>হেডার হলো রিকোয়েস্ট বা রেসপন্সের গায়ে লাগানো ছোট ছোট নোট: কোন ভাষা, কোন ধরন, কে পাঠাল।</p>
+          <h3>উদাহরণ</h3><p class="story">চিঠির খামের ওপরের লেখা: প্রেরক, প্রাপক, "জরুরি"। আসল কথা খামের ভেতরে, আর খামের গায়ের লেখাগুলো হলো হেডার।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Headers are small notes attached to a request or response. They describe it: which format, which language, who is asking.</p>
+          <h3>Easy example</h3><p class="story">The outside of an envelope: sender, "urgent", "fragile". The letter itself is inside.</p>
+          <h3>Real example</h3><p>Your browser sends <code>Accept-Language</code>, so a website can answer in the language you prefer.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>Content-Type: application/json      the body is JSON
+Authorization: Bearer &lt;token&gt;       this is who I am
+Accept-Language: bn                 please answer in Bangla</pre></details>
+    </article>
+    <article class="topic" id="t7">
+      <h2><span class="num">7</span><span><span class="t-en">JSON</span><span class="t-bn" lang="bn">জেসন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>জেসন হলো তথ্য লেখার সহজ নিয়ম: বাঁয়ে ঘরের নাম, ডানে তার মান। মানুষও পড়তে পারে, কম্পিউটারও পারে।</p>
+          <h3>উদাহরণ</h3><p class="story">পূরণ করা ফরম। নাম: করিম। বয়স: ৬০। পছন্দ: চা, পান। এটাই একটু ব্র্যাকেট আর কমা দিয়ে লিখলে জেসন।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>JSON is a simple way to write data as name-and-value pairs. People can read it and so can nearly every programming language.</p>
+          <h3>Easy example</h3><p class="story">A filled form: Name: Karim, Age: 60, Likes: tea, paan.</p>
+          <h3>Real example</h3><p>Most web APIs send their answers as JSON.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>import json
+
+text = &#x27;{&quot;name&quot;: &quot;Karim&quot;, &quot;age&quot;: 60, &quot;likes&quot;: [&quot;tea&quot;, &quot;paan&quot;]}&#x27;
+person = json.loads(text)
+print(person[&quot;name&quot;])
+print(person[&quot;likes&quot;][0])</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Karim
+tea</pre></details>
+    </article>
+    <article class="topic" id="t8">
+      <h2><span class="num">8</span><span><span class="t-en">Endpoints &amp; Resources</span><span class="t-bn" lang="bn">এন্ডপয়েন্ট ও রিসোর্স</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>রিসোর্স মানে জিনিসটা, যেমন চা বা অর্ডার। এন্ডপয়েন্ট মানে জিনিসটা যে ঠিকানায় পাওয়া যায়।</p>
+          <h3>উদাহরণ</h3><p class="story">মাছ হলো রিসোর্স। "নিউ মার্কেট, ১৪ নম্বর দোকান" হলো এন্ডপয়েন্ট। ঠিকানা ঠিক থাকলে জিনিস মিলবেই।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A resource is a thing, such as a tea or an order. An endpoint is the address where you can reach it.</p>
+          <h3>Easy example</h3><p class="story">The fish seller is the resource. "Stall 14, New Market" is the endpoint.</p>
+          <h3>Real example</h3><p>Good APIs use nouns in addresses, such as <code>/orders/7</code>, and leave the action to the method.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>https://teashop.example/customers/3/orders
+
+teashop.example    the shop
+/customers/3       customer number 3
+/orders            all orders of that customer</pre></details>
+    </article>
+    <article class="topic" id="t9">
+      <h2><span class="num">9</span><span><span class="t-en">Query &amp; Path Params</span><span class="t-bn" lang="bn">কোয়েরি ও পাথ প্যারামিটার</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>পাথ প্যারামিটার বলে কোনটা চাই। কোয়েরি প্যারামিটার আসে <code>?</code> চিহ্নের পরে, আর বলে কেমন করে চাই।</p>
+          <h3>উদাহরণ</h3><p class="story">"৫ নম্বর চা দিন" হলো পাথ। "বড় কাপে, চিনি ছাড়া" হলো কোয়েরি। কোন চা সেটা আগে, কেমন চা সেটা পরে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A path parameter picks <strong>which one</strong>: <code>/teas/5</code>. A query parameter comes after <code>?</code> and says <strong>how you want it</strong>: sorted, filtered, limited.</p>
+          <h3>Easy example</h3><p class="story">"Take me to house 5" is a path. "And show me only the rooms with a balcony" is a query.</p>
+          <h3>Real example</h3><p>Look at the address bar after a search. You will often see something like <code>?q=mango</code>.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>from urllib.parse import urlparse, parse_qs
+
+url = urlparse(&quot;https://teashop.example/teas/5?size=large&amp;sugar=no&quot;)
+print(&quot;path :&quot;, url.path)
+print(&quot;query:&quot;, parse_qs(url.query))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">path : /teas/5
+query: {&#x27;size&#x27;: [&#x27;large&#x27;], &#x27;sugar&#x27;: [&#x27;no&#x27;]}</pre></details>
+    </article>
+    <article class="topic" id="t10">
+      <h2><span class="num">10</span><span><span class="t-en">API Keys</span><span class="t-bn" lang="bn">এপিআই কি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এপিআই কি হলো লম্বা একটা গোপন কোড, যেটা দেখে বোঝা যায় কোন অ্যাপ চাইছে। এটা গোপন রাখতে হয়, অন্যের হাতে গেলে সে আপনার নামে কাজ চালাবে।</p>
+          <h3>উদাহরণ</h3><p class="story">লাইব্রেরির কার্ড নম্বর। নম্বর দেখেই বোঝা যায় কে বই নিচ্ছেন, কয়টা নিয়েছেন। কার্ড অন্যকে দিলে সে বই নেবে, আর জরিমানা আসবে আপনার নামে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>A long secret code that tells an API which app is calling. Keep it private. Anyone who has it can pretend to be you.</p>
+          <h3>Easy example</h3><p class="story">A library card number. The library knows whose account it is and how many books were taken.</p>
+          <h3>Real example</h3><p>Map and payment companies give each developer a key, then count usage and send the bill by key.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>import os
+os.environ[&quot;TEA_API_KEY&quot;] = &quot;demo-123&quot;       # normally set outside the code
+
+key = os.environ[&quot;TEA_API_KEY&quot;]              # read it, never write it in code
+print(&quot;key loaded:&quot;, key[:4] + &quot;****&quot;)</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">key loaded: demo****</pre></details>
+    </article>
+    <article class="topic" id="t11">
+      <h2><span class="num">11</span><span><span class="t-en">OAuth 2.0 &amp; JWT</span><span class="t-bn" lang="bn">ওঅথ ২.০ ও জেডব্লিউটি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ওঅথ দিয়ে কোনো অ্যাপ আপনার অ্যাকাউন্টের একটা অংশ ব্যবহার করতে পারে, কিন্তু পাসওয়ার্ড জানতে পারে না। জেডব্লিউটি হলো সিল মারা পাস। লেখা সবাই পড়তে পারে, কিন্তু বদলাতে গেলে সিল মেলে না।</p>
+          <h3>উদাহরণ</h3><p class="story">অফিসের গেটে পরিচয়পত্র দেখালেন। দারোয়ান সিল মেরে পাস দিলেন: "শুধু তিন তলা, শুধু আজ।" ভেতরে সবাই পাস দেখেই ঢুকতে দেন, বারবার পরিচয়পত্র দেখাতে হয় না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>OAuth lets an app use a part of your account <strong>without</strong> getting your password. A JWT is a signed pass that is often used for this. Anyone can read a JWT, but nobody can change it without breaking the signature.</p>
+          <h3>Easy example</h3><p class="story">A visitor pass at an office. The guard checks your ID once and gives you a stamped pass for the 3rd floor, valid today only.</p>
+          <h3>Real example</h3><p>"Continue with Google" on a website uses OAuth together with a layer called OpenID Connect.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>import base64, hashlib, hmac
+
+secret = b&quot;shop-secret&quot;
+note = base64.urlsafe_b64encode(b&#x27;{&quot;user&quot;: &quot;Rina&quot;}&#x27;)
+
+def stamp(message):
+    return hmac.new(secret, message, hashlib.sha256).hexdigest()
+
+seal = stamp(note)
+fake = base64.urlsafe_b64encode(b&#x27;{&quot;user&quot;: &quot;Boss&quot;}&#x27;)
+print(&quot;real pass:&quot;, hmac.compare_digest(seal, stamp(note)))
+print(&quot;fake pass:&quot;, hmac.compare_digest(seal, stamp(fake)))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">real pass: True
+fake pass: False</pre></details>
+    </article>
+    <article class="topic" id="t12">
+      <h2><span class="num">12</span><span><span class="t-en">Rate Limiting</span><span class="t-bn" lang="bn">এপিআই রেট লিমিটিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এপিআই বলে দেয় প্রতি মিনিটে বা দিনে কতবার ডাকা যাবে। বেশি হলে ৪২৯ নম্বর আসে, মানে "একটু থামুন"।</p>
+          <h3>উদাহরণ</h3><p class="story">ডাক্তার দিনে ৩০ জন রোগী দেখেন। ৩১ নম্বর রোগীকে বলা হয়, "কাল আসুন।" এতে সবাই ভালো সেবা পান, ডাক্তারও হাঁপিয়ে ওঠেন না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>The API tells each user how many calls are allowed per minute or day. Go over it and you get status <code>429 Too Many Requests</code>.</p>
+          <h3>Easy example</h3><p class="story">A doctor sees 30 patients a day. Number 31 is asked to come tomorrow.</p>
+          <h3>Real example</h3><p>Many APIs also tell you how long to wait, in a header called <code>Retry-After</code>.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>HTTP/1.1 429 Too Many Requests
+Retry-After: 60
+
+{&quot;error&quot;: &quot;Too many requests. Try again after 60 seconds.&quot;}</pre></details>
+    </article>
+    <article class="topic" id="t13">
+      <h2><span class="num">13</span><span><span class="t-en">Pagination</span><span class="t-bn" lang="bn">পেজিনেশন</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সব তথ্য একসঙ্গে না পাঠিয়ে পাতায় পাতায় ভাগ করে পাঠানো।</p>
+          <h3>উদাহরণ</h3><p class="story">দাওয়াতে পুরো হাঁড়ির ভাত এক পাতে ঢেলে দেয় না। এক চামচ দেয়, শেষ হলে আবার দেয়। ফেসবুকেও তাই, নিচে নামলে আরও পোস্ট আসে।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Don't send a million rows at once. Send them page by page.</p>
+          <h3>Easy example</h3><p class="story">Serving rice at a feast: one spoon at a time, not the whole pot on one plate.</p>
+          <h3>Real example</h3><p>Scrolling a news feed. More posts load only when you get near the bottom.</p>
+        </div>
+      </div>
+      <details><summary>See it in Python · <span lang="bn">কোড দেখুন</span></summary><pre>teas = [&quot;black&quot;, &quot;milk&quot;, &quot;green&quot;, &quot;lemon&quot;, &quot;masala&quot;]
+
+def page(number, size=2):
+    start = (number - 1) * size
+    return teas[start:start + size]
+
+print(page(1))
+print(page(2))
+print(page(3))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">[&#x27;black&#x27;, &#x27;milk&#x27;]
+[&#x27;green&#x27;, &#x27;lemon&#x27;]
+[&#x27;masala&#x27;]</pre></details>
+    </article>
+    <article class="topic" id="t14">
+      <h2><span class="num">14</span><span><span class="t-en">Versioning</span><span class="t-bn" lang="bn">ভার্সনিং</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এপিআইতে বড় বদল এলে নতুনটার নতুন নম্বর দিন, আর পুরোনোটা কিছুদিন চালু রাখুন, যাতে পুরোনো অ্যাপ হঠাৎ অচল না হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">স্কুলে নতুন সংস্করণের বই এল। যাদের কাছে গত বছরের বই, তারা সেটা দিয়েই বছর শেষ করতে পারে। নতুনরা পড়ে নতুন বই।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>When you change an API in a way that breaks old apps, give the new one a new version and keep the old one alive for a while.</p>
+          <h3>Easy example</h3><p class="story">A new edition of a school book comes out. Students with last year's book can still finish the year.</p>
+          <h3>Real example</h3><p>Many APIs put the version in the address, such as <code>/v1/</code> and <code>/v2/</code>.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>GET /v1/teas/5   -&gt;  {&quot;name&quot;: &quot;Milk tea&quot;}
+GET /v2/teas/5   -&gt;  {&quot;name&quot;: {&quot;en&quot;: &quot;Milk tea&quot;, &quot;bn&quot;: &quot;দুধ চা&quot;}}</pre></details>
+    </article>
+    <article class="topic" id="t15">
+      <h2><span class="num">15</span><span><span class="t-en">Idempotency</span><span class="t-bn" lang="bn">এপিআই আইডেমপোটেন্সি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একই অনুরোধ দুবার এলেও ফল যেন একবারের মতোই থাকে। GET, PUT, DELETE এভাবেই চলার কথা। POST-এ এটা নিজে থেকে হয় না, তাই টাকা-পয়সার কাজে আলাদা একটা চাবি (কি) দেওয়া হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">"ফ্যান তিন নম্বরে দাও" দুবার বললেও ফ্যান তিনেই থাকে। কিন্তু "এক ঘর বাড়াও" দুবার বললে দুই ঘর বেড়ে যায়। প্রথমটা নিরাপদ, দ্বিতীয়টা নয়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>If the same request arrives twice, the result should be the same as once. GET, PUT and DELETE are meant to work like this. POST is not, so for payments we add a special key.</p>
+          <h3>Easy example</h3><p class="story">Saying "set the fan to speed 3" twice is harmless. Saying "make it one faster" twice is not.</p>
+          <h3>Real example</h3><p>Stripe, a payment company, accepts an <code>Idempotency-Key</code> header so a repeated request does not charge twice.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>POST /payments
+Idempotency-Key: order-77-payment
+
+First time   -&gt;  201 Created, 200 taka taken
+Second time  -&gt;  same answer again, no new money taken</pre></details>
+    </article>
+    <article class="topic" id="t16">
+      <h2><span class="num">16</span><span><span class="t-en">CORS</span><span class="t-bn" lang="bn">কর্স</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>কর্স হলো ব্রাউজারের একটা নিয়ম। এক সাইটের পাতা অন্য সাইটের উত্তর পড়তে পারবে না, যদি না অন্য সাইটটা বলে, "একে দেওয়া যাবে।"</p>
+          <h3>উদাহরণ</h3><p class="story">পাশের বাড়ির ছেলে আপনার ফ্রিজের মিষ্টি চায়। দারোয়ান আগে আপনার কাছে জানতে চান, "ওর নাম কি তালিকায় আছে?" আপনি হ্যাঁ বললে তবেই সে পায়।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>CORS is a browser rule. A page from one site cannot read answers from another site unless that other site says "this one is allowed". It protects the user, and only browsers enforce it.</p>
+          <h3>Easy example</h3><p class="story">Your neighbour's child wants sweets from your fridge. The guard at your door asks you first, "Is he on the list?"</p>
+          <h3>Real example</h3><p>Developers often meet this when the website is on <code>shop.example</code> and its API is on <code>api.example</code>.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>Browser asks:   Origin: https://shop.example
+API answers:    Access-Control-Allow-Origin: https://shop.example
+Browser:        allowed, the page may read the answer</pre></details>
+    </article>
+    <article class="topic" id="t17">
+      <h2><span class="num">17</span><span><span class="t-en">GraphQL</span><span class="t-bn" lang="bn">গ্রাফকিউএল</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>গ্রাফকিউএলে অ্যাপ নিজেই লিখে দেয় ঠিক কোন কোন তথ্য চাই, আর শুধু সেগুলোই আসে।</p>
+          <h3>উদাহরণ</h3><p class="story">রেস্ট হলো হোটেলের বাঁধা থালি, যা আছে সব আসবে। গ্রাফকিউএল হলো বুফে: "আমাকে শুধু ভাত আর মাছ দিন, সবজি লাগবে না।"</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>With GraphQL the app writes exactly which pieces of data it wants, and gets just those in one answer.</p>
+          <h3>Easy example</h3><p class="story">REST is a fixed lunch plate. GraphQL is a buffet: only rice and fish, please, no vegetables.</p>
+          <h3>Real example</h3><p>GraphQL was created at Facebook. GitHub offers a GraphQL API too.</p>
+        </div>
+      </div>
+      <details><summary>See it in GraphQL · <span lang="bn">কোড দেখুন</span></summary><pre>query {
+  customer(id: 3) {
+    name
+    orders { item }
+  }
+}
+# answer: only the name and the items, nothing extra</pre></details>
+    </article>
+    <article class="topic" id="t18">
+      <h2><span class="num">18</span><span><span class="t-en">gRPC</span><span class="t-bn" lang="bn">জিআরপিসি</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>জিআরপিসি দিয়ে এক প্রোগ্রাম দূরের আরেক প্রোগ্রামের কাজ এমনভাবে ডাকে, যেন পাশেই আছে। লেখার বদলে ছোট সাংকেতিক তথ্য যায়, তাই খুব দ্রুত।</p>
+          <h3>উদাহরণ</h3><p class="story">দুই পুরোনো রাঁধুনি রান্নাঘরে ইশারায় কথা বলেন। একজন এক আঙুল তোলেন, অন্যজন বোঝেন "এক চামচ লবণ"। বাইরের কেউ বোঝে না, কিন্তু কাজ চলে খুব দ্রুত।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>gRPC lets one program call a function in another program over the network, as if it were nearby. It sends compact binary data, not text, so it is fast.</p>
+          <h3>Easy example</h3><p class="story">Two old friends who talk in short code words. Outsiders don't understand, but they are very quick.</p>
+          <h3>Real example</h3><p>gRPC came from Google and is mostly used between servers inside a company, less often directly from web browsers.</p>
+        </div>
+      </div>
+      <details><summary>See it in Protocol Buffers · <span lang="bn">কোড দেখুন</span></summary><pre>service TeaShop {
+  rpc GetTea (TeaRequest) returns (Tea);
+}
+message TeaRequest { int32 id = 1; }
+message Tea        { string name = 1; int32 price = 2; }</pre></details>
+    </article>
+    <article class="topic" id="t19">
+      <h2><span class="num">19</span><span><span class="t-en">Webhooks</span><span class="t-bn" lang="bn">ওয়েবহুক</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>বারবার "হয়েছে?" জিজ্ঞেস না করে নিজের ঠিকানা দিয়ে আসা। কিছু ঘটলে ওরাই জানাবে।</p>
+          <h3>উদাহরণ</h3><p class="story">দর্জির দোকানে ফোন নম্বর দিয়ে এলেন। জামা হয়ে গেলে দর্জি নিজেই ফোন করলেন। রোজ দোকানে গিয়ে খোঁজ নিতে হলো না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>Don't keep asking "is it ready?" Leave your address, and the other side will call you when something happens.</p>
+          <h3>Easy example</h3><p class="story">You leave your phone number at the tailor's. He calls when the dress is ready.</p>
+          <h3>Real example</h3><p>A payment company calls the shop's website the moment a payment succeeds.</p>
+        </div>
+      </div>
+      <details><summary>See it in HTTP · <span lang="bn">কোড দেখুন</span></summary><pre>POST https://teashop.example/payment-done
+
+{&quot;event&quot;: &quot;payment.success&quot;, &quot;order&quot;: 77, &quot;amount&quot;: 200}</pre></details>
+    </article>
+    <article class="topic" id="t20">
+      <h2><span class="num">20</span><span><span class="t-en">OpenAPI Docs</span><span class="t-bn" lang="bn">ওপেনএপিআই ডকস</span></span></h2>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ওপেনএপিআই হলো এপিআইয়ের বিবরণ লেখার বাঁধা নিয়ম: কোন ঠিকানা আছে, কী পাঠাতে হবে, কী ফেরত আসবে।</p>
+          <h3>উদাহরণ</h3><p class="story">হোটেলের মেনু কার্ড। কী কী খাবার আছে, দাম কত, ভেতরে কী আছে, সব লেখা। বাবুর্চিকে ডেকে জিজ্ঞেস করতে হয় না।</p>
+        </div>
+        <div class="side en">
+          <h3>In simple words</h3><p>OpenAPI is a standard way to describe an API: which addresses exist, what to send and what comes back. Tools turn it into a readable page and even test buttons.</p>
+          <h3>Easy example</h3><p class="story">A restaurant menu with every dish, its price and what is in it. You don't have to ask the cook.</p>
+          <h3>Real example</h3><p>Swagger UI reads an OpenAPI file and shows a page where you can try each request.</p>
+        </div>
+      </div>
+      <details><summary>See it in YAML · <span lang="bn">কোড দেখুন</span></summary><pre>openapi: 3.0.3
+info: { title: Tea Shop, version: &quot;1.0&quot; }
+paths:
+  /teas/{id}:
+    get:
+      summary: Show one tea
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        &quot;200&quot;: { description: The tea }
+        &quot;404&quot;: { description: No such tea }</pre></details>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../sql/">&larr; SQL</a><a class="btn" href="../microservices/">Next: Microservices &rarr;</a></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/softwaredev_madeeasy">Docs on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../easy.js"></script>
+</body>
+</html>

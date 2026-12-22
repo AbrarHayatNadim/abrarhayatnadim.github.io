@@ -1,0 +1,49 @@
+/* Software, made easy: larger text and calm spacing, on top of the main site.css */
+[lang="bn"] { font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", sans-serif; }
+.easy { padding-top: 28px; padding-bottom: 48px; }
+.hero p.for-bn { font-size: 1.1rem; }
+.lang { display: inline-flex; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; background: var(--paper); }
+.lang button { font: inherit; font-weight: 600; font-size: .95rem; min-height: 44px; padding: 8px 16px; border: 0; background: transparent; color: var(--accent); cursor: pointer; }
+.lang button[lang="bn"] { font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+.lang button + button { border-left: 1px solid var(--accent); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+body[data-lang="en"] .side.bn, body[data-lang="en"] .for-bn,
+body[data-lang="bn"] .side.en, body[data-lang="bn"] .for-en { display: none; }
+
+.t-bn { color: var(--ink-soft); font-weight: 500; }
+.topic { padding: 34px 0; border-top: 1px solid var(--line); }
+.topic h2 { display: flex; gap: 14px; align-items: flex-start; font-size: 1.45rem; margin-bottom: 16px; }
+.topic h2 .t-en, .topic h2 .t-bn { display: block; }
+.topic h2 .t-bn { font-size: 1.15rem; margin-top: 2px; }
+.num { flex: 0 0 auto; min-width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; }
+body[data-lang="en"] .pair, body[data-lang="bn"] .pair { grid-template-columns: minmax(0, 720px); }
+.side h3 { font-size: .95rem; color: var(--accent); margin: 0 0 4px; }
+.side p { margin: 0 0 16px; font-size: 1.06rem; }
+.side.bn p { font-size: 1.18rem; line-height: 1.75; }
+.side.bn h3 { font-size: 1.05rem; }
+.side p.story { background: #fff8e6; border-radius: 8px; padding: 12px 14px; }
+.side code { background: var(--wash); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+.topic details summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 10px 0; }
+.topic pre { margin: 0 0 8px; padding: 14px; background: #16202e; color: #e8eef6; border-radius: 8px; overflow-x: auto; font-size: .88rem; line-height: 1.55; }
+.topic pre.out { background: var(--wash); color: var(--ink); border: 1px solid var(--line); }
+.out-label { font-size: .88rem; color: var(--ink-soft); margin: 10px 0 4px; }
+
+.toc { margin-bottom: 24px; }
+.toc summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.toc ol, .chapter ol { columns: 2; column-gap: 36px; padding-left: 28px; margin: 8px 0 0; }
+.toc li, .chapter li { break-inside: avoid; }
+.toc li a, .chapter li a { display: block; padding: 6px 0; }
+.toc .t-bn, .chapter li .t-bn { margin-left: 8px; font-size: .95rem; }
+.chapter { padding: 26px 0; border-bottom: 1px solid var(--line); }
+.chapter h2 { font-size: 1.3rem; }
+.chapter h2 .t-bn { font-size: 1.05rem; margin-left: 6px; }
+.easy > .note { margin-top: 20px; }
+.pager { padding-top: 28px; border-top: 1px solid var(--line); }
+.easy a:focus-visible, .easy summary:focus-visible, .lang button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .pair, body[data-lang] .pair { grid-template-columns: minmax(0, 1fr); }
+  .toc ol, .chapter ol { columns: 1; }
+  .lang { display: flex; }
+  .lang button { flex: 1; padding: 8px 6px; }
+}
