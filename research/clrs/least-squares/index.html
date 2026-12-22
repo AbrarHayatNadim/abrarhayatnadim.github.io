@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Least-squares approximation: Fitting a government bond yield curve | Abrar Hayat Nadim</title>
+  <meta name="description" content="Least-squares approximation (CLRS 28.3) in Python and Java: Fitting a government bond yield curve. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Least-squares approximation</div>
+      <h1>Least-squares approximation: Fitting a government bond yield curve</h1>
+      <div class="role">CLRS 4th ed., Section 28.3 &middot; numerical; regression &middot; Python and Java</div>
+      <p class="tagline">A bond desk sees Malaysian Government Securities yields at only <b>6 maturities</b> (1 to 10 years). To price a bond of any other maturity it needs a smooth <b>yield curve</b> y(t) = c₀ + c₁t + c₂t² that fits the quotes as closely as possible, not through them exactly.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch28_least_squares">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="least_squares.mp4" type="video/mp4">Your browser can't play this video. <a href="least_squares.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Design matrix</h3><p>Row i of A holds the basis functions at t_i: 1, t_i, t_i².</p></li><li><h3>Normal equations</h3><p>Zero gradient of ‖Ac − y‖² gives (AᵀA) c = Aᵀy.</p></li><li><h3>Solve</h3><p>c = A⁺y with A⁺ = (AᵀA)⁻¹Aᵀ, via LUP-SOLVE.</p></li><li><h3>Check</h3><p>Residuals are orthogonal to every column of A.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Fit a yield curve to 6 bond yields</h3><p>A bond desk sees Malaysian Government Securities yields at only <b>6 maturities</b>. It needs a smooth <b>yield curve</b> to price bonds at any maturity in between.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Normal equations: Squash 6 equations into 3</h3><p>Setting the gradient of the squared error to zero gives the <b>normal equations</b>: a small 3 × 3 system. AᵀA holds sums of powers of the maturities, Aᵀy weighted sums of yields.</p><figure class="fig"><img src="img/still_2.png" alt="Normal equations" loading="lazy"></figure></li><li><h3>Fit: The least-squares yield curve</h3><p>The fitted curve passes <b>between</b> the points. The residuals (red) are a few basis points; their squares add up to only <b>0.0021</b>, the smallest any quadratic can achieve.</p><figure class="fig"><img src="img/still_3.png" alt="Fit" loading="lazy"></figure></li><li><h3>Done: Read yields off the curve</h3><p>Done: the curve prices maturities with no quoted bond, e.g. <b>4 years at 3.447%</b> and <b>8 years at 3.713%</b>. Total cost: Θ(mn²) to form AᵀA plus Θ(n³) to solve.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Form AᵀA (m points, n basis functions)</td><td class="n">Θ(m n²)</td></tr><tr><td>Solve the n × n system</td><td class="n">Θ(n³)</td></tr><tr><td>Evaluate the curve</td><td class="n">Θ(n) per point (Horner)</td></tr></tbody></table></div>
+    <p class="note">AᵀA is symmetric positive definite when A has full column rank (CLRS 28.3). In practice QR or SVD is preferred for ill-conditioned bases, since forming AᵀA squares the condition number.</p>
+    <p class="prose"><strong>Result:</strong> y(t) = <b>2.994105 + 0.136330 t − 0.005808 t²</b>, SSE 0.002075 (a straight line: 0.015018). Curve gives <b>4y 3.447%</b> and 8y 3.713%.</p>
+    <p class="note"><strong>Where it is used:</strong> Linear regression in statistics and econometrics (ordinary least squares); Curve fitting in finance and engineering, e.g. yield curves and calibration of sensors; Trend lines and polynomial smoothing for forecasting sales and demand.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Least-squares approximation slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Where do the normal equations come from?</summary><div class='qa-a'><p>Differentiate ‖Ac − y‖² with respect to c and set it to zero: 2Aᵀ(Ac − y) = 0, so AᵀA c = Aᵀy.</p></div></details><details class='qa'><summary>When is AᵀA invertible?</summary><div class='qa-a'><p>When the columns of A are linearly independent (full column rank); then AᵀA is symmetric positive definite.</p></div></details><details class='qa'><summary>What is the pseudoinverse?</summary><div class='qa-a'><p>A⁺ = (AᵀA)⁻¹Aᵀ; c = A⁺y is the least-squares solution, and A⁺ = A⁻¹ when A is square and invertible.</p></div></details><details class='qa'><summary>Why might a numerical analyst avoid the normal equations?</summary><div class='qa-a'><p>Forming AᵀA squares the condition number; QR or SVD solve the same problem more stably.</p></div></details><details class='qa'><summary>What does the orthogonality of residuals mean?</summary><div class='qa-a'><p>Ac is the projection of y onto the column space of A, so the leftover y − Ac is perpendicular to every column.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python least_squares.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac LeastSquares.java &amp;&amp; java LeastSquares ../data/mgs_yields.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch28_least_squares">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradient descent: Fitting a credit-risk line by gradient descent | Abrar Hayat Nadim</title>
+  <meta name="description" content="Gradient descent (CLRS 33.3) in Python and Java: Fitting a credit-risk line by gradient descent. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Gradient descent</div>
+      <h1>Gradient descent: Fitting a credit-risk line by gradient descent</h1>
+      <div class="role">CLRS 4th ed., Section 33.3 &middot; machine learning; optimisation &middot; Python and Java</div>
+      <p class="tagline">A card issuer groups customers into 8 segments by <b>credit utilisation</b> (10% to 80% of the limit) and observes each segment's <b>default rate</b>. It wants a straight-line risk model, default ≈ b + w·x, fitted by minimising the mean squared error with the workhorse of machine learning: <b>gradient descent</b>.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch33_gradient_descent">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="gradient_descent.mp4" type="video/mp4">Your browser can't play this video. <a href="gradient_descent.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Start</h3><p>Pick any starting point, here w = b = 0.</p></li><li><h3>Gradient</h3><p>∇f points in the direction of steepest increase of the loss.</p></li><li><h3>Step</h3><p>x(t+1) = x(t) − γ ∇f(x(t)) with a fixed step size γ.</p></li><li><h3>Return</h3><p>CLRS returns the average of the iterates; for this smooth, strongly convex f the last iterate converges fast too.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Fit a credit-risk line</h3><p>A card issuer groups customers by <b>credit utilisation</b> (10% to 80% of the limit) and sees the <b>default rate</b> climb. It wants a straight-line risk model, fitted by minimising the squared error.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>step 1: Descend step by step</h3><p>One step: w jumps to 0.271 and b to 0.258. The line tilts up and rises; the loss falls from 8.04 to <b>5.70</b>.</p><figure class="fig"><img src="img/still_2.png" alt="step 1" loading="lazy"></figure></li><li><h3>step 12: Descend step by step</h3><p>t = 12: the slope w = 0.517 has converged, the level b = 1.848 is still climbing. The loss curve shows the pattern: fast early progress, slower later. Loss <b>0.5418</b>.</p><figure class="fig"><img src="img/still_3.png" alt="step 12" loading="lazy"></figure></li><li><h3>Done: A credit-risk line by gradient descent</h3><p>Risk model: default rate ≈ <b>2.57% + 0.52 pp per extra 10% of utilisation</b> (centred at 45%). Each step costs Θ(m) for m segments; no matrix inversion needed.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Per step (m data points, d parameters)</td><td class="n">Θ(md)</td></tr><tr><td>Steps for convex f, average iterate</td><td class="n">O(1/ε²) for error ε (bounded gradients)</td></tr><tr><td>Steps here (strongly convex, smooth)</td><td class="n">O(log(1/ε)) for the last iterate</td></tr></tbody></table></div>
+    <p class="note">The step size matters: too large diverges (γ must be below 2/L for an L-smooth f), too small crawls. Centring the feature x makes the problem well conditioned.</p>
+    <p class="prose"><strong>Result:</strong> After T = 80 steps (γ = 0.05): <b>w = 0.5167, b = 2.5744</b>, loss 0.0129 (from 8.045); closed form w = 0.5167, b = 2.5750. Default rate ≈ 2.57% + 0.52 pp per extra 10% of utilisation.</p>
+    <p class="note"><strong>Where it is used:</strong> Training logistic regression for credit scoring and other generalised linear models; Training neural networks (stochastic gradient descent and its variants such as Adam); Large-scale least squares and matrix factorisation in recommender systems.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Gradient descent slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why move against the gradient?</summary><div class='qa-a'><p>The gradient is the direction of steepest increase; for small γ, f(x − γ∇f) ≈ f(x) − γ‖∇f‖², which is smaller.</p></div></details><details class='qa'><summary>Why does CLRS return the average iterate?</summary><div class='qa-a'><p>For a convex f with bounded gradients, the analysis bounds f(x̄) − f(x*) by about ‖x(0) − x*‖ · L / √T with a well-chosen γ, even when the iterates oscillate; the last iterate has no such general guarantee.</p></div></details><details class='qa'><summary>What goes wrong if γ is too large?</summary><div class='qa-a'><p>Steps overshoot the minimum; for a quadratic, any γ ≥ 2/λ_max makes the iterates diverge.</p></div></details><details class='qa'><summary>Why centre the feature?</summary><div class='qa-a'><p>It decouples w and b, so the Hessian is diagonal and well conditioned; with raw utilisation the valley is long and narrow and convergence is much slower.</p></div></details><details class='qa'><summary>How does stochastic gradient descent differ?</summary><div class='qa-a'><p>It uses the gradient of one random example (or a mini-batch) per step: noisier but much cheaper, which is what large-scale machine learning uses.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python gradient_descent.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac GradientDescent.java &amp;&amp; java GradientDescent ../data/utilisation_defaults.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch33_gradient_descent">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

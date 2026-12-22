@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUP decomposition: Pricing a structured note by replication | Abrar Hayat Nadim</title>
+  <meta name="description" content="LUP decomposition (CLRS 28.1) in Python and Java: Pricing a structured note by replication. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / LUP decomposition</div>
+      <h1>LUP decomposition: Pricing a structured note by replication</h1>
+      <div class="role">CLRS 4th ed., Section 28.1 &middot; numerical; matrices &middot; Python and Java</div>
+      <p class="tagline">A bank sells one-year notes whose payoff depends on <b>4 market scenarios</b> (crash, slowdown, normal, boom). To price and hedge a note it needs the mix of <b>4 traded assets</b> (equity fund, government bond, gold, a put option) that pays exactly the same in every scenario: a 4 × 4 linear system A x = b, solved for several notes.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch28_lup_decomposition">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="lup_decomposition.mp4" type="video/mp4">Your browser can't play this video. <a href="lup_decomposition.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Pivot</h3><p>In column k pick the row with the largest |a_ik| and exchange it into place (record it in π).</p></li><li><h3>Eliminate</h3><p>Store multipliers l_ik = a_ik / a_kk below the pivot and update the Schur complement.</p></li><li><h3>Forward</h3><p>Solve L y = P b from the top, one unknown per row.</p></li><li><h3>Back</h3><p>Solve U x = y from the bottom: x is the replicating portfolio.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Replicate a structured note</h3><p>A bank sells a <b>capital-protected note</b>: it pays RM 100 in a crash or slowdown and shares in the upside. Which mix of 4 traded assets pays exactly the same in all 4 scenarios?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Eliminate: Eliminate below the pivot</h3><p>Row <i>slowdown</i>: multiplier l = <b>0.731</b> is stored where the zero would go (it becomes part of L). Subtract l × the pivot row from the rest of the row.</p><figure class="fig"><img src="img/still_2.png" alt="Eliminate" loading="lazy"></figure></li><li><h3>Factored: P A = L U</h3><p>Factored in place: one array holds both <b>L</b> (blue, unit diagonal implied) and <b>U</b> (green). 2 row exchanges, all multipliers ≤ 1.</p><figure class="fig"><img src="img/still_3.png" alt="Factored" loading="lazy"></figure></li><li><h3>Back: LUP-SOLVE: forward, then back</h3><p>Back substitution up U: EQUITY = <b>0.5000</b>; half a unit of equity gives the upside.</p><figure class="fig"><img src="img/still_4.png" alt="Back" loading="lazy"></figure></li><li><h3>Done: Factor once, solve many</h3><p>A second note (pays more when markets fall) reuses the <b>same factorisation</b>: only Θ(n²) work. It needs short equity and gold, and costs <b>RM 98.38</b>.</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>LUP-DECOMPOSITION</td><td class="n">Θ(n³)</td></tr><tr><td>LUP-SOLVE (per right-hand side)</td><td class="n">Θ(n²)</td></tr><tr><td>Extra space</td><td class="n">Θ(n) for π (in place)</td></tr></tbody></table></div>
+    <p class="note">LU-DECOMPOSITION without pivoting fails on a zero pivot and can be unstable on small ones; partial pivoting keeps every multiplier at most 1 in absolute value.</p>
+    <p class="prose"><strong>Result:</strong> π = boom, crash, normal, slowdown (2 row exchanges). Protected note = <b>0.5 EQUITY + 0.4808 BOND + 0 GOLD + 0.5 PUT100, price RM 99.5769</b>; the bear note reuses L and U: −0.3095, 1.5179, −0.2381, 0.4524, price RM 98.3810.</p>
+    <p class="note"><strong>Where it is used:</strong> The standard dense linear-system solver (LAPACK&#x27;s getrf/getrs, numpy.linalg.solve, MATLAB&#x27;s backslash); Circuit simulation (SPICE) and finite-element analysis, which solve many systems with the same matrix; Replication and pricing in finance, and the Newton steps inside many optimisation solvers.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="LUP decomposition slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why use LUP instead of plain LU?</summary><div class='qa-a'><p>Plain LU divides by a_kk as it comes; a zero pivot stops it and a tiny one blows up rounding errors. Partial pivoting picks the largest entry so |l_ik| ≤ 1.</p></div></details><details class='qa'><summary>What is the cost of solving k systems with the same A?</summary><div class='qa-a'><p>Θ(n³) for the factorisation plus Θ(k n²) for the solves, versus Θ(k n³) if each system were eliminated from scratch.</p></div></details><details class='qa'><summary>What is the Schur complement here?</summary><div class='qa-a'><p>After eliminating column k, the remaining (n−k−1)-square block A' − v wᵀ / a_kk; LUP recursively factors it.</p></div></details><details class='qa'><summary>How is the permutation stored?</summary><div class='qa-a'><p>As an array π of n indices rather than an n × n matrix; row i of P A is row π[i] of A.</p></div></details><details class='qa'><summary>When does the replication fail?</summary><div class='qa-a'><p>When A is singular: some asset is a combination of others, so the market is not complete and some payoffs cannot be replicated.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python lup_decomposition.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac LupDecomposition.java &amp;&amp; java LupDecomposition ../data/note_payoffs.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch28_lup_decomposition">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

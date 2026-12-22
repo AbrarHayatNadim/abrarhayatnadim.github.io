@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Fourier transform: Multiplying big integers by polynomial multiplication | Abrar Hayat Nadim</title>
+  <meta name="description" content="Fast Fourier transform (CLRS 30.2) in Python and Java: Multiplying big integers by polynomial multiplication. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Fast Fourier transform</div>
+      <h1>Fast Fourier transform: Multiplying big integers by polynomial multiplication</h1>
+      <div class="role">CLRS 4th ed., Section 30.2 &middot; divide and conquer; signal processing &middot; Python and Java</div>
+      <p class="tagline">Cryptography and computer-algebra libraries multiply integers with thousands or millions of digits. Schoolbook multiplication costs Θ(n²) digit products. Treating each number's digits as <b>polynomial coefficients</b>, the FFT multiplies them in <b>Θ(n lg n)</b>; the animation shows it on <b>1234 × 5678</b>, and the code also multiplies two 20-digit numbers.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch30_fft">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="fft.mp4" type="video/mp4">Your browser can't play this video. <a href="fft.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Divide</h3><p>Split coefficients into even and odd indices: A(x) = A_even(x²) + x·A_odd(x²).</p></li><li><h3>Conquer</h3><p>Recursively take the DFT of each half at the n/2 squared roots of unity.</p></li><li><h3>Combine</h3><p>Butterflies: y_k = y0_k + ω^k y1_k and y_(k+n/2) = y0_k − ω^k y1_k.</p></li><li><h3>Multiply and invert</h3><p>Multiply the two DFTs pointwise, run the FFT with ω⁻¹, divide by n, carry.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Multiply big integers with the FFT</h3><p>Arbitrary-precision libraries multiply numbers with millions of digits. The trick on a small case: <b>1234 × 5678</b>. Each number's digits become the coefficients of a polynomial.</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Roots of unity: Where to evaluate: roots of unity</h3><p>The FFT evaluates at the <b>8 complex 8th roots of unity</b>. Opposite roots (ω¹ and ω⁵) are negatives of each other, so their squares coincide: each half-size subproblem needs only 4 points.</p><figure class="fig"><img src="img/still_2.png" alt="Roots of unity" loading="lazy"></figure></li><li><h3>Divide: Split into even and odd halves</h3><p>Recurse until every subproblem has <b>one coefficient</b>; the DFT of a single coefficient is the coefficient itself. The leaves end up in bit-reversed order.</p><figure class="fig"><img src="img/still_3.png" alt="Divide" loading="lazy"></figure></li><li><h3>Combine n = 4: Combine with butterflies</h3><p>Size 4: ω = i. The second butterfly gives 4 + i·2 = <b>4+2i</b>: the first complex values appear.</p><figure class="fig"><img src="img/still_4.png" alt="Combine n = 4" loading="lazy"></figure></li><li><h3>Done: Carry the digits: the product</h3><p>Finally evaluate at x = 10 by propagating carries: <b>1234 × 5678 = 7,006,652</b>. Three FFTs, 36 butterflies: Θ(n lg n) instead of Θ(n²).</p><figure class="fig"><img src="img/still_5.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>RECURSIVE-FFT</td><td class="n">Θ(n lg n)</td></tr><tr><td>Polynomial multiplication</td><td class="n">Θ(n lg n)</td></tr><tr><td>Schoolbook multiplication</td><td class="n">Θ(n²)</td></tr></tbody></table></div>
+    <p class="note">Recurrence T(n) = 2T(n/2) + Θ(n). Correctness rests on the halving lemma: squaring the n complex n-th roots of unity gives the n/2 complex (n/2)-th roots, each twice.</p>
+    <p class="prose"><strong>Result:</strong> Digit convolution 32 52 61 60 34 16 5 → <b>1234 × 5678 = 7,006,652</b> with an 8-point FFT; also 99999999² and a 20-digit × 20-digit product (64-point FFT), all equal to exact big-integer arithmetic.</p>
+    <p class="note"><strong>Where it is used:</strong> Audio, image and radio signal processing (spectra, filtering, OFDM in Wi-Fi and 4G/5G); Large-integer multiplication in libraries such as GMP and in record computations of π; Fast convolution in image filtering, and spectral methods for solving differential equations.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Fast Fourier transform slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why evaluate at roots of unity rather than at 0, 1, 2, …?</summary><div class='qa-a'><p>Their squares are again roots of unity of half the order (halving lemma), so the even/odd split recurses: T(n) = 2T(n/2) + Θ(n).</p></div></details><details class='qa'><summary>What is a butterfly?</summary><div class='qa-a'><p>The combine step for one k: from y0_k and t = ω^k y1_k produce y0_k + t and y0_k − t, two outputs for one complex multiplication.</p></div></details><details class='qa'><summary>How do you compute the inverse DFT?</summary><div class='qa-a'><p>Run the same FFT with ω_n⁻¹ in place of ω_n and divide every result by n.</p></div></details><details class='qa'><summary>Why pad to a power of 2 at least 2n − 1?</summary><div class='qa-a'><p>The product of two degree-bound-n polynomials has degree-bound 2n − 1, so it needs that many sample points; a power of 2 keeps the halving recursion exact.</p></div></details><details class='qa'><summary>How would you make it iterative?</summary><div class='qa-a'><p>Permute the input into bit-reversed order, then run lg n levels of butterflies bottom-up (ITERATIVE-FFT in CLRS 30.3).</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python fft.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac Fft.java &amp;&amp; java Fft ../data/numbers.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch30_fft">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>

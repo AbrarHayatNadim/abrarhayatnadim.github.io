@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weighted majority (multiplicative weights): Combining analysts&#x27; daily market calls | Abrar Hayat Nadim</title>
+  <meta name="description" content="Weighted majority (multiplicative weights) (CLRS 33.2) in Python and Java: Combining analysts&#x27; daily market calls. Animated video and slides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <style>details.qa{border:1px solid #e3e7ee;border-radius:8px;margin:0 0 8px;background:#fff}details.qa summary{cursor:pointer;padding:11px 14px;font-weight:600}.qa-a{padding:4px 14px 6px}</style>
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#walk">Step by step</a></li>
+        <li><a href="#slides">Slides</a></li>
+        <li><a href="#interview">Interview Q&amp;A</a></li>
+        <li><a href="../">CLRS project</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li><a href="../../../academic/">Academic profile</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CLRS, implemented</a> / Weighted majority (multiplicative weights)</div>
+      <h1>Weighted majority (multiplicative weights): Combining analysts&#x27; daily market calls</h1>
+      <div class="role">CLRS 4th ed., Section 33.2 &middot; machine learning; online learning &middot; Python and Java</div>
+      <p class="tagline">Every morning four sources call the <b>FBM KLCI</b> up or down: an in-house quant model and three bank research desks. Nobody knows in advance who is reliable. The desk wants one combined call each day that, over time, makes <b>not many more mistakes than the best source</b>, whoever that turns out to be.</p>
+      <div class="btns"><a class="btn" href="#video">Watch the video</a><a class="btn ghost" href="slides.html">Slides</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch33_weighted_majority">Code on GitHub</a></div>
+    </div>
+  </header>
+  <section class="block" id="video"><div class="wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" poster="img/poster.jpg" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #e3e7ee;background:#000">
+      <source src="weighted_majority.mp4" type="video/mp4">Your browser can't play this video. <a href="weighted_majority.mp4">Download the MP4</a>.</video>
+    <p class="note">Generated from the algorithm's own run on the data. <a href="animation.html">Open the interactive version</a> to pause and scrub.</p>
+  </div></section>
+  <section class="block" id="how"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="flow-list"><ol class="steps"><li><h3>Start equal</h3><p>Every expert gets weight 1.</p></li><li><h3>Vote</h3><p>Add the weights of the up-callers and the down-callers; follow the heavier side.</p></li><li><h3>Penalise</h3><p>Multiply each wrong expert's weight by (1 − γ).</p></li><li><h3>Result</h3><p>Bad experts fade geometrically, so the vote soon follows the good ones.</p></li></ol></div>
+  </div></section>
+  <section class="block" id="walk"><div class="wrap"><h2>Step by step on the real data</h2><ol class="steps"><li><h3>Problem: Combine analysts&#x27; daily market calls</h3><p>Four analysts call the <b>FBM KLCI</b> up or down every morning. Nobody knows yet who is good. Can we combine their calls and do <b>almost as well as the best one</b>, learning as we go?</p><figure class="fig"><img src="img/still_1.png" alt="Problem" loading="lazy"></figure></li><li><h3>Day 3: Reveal and penalise</h3><p>The KLCI went <b>down</b>: the call was <b>wrong</b>. Wrong analysts (BANK_A, BANK_B, BANK_C) are multiplied by 0.75.</p><figure class="fig"><img src="img/still_2.png" alt="Day 3" loading="lazy"></figure></li><li><h3>Day 8: Learning whom to trust</h3><p>Day 8: the banks' combined weight 0.976 still beats QUANT's 0.750, one last time. Another mistake: total <b>4</b>. After this, QUANT outweighs them.</p><figure class="fig"><img src="img/still_3.png" alt="Day 8" loading="lazy"></figure></li><li><h3>Done: Close to the best expert, without knowing it in advance</h3><p>Over 15 days: algorithm <b>4 mistakes</b>, best analyst 1, banks 6, 7, 8. Guarantee for any sequence: m ≤ 2(1+γ)m* + 2 ln n / γ = <b>13.59</b>.</p><figure class="fig"><img src="img/still_4.png" alt="Done" loading="lazy"></figure></li></ol></div></section>
+  <section class="block" id="analysis"><div class="wrap">
+    <h2>Cost and result</h2>
+    <div class="table-scroll"><table class="data"><tbody><tr><td>Per day (n experts)</td><td class="n">Θ(n)</td></tr><tr><td>Total over T days</td><td class="n">Θ(nT)</td></tr><tr><td>Space</td><td class="n">Θ(n)</td></tr></tbody></table></div>
+    <p class="note">Mistake bound 2(1 + γ)m* + 2 ln n / γ: total weight shrinks by a factor of at least (1 − γ/2) on each mistake, yet stays at least (1 − γ)^m*.</p>
+    <p class="prose"><strong>Result:</strong> Combined call <b>4 mistakes in 15 days</b> (quant model 1, bank desks 6, 7 and 8); no mistakes after day 8; final weights 0.750, 0.178, 0.133, 0.100; bound 13.59.</p>
+    <p class="note"><strong>Where it is used:</strong> Combining forecasts or trading signals (prediction with expert advice, online portfolio selection); Boosting: AdaBoost re-weights training examples multiplicatively; Fast approximate solvers for linear programs, flows and zero-sum games via multiplicative-weights updates.</p>
+  </div></section>
+  <section class="block" id="slides"><div class="wrap">
+    <h2>Explanation slides</h2>
+    <p class="note">Use the arrow keys; press <b>N</b> for the speaker notes. <a href="slides.html">Open full screen</a> or <a href="slides.pdf" download>download the PDF</a>.</p>
+    <iframe class="slides-frame" src="slides.html" title="Weighted majority (multiplicative weights) slides" loading="lazy"></iframe>
+  </div></section>
+  <section class="block" id="interview"><div class="wrap"><h2>Interview questions</h2><details class='qa'><summary>Why does a mistake shrink the total weight?</summary><div class='qa-a'><p>On a mistake at least half the total weight was on the wrong side, and that half is multiplied by (1 − γ), so the total drops by a factor of at least (1 − γ/2).</p></div></details><details class='qa'><summary>Where does the bound come from?</summary><div class='qa-a'><p>Total weight is at most n(1 − γ/2)^m and at least the best expert's (1 − γ)^m*; taking logarithms gives m ≤ 2(1 + γ)m* + 2 ln n / γ for γ ≤ 1/2.</p></div></details><details class='qa'><summary>Why can&#x27;t a deterministic algorithm beat roughly 2m*?</summary><div class='qa-a'><p>An adversary can always make the weighted majority wrong; randomised weighted majority (follow an expert with probability proportional to weight) improves the factor to about (1 + γ).</p></div></details><details class='qa'><summary>How should γ be chosen?</summary><div class='qa-a'><p>Small γ helps the m* term but makes the 2 ln n / γ term large; with a horizon T, γ around sqrt(ln n / T) balances them.</p></div></details><details class='qa'><summary>What happens if the best expert changes over time?</summary><div class='qa-a'><p>Plain weighted majority adapts slowly; variants cap how small weights can get or share weight between experts to track a shifting best expert.</p></div></details></div></section>
+  <section class="block" id="code"><div class="wrap">
+    <h2>Run the code</h2>
+    <div class="table-scroll"><table class="data"><tbody>
+      <tr><td>Python 3.9+</td><td><code>python weighted_majority.py</code></td></tr>
+      <tr><td>Java 17+</td><td><code>javac WeightedMajority.java &amp;&amp; java WeightedMajority ../data/klci_calls.csv</code></td></tr></tbody></table></div>
+    <p class="note"><a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION/tree/main/algorithms/ch33_weighted_majority">Source, tests and data on GitHub</a>.</p>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+</body>
+</html>
