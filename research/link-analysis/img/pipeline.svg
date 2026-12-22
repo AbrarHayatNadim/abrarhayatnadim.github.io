@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker></defs>
+  <rect width="1100" height="360" fill="#fff"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#16202e">Sources (synthetic)</text>
+  <g font-size="13" fill="#16202e">
+    <rect x="20" y="40" width="190" height="34" rx="6" fill="#e8f1f8" stroke="#c9dbea"/><text x="32" y="62">Scraper CSV export</text>
+    <rect x="20" y="82" width="190" height="34" rx="6" fill="#e8f1f8" stroke="#c9dbea"/><text x="32" y="104">Streaming API (JSONL)</text>
+    <rect x="20" y="124" width="190" height="34" rx="6" fill="#e8f1f8" stroke="#c9dbea"/><text x="32" y="146">Tip-line portal (JSON)</text>
+    <rect x="20" y="166" width="190" height="34" rx="6" fill="#e8f1f8" stroke="#c9dbea"/><text x="32" y="188">Call detail records</text>
+    <rect x="20" y="208" width="190" height="34" rx="6" fill="#e8f1f8" stroke="#c9dbea"/><text x="32" y="230">NID registry</text>
+    <rect x="20" y="250" width="190" height="52" rx="6" fill="#f1ebfb" stroke="#d3c3ef"/><text x="32" y="272">8 kHz call audio</text><text x="32" y="291" fill="#6a3fb5">→ Bangla ASR (STT)</text>
+  </g>
+  <g stroke="#f47230" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M214 57 L262 150"/><path d="M214 99 L262 155"/><path d="M214 141 L262 160"/><path d="M214 183 L262 165"/><path d="M214 225 L262 170"/><path d="M214 276 L262 175"/>
+  </g>
+  <g font-size="13">
+    <rect x="268" y="110" width="150" height="110" rx="10" fill="#0f3550"/><text x="284" y="138" fill="#fff" font-weight="700" font-size="15">Ingest</text>
+    <text x="284" y="160" fill="#cfe0ef">connectors</text><text x="284" y="178" fill="#cfe0ef">normalise</text><text x="284" y="196" fill="#cfe0ef">quarantine</text>
+    <rect x="448" y="110" width="150" height="110" rx="10" fill="#0f3550"/><text x="464" y="138" fill="#fff" font-weight="700" font-size="15">Flag</text>
+    <text x="464" y="160" fill="#cfe0ef">Bangla + English</text><text x="464" y="178" fill="#cfe0ef">lexicon, weights</text><text x="464" y="196" fill="#cfe0ef">evidence terms</text>
+    <rect x="628" y="110" width="150" height="110" rx="10" fill="#0f3550"/><text x="644" y="138" fill="#fff" font-weight="700" font-size="15">Resolve + link</text>
+    <text x="644" y="160" fill="#cfe0ef">name + district</text><text x="644" y="178" fill="#cfe0ef">same device</text><text x="644" y="196" fill="#cfe0ef">time-stamped graph</text>
+    <rect x="808" y="110" width="150" height="110" rx="10" fill="#0f3550"/><text x="824" y="138" fill="#fff" font-weight="700" font-size="15">Analyse</text>
+    <text x="824" y="160" fill="#cfe0ef">burst + trigger</text><text x="824" y="178" fill="#cfe0ef">betweenness, paths</text><text x="824" y="196" fill="#cfe0ef">POI score</text>
+    <rect x="985" y="110" width="100" height="110" rx="10" fill="#f47230"/><text x="999" y="138" fill="#fff" font-weight="700" font-size="15">Notebook</text>
+    <text x="999" y="160" fill="#fff">link chart</text><text x="999" y="178" fill="#fff">search</text><text x="999" y="196" fill="#fff">live replay</text>
+  </g>
+  <g stroke="#f47230" stroke-width="2.4" marker-end="url(#a)"><path d="M420 165H444"/><path d="M600 165H624"/><path d="M780 165H804"/><path d="M960 165H981"/></g>
+  <rect x="268" y="262" width="817" height="40" rx="8" fill="#fff6f0" stroke="#f6c8ad"/>
+  <text x="284" y="287" font-size="13.5" fill="#16202e"><tspan font-weight="700">CI/CD (GitHub Actions, every push + nightly):</tspan> tests → batch + stream run → data-quality gate → JS check → publish</text>
+  <text x="268" y="88" font-size="13" fill="#4a5668">one event schema · stream replay in 5-minute micro-batches · Python standard library only</text>
+</svg>
