@@ -56,6 +56,16 @@
     fish: function () { return '<path d="M-20 0q12-15 28 0-16 15-28 0z" fill="#6c94ab"/><path d="M6 0l14-9v18z" fill="#4f778e"/><circle cx="-11" cy="-2" r="2" fill="#fff"/>'; },
     cupboard: function (p) { return r(-26, -36, 52, 70, p.c || "#8a5c38", 2) + r(-22, -32, 21, 62, "#a9744a", 1) + r(1, -32, 21, 62, "#a9744a", 1) + '<circle cx="-5" cy="0" r="2" fill="#f0c14b"/><circle cx="5" cy="0" r="2" fill="#f0c14b"/>'; },
     water: function () { return '<path d="M-60 24V-2q10-9 20 0t20 0 20 0 20 0 20 0 20 0v26z" fill="#4f9ec9" opacity=".8"/>'; },
+    tea: function () { return '<g class="steam"><path d="M-5-14q-4-5 0-10M4-14q-4-5 0-10" stroke="#b3bfcb" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><path d="M11-5q10 0 7 8-2 6-10 5" fill="none" stroke="#d9673a" stroke-width="3.500"/><path d="M-13-10h26l-3 20q-1 4-5 4H-5q-4 0-5-4z" fill="#d9673a"/><ellipse cx="0" cy="-10" rx="13" ry="3.500" fill="#8a4b24"/><ellipse cx="0" cy="16" rx="18" ry="3.500" fill="#f3e2c4"/>'; },
+    samosa: function () { return '<path d="M0-17q3 0 5 4l14 23q2 5-4 5h-30q-6 0-4-5L-5-13q2-4 5-4z" fill="#dca04a"/><path d="M-13 11q13-7 26 0M0-12v10" stroke="#a96f24" stroke-width="2.500" fill="none" stroke-linecap="round"/>'; },
+    biryani: function () { return '<path d="M-20 2q4-19 20-19T20 2z" fill="#f0c765"/><path d="M-9-5l4-4M1-9l5 3M8-1l4-4M-3 0l5-2" stroke="#d9673a" stroke-width="3" stroke-linecap="round"/><path d="M-6-13q8-9 14 1-7 6-14-1z" fill="#9a5528"/><path d="M-25 2h50q-4 13-15 13h-20Q-21 15-25 2z" fill="#2b6ca3"/>'; },
+    coin: function () { return '<circle r="13" fill="#e2b33c" stroke="#a97c14" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#6d4e08">৳</text>'; },
+    pen: function () { return '<path d="M-14 14l4-11L9-16l7 7L-3 10z" fill="#e2b33c"/><path d="M-14 14l4-11 7 7z" fill="#f3d9b1"/><path d="M-14 14l1.500-4.500 3 3z" fill="#16202e"/><path d="M9-16l4-3q3-1 5 1l1 2q1 2-1 4l-2 3z" fill="#b0413e"/>'; },
+    medal: function (p) { return '<path d="M-7-20h6l4 12h-5zM7-20H1l-4 12h5z" fill="#2b6ca3"/><circle cy="3" r="12" fill="' + (p.c || "#e2b33c") + '" stroke="#8a6410" stroke-width="1.500"/>'; },
+    gift: function () { return r(-15, -6, 30, 22, "#b0413e", 2) + r(-18, -12, 36, 8, "#8f2f2c", 2) + r(-3, -12, 6, 28, "#f0c14b") + '<path d="M0-12q-14-1-10-9 7-3 10 9 3-12 10-9 4 8-10 9z" fill="#f0c14b"/>'; },
+    bowl: function () { return '<path d="M-20-4h40q0 20-14 20H-6Q-20 16-20-4z" fill="#eef1f5" stroke="#8492a2" stroke-width="1.500"/><ellipse cy="-4" rx="20" ry="6" fill="#c1531f"/>'; },
+    fire: function () { return r(-26, 14, 52, 10, "#7a5247", 3) + '<g class="flick"><path d="M-22 15q-6-18 8-28 0 10 6 12 0-18 12-26 0 14 9 20 3-4 3-8 11 14 3 30z" fill="#e8742c"/><path d="M-9 15q-3-10 5-15 1 6 5 7 0-7 5-10 7 9 2 18z" fill="#ffd35c"/></g>'; },
+    tab: function (p) { return '<path d="M-14-13h20q9 0 9 13t-9 13h-20z" fill="' + (p.c || "#d9673a") + '"/>'; },
     cloth: function () { return r(-17, -11, 34, 22, "#7a55a5", 3) + '<path d="M-17-3h34M-17 5h34" stroke="#fff" stroke-width="1.5" opacity=".6"/><path d="M-10-7h20" stroke="#e2b33c" stroke-width="3" stroke-dasharray="3 3"/>'; },
     med: function () { return r(-10, -9, 20, 22, "#fff", 3) + r(-8, -16, 16, 7, "#b0413e", 2) + '<path d="M0-3v10M-5 2h10" stroke="#b0413e" stroke-width="3.500"/>'; },
     ok: function () { return '<circle r="13" fill="#2f7d5b"/><path d="M-6 0l4 5 8-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>'; },
@@ -84,8 +94,10 @@
       g.innerHTML = I[d[0]](p);
       if (p.l) {
         var say = d[0] === "say", w = { p: p, say: say };
-        if (say) { w.tail = el("path", { d: "M-7 11l7 10 7-10z", fill: p.bad ? "#b0312a" : p.good ? "#2f7d5b" : "#fff" }, g); w.rect = el("rect", { y: -14, height: 27, rx: 9, fill: p.bad ? "#b0312a" : p.good ? "#2f7d5b" : "#fff" }, g); }
-        w.t = el("text", { y: say ? 5 : p.ly === undefined ? 50 : p.ly, "text-anchor": "middle", "font-size": p.fs || 14, "class": say ? "say" : "lab", fill: say && (p.bad || p.good) ? "#fff" : p.tc || INK }, g);
+        // p.sql makes a dark strip that shows the command being run
+        if (say && p.sql) w.rect = el("rect", { y: -14, height: 27, rx: 5, fill: INK }, g);
+        else if (say) { w.tail = el("path", { d: "M-7 11l7 10 7-10z", fill: p.bad ? "#b0312a" : p.good ? "#2f7d5b" : "#fff" }, g); w.rect = el("rect", { y: -14, height: 27, rx: 9, fill: p.bad ? "#b0312a" : p.good ? "#2f7d5b" : "#fff" }, g); }
+        w.t = el("text", { y: say ? 5 : p.ly === undefined ? 50 : p.ly, "text-anchor": "middle", "font-size": p.fs || 14, "class": say ? "say" : "lab", fill: say && (p.bad || p.good || p.sql) ? "#fff" : p.tc || INK }, g);
         self.words.push(w);
       }
       self.nodes[id] = g;
@@ -107,6 +119,11 @@
       g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); self.tap(id); } });
     });
     this.show(base, true); this.relabel();
+    // an invisible pad behind each tappable object, so a finger landing in a gap still counts
+    if (scene.tap) Object.keys(scene.tap.on).forEach(function (id) {
+      var g = self.nodes[id], b = g.getBBox();
+      g.insertBefore(el("rect", { x: b.x - 3, y: b.y - 3, width: b.width + 6, height: b.height + 6, fill: "transparent" }), g.firstChild);
+    });
   }
   Player.prototype = {
     merge: function (state, frame) {
@@ -127,7 +144,7 @@
     },
     relabel: function () {
       var k = lang();
-      this.words.forEach(function (w) { w.t.textContent = w.p.l[k]; if (w.say) { var n = w.t.getComputedTextLength() + 20; w.rect.setAttribute("width", n); w.rect.setAttribute("x", -n / 2); } });
+      this.words.forEach(function (w) { w.t.textContent = w.p.l[k]; if (w.say) { var n = w.t.getComputedTextLength() + 20; if (n > 386) { w.t.setAttribute("font-size", (w.p.fs || 14) * 366 / (n - 20)); n = 386; } w.rect.setAttribute("width", n); w.rect.setAttribute("x", -n / 2); } });
     },
     clear: function () { this.timers.forEach(clearTimeout); this.timers = []; },
     run: function (frames) {

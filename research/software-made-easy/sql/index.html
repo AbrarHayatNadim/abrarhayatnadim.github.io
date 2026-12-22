@@ -48,6 +48,16 @@
     <details class="toc" open><summary>20 topics · <span lang="bn">২০টি বিষয়</span></summary><ol><li><a href="#t1"><span class="t-en">SELECT</span><span class="t-bn" lang="bn">সিলেক্ট (দেখাও)</span></a></li><li><a href="#t2"><span class="t-en">WHERE</span><span class="t-bn" lang="bn">হোয়্যার (শর্ত)</span></a></li><li><a href="#t3"><span class="t-en">ORDER BY</span><span class="t-bn" lang="bn">অর্ডার বাই (সাজাও)</span></a></li><li><a href="#t4"><span class="t-en">GROUP BY</span><span class="t-bn" lang="bn">গ্রুপ বাই (ভাগ করো)</span></a></li><li><a href="#t5"><span class="t-en">HAVING</span><span class="t-bn" lang="bn">হ্যাভিং (ভাগের ওপর শর্ত)</span></a></li><li><a href="#t6"><span class="t-en">DISTINCT</span><span class="t-bn" lang="bn">ডিস্টিংক্ট (একবার করে)</span></a></li><li><a href="#t7"><span class="t-en">LIMIT / OFFSET</span><span class="t-bn" lang="bn">লিমিট / অফসেট</span></a></li><li><a href="#t8"><span class="t-en">INNER JOIN</span><span class="t-bn" lang="bn">ইনার জয়েন</span></a></li><li><a href="#t9"><span class="t-en">LEFT JOIN</span><span class="t-bn" lang="bn">লেফট জয়েন</span></a></li><li><a href="#t10"><span class="t-en">COUNT · SUM · AVG</span><span class="t-bn" lang="bn">কাউন্ট, সাম, অ্যাভারেজ</span></a></li><li><a href="#t11"><span class="t-en">CASE WHEN</span><span class="t-bn" lang="bn">কেস হোয়েন (যদি-তবে)</span></a></li><li><a href="#t12"><span class="t-en">WITH (CTE)</span><span class="t-bn" lang="bn">উইথ (সিটিই)</span></a></li><li><a href="#t13"><span class="t-en">ROW_NUMBER() OVER</span><span class="t-bn" lang="bn">রো নাম্বার ওভার</span></a></li><li><a href="#t14"><span class="t-en">INSERT INTO</span><span class="t-bn" lang="bn">ইনসার্ট ইনটু (যোগ করো)</span></a></li><li><a href="#t15"><span class="t-en">UPDATE</span><span class="t-bn" lang="bn">আপডেট (বদলাও)</span></a></li><li><a href="#t16"><span class="t-en">DELETE</span><span class="t-bn" lang="bn">ডিলিট (মুছে ফেলো)</span></a></li><li><a href="#t17"><span class="t-en">CREATE TABLE</span><span class="t-bn" lang="bn">ক্রিয়েট টেবিল (ছক বানাও)</span></a></li><li><a href="#t18"><span class="t-en">ALTER TABLE</span><span class="t-bn" lang="bn">অল্টার টেবিল (ছক বদলাও)</span></a></li><li><a href="#t19"><span class="t-en">CREATE INDEX</span><span class="t-bn" lang="bn">ক্রিয়েট ইনডেক্স (সূচি বানাও)</span></a></li><li><a href="#t20"><span class="t-en">DROP TABLE</span><span class="t-bn" lang="bn">ড্রপ টেবিল (ছকই ফেলে দাও)</span></a></li></ol></details>
     <article class="topic" id="t1">
       <h2><span class="num">1</span><span><span class="t-en">SELECT</span><span class="t-bn" lang="bn">সিলেক্ট (দেখাও)</span></span></h2>
+      <div class="anim" data-scene="1" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>SELECT মানে "দেখাও"। কোন খাতা থেকে কোন ঘরটা দেখতে চান, সেটা বলে দেন।</p>
@@ -66,6 +76,16 @@ Jamal</pre></details>
     </article>
     <article class="topic" id="t2">
       <h2><span class="num">2</span><span><span class="t-en">WHERE</span><span class="t-bn" lang="bn">হোয়্যার (শর্ত)</span></span></h2>
+      <div class="anim" data-scene="2" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>WHERE মানে শর্ত দেওয়া। যেগুলো শর্তে মেলে, শুধু সেগুলোই দেখাবে।</p>
@@ -82,6 +102,16 @@ Salma</pre></details>
     </article>
     <article class="topic" id="t3">
       <h2><span class="num">3</span><span><span class="t-en">ORDER BY</span><span class="t-bn" lang="bn">অর্ডার বাই (সাজাও)</span></span></h2>
+      <div class="anim" data-scene="3" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>ORDER BY উত্তরটা সাজিয়ে দেয়। ASC মানে ছোট থেকে বড়, DESC মানে বড় থেকে ছোট।</p>
@@ -98,6 +128,16 @@ Samosa | 20</pre></details>
     </article>
     <article class="topic" id="t4">
       <h2><span class="num">4</span><span><span class="t-en">GROUP BY</span><span class="t-bn" lang="bn">গ্রুপ বাই (ভাগ করো)</span></span></h2>
+      <div class="anim" data-scene="4" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>একই রকম জিনিস এক এক ভাগে রাখা, তারপর প্রতিটা ভাগের হিসাব করা।</p>
@@ -115,6 +155,16 @@ Tea | 3</pre></details>
     </article>
     <article class="topic" id="t5">
       <h2><span class="num">5</span><span><span class="t-en">HAVING</span><span class="t-bn" lang="bn">হ্যাভিং (ভাগের ওপর শর্ত)</span></span></h2>
+      <div class="anim" data-scene="5" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>WHERE শর্ত দেয় ভাগ করার আগে, একেকটা সারির ওপর। HAVING শর্ত দেয় ভাগ করার পরে, পুরো ভাগটার ওপর।</p>
@@ -130,6 +180,16 @@ Tea | 3</pre></details>
     </article>
     <article class="topic" id="t6">
       <h2><span class="num">6</span><span><span class="t-en">DISTINCT</span><span class="t-bn" lang="bn">ডিস্টিংক্ট (একবার করে)</span></span></h2>
+      <div class="anim" data-scene="6" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>একই জিনিস বারবার থাকলেও একবারই দেখাবে।</p>
@@ -147,6 +207,16 @@ Sylhet</pre></details>
     </article>
     <article class="topic" id="t7">
       <h2><span class="num">7</span><span><span class="t-en">LIMIT / OFFSET</span><span class="t-bn" lang="bn">লিমিট / অফসেট</span></span></h2>
+      <div class="anim" data-scene="7" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>LIMIT মানে কয়টা দেখাবে। OFFSET মানে শুরুর কয়টা বাদ দিয়ে দেখাবে।</p>
@@ -163,6 +233,16 @@ Jamal</pre></details>
     </article>
     <article class="topic" id="t8">
       <h2><span class="num">8</span><span><span class="t-en">INNER JOIN</span><span class="t-bn" lang="bn">ইনার জয়েন</span></span></h2>
+      <div class="anim" data-scene="8" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>দুটো খাতা মিলিয়ে দেখা, আর যাদের নাম দুই খাতাতেই আছে শুধু তাদের রাখা।</p>
@@ -185,6 +265,16 @@ Salma | Tea</pre></details>
     </article>
     <article class="topic" id="t9">
       <h2><span class="num">9</span><span><span class="t-en">LEFT JOIN</span><span class="t-bn" lang="bn">লেফট জয়েন</span></span></h2>
+      <div class="anim" data-scene="9" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>প্রথম খাতার সবাই থাকবে, দ্বিতীয় খাতায় মিল না পেলেও। যেখানে মিল নেই সেখানে ঘর ফাঁকা (NULL)।</p>
@@ -203,6 +293,16 @@ WHERE orders.id IS NULL;</pre><div class="out-label">It prints · <span lang="bn
     </article>
     <article class="topic" id="t10">
       <h2><span class="num">10</span><span><span class="t-en">COUNT · SUM · AVG</span><span class="t-bn" lang="bn">কাউন্ট, সাম, অ্যাভারেজ</span></span></h2>
+      <div class="anim" data-scene="10" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>COUNT মানে কয়টা, SUM মানে মোট কত, AVG মানে গড়ে কত।</p>
@@ -218,6 +318,16 @@ WHERE orders.id IS NULL;</pre><div class="out-label">It prints · <span lang="bn
     </article>
     <article class="topic" id="t11">
       <h2><span class="num">11</span><span><span class="t-en">CASE WHEN</span><span class="t-bn" lang="bn">কেস হোয়েন (যদি-তবে)</span></span></h2>
+      <div class="anim" data-scene="11" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>"যদি এটা হয় তবে ওটা বলো", প্রশ্নের ভেতরেই এই নিয়ম বসানো।</p>
@@ -235,6 +345,16 @@ Tea | cheap</pre></details>
     </article>
     <article class="topic" id="t12">
       <h2><span class="num">12</span><span><span class="t-en">WITH (CTE)</span><span class="t-bn" lang="bn">উইথ (সিটিই)</span></span></h2>
+      <div class="anim" data-scene="12" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>আগে ছোট একটা কাজ সেরে ফলটার একটা নাম দেওয়া, তারপর সেই নাম ব্যবহার করে আসল প্রশ্নটা করা।</p>
@@ -258,6 +378,16 @@ WHERE spending.total &gt; 50;</pre><div class="out-label">It prints · <span lan
     </article>
     <article class="topic" id="t13">
       <h2><span class="num">13</span><span><span class="t-en">ROW_NUMBER() OVER</span><span class="t-bn" lang="bn">রো নাম্বার ওভার</span></span></h2>
+      <div class="anim" data-scene="13" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>প্রতিটা সারিকে ১, ২, ৩ করে নম্বর দেয়। PARTITION BY দিলে প্রতিটা দলে আবার ১ থেকে গোনা শুরু হয়।</p>
@@ -280,6 +410,16 @@ ORDER BY customer_id, place;</pre><div class="out-label">It prints · <span lang
     </article>
     <article class="topic" id="t14">
       <h2><span class="num">14</span><span><span class="t-en">INSERT INTO</span><span class="t-bn" lang="bn">ইনসার্ট ইনটু (যোগ করো)</span></span></h2>
+      <div class="anim" data-scene="14" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>INSERT মানে খাতায় নতুন একটা লাইন যোগ করা।</p>
@@ -296,6 +436,16 @@ SELECT name, city FROM customers WHERE id = 5;</pre><div class="out-label">It pr
     </article>
     <article class="topic" id="t15">
       <h2><span class="num">15</span><span><span class="t-en">UPDATE</span><span class="t-bn" lang="bn">আপডেট (বদলাও)</span></span></h2>
+      <div class="anim" data-scene="15" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>UPDATE মানে আগের লেখা বদলানো। সঙ্গে WHERE দিতেই হবে, নইলে সবার তথ্য একসঙ্গে বদলে যাবে।</p>
@@ -315,6 +465,16 @@ Jamal | Khulna</pre></details>
     </article>
     <article class="topic" id="t16">
       <h2><span class="num">16</span><span><span class="t-en">DELETE</span><span class="t-bn" lang="bn">ডিলিট (মুছে ফেলো)</span></span></h2>
+      <div class="anim" data-scene="16" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>DELETE খাতা থেকে লাইন মুছে দেয়, কিন্তু খাতাটা থেকে যায়। WHERE ভুলে গেলে সব লাইনই মুছে যাবে।</p>
@@ -331,6 +491,16 @@ SELECT COUNT(*) FROM customers;</pre><div class="out-label">It prints · <span l
     </article>
     <article class="topic" id="t17">
       <h2><span class="num">17</span><span><span class="t-en">CREATE TABLE</span><span class="t-bn" lang="bn">ক্রিয়েট টেবিল (ছক বানাও)</span></span></h2>
+      <div class="anim" data-scene="17" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>CREATE TABLE মানে নতুন একটা ফাঁকা ছক বানানো। কোন ঘরে কী লেখা হবে, সেটাও আগে ঠিক করে দেওয়া।</p>
@@ -352,6 +522,16 @@ SELECT * FROM suppliers;</pre><div class="out-label">It prints · <span lang="bn
     </article>
     <article class="topic" id="t18">
       <h2><span class="num">18</span><span><span class="t-en">ALTER TABLE</span><span class="t-bn" lang="bn">অল্টার টেবিল (ছক বদলাও)</span></span></h2>
+      <div class="anim" data-scene="18" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>ALTER TABLE পুরোনো ছকের গঠন বদলায়, যেমন নতুন একটা ঘর যোগ করা।</p>
@@ -368,6 +548,16 @@ SELECT name, phone FROM customers WHERE id = 1;</pre><div class="out-label">It p
     </article>
     <article class="topic" id="t19">
       <h2><span class="num">19</span><span><span class="t-en">CREATE INDEX</span><span class="t-bn" lang="bn">ক্রিয়েট ইনডেক্স (সূচি বানাও)</span></span></h2>
+      <div class="anim" data-scene="19" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>একটা ঘরের জন্য আলাদা সূচি বানিয়ে রাখা, যাতে ওই ঘর ধরে খুঁজলে তাড়াতাড়ি পাওয়া যায়।</p>
@@ -384,6 +574,16 @@ SELECT city FROM customers WHERE name = &#x27;Salma&#x27;;</pre><div class="out-
     </article>
     <article class="topic" id="t20">
       <h2><span class="num">20</span><span><span class="t-en">DROP TABLE</span><span class="t-bn" lang="bn">ড্রপ টেবিল (ছকই ফেলে দাও)</span></span></h2>
+      <div class="anim" data-scene="20" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>DROP TABLE পুরো ছকটাই ফেলে দেয়, লেখা আর খাতা দুটোই। সাধারণত আর ফেরত আসে না, তাই আগে কপি রাখুন।</p>
@@ -400,6 +600,8 @@ SELECT name FROM sqlite_master WHERE type = &#x27;table&#x27;;</pre><div class="
     </article>
     <div class="btns pager"><a class="btn ghost" href="../system-design/">&larr; System Design</a><a class="btn" href="../apis/">Next: APIs &rarr;</a></div>
   </main>
+  <script src="scenes.js" defer></script>
+  <script src="../anim.js" defer></script>
 
   <footer>
     <div class="wrap">
