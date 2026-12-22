@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Which software does what: medical image AI | Abrar Hayat Nadim</title>
+  <meta name="description" content="Which free and paid software does which part of a medical image AI project, linked to the concepts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../css/site.css">
+  <link rel="stylesheet" href="../../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../slides-and-pixels/">Slides</a></li>
+        <li><a href="../finding-and-measuring-cells/">Cells</a></li>
+        <li><a href="../data-you-can-trust/">Data</a></li>
+        <li><a href="../models/">Models</a></li>
+        <li><a href="../training-proof-and-use/">Proof</a></li>
+        <li><a href="./">Software</a></li>
+        <li><a href="../../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../">Research projects</a> / <a href="../../">CHL vs. NLPHL</a> / <a href="../">Concepts</a> / Software</div>
+      <h1>Which software does what</h1>
+      <div class="role" lang="bn">কোন কাজে কোন সফটওয়্যার</div>
+      <p class="for-en">Follow the steps from top to bottom. Tap a number to read the concept.</p><p class="for-bn" lang="bn">ওপর থেকে নিচে কাজের ধাপ। কোনো নম্বরে চাপলে সেই ধারণাটা খুলবে।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <div class="start"><p class="for-en"><strong>If you install only three:</strong> QuPath for slides and cell counts, Python with scikit-learn for models, and R or SPSS for statistics.</p><p class="for-bn" lang="bn"><strong>শুধু তিনটা নিলে:</strong> স্লাইড ও কোষ গোনার জন্য QuPath, মডেলের জন্য পাইথন ও scikit-learn, আর পরিসংখ্যানের জন্য R বা SPSS।</p></div>
+    <section class="step"><h2>Open and look at slides <span class="t-bn" lang="bn">স্লাইড খোলা ও দেখা</span></h2>
+      <div class="tool"><div><h3><a href="https://qupath.github.io">QuPath</a></h3><span class="lic">free</span></div><div><p>Open the slide, set the image type (H&amp;E or H-DAB), zoom, annotate</p><div class="chips"><a href="../slides-and-pixels/#c2">2. Whole-slide image</a><a href="../slides-and-pixels/#c3">3. Stains: H&amp;E and IHC</a><a href="../slides-and-pixels/#c6">6. Quality control</a><a href="../data-you-can-trust/#c15">15. Annotation and ground truth</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://openslide.org">OpenSlide</a></h3><span class="lic">free</span></div><div><p>Read one region of a huge slide in Python: read_region</p><div class="chips"><a href="../slides-and-pixels/#c2">2. Whole-slide image</a><a href="../slides-and-pixels/#c7">7. Patches</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://fiji.sc">ImageJ / Fiji</a></h3><span class="lic">free</span></div><div><p>Pixel values, colour deconvolution, threshold, binary cleaning</p><div class="chips"><a href="../slides-and-pixels/#c1">1. Digital image</a><a href="../slides-and-pixels/#c4">4. Colour deconvolution</a><a href="../finding-and-measuring-cells/#c8">8. Convolution</a><a href="../finding-and-measuring-cells/#c9">9. Thresholding</a><a href="../finding-and-measuring-cells/#c10">10. Morphology</a></div></div></div>
+    </section>
+    <section class="step"><h2>Clean and prepare <span class="t-bn" lang="bn">পরিষ্কার ও প্রস্তুত করা</span></h2>
+      <div class="tool"><div><h3><a href="https://github.com/choosehappy/HistoQC">HistoQC</a></h3><span class="lic">free</span></div><div><p>Find blur, folds and pen marks on many slides</p><div class="chips"><a href="../slides-and-pixels/#c6">6. Quality control</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://github.com/TissueImageAnalytics/tiatoolbox">TIAToolbox</a></h3><span class="lic">free</span></div><div><p>Stain normalization, tissue mask, patches</p><div class="chips"><a href="../slides-and-pixels/#c5">5. Stain normalization</a><a href="../slides-and-pixels/#c7">7. Patches</a><a href="../models/#c27">27. Multiple instance learning</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://albumentations.ai">Albumentations</a></h3><span class="lic">free</span></div><div><p>Turn, flip and re-colour training patches</p><div class="chips"><a href="../data-you-can-trust/#c19">19. Augmentation</a></div></div></div>
+    </section>
+    <section class="step"><h2>Find and measure cells <span class="t-bn" lang="bn">কোষ খোঁজা ও মাপা</span></h2>
+      <div class="tool"><div><h3><a href="https://qupath.github.io">QuPath</a></h3><span class="lic">free</span></div><div><p>Analyze &gt; Cell detection &gt; Positive cell detection: percent positive and H-score</p><div class="chips"><a href="../finding-and-measuring-cells/#c11">11. Cell segmentation</a><a href="../finding-and-measuring-cells/#c13">13. Feature extraction</a><a href="../finding-and-measuring-cells/#c14">14. IHC scoring: percent positive and H-score</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://cellprofiler.org">CellProfiler</a></h3><span class="lic">free</span></div><div><p>The same measurement steps on many images</p><div class="chips"><a href="../finding-and-measuring-cells/#c11">11. Cell segmentation</a><a href="../finding-and-measuring-cells/#c13">13. Feature extraction</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://scikit-image.org">scikit-image / OpenCV</a></h3><span class="lic">free</span></div><div><p>Filters, Otsu, morphology, watershed, cell features in code</p><div class="chips"><a href="../slides-and-pixels/#c1">1. Digital image</a><a href="../slides-and-pixels/#c4">4. Colour deconvolution</a><a href="../finding-and-measuring-cells/#c8">8. Convolution</a><a href="../finding-and-measuring-cells/#c9">9. Thresholding</a><a href="../finding-and-measuring-cells/#c10">10. Morphology</a><a href="../finding-and-measuring-cells/#c11">11. Cell segmentation</a><a href="../finding-and-measuring-cells/#c13">13. Feature extraction</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://www.cellpose.org">StarDist / Cellpose</a></h3><span class="lic">free</span></div><div><p>Ready-trained deep models that outline nuclei</p><div class="chips"><a href="../finding-and-measuring-cells/#c11">11. Cell segmentation</a><a href="../finding-and-measuring-cells/#c12">12. Classify, detect, segment</a></div></div></div>
+    </section>
+    <section class="step"><h2>Mark the right answers <span class="t-bn" lang="bn">সঠিক উত্তর দাগানো</span></h2>
+      <div class="tool"><div><h3><a href="https://www.cvat.ai">CVAT / Label Studio</a></h3><span class="lic">free and paid</span></div><div><p>Boxes and outlines on ordinary images, several readers</p><div class="chips"><a href="../finding-and-measuring-cells/#c12">12. Classify, detect, segment</a><a href="../data-you-can-trust/#c15">15. Annotation and ground truth</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://www.slicer.org">3D Slicer / ITK-SNAP</a></h3><span class="lic">free</span></div><div><p>Outlines on CT and MRI</p><div class="chips"><a href="../data-you-can-trust/#c15">15. Annotation and ground truth</a><a href="../models/#c26">26. U-Net</a></div></div></div>
+    </section>
+    <section class="step"><h2>Train models <span class="t-bn" lang="bn">মডেল শেখানো</span></h2>
+      <div class="tool"><div><h3><a href="https://scikit-learn.org">scikit-learn</a></h3><span class="lic">free</span></div><div><p>Logistic regression, forest, patient-level split, cross-validation, scores</p><div class="chips"><a href="../data-you-can-trust/#c16">16. Agreement between readers</a><a href="../data-you-can-trust/#c17">17. Patient-level split</a><a href="../data-you-can-trust/#c18">18. Class imbalance</a><a href="../models/#c21">21. Logistic regression</a><a href="../models/#c22">22. Decision tree and random forest</a><a href="../training-proof-and-use/#c30">30. Overfitting</a><a href="../training-proof-and-use/#c31">31. Cross-validation</a><a href="../training-proof-and-use/#c32">32. Confusion matrix, sensitivity, specificity</a><a href="../training-proof-and-use/#c33">33. ROC, AUC and the cut-off</a><a href="../training-proof-and-use/#c36">36. Calibration</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://pytorch.org">PyTorch</a></h3><span class="lic">free</span></div><div><p>CNN, transfer learning, loss, training loop</p><div class="chips"><a href="../models/#c23">23. Neural network</a><a href="../models/#c24">24. CNN</a><a href="../models/#c25">25. Transfer learning</a><a href="../training-proof-and-use/#c29">29. Loss and learning rate</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://monai.io">MONAI / nnU-Net</a></h3><span class="lic">free</span></div><div><p>Medical transforms, U-Net, ready-made medical models</p><div class="chips"><a href="../finding-and-measuring-cells/#c12">12. Classify, detect, segment</a><a href="../data-you-can-trust/#c19">19. Augmentation</a><a href="../models/#c26">26. U-Net</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://github.com/mahmoodlab/CLAM">CLAM</a></h3><span class="lic">free, check licence</span></div><div><p>One diagnosis from thousands of patches</p><div class="chips"><a href="../models/#c27">27. Multiple instance learning</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://huggingface.co">Hugging Face / timm</a></h3><span class="lic">check each licence</span></div><div><p>Pathology foundation models such as UNI and Virchow</p><div class="chips"><a href="../models/#c25">25. Transfer learning</a><a href="../models/#c28">28. Vision transformer and foundation models</a></div></div></div>
+    </section>
+    <section class="step"><h2>Prove it <span class="t-bn" lang="bn">প্রমাণ করা</span></h2>
+      <div class="tool"><div><h3><a href="https://www.ibm.com/products/spss-statistics">SPSS</a></h3><span class="lic">paid</span></div><div><p>Crosstabs (Fisher, kappa), ROC curve, binary logistic regression</p><div class="chips"><a href="../data-you-can-trust/#c16">16. Agreement between readers</a><a href="../models/#c21">21. Logistic regression</a><a href="../training-proof-and-use/#c32">32. Confusion matrix, sensitivity, specificity</a><a href="../training-proof-and-use/#c33">33. ROC, AUC and the cut-off</a><a href="../training-proof-and-use/#c35">35. Statistical test and p-value</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://www.r-project.org">R</a></h3><span class="lic">free</span></div><div><p>fisher.test, pROC, irr, rms</p><div class="chips"><a href="../data-you-can-trust/#c16">16. Agreement between readers</a><a href="../training-proof-and-use/#c33">33. ROC, AUC and the cut-off</a><a href="../training-proof-and-use/#c34">34. Confidence interval</a><a href="../training-proof-and-use/#c35">35. Statistical test and p-value</a><a href="../training-proof-and-use/#c36">36. Calibration</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://captum.ai">Captum / pytorch-grad-cam</a></h3><span class="lic">free</span></div><div><p>Maps of where the model looked</p><div class="chips"><a href="../training-proof-and-use/#c37">37. Explainability</a></div></div></div>
+    </section>
+    <section class="step"><h2>Keep, repeat, deploy <span class="t-bn" lang="bn">জমা রাখা ও ব্যবহার</span></h2>
+      <div class="tool"><div><h3><a href="https://github.com">Git and GitHub</a></h3><span class="lic">free</span></div><div><p>Code and its history, never patient data</p><div class="chips"><a href="../data-you-can-trust/#c20">20. Privacy and ethics</a><a href="../training-proof-and-use/#c39">39. Reproducibility</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://mlflow.org">MLflow / DVC</a></h3><span class="lic">free</span></div><div><p>Settings and scores of every experiment</p><div class="chips"><a href="../training-proof-and-use/#c39">39. Reproducibility</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://www.docker.com">Docker / FastAPI</a></h3><span class="lic">free and paid</span></div><div><p>The same software everywhere, and a model that answers requests</p><div class="chips"><a href="../training-proof-and-use/#c39">39. Reproducibility</a><a href="../training-proof-and-use/#c40">40. Safe use in hospital</a></div></div></div>
+      <div class="tool"><div><h3><a href="https://www.orthanc-server.com">Orthanc / pydicom</a></h3><span class="lic">free</span></div><div><p>Move and clean medical images in DICOM format</p><div class="chips"><a href="../data-you-can-trust/#c20">20. Privacy and ethics</a><a href="../training-proof-and-use/#c40">40. Safe use in hospital</a></div></div></div>
+    </section>
+    <div class="btns pager"><a class="btn ghost" href="../">&larr; All concepts</a><a class="btn" href="../../data/">Study data &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/chl-nlphl-gata3-classification">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../easy.js"></script>
+</body>
+</html>

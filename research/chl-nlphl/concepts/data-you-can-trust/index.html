@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data you can trust: medical image AI | Abrar Hayat Nadim</title>
+  <meta name="description" content="Data you can trust: medical image AI concepts in simple English and Bangla, with pictures and code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../css/site.css">
+  <link rel="stylesheet" href="../../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../slides-and-pixels/">Slides</a></li>
+        <li><a href="../finding-and-measuring-cells/">Cells</a></li>
+        <li><a href="../data-you-can-trust/">Data</a></li>
+        <li><a href="../models/">Models</a></li>
+        <li><a href="../training-proof-and-use/">Proof</a></li>
+        <li><a href="../software/">Software</a></li>
+        <li><a href="../../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../">Research projects</a> / <a href="../../">CHL vs. NLPHL</a> / <a href="../">Concepts</a> / Part 3</div>
+      <h1>Data you can trust</h1>
+      <div class="role" lang="bn">ভরসা করার মতো তথ্য</div>
+      <p class="for-en">Most medical AI fails here, not in the model. Small studies like one with 53 cases need the most care.</p><p class="for-bn" lang="bn">চিকিৎসার বেশিরভাগ এআই মডেলের কারণে নয়, এখানেই ব্যর্থ হয়। ৫৩ জনের মতো ছোট গবেষণায় সবচেয়ে বেশি সাবধান থাকতে হয়।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <details class="toc" open><summary>6 concepts · <span lang="bn">৬টি ধারণা</span></summary><ol start="15"><li><a href="#c15"><span class="t-en">Annotation and ground truth</span><span class="t-bn" lang="bn">দাগ দেওয়া ও সঠিক উত্তর</span></a></li><li><a href="#c16"><span class="t-en">Agreement between readers</span><span class="t-bn" lang="bn">দুই ডাক্তারের মিল</span></a></li><li><a href="#c17"><span class="t-en">Patient-level split</span><span class="t-bn" lang="bn">রোগী ধরে ভাগ</span></a></li><li><a href="#c18"><span class="t-en">Class imbalance</span><span class="t-bn" lang="bn">অসমান দল</span></a></li><li><a href="#c19"><span class="t-en">Augmentation</span><span class="t-bn" lang="bn">ছবি বাড়ানো</span></a></li><li><a href="#c20"><span class="t-en">Privacy and ethics</span><span class="t-bn" lang="bn">গোপনীয়তা ও নৈতিকতা</span></a></li></ol></details>
+    <article class="topic" id="c15">
+      <h2><span class="num">15</span><span><span class="t-en">Annotation and ground truth</span><span class="t-bn" lang="bn">দাগ দেওয়া ও সঠিক উত্তর</span></span></h2>
+      <figure class="pic"><a href="../../img/15.webp" aria-label="Open the picture full size"><img src="../../img/15.webp" width="528" height="528" loading="lazy" alt="Two outlines on one cell and the part they share."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">Two outlines on one cell and the part they share.</p><p class="for-bn" lang="bn">এক কোষে দুজনের দাগ, আর মিলে যাওয়া অংশ।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>মডেল শেখে বিশেষজ্ঞের দাগ দেওয়া উদাহরণ থেকে। এই দাগকেই ধরা হয় সঠিক উত্তর। তবে বিশেষজ্ঞদেরও একটু অমিল হয়। Dice স্কোর বলে দুটো দাগ কতটা মিলল: ১ মানে পুরো মিল, ০ মানে কোনো মিল নেই।</p>
+          <h3>উদাহরণ</h3><p class="story">দুই ভাইকে একই পুকুরের পাড় ধরে দড়ি টানতে বললেন। দুজনের দড়ি প্রায় এক, তবে একটু এদিক-ওদিক। কতটা মিলল, সেটাই Dice।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>স্লাইডে QuPath। সাধারণ ছবিতে CVAT বা Label Studio। সিটি ও এমআরআই-এ 3D Slicer বা ITK-SNAP।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>A model learns from examples marked by experts. The mark is called the ground truth, but experts also disagree a little. The Dice score measures how well two outlines agree: 1 is perfect, 0 is no overlap.</p>
+          <h3>Example with data</h3><p class="story">Two people outline the same round cell. The second is slightly shifted. Dice is 2 x shared, divided by the sum of both areas.</p>
+          <h3>Which software</h3><p>QuPath annotation tools for slides. CVAT or Label Studio for ordinary images. 3D Slicer or ITK-SNAP for CT and MRI.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>import numpy as np
+from skimage.draw import disk
+
+first, second = np.zeros((100, 100), bool), np.zeros((100, 100), bool)
+first[disk((50, 50), 20)] = True
+second[disk((50, 56), 20)] = True
+dice = 2 * (first &amp; second).sum() / (first.sum() + second.sum())
+print("Dice:", round(dice, 2))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">Dice: 0.81
+</pre></details>
+    </article>
+    <article class="topic" id="c16">
+      <h2><span class="num">16</span><span><span class="t-en">Agreement between readers</span><span class="t-bn" lang="bn">দুই ডাক্তারের মিল</span></span></h2>
+      <figure class="pic"><a href="../../img/16.webp" aria-label="Open the picture full size"><img src="../../img/16.webp" width="726" height="440" loading="lazy" alt="The two readers&#x27; answers in a table, with agreement on the green diagonal."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">The two readers' answers in a table, with agreement on the green diagonal.</p><p class="for-bn" lang="bn">দুজনের উত্তরের ছক, সবুজ ঘরে দুজন একমত।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>দুজন প্যাথলজিস্ট একই স্লাইড দেখলে কত ঘন ঘন একমত হন, কপালগুণে মিলে যাওয়াটা বাদ দিয়ে? কাপ্পা সেটাই বলে: ০ মানে শুধু কপাল, ১ মানে পুরো একমত।</p>
+          <h3>উদাহরণ</h3><p class="story">দুজন লোক কয়েন ছুড়ে হ্যাঁ-না বললেও অর্ধেক সময় মিলে যাবে। তাই "৭০% মিলেছে" শুনতে ভালো, কিন্তু ৫০% তো এমনিই মিলত। কপাল বাদ দিলে কাপ্পা মাত্র ০.৪। সংখ্যাগুলো অনুশীলনের।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>SPSS-এ Crosstabs থেকে Kappa। R-এ irr। পাইথনে cohen_kappa_score।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>If two pathologists read the same slides, how often do they agree, beyond what luck alone would give? Cohen's kappa answers: 0 is only luck, 1 is full agreement.</p>
+          <h3>Example with data</h3><p class="story">Two readers score 50 slides (practice numbers). They agree on 35, which is 70%. But luck alone would give 50% here, so kappa is only 0.4.</p>
+          <h3>Which software</h3><p>SPSS: Analyze &gt; Descriptive Statistics &gt; Crosstabs, then Statistics &gt; Kappa. R: package <code>irr</code>. Python: <code>cohen_kappa_score</code>.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>from sklearn.metrics import cohen_kappa_score
+
+#            both +      only first +  only second +   both -
+reader_1 = [1] * 20 + [1] * 5 + [0] * 10 + [0] * 15
+reader_2 = [1] * 20 + [0] * 5 + [1] * 10 + [0] * 15
+same = sum(a == b for a, b in zip(reader_1, reader_2))
+print("agree on", same, "of", len(reader_1))
+print("kappa:", round(cohen_kappa_score(reader_1, reader_2), 2))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">agree on 35 of 50
+kappa: 0.4
+</pre></details>
+    </article>
+    <article class="topic" id="c17">
+      <h2><span class="num">17</span><span><span class="t-en">Patient-level split</span><span class="t-bn" lang="bn">রোগী ধরে ভাগ</span></span></h2>
+      <figure class="pic"><a href="../../img/17.webp" aria-label="Open the picture full size"><img src="../../img/17.webp" width="1144" height="429" loading="lazy" alt="Wrong and right ways to split, with the two scores."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">Wrong and right ways to split, with the two scores.</p><p class="for-bn" lang="bn">ভুল ভাগ আর ঠিক ভাগ, সঙ্গে দুই স্কোর।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>মডেলকে পরীক্ষা করবেন শুধু এমন রোগী দিয়ে, যাকে সে আগে দেখেনি। এক রোগীর টুকরা শেখা আর পরীক্ষা দুই জায়গায় থাকলে মডেল রোগ নয়, রোগীকেই চিনে ফেলে। এই ভুলের নাম ডেটা লিকেজ।</p>
+          <h3>উদাহরণ</h3><p class="story">পরীক্ষার প্রশ্ন আগেই পেয়ে গেলে ১০০ পাওয়া সহজ, কিন্তু শেখা কিছুই হয় না। এখানে লেবেলগুলো কয়েন ছুড়ে বানানো, শেখার কিছুই নেই। তবু টুকরা মিশিয়ে দিলে স্কোর ১০০%! রোগী ধরে ভাগ করলে আসল কথা বের হয়: ৪৫%, মানে আন্দাজ।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>scikit-learn-এর GroupKFold বা StratifiedGroupKFold।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>Test the model only on patients it has never seen. If patches of one patient are in both training and test, the model can simply recognise the patient. This mistake is called data leakage.</p>
+          <h3>Example with data</h3><p class="story">Below, 40 invented patients have 25 patches each, and the labels are pure coin tosses, so nothing can be learned. Mixing patches still gives a perfect score! Splitting by patient shows the truth: no better than guessing.</p>
+          <h3>Which software</h3><p>scikit-learn <code>GroupKFold</code>, or <code>StratifiedGroupKFold</code>, which also keeps the CHL and NLPHL shares even.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>import numpy as np
+from sklearn.model_selection import GroupKFold, KFold, cross_val_score
+from sklearn.neighbors import KNeighborsClassifier
+
+rng = np.random.default_rng(0)
+patient = np.repeat(np.arange(40), 25)                 # 40 patients, 25 patches each
+label = rng.integers(0, 2, 40)[patient]                # a coin toss for every patient
+patches = rng.normal(size=(40, 20))[patient] + 0.5 * rng.normal(size=(1000, 20))
+
+model = KNeighborsClassifier(3)
+wrong = cross_val_score(model, patches, label, cv=KFold(5, shuffle=True, random_state=0))
+right = cross_val_score(model, patches, label, cv=GroupKFold(5), groups=patient)
+print(f"patches mixed   : {wrong.mean():.0%}")
+print(f"split by patient: {right.mean():.0%}")</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">patches mixed   : 100%
+split by patient: 45%
+</pre></details>
+    </article>
+    <article class="topic" id="c18">
+      <h2><span class="num">18</span><span><span class="t-en">Class imbalance</span><span class="t-bn" lang="bn">অসমান দল</span></span></h2>
+      <figure class="pic"><a href="../../img/18.webp" aria-label="Open the picture full size"><img src="../../img/18.webp" width="1144" height="429" loading="lazy" alt="100 cases, 5 of them NLPHL, and the lazy model&#x27;s scores."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">100 cases, 5 of them NLPHL, and the lazy model's scores.</p><p class="for-bn" lang="bn">১০০ জন, তার ৫ জন NLPHL, আর অলস মডেলের স্কোর।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এক দল অনেক বড়, আরেক দল ছোট। তখন অলস মডেল সবসময় বড় দলের নাম বলেই বেশি নম্বর পেয়ে যায়। তাই ব্যালান্সড অ্যাকুরেসি দেখতে হয়।</p>
+          <h3>উদাহরণ</h3><p class="story">দারোয়ান সারা রাত ঘুমিয়ে সকালে বলেন, "চোর আসেনি।" ১০০ রাতের ৯৫ রাত কথাটা ঠিক! কিন্তু যে ৫ রাত চোর এসেছিল, একবারও ধরতে পারেননি। এমন দারোয়ান ৯৫% ঠিক হলেও কোনো কাজের নন।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>scikit-learn-এ class_weight="balanced"। PyTorch-এ WeightedRandomSampler।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>One group is much bigger than the other. A lazy model can then score high by always naming the big group. Use balanced accuracy, class weights and careful sampling.</p>
+          <h3>Example with data</h3><p class="story">NLPHL is about 5% of Hodgkin lymphoma. In 100 such cases, a model that always says CHL is 95% accurate and finds no NLPHL patient at all.</p>
+          <h3>Which software</h3><p>scikit-learn: <code>class_weight="balanced"</code>. PyTorch: <code>WeightedRandomSampler</code> or a weight in the loss.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>from sklearn.metrics import accuracy_score, balanced_accuracy_score, recall_score
+
+truth = ["CHL"] * 95 + ["NLPHL"] * 5
+lazy = ["CHL"] * 100                                   # always the same answer
+print("accuracy         :", accuracy_score(truth, lazy))
+print("NLPHL found      :", recall_score(truth, lazy, pos_label="NLPHL"))
+print("balanced accuracy:", balanced_accuracy_score(truth, lazy))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">accuracy         : 0.95
+NLPHL found      : 0.0
+balanced accuracy: 0.5
+</pre></details>
+    </article>
+    <article class="topic" id="c19">
+      <h2><span class="num">19</span><span><span class="t-en">Augmentation</span><span class="t-bn" lang="bn">ছবি বাড়ানো</span></span></h2>
+      <figure class="pic"><a href="../../img/19.webp" aria-label="Open the picture full size"><img src="../../img/19.webp" width="1144" height="242" loading="lazy" alt="One patch and its turned, flipped and re-coloured versions."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">One patch and its turned, flipped and re-coloured versions.</p><p class="for-bn" lang="bn">একটা টুকরা আর তার ঘোরানো, উল্টানো, রং বদলানো রূপ।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>একটা ছবিকে ঘুরিয়ে, উল্টে, রং একটু বদলে শেখার জন্য আরও ছবি বানানো। টিস্যুর তো ওপর-নিচ নেই, ঘোরালেও টিস্যু একই।</p>
+          <h3>উদাহরণ</h3><p class="story">বাচ্চাকে বিড়াল চেনাচ্ছেন। বসা, শোয়া, ডানে তাকানো, বাঁয়ে তাকানো, সব ছবি দেখালে যেকোনো বিড়াল চিনবে। এক টুকরা থেকে শুধু ঘুরিয়ে-উল্টেই ৮টা হয়। তবে আগে ভাগ, পরে বাড়ানো।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>Albumentations, torchvision transforms, MONAI।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>Make extra training pictures by turning, flipping and slightly changing colours. Tissue has no up or down, so a turned patch is still the same tissue.</p>
+          <h3>Example with data</h3><p class="story">One patch gives 8 versions by turning and flipping alone. Only training pictures are augmented, and only after the split, never before.</p>
+          <h3>Which software</h3><p>Albumentations, torchvision <code>transforms</code>, MONAI transforms (also for 3D).</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>import numpy as np
+from skimage import data
+
+patch = data.immunohistochemistry()[:128, :128]
+versions = [np.rot90(p, turn) for p in (patch, patch[:, ::-1]) for turn in range(4)]
+different = {v.tobytes() for v in versions}
+print("versions from one patch:", len(different))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">versions from one patch: 8
+</pre></details>
+    </article>
+    <article class="topic" id="c20">
+      <h2><span class="num">20</span><span><span class="t-en">Privacy and ethics</span><span class="t-bn" lang="bn">গোপনীয়তা ও নৈতিকতা</span></span></h2>
+      <figure class="pic"><a href="../../img/20.webp" aria-label="Open the picture full size"><img src="../../img/20.webp" width="1144" height="429" loading="lazy" alt="The same invented record before and after cleaning."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">The same invented record before and after cleaning.</p><p class="for-bn" lang="bn">একটা বানানো রেকর্ড, পরিচয় মোছার আগে ও পরে।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>রোগীর তথ্য নিয়ে কাজ করতে এথিকস কমিটির অনুমতি লাগে, আর পরিচয় মুছতে হয়: নাম, তারিখ, হাসপাতালের নম্বর, স্লাইডের লেবেল। নামের জায়গায় একটা কোড, আর কোডের খাতা থাকে হাসপাতালে তালাবন্ধ।</p>
+          <h3>উদাহরণ</h3><p class="story">গ্রামে যদি বলেন, "এক শিক্ষক, বয়স ৩৪, গত মার্চে অসুস্থ হয়েছিলেন," নাম না বললেও সবাই বুঝে যায় কে। বিরল রোগেও তাই। এ জন্য সবার সামনে শুধু মোট হিসাব দেওয়া হয়, একজন একজন করে নয়।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>স্লাইড রপ্তানির সময় লেবেলের ছবি বাদ দিন। DICOM-এ pydicom বা RSNA Anonymizer। শেষে নিজের চোখে দেখে নিন।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>Patient data needs ethics approval and must be de-identified: names, dates, hospital numbers and slide labels are removed. A code replaces the name, and the key stays locked in the hospital.</p>
+          <h3>Example with data</h3><p class="story">An invented record is cleaned below. Exact age becomes an age group. With rare diseases even a few harmless facts together can point to one person, so share only group totals in public.</p>
+          <h3>Which software</h3><p>Slide labels: remove the label and macro images when exporting. DICOM: pydicom or the RSNA Anonymizer. Always check by eye.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>record = {"name": "Example Person", "hospital_no": "A-1234", "biopsy_date": "2024-03-05",
+          "age": 34, "sex": "F", "gata3_percent": 60}          # invented
+
+def clean(r, code):
+    low = r["age"] // 10 * 10
+    return {"case": code, "age_group": f"{low}-{low + 9}", "sex": r["sex"],
+            "gata3_percent": r["gata3_percent"]}
+
+print(clean(record, "case_001"))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">{'case': 'case_001', 'age_group': '30-39', 'sex': 'F', 'gata3_percent': 60}
+</pre></details>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../finding-and-measuring-cells/">&larr; Finding and measuring cells</a><a class="btn" href="../models/">Next: Models &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/chl-nlphl-gata3-classification">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../easy.js"></script>
+</body>
+</html>

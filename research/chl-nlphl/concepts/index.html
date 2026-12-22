@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical image AI: the concepts | Abrar Hayat Nadim</title>
+  <meta name="description" content="40 concepts for medical image classification and machine learning, in simple English and Bangla, with pictures and code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Project</a></li>
+        <li><a href="software/">Software</a></li>
+        <li><a href="../data/">Study data</a></li>
+        <li><a href="../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../">Research projects</a> / <a href="../">CHL vs. NLPHL</a> / Concepts</div>
+      <h1>Medical image AI: the concepts</h1>
+      <p class="for-en">40 ideas in the order you meet them, from a glass slide to a tool in the hospital.</p><p class="for-bn" lang="bn">কাচের স্লাইড থেকে হাসপাতালের কাজের যন্ত্র পর্যন্ত, পরপর ৪০টি ধারণা।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <div class="qa-tools"><input type="search" id="q" placeholder="Search a concept / ধারণা খুঁজুন" aria-label="Search the concepts"></div>
+    <p class="note" id="none" hidden>No concept matches. · <span lang="bn">মিল পাওয়া যায়নি।</span></p>
+    <section class="chapter">
+      <h2><a href="slides-and-pixels/">1. Slides and pixels</a> <span class="t-bn" lang="bn">স্লাইড ও পিক্সেল</span></h2>
+      <ol start="1"><li data-q="digital image ডিজিটাল ছবি"><a href="slides-and-pixels/#c1"><span class="t-en">Digital image</span><span class="t-bn" lang="bn">ডিজিটাল ছবি</span></a></li><li data-q="whole-slide image পুরো স্লাইডের ছবি"><a href="slides-and-pixels/#c2"><span class="t-en">Whole-slide image</span><span class="t-bn" lang="bn">পুরো স্লাইডের ছবি</span></a></li><li data-q="stains: h&amp;e and ihc রং: এইচঅ্যান্ডই ও আইএইচসি"><a href="slides-and-pixels/#c3"><span class="t-en">Stains: H&amp;E and IHC</span><span class="t-bn" lang="bn">রং: এইচঅ্যান্ডই ও আইএইচসি</span></a></li><li data-q="colour deconvolution রং আলাদা করা"><a href="slides-and-pixels/#c4"><span class="t-en">Colour deconvolution</span><span class="t-bn" lang="bn">রং আলাদা করা</span></a></li><li data-q="stain normalization রঙের সমতা"><a href="slides-and-pixels/#c5"><span class="t-en">Stain normalization</span><span class="t-bn" lang="bn">রঙের সমতা</span></a></li><li data-q="quality control মান যাচাই"><a href="slides-and-pixels/#c6"><span class="t-en">Quality control</span><span class="t-bn" lang="bn">মান যাচাই</span></a></li><li data-q="patches ছোট ছোট টুকরা"><a href="slides-and-pixels/#c7"><span class="t-en">Patches</span><span class="t-bn" lang="bn">ছোট ছোট টুকরা</span></a></li></ol>
+    </section>
+    <section class="chapter">
+      <h2><a href="finding-and-measuring-cells/">2. Finding and measuring cells</a> <span class="t-bn" lang="bn">কোষ খোঁজা ও মাপা</span></h2>
+      <ol start="8"><li data-q="convolution কনভোলিউশন"><a href="finding-and-measuring-cells/#c8"><span class="t-en">Convolution</span><span class="t-bn" lang="bn">কনভোলিউশন</span></a></li><li data-q="thresholding থ্রেশহোল্ড"><a href="finding-and-measuring-cells/#c9"><span class="t-en">Thresholding</span><span class="t-bn" lang="bn">থ্রেশহোল্ড</span></a></li><li data-q="morphology মরফোলজি"><a href="finding-and-measuring-cells/#c10"><span class="t-en">Morphology</span><span class="t-bn" lang="bn">মরফোলজি</span></a></li><li data-q="cell segmentation কোষ আলাদা করা"><a href="finding-and-measuring-cells/#c11"><span class="t-en">Cell segmentation</span><span class="t-bn" lang="bn">কোষ আলাদা করা</span></a></li><li data-q="classify, detect, segment শ্রেণি, অবস্থান, সীমানা"><a href="finding-and-measuring-cells/#c12"><span class="t-en">Classify, detect, segment</span><span class="t-bn" lang="bn">শ্রেণি, অবস্থান, সীমানা</span></a></li><li data-q="feature extraction বৈশিষ্ট্য বের করা"><a href="finding-and-measuring-cells/#c13"><span class="t-en">Feature extraction</span><span class="t-bn" lang="bn">বৈশিষ্ট্য বের করা</span></a></li><li data-q="ihc scoring: percent positive and h-score আইএইচসি স্কোর"><a href="finding-and-measuring-cells/#c14"><span class="t-en">IHC scoring: percent positive and H-score</span><span class="t-bn" lang="bn">আইএইচসি স্কোর</span></a></li></ol>
+    </section>
+    <section class="chapter">
+      <h2><a href="data-you-can-trust/">3. Data you can trust</a> <span class="t-bn" lang="bn">ভরসা করার মতো তথ্য</span></h2>
+      <ol start="15"><li data-q="annotation and ground truth দাগ দেওয়া ও সঠিক উত্তর"><a href="data-you-can-trust/#c15"><span class="t-en">Annotation and ground truth</span><span class="t-bn" lang="bn">দাগ দেওয়া ও সঠিক উত্তর</span></a></li><li data-q="agreement between readers দুই ডাক্তারের মিল"><a href="data-you-can-trust/#c16"><span class="t-en">Agreement between readers</span><span class="t-bn" lang="bn">দুই ডাক্তারের মিল</span></a></li><li data-q="patient-level split রোগী ধরে ভাগ"><a href="data-you-can-trust/#c17"><span class="t-en">Patient-level split</span><span class="t-bn" lang="bn">রোগী ধরে ভাগ</span></a></li><li data-q="class imbalance অসমান দল"><a href="data-you-can-trust/#c18"><span class="t-en">Class imbalance</span><span class="t-bn" lang="bn">অসমান দল</span></a></li><li data-q="augmentation ছবি বাড়ানো"><a href="data-you-can-trust/#c19"><span class="t-en">Augmentation</span><span class="t-bn" lang="bn">ছবি বাড়ানো</span></a></li><li data-q="privacy and ethics গোপনীয়তা ও নৈতিকতা"><a href="data-you-can-trust/#c20"><span class="t-en">Privacy and ethics</span><span class="t-bn" lang="bn">গোপনীয়তা ও নৈতিকতা</span></a></li></ol>
+    </section>
+    <section class="chapter">
+      <h2><a href="models/">4. Models</a> <span class="t-bn" lang="bn">মডেল</span></h2>
+      <ol start="21"><li data-q="logistic regression লজিস্টিক রিগ্রেশন"><a href="models/#c21"><span class="t-en">Logistic regression</span><span class="t-bn" lang="bn">লজিস্টিক রিগ্রেশন</span></a></li><li data-q="decision tree and random forest সিদ্ধান্ত গাছ ও র‍্যান্ডম ফরেস্ট"><a href="models/#c22"><span class="t-en">Decision tree and random forest</span><span class="t-bn" lang="bn">সিদ্ধান্ত গাছ ও র‍্যান্ডম ফরেস্ট</span></a></li><li data-q="neural network নিউরাল নেটওয়ার্ক"><a href="models/#c23"><span class="t-en">Neural network</span><span class="t-bn" lang="bn">নিউরাল নেটওয়ার্ক</span></a></li><li data-q="cnn সিএনএন"><a href="models/#c24"><span class="t-en">CNN</span><span class="t-bn" lang="bn">সিএনএন</span></a></li><li data-q="transfer learning শেখা বিদ্যা কাজে লাগানো"><a href="models/#c25"><span class="t-en">Transfer learning</span><span class="t-bn" lang="bn">শেখা বিদ্যা কাজে লাগানো</span></a></li><li data-q="u-net ইউ-নেট"><a href="models/#c26"><span class="t-en">U-Net</span><span class="t-bn" lang="bn">ইউ-নেট</span></a></li><li data-q="multiple instance learning অনেক টুকরা, এক উত্তর"><a href="models/#c27"><span class="t-en">Multiple instance learning</span><span class="t-bn" lang="bn">অনেক টুকরা, এক উত্তর</span></a></li><li data-q="vision transformer and foundation models ভিশন ট্রান্সফরমার ও ফাউন্ডেশন মডেল"><a href="models/#c28"><span class="t-en">Vision transformer and foundation models</span><span class="t-bn" lang="bn">ভিশন ট্রান্সফরমার ও ফাউন্ডেশন মডেল</span></a></li></ol>
+    </section>
+    <section class="chapter">
+      <h2><a href="training-proof-and-use/">5. Training, proof and real use</a> <span class="t-bn" lang="bn">শেখানো, প্রমাণ ও ব্যবহার</span></h2>
+      <ol start="29"><li data-q="loss and learning rate ভুলের মাপ ও শেখার গতি"><a href="training-proof-and-use/#c29"><span class="t-en">Loss and learning rate</span><span class="t-bn" lang="bn">ভুলের মাপ ও শেখার গতি</span></a></li><li data-q="overfitting মুখস্থ করা"><a href="training-proof-and-use/#c30"><span class="t-en">Overfitting</span><span class="t-bn" lang="bn">মুখস্থ করা</span></a></li><li data-q="cross-validation পালা করে পরীক্ষা"><a href="training-proof-and-use/#c31"><span class="t-en">Cross-validation</span><span class="t-bn" lang="bn">পালা করে পরীক্ষা</span></a></li><li data-q="confusion matrix, sensitivity, specificity কতজন ঠিক, কতজন ভুল"><a href="training-proof-and-use/#c32"><span class="t-en">Confusion matrix, sensitivity, specificity</span><span class="t-bn" lang="bn">কতজন ঠিক, কতজন ভুল</span></a></li><li data-q="roc, auc and the cut-off আরওসি, এইউসি ও সীমা"><a href="training-proof-and-use/#c33"><span class="t-en">ROC, AUC and the cut-off</span><span class="t-bn" lang="bn">আরওসি, এইউসি ও সীমা</span></a></li><li data-q="confidence interval কতটা নিশ্চিত"><a href="training-proof-and-use/#c34"><span class="t-en">Confidence interval</span><span class="t-bn" lang="bn">কতটা নিশ্চিত</span></a></li><li data-q="statistical test and p-value পরিসংখ্যানের পরীক্ষা"><a href="training-proof-and-use/#c35"><span class="t-en">Statistical test and p-value</span><span class="t-bn" lang="bn">পরিসংখ্যানের পরীক্ষা</span></a></li><li data-q="calibration কথার ঠিক থাকা"><a href="training-proof-and-use/#c36"><span class="t-en">Calibration</span><span class="t-bn" lang="bn">কথার ঠিক থাকা</span></a></li><li data-q="explainability কেন এই উত্তর"><a href="training-proof-and-use/#c37"><span class="t-en">Explainability</span><span class="t-bn" lang="bn">কেন এই উত্তর</span></a></li><li data-q="external validation অন্য হাসপাতালে পরীক্ষা"><a href="training-proof-and-use/#c38"><span class="t-en">External validation</span><span class="t-bn" lang="bn">অন্য হাসপাতালে পরীক্ষা</span></a></li><li data-q="reproducibility আবার করলে একই ফল"><a href="training-proof-and-use/#c39"><span class="t-en">Reproducibility</span><span class="t-bn" lang="bn">আবার করলে একই ফল</span></a></li><li data-q="safe use in hospital হাসপাতালে নিরাপদ ব্যবহার"><a href="training-proof-and-use/#c40"><span class="t-en">Safe use in hospital</span><span class="t-bn" lang="bn">হাসপাতালে নিরাপদ ব্যবহার</span></a></li></ol>
+    </section>
+    <div class="btns pager"><a class="btn" href="slides-and-pixels/">Start with concept 1</a><a class="btn ghost" href="software/">Which software does what</a></div>
+    <p class="note">The tissue in the pictures is a public teaching sample (colon, FHL2 protein; Center for Microscopy and Molecular Imaging, from scikit-image). The table examples use the public Breast Cancer Wisconsin data. None of it comes from the study patients. · <span lang="bn">ছবির টিস্যু শেখার জন্য সবার খোলা একটা নমুনা (কোলন, FHL2 প্রোটিন)। টেবিলের উদাহরণ খোলা স্তন ক্যান্সার ডেটা থেকে। এই গবেষণার কোনো রোগীর তথ্য নয়।</span></p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/chl-nlphl-gata3-classification">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../easy.js"></script>
+</body>
+</html>

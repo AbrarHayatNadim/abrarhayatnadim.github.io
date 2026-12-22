@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Models: medical image AI | Abrar Hayat Nadim</title>
+  <meta name="description" content="Models: medical image AI concepts in simple English and Bangla, with pictures and code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../css/site.css">
+  <link rel="stylesheet" href="../../easy.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../../">Abrar Hayat Nadim<span>Research</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../slides-and-pixels/">Slides</a></li>
+        <li><a href="../finding-and-measuring-cells/">Cells</a></li>
+        <li><a href="../data-you-can-trust/">Data</a></li>
+        <li><a href="../models/">Models</a></li>
+        <li><a href="../training-proof-and-use/">Proof</a></li>
+        <li><a href="../software/">Software</a></li>
+        <li><a href="../../../../research/">All projects</a></li>
+        <li class="switch-mobile"><a href="../../../../professional/">Professional portfolio &rarr;</a></li>
+      </ul>
+      <a class="switch" href="../../../../professional/">Professional &rarr;</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../">Research projects</a> / <a href="../../">CHL vs. NLPHL</a> / <a href="../">Concepts</a> / Part 4</div>
+      <h1>Models</h1>
+      <div class="role" lang="bn">মডেল</div>
+      <p class="for-en">From the simplest model to the ones used on whole slides. Start simple: with few patients a small model is often the honest choice.</p><p class="for-bn" lang="bn">সবচেয়ে সহজ মডেল থেকে পুরো স্লাইডের মডেল পর্যন্ত। আগে সহজটা দিয়ে শুরু করুন। রোগী কম হলে ছোট মডেলই অনেক সময় সবচেয়ে সৎ পছন্দ।</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap easy">
+    <details class="toc" open><summary>8 concepts · <span lang="bn">৮টি ধারণা</span></summary><ol start="21"><li><a href="#c21"><span class="t-en">Logistic regression</span><span class="t-bn" lang="bn">লজিস্টিক রিগ্রেশন</span></a></li><li><a href="#c22"><span class="t-en">Decision tree and random forest</span><span class="t-bn" lang="bn">সিদ্ধান্ত গাছ ও র‍্যান্ডম ফরেস্ট</span></a></li><li><a href="#c23"><span class="t-en">Neural network</span><span class="t-bn" lang="bn">নিউরাল নেটওয়ার্ক</span></a></li><li><a href="#c24"><span class="t-en">CNN</span><span class="t-bn" lang="bn">সিএনএন</span></a></li><li><a href="#c25"><span class="t-en">Transfer learning</span><span class="t-bn" lang="bn">শেখা বিদ্যা কাজে লাগানো</span></a></li><li><a href="#c26"><span class="t-en">U-Net</span><span class="t-bn" lang="bn">ইউ-নেট</span></a></li><li><a href="#c27"><span class="t-en">Multiple instance learning</span><span class="t-bn" lang="bn">অনেক টুকরা, এক উত্তর</span></a></li><li><a href="#c28"><span class="t-en">Vision transformer and foundation models</span><span class="t-bn" lang="bn">ভিশন ট্রান্সফরমার ও ফাউন্ডেশন মডেল</span></a></li></ol></details>
+    <article class="topic" id="c21">
+      <h2><span class="num">21</span><span><span class="t-en">Logistic regression</span><span class="t-bn" lang="bn">লজিস্টিক রিগ্রেশন</span></span></h2>
+      <figure class="pic"><a href="../../img/21.webp" aria-label="Open the picture full size"><img src="../../img/21.webp" width="924" height="462" loading="lazy" alt="One measurement (nucleus size) against the chance of cancer. The S-shaped curve is the model."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">One measurement (nucleus size) against the chance of cancer. The S-shaped curve is the model.</p><p class="for-bn" lang="bn">নিউক্লিয়াসের আকার আর ক্যান্সারের সম্ভাবনা। S আকারের রেখাটাই মডেল।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সবচেয়ে সহজ কাজের মডেল। প্রতিটা বৈশিষ্ট্যের একটা ওজন থাকে, সব যোগ করে ০ থেকে ১-এর মধ্যে একটা সম্ভাবনা দেয়। ওজনগুলো ডাক্তার পড়ে বুঝতে পারেন।</p>
+          <h3>উদাহরণ</h3><p class="story">মা কপালে হাত দিয়ে, কাশি শুনে, চোখ দেখে বলেন জ্বর কি না। প্রতিটা লক্ষণের আলাদা গুরুত্ব। আসল তথ্যে, ৫৬৯টা স্তন বায়োপসিতে, এই সহজ মডেলই ৯৫% ঠিক বলে।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>scikit-learn, R-এর glm, SPSS-এ Analyze &gt; Regression &gt; Binary Logistic।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>The simplest useful classifier. It gives every feature a weight, adds them up, and turns the sum into a chance between 0 and 1. Doctors can read the weights.</p>
+          <h3>Example with data</h3><p class="story">Real data: 569 breast biopsies, each with 30 measurements of the nuclei, 212 of them cancer. Trained on 70% and tested on the rest, this simple model gets 95% right. A fancier model must beat this first.</p>
+          <h3>Which software</h3><p>scikit-learn, R <code>glm</code>, or SPSS: Analyze &gt; Regression &gt; Binary Logistic.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+d = load_breast_cancer()
+cancer = (d.target == 0).astype(int)
+train_x, test_x, train_y, test_y = train_test_split(
+    d.data, cancer, test_size=0.3, stratify=cancer, random_state=0)
+model = make_pipeline(StandardScaler(), LogisticRegression()).fit(train_x, train_y)
+print("test cases:", len(test_y))
+print(f"correct: {model.score(test_x, test_y):.1%}")</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">test cases: 171
+correct: 95.3%
+</pre></details>
+    </article>
+    <article class="topic" id="c22">
+      <h2><span class="num">22</span><span><span class="t-en">Decision tree and random forest</span><span class="t-bn" lang="bn">সিদ্ধান্ত গাছ ও র‍্যান্ডম ফরেস্ট</span></span></h2>
+      <figure class="pic"><a href="../../img/22.webp" aria-label="Open the picture full size"><img src="../../img/22.webp" width="1144" height="528" loading="lazy" alt="The first questions of a small tree, learned from the real data."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">The first questions of a small tree, learned from the real data.</p><p class="for-bn" lang="bn">আসল তথ্য থেকে শেখা ছোট একটা গাছের প্রথম কয়েকটা প্রশ্ন।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>সিদ্ধান্ত গাছ একটার পর একটা হ্যাঁ-না প্রশ্ন করে। র‍্যান্ডম ফরেস্টে একটু আলাদা আলাদা শত শত গাছ ভোট দেয়, তাই একটার চেয়ে বেশি ভরসার।</p>
+          <h3>উদাহরণ</h3><p class="story">জমির আলে সমস্যা হলে এক মুরুব্বির কথায় ভুল হতে পারে, কিন্তু পুরো গ্রামের সালিশে দশজন মিলে বললে ভুল কম হয়। একটা গাছ ৯০.৬% ঠিক, ১০০ গাছের জঙ্গল ৯৩.৬%।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>scikit-learn, XGBoost, LightGBM। QuPath-এর ভেতরেও আছে: Train object classifier।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>A decision tree asks yes/no questions one after another. A random forest grows hundreds of slightly different trees and lets them vote, which is steadier than one tree.</p>
+          <h3>Example with data</h3><p class="story">On the same 569 biopsies, one full tree gets 90.6% right on new cases. The forest of 100 trees gets 93.6%.</p>
+          <h3>Which software</h3><p>scikit-learn, XGBoost, LightGBM. QuPath has a random forest inside: Classify &gt; Object classification &gt; Train object classifier.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+d = load_breast_cancer()
+cancer = (d.target == 0).astype(int)
+a, b, ya, yb = train_test_split(d.data, cancer, test_size=0.3, stratify=cancer, random_state=0)
+for name, model in [("one tree", DecisionTreeClassifier(random_state=0)),
+                    ("forest", RandomForestClassifier(random_state=0))]:
+    print(f"{name}: {model.fit(a, ya).score(b, yb):.1%}")</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">one tree: 90.6%
+forest: 93.6%
+</pre></details>
+    </article>
+    <article class="topic" id="c23">
+      <h2><span class="num">23</span><span><span class="t-en">Neural network</span><span class="t-bn" lang="bn">নিউরাল নেটওয়ার্ক</span></span></h2>
+      <figure class="pic"><a href="../../img/23.webp" aria-label="Open the picture full size"><img src="../../img/23.webp" width="1144" height="440" loading="lazy" alt="A small network: three inputs, one hidden layer, one answer."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">A small network: three inputs, one hidden layer, one answer.</p><p class="for-bn" lang="bn">ছোট একটা নেটওয়ার্ক: তিনটা তথ্য, মাঝের স্তর, একটা উত্তর।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>স্তরে স্তরে সাজানো অনেকগুলো ছোট ক্যালকুলেটর, নাম নিউরন। প্রতিটা নিজের তথ্যগুলোকে ওজন দিয়ে গুণ করে, যোগ করে, আর ফল ধনাত্মক হলে তবেই সামনে পাঠায়।</p>
+          <h3>উদাহরণ</h3><p class="story">গ্রামের খবর। প্রথমজন শুনে যেটা জরুরি মনে করেন সেটা পরের জনকে বলেন, তিনি আবার বেছে বলেন তাঁর পরের জনকে। কাকে কতটা বিশ্বাস করবেন, সেটাই ওজন। এখানে ২, ৩, ১ থেকে হিসাব করে নিউরন পাঠাল ১।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>PyTorch, TensorFlow/Keras, ছোট টেবিলের জন্য scikit-learn-এর MLPClassifier।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>Many small calculators, called neurons, in layers. Each one multiplies its inputs by weights, adds them, and passes the result on only if it is positive (this rule is called ReLU).</p>
+          <h3>Example with data</h3><p class="story">A neuron gets size 2, brownness 3 and roundness 1. With weights 0.5, 1 and -2 and a starting value of -1, it sends on 1.</p>
+          <h3>Which software</h3><p>PyTorch, TensorFlow/Keras, or scikit-learn <code>MLPClassifier</code> for small tables.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>import numpy as np
+
+inputs = np.array([2, 3, 1])             # size, brownness, roundness
+weights = np.array([0.5, 1.0, -2.0])     # learned from examples
+bias = -1.0
+total = inputs @ weights + bias
+print("sum:", total)
+print("sent on (ReLU):", max(0.0, total))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">sum: 1.0
+sent on (ReLU): 1.0
+</pre></details>
+    </article>
+    <article class="topic" id="c24">
+      <h2><span class="num">24</span><span><span class="t-en">CNN</span><span class="t-bn" lang="bn">সিএনএন</span></span></h2>
+      <figure class="pic"><a href="../../img/24.webp" aria-label="Open the picture full size"><img src="../../img/24.webp" width="1144" height="341" loading="lazy" alt="What happens to the tissue inside: filtered, shrunk, filtered again. These filters are ready-made examples, not learned ones."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">What happens to the tissue inside: filtered, shrunk, filtered again. These filters are ready-made examples, not learned ones.</p><p class="for-bn" lang="bn">ভেতরে টিস্যুর কী হয়: ফিল্টার, ছোট করা, আবার ফিল্টার। ফিল্টারগুলো উদাহরণের জন্য তৈরি, শেখা নয়।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ছবির জন্য বানানো নিউরাল নেটওয়ার্ক। নিজের ফিল্টার নিজেই শেখে। প্রথম স্তর দেখে কিনারা, পরের স্তর দেখে নিউক্লিয়াস, তারপর বড় নকশা। মাঝে মাঝে ছবি ছোট করে নেয়, নাম পুলিং।</p>
+          <h3>উদাহরণ</h3><p class="story">বাচ্চা প্রথমে দাগ চেনে, তারপর অক্ষর, তারপর শব্দ, শেষে পুরো গল্প। CNN-ও তাই: দাগ, তারপর কোষ, তারপর রোগের নকশা। ১২৮ পিক্সেলের ছবি ছোট হতে হতে ১৬, কিন্তু একই টিস্যুর ৬৪ রকম রূপ।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>PyTorch বা TensorFlow/Keras, গ্রাফিক্স কার্ডসহ। Google Colab-এ সীমিত সময় বিনামূল্যে পাওয়া যায়।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>A convolutional neural network is built for pictures. It learns its own filters (concept 8). Early layers see edges, later layers see nuclei and patterns. Pooling shrinks the picture between layers.</p>
+          <h3>Example with data</h3><p class="story">The code is a small CNN for patches of 128 x 128. After three rounds of pooling the picture is 16 x 16, but with 64 different "views" of the tissue. The last layer gives two scores, one for CHL and one for NLPHL.</p>
+          <h3>Which software</h3><p>PyTorch or TensorFlow/Keras on a graphics card. Google Colab gives limited free access to one.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><p class="note">This one needs PyTorch and was not run for this page, so no result is shown. · <span lang="bn">এটা চালাতে PyTorch লাগে; এই পাতার জন্য চালানো হয়নি, তাই ফলাফল দেখানো হলো না।</span></p><pre>import torch
+from torch import nn
+
+model = nn.Sequential(
+    nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),    # 128 -&gt; 64
+    nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),   # 64 -&gt; 32
+    nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),   # 32 -&gt; 16
+    nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+    nn.Linear(64, 2),                                              # CHL, NLPHL
+)
+patches = torch.randn(8, 3, 128, 128)      # 8 colour patches
+print(model(patches).shape)                # expected: torch.Size([8, 2])</pre></details>
+    </article>
+    <article class="topic" id="c25">
+      <h2><span class="num">25</span><span><span class="t-en">Transfer learning</span><span class="t-bn" lang="bn">শেখা বিদ্যা কাজে লাগানো</span></span></h2>
+      <figure class="pic"><a href="../../img/25.webp" aria-label="Open the picture full size"><img src="../../img/25.webp" width="1144" height="352" loading="lazy" alt="The frozen part in grey and the small new part in orange."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">The frozen part in grey and the small new part in orange.</p><p class="for-bn" lang="bn">ধূসর অংশ আগের শেখা, কমলা ছোট অংশটা নতুন।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>যে নেটওয়ার্ক আগেই লাখ লাখ ছবি দেখে শিখেছে, সেটা নিয়ে শুরু করা। বেশিরভাগটা যেমন আছে রেখে শুধু শেষ অংশটা নিজের অল্প কয়েকটা কেস দিয়ে শেখানো।</p>
+          <h3>উদাহরণ</h3><p class="story">যিনি বিশ বছর রান্না করেন, তাঁকে নতুন একটা পদ শেখাতে এক দিন লাগে। যিনি কোনোদিন চুলা জ্বালাননি, তাঁর লাগবে মাস। ১ কোটির বেশি ওজন আগেই শেখা, নতুন শিখতে হবে মাত্র ১,০২৬টা।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>torchvision, timm। চিকিৎসার জন্য MONAI Model Zoo। প্যাথলজির মডেল Hugging Face-এ।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>Start with a network that has already learned from a huge set of pictures, keep most of it, and train only the last part on your own few cases.</p>
+          <h3>Example with data</h3><p class="story">ResNet-18 has about 11 million weights, learned from over a million ordinary photos. We freeze them and train a new last layer with only 1,026 weights. That suits a small study far better than starting from zero.</p>
+          <h3>Which software</h3><p>torchvision and timm for general models. MONAI Model Zoo for medical ones. Hugging Face for pathology models.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><p class="note">This one needs PyTorch and was not run for this page, so no result is shown. · <span lang="bn">এটা চালাতে PyTorch লাগে; এই পাতার জন্য চালানো হয়নি, তাই ফলাফল দেখানো হলো না।</span></p><pre>from torch import nn
+from torchvision.models import resnet18, ResNet18_Weights
+
+model = resnet18(weights=ResNet18_Weights.DEFAULT)   # already trained
+for weight in model.parameters():
+    weight.requires_grad = False                     # keep what it knows
+model.fc = nn.Linear(512, 2)                         # new last layer: CHL, NLPHL
+print(sum(w.numel() for w in model.parameters() if w.requires_grad))   # 512*2 + 2 = 1026</pre></details>
+    </article>
+    <article class="topic" id="c26">
+      <h2><span class="num">26</span><span><span class="t-en">U-Net</span><span class="t-bn" lang="bn">ইউ-নেট</span></span></h2>
+      <figure class="pic"><a href="../../img/26.webp" aria-label="Open the picture full size"><img src="../../img/26.webp" width="1144" height="462" loading="lazy" alt="The U shape, with the bridges between the two sides."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">The U shape, with the bridges between the two sides.</p><p class="for-bn" lang="bn">U আকার, দুই পাশের মাঝে সেতু।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>এই নেটওয়ার্ক প্রতিটা পিক্সেলের উত্তর দেয়, তাই কোষের সীমানা আঁকতে পারে। আগে ছবি ছোট করে মূল কথাটা বোঝে, তারপর আবার বড় করে। মাঝের সেতু দিয়ে খুঁটিনাটি পার হয়, তাই কিনারা স্পষ্ট থাকে।</p>
+          <h3>উদাহরণ</h3><p class="story">দর্জি আগে দূর থেকে পুরো মানুষটা দেখেন, তারপর কাছে এসে ফিতা দিয়ে মাপেন। দূরের দেখা আর কাছের মাপ, দুটো মিলিয়ে জামা কাটেন। ২৫৬ × ২৫৬ টুকরায় উত্তর আসে ৬৫,৫৩৬টা, প্রতি পিক্সেলে একটা।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>nnU-Net নিজেই নিজেকে সাজিয়ে নেয়। নিজে বানাতে MONAI। ফল দেখা যায় QuPath বা 3D Slicer-এ।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>A network that answers for every pixel, so it draws masks. It first shrinks the picture to understand it, then grows it back to full size. Bridges carry fine details across, so that outlines stay sharp.</p>
+          <h3>Example with data</h3><p class="story">A 256 x 256 patch goes down to 16 x 16 and back up. The answer is again 256 x 256: tumour cell or not, for 65,536 pixels.</p>
+          <h3>Which software</h3><p>nnU-Net sets itself up for your data. MONAI for building your own. Results can be opened in QuPath or 3D Slicer.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><p class="note">This one needs PyTorch and was not run for this page, so no result is shown. · <span lang="bn">এটা চালাতে PyTorch লাগে; এই পাতার জন্য চালানো হয়নি, তাই ফলাফল দেখানো হলো না।</span></p><pre>import torch
+from monai.networks.nets import UNet
+
+model = UNet(spatial_dims=2, in_channels=3, out_channels=2,
+             channels=(16, 32, 64, 128, 256), strides=(2, 2, 2, 2), num_res_units=2)
+patch = torch.randn(1, 3, 256, 256)
+print(model(patch).shape)        # expected: (1, 2, 256, 256), an answer for every pixel</pre></details>
+    </article>
+    <article class="topic" id="c27">
+      <h2><span class="num">27</span><span><span class="t-en">Multiple instance learning</span><span class="t-bn" lang="bn">অনেক টুকরা, এক উত্তর</span></span></h2>
+      <figure class="pic"><a href="../../img/27.webp" aria-label="Open the picture full size"><img src="../../img/27.webp" width="946" height="473" loading="lazy" alt="The patches of the photo, brighter where a simple rule (brown share) gives more attention."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">The patches of the photo, brighter where a simple rule (brown share) gives more attention.</p><p class="for-bn" lang="bn">ছবির টুকরাগুলো; যেটা বেশি উজ্জ্বল সেটায় মনোযোগ বেশি (এখানে সহজ নিয়ম: বাদামির ভাগ)।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>পুরো স্লাইডের রোগ জানি, কিন্তু কোন টুকরায় কী আছে জানি না। MIL স্লাইডকে টুকরার একটা থলে ভাবে, কোন টুকরা কত জরুরি তা ঠিক করে, তারপর পুরো থলের একটা উত্তর দেয়।</p>
+          <h3>উদাহরণ</h3><p class="story">এক ঝুড়ি আমের একটা পচা হলে পুরো ঝুড়ি থেকেই গন্ধ আসে। ভালো আমগুলোর গড় করলে পচাটা ধরা পড়ে না, নাক সোজা ওটার দিকেই যায়। হজকিন লিম্ফোমায় টিউমার কোষ অল্প, তাই এই "নাক", মানে অ্যাটেনশন, খুব কাজের।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>CLAM ও TIAToolbox। পুরো কাজের জন্য Slideflow।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>We know the diagnosis of the whole slide but not of each patch. Multiple instance learning (MIL) treats the slide as a bag of patches, gives each patch an importance (attention), and makes one decision for the bag.</p>
+          <h3>Example with data</h3><p class="story">Four patches have attention scores 0, 0, 3 and 1. Turned into shares, patch 3 gets 81%. The slide score is the weighted average, 0.77, although most patches look harmless. This matters in Hodgkin lymphoma, where tumour cells are few.</p>
+          <h3>Which software</h3><p>CLAM and TIAToolbox for whole slides. Slideflow for a full pipeline.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>import numpy as np
+
+attention = np.array([0.0, 0.0, 3.0, 1.0])       # how interesting is each patch?
+patch_score = np.array([0.1, 0.2, 0.9, 0.3])     # how suspicious is each patch?
+share = np.exp(attention) / np.exp(attention).sum()
+print("shares:", share.round(2).tolist())
+print("slide score:", round(float(share @ patch_score), 2))
+print("plain average:", round(float(patch_score.mean()), 2))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">shares: [0.04, 0.04, 0.81, 0.11]
+slide score: 0.77
+plain average: 0.38
+</pre></details>
+    </article>
+    <article class="topic" id="c28">
+      <h2><span class="num">28</span><span><span class="t-en">Vision transformer and foundation models</span><span class="t-bn" lang="bn">ভিশন ট্রান্সফরমার ও ফাউন্ডেশন মডেল</span></span></h2>
+      <figure class="pic"><a href="../../img/28.webp" aria-label="Open the picture full size"><img src="../../img/28.webp" width="528" height="528" loading="lazy" alt="One patch cut into squares, with lines from one square to others it may look at."></a>
+        <figcaption><span class="zoom">Tap to enlarge · <span lang="bn">বড় করতে চাপুন</span></span><p class="for-en">One patch cut into squares, with lines from one square to others it may look at.</p><p class="for-bn" lang="bn">একটা টুকরা ছোট চারকোনায় কাটা, একটা থেকে অন্যগুলোর দিকে দাগ।</p></figcaption></figure>
+      <div class="pair">
+        <div class="side bn" lang="bn">
+          <h3>সহজ কথায়</h3><p>ভিশন ট্রান্সফরমার ছবিকে ছোট ছোট চারকোনায় কাটে, আর প্রতিটা চারকোনা বাকি সবগুলোর দিকে তাকায়। ফাউন্ডেশন মডেল হলো খুব বড় ট্রান্সফরমার, যা লেবেল ছাড়াই অসংখ্য স্লাইড দেখে শিখেছে। আপনি তার শেখাটা নিয়ে ওপরে ছোট একটা মডেল বসান।</p>
+          <h3>উদাহরণ</h3><p class="story">ধাঁধার টুকরা মেলানোর সময় একটা টুকরা হাতে নিয়ে বাকি সবগুলোর সঙ্গে মিলিয়ে দেখেন। এখানে ১৯৬টা টুকরা, প্রত্যেকে সবার সঙ্গে মিলিয়ে দেখে। আর ফাউন্ডেশন মডেল হলো এমন একজন, যিনি লাখো ধাঁধা আগেই মিলিয়েছেন।</p>
+          <h3>কোন সফটওয়্যারে</h3><p>Hugging Face ও timm। কয়েকটা মডেলে অনুমতি লাগে, আর শুধু গবেষণার জন্য; লাইসেন্স পড়ে নিন।</p>
+        </div>
+        <div class="side en">
+          <h3>What it is</h3><p>A vision transformer cuts a patch into small squares and lets every square look at every other one. Foundation models are huge transformers trained on very many slides without labels. You use them to turn a patch into a list of numbers, then train a small model on top.</p>
+          <h3>Example with data</h3><p class="story">A 224 x 224 patch with squares of 16 pixels becomes 196 squares. Well-known pathology models include UNI, CONCH, Virchow and Prov-GigaPath. UNI was trained on more than 100,000 slides.</p>
+          <h3>Which software</h3><p>Hugging Face and timm. Several of these models need an access request and allow research use only, so read the licence.</p>
+        </div>
+      </div>
+      <details><summary>See the code · <span lang="bn">কোড দেখুন</span></summary><pre>patch, square = 224, 16
+squares = (patch // square) ** 2
+print("squares:", squares)
+print("pairs that look at each other:", squares ** 2)
+cases, numbers_per_case = 53, 1024          # one summary of 1024 numbers for each case
+print("table for a small model:", (cases, numbers_per_case))</pre><div class="out-label">It prints · <span lang="bn">ফলাফল</span></div><pre class="out">squares: 196
+pairs that look at each other: 38416
+table for a small model: (53, 1024)
+</pre></details>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../data-you-can-trust/">&larr; Data you can trust</a><a class="btn" href="../training-proof-and-use/">Next: Training, proof and real use &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../../research/">Research projects</a> &middot; <a href="https://github.com/AbrarHayatNadim/chl-nlphl-gata3-classification">Code on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../easy.js"></script>
+</body>
+</html>
