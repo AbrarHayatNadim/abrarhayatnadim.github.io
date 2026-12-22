@@ -48,6 +48,16 @@
     <details class="toc" open><summary>20 topics · <span lang="bn">২০টি বিষয়</span></summary><ol><li><a href="#t1"><span class="t-en">What is an API</span><span class="t-bn" lang="bn">এপিআই কী</span></a></li><li><a href="#t2"><span class="t-en">REST</span><span class="t-bn" lang="bn">রেস্ট</span></a></li><li><a href="#t3"><span class="t-en">HTTP Methods</span><span class="t-bn" lang="bn">এইচটিটিপি মেথড</span></a></li><li><a href="#t4"><span class="t-en">Status Codes</span><span class="t-bn" lang="bn">স্ট্যাটাস কোড</span></a></li><li><a href="#t5"><span class="t-en">Request &amp; Response</span><span class="t-bn" lang="bn">রিকোয়েস্ট ও রেসপন্স</span></a></li><li><a href="#t6"><span class="t-en">Headers</span><span class="t-bn" lang="bn">হেডার</span></a></li><li><a href="#t7"><span class="t-en">JSON</span><span class="t-bn" lang="bn">জেসন</span></a></li><li><a href="#t8"><span class="t-en">Endpoints &amp; Resources</span><span class="t-bn" lang="bn">এন্ডপয়েন্ট ও রিসোর্স</span></a></li><li><a href="#t9"><span class="t-en">Query &amp; Path Params</span><span class="t-bn" lang="bn">কোয়েরি ও পাথ প্যারামিটার</span></a></li><li><a href="#t10"><span class="t-en">API Keys</span><span class="t-bn" lang="bn">এপিআই কি</span></a></li><li><a href="#t11"><span class="t-en">OAuth 2.0 &amp; JWT</span><span class="t-bn" lang="bn">ওঅথ ২.০ ও জেডব্লিউটি</span></a></li><li><a href="#t12"><span class="t-en">Rate Limiting</span><span class="t-bn" lang="bn">এপিআই রেট লিমিটিং</span></a></li><li><a href="#t13"><span class="t-en">Pagination</span><span class="t-bn" lang="bn">পেজিনেশন</span></a></li><li><a href="#t14"><span class="t-en">Versioning</span><span class="t-bn" lang="bn">ভার্সনিং</span></a></li><li><a href="#t15"><span class="t-en">Idempotency</span><span class="t-bn" lang="bn">এপিআই আইডেমপোটেন্সি</span></a></li><li><a href="#t16"><span class="t-en">CORS</span><span class="t-bn" lang="bn">কর্স</span></a></li><li><a href="#t17"><span class="t-en">GraphQL</span><span class="t-bn" lang="bn">গ্রাফকিউএল</span></a></li><li><a href="#t18"><span class="t-en">gRPC</span><span class="t-bn" lang="bn">জিআরপিসি</span></a></li><li><a href="#t19"><span class="t-en">Webhooks</span><span class="t-bn" lang="bn">ওয়েবহুক</span></a></li><li><a href="#t20"><span class="t-en">OpenAPI Docs</span><span class="t-bn" lang="bn">ওপেনএপিআই ডকস</span></a></li></ol></details>
     <article class="topic" id="t1">
       <h2><span class="num">1</span><span><span class="t-en">What is an API</span><span class="t-bn" lang="bn">এপিআই কী</span></span></h2>
+      <div class="anim" data-scene="1" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>এপিআই হলো এক প্রোগ্রামের আরেক প্রোগ্রামের কাছে কিছু চাওয়ার বাঁধা নিয়ম। ভেতরে কাজটা কীভাবে হয়, তা জানার দরকার পড়ে না।</p>
@@ -64,6 +74,16 @@ your app  &lt;-- &quot;31 degrees, rain&quot; --   weather API</pre></details>
     </article>
     <article class="topic" id="t2">
       <h2><span class="num">2</span><span><span class="t-en">REST</span><span class="t-bn" lang="bn">রেস্ট</span></span></h2>
+      <div class="anim" data-scene="2" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>রেস্ট হলো ওয়েব এপিআই বানানোর একটা জনপ্রিয় ধরন। প্রতিটা জিনিসের একটা ঠিকানা থাকে, আর কাজ মাত্র কয়েকটা: দেখা, যোগ করা, বদলানো, মোছা। সার্ভার আগের কথা মনে রাখে না, তাই প্রতিবার পুরো কথাটা বলতে হয়।</p>
@@ -82,6 +102,16 @@ DELETE /teas/5      remove tea number 5</pre></details>
     </article>
     <article class="topic" id="t3">
       <h2><span class="num">3</span><span><span class="t-en">HTTP Methods</span><span class="t-bn" lang="bn">এইচটিটিপি মেথড</span></span></h2>
+      <div class="anim" data-scene="3" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>মেথড বলে দেয় কী কাজ করতে চান। GET মানে দেখা, POST মানে নতুন যোগ, PUT মানে পুরোটা বদল, PATCH মানে একটু অংশ বদল, DELETE মানে মোছা।</p>
@@ -101,6 +131,16 @@ DELETE /orders/7     cancel order 7</pre></details>
     </article>
     <article class="topic" id="t4">
       <h2><span class="num">4</span><span><span class="t-en">Status Codes</span><span class="t-bn" lang="bn">স্ট্যাটাস কোড</span></span></h2>
+      <div class="anim" data-scene="4" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>তিন অঙ্কের একটা নম্বর, যেটা বলে কাজটা হলো কি না। ২ দিয়ে শুরু মানে হয়েছে, ৩ মানে অন্য ঠিকানায় দেখো, ৪ মানে আপনার দিকে ভুল, ৫ মানে সার্ভারের দিকে সমস্যা।</p>
@@ -123,6 +163,16 @@ DELETE /orders/7     cancel order 7</pre></details>
     </article>
     <article class="topic" id="t5">
       <h2><span class="num">5</span><span><span class="t-en">Request &amp; Response</span><span class="t-bn" lang="bn">রিকোয়েস্ট ও রেসপন্স</span></span></h2>
+      <div class="anim" data-scene="5" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>রিকোয়েস্ট মানে আপনি যা চাইলেন। রেসপন্স মানে যা ফেরত এল। ইন্টারনেটের কথাবার্তা এই চাওয়া আর পাওয়া দিয়েই চলে।</p>
@@ -142,6 +192,16 @@ Host: teashop.example           Content-Type: application/json
     </article>
     <article class="topic" id="t6">
       <h2><span class="num">6</span><span><span class="t-en">Headers</span><span class="t-bn" lang="bn">হেডার</span></span></h2>
+      <div class="anim" data-scene="6" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>হেডার হলো রিকোয়েস্ট বা রেসপন্সের গায়ে লাগানো ছোট ছোট নোট: কোন ভাষা, কোন ধরন, কে পাঠাল।</p>
@@ -159,6 +219,16 @@ Accept-Language: bn                 please answer in Bangla</pre></details>
     </article>
     <article class="topic" id="t7">
       <h2><span class="num">7</span><span><span class="t-en">JSON</span><span class="t-bn" lang="bn">জেসন</span></span></h2>
+      <div class="anim" data-scene="7" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>জেসন হলো তথ্য লেখার সহজ নিয়ম: বাঁয়ে ঘরের নাম, ডানে তার মান। মানুষও পড়তে পারে, কম্পিউটারও পারে।</p>
@@ -180,6 +250,16 @@ tea</pre></details>
     </article>
     <article class="topic" id="t8">
       <h2><span class="num">8</span><span><span class="t-en">Endpoints &amp; Resources</span><span class="t-bn" lang="bn">এন্ডপয়েন্ট ও রিসোর্স</span></span></h2>
+      <div class="anim" data-scene="8" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>রিসোর্স মানে জিনিসটা, যেমন চা বা অর্ডার। এন্ডপয়েন্ট মানে জিনিসটা যে ঠিকানায় পাওয়া যায়।</p>
@@ -199,6 +279,16 @@ teashop.example    the shop
     </article>
     <article class="topic" id="t9">
       <h2><span class="num">9</span><span><span class="t-en">Query &amp; Path Params</span><span class="t-bn" lang="bn">কোয়েরি ও পাথ প্যারামিটার</span></span></h2>
+      <div class="anim" data-scene="9" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>পাথ প্যারামিটার বলে কোনটা চাই। কোয়েরি প্যারামিটার আসে <code>?</code> চিহ্নের পরে, আর বলে কেমন করে চাই।</p>
@@ -219,6 +309,16 @@ query: {&#x27;size&#x27;: [&#x27;large&#x27;], &#x27;sugar&#x27;: [&#x27;no&#x27
     </article>
     <article class="topic" id="t10">
       <h2><span class="num">10</span><span><span class="t-en">API Keys</span><span class="t-bn" lang="bn">এপিআই কি</span></span></h2>
+      <div class="anim" data-scene="10" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>এপিআই কি হলো লম্বা একটা গোপন কোড, যেটা দেখে বোঝা যায় কোন অ্যাপ চাইছে। এটা গোপন রাখতে হয়, অন্যের হাতে গেলে সে আপনার নামে কাজ চালাবে।</p>
@@ -238,6 +338,16 @@ print(&quot;key loaded:&quot;, key[:4] + &quot;****&quot;)</pre><div class="out-
     </article>
     <article class="topic" id="t11">
       <h2><span class="num">11</span><span><span class="t-en">OAuth 2.0 &amp; JWT</span><span class="t-bn" lang="bn">ওঅথ ২.০ ও জেডব্লিউটি</span></span></h2>
+      <div class="anim" data-scene="11" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>ওঅথ দিয়ে কোনো অ্যাপ আপনার অ্যাকাউন্টের একটা অংশ ব্যবহার করতে পারে, কিন্তু পাসওয়ার্ড জানতে পারে না। জেডব্লিউটি হলো সিল মারা পাস। লেখা সবাই পড়তে পারে, কিন্তু বদলাতে গেলে সিল মেলে না।</p>
@@ -265,6 +375,16 @@ fake pass: False</pre></details>
     </article>
     <article class="topic" id="t12">
       <h2><span class="num">12</span><span><span class="t-en">Rate Limiting</span><span class="t-bn" lang="bn">এপিআই রেট লিমিটিং</span></span></h2>
+      <div class="anim" data-scene="12" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>এপিআই বলে দেয় প্রতি মিনিটে বা দিনে কতবার ডাকা যাবে। বেশি হলে ৪২৯ নম্বর আসে, মানে "একটু থামুন"।</p>
@@ -283,6 +403,16 @@ Retry-After: 60
     </article>
     <article class="topic" id="t13">
       <h2><span class="num">13</span><span><span class="t-en">Pagination</span><span class="t-bn" lang="bn">পেজিনেশন</span></span></h2>
+      <div class="anim" data-scene="13" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>সব তথ্য একসঙ্গে না পাঠিয়ে পাতায় পাতায় ভাগ করে পাঠানো।</p>
@@ -308,6 +438,16 @@ print(page(3))</pre><div class="out-label">It prints · <span lang="bn">ফল�
     </article>
     <article class="topic" id="t14">
       <h2><span class="num">14</span><span><span class="t-en">Versioning</span><span class="t-bn" lang="bn">ভার্সনিং</span></span></h2>
+      <div class="anim" data-scene="14" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>এপিআইতে বড় বদল এলে নতুনটার নতুন নম্বর দিন, আর পুরোনোটা কিছুদিন চালু রাখুন, যাতে পুরোনো অ্যাপ হঠাৎ অচল না হয়।</p>
@@ -324,6 +464,16 @@ GET /v2/teas/5   -&gt;  {&quot;name&quot;: {&quot;en&quot;: &quot;Milk tea&quot;
     </article>
     <article class="topic" id="t15">
       <h2><span class="num">15</span><span><span class="t-en">Idempotency</span><span class="t-bn" lang="bn">এপিআই আইডেমপোটেন্সি</span></span></h2>
+      <div class="anim" data-scene="15" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>একই অনুরোধ দুবার এলেও ফল যেন একবারের মতোই থাকে। GET, PUT, DELETE এভাবেই চলার কথা। POST-এ এটা নিজে থেকে হয় না, তাই টাকা-পয়সার কাজে আলাদা একটা চাবি (কি) দেওয়া হয়।</p>
@@ -343,6 +493,16 @@ Second time  -&gt;  same answer again, no new money taken</pre></details>
     </article>
     <article class="topic" id="t16">
       <h2><span class="num">16</span><span><span class="t-en">CORS</span><span class="t-bn" lang="bn">কর্স</span></span></h2>
+      <div class="anim" data-scene="16" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>কর্স হলো ব্রাউজারের একটা নিয়ম। এক সাইটের পাতা অন্য সাইটের উত্তর পড়তে পারবে না, যদি না অন্য সাইটটা বলে, "একে দেওয়া যাবে।"</p>
@@ -360,6 +520,16 @@ Browser:        allowed, the page may read the answer</pre></details>
     </article>
     <article class="topic" id="t17">
       <h2><span class="num">17</span><span><span class="t-en">GraphQL</span><span class="t-bn" lang="bn">গ্রাফকিউএল</span></span></h2>
+      <div class="anim" data-scene="17" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>গ্রাফকিউএলে অ্যাপ নিজেই লিখে দেয় ঠিক কোন কোন তথ্য চাই, আর শুধু সেগুলোই আসে।</p>
@@ -381,6 +551,16 @@ Browser:        allowed, the page may read the answer</pre></details>
     </article>
     <article class="topic" id="t18">
       <h2><span class="num">18</span><span><span class="t-en">gRPC</span><span class="t-bn" lang="bn">জিআরপিসি</span></span></h2>
+      <div class="anim" data-scene="18" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>জিআরপিসি দিয়ে এক প্রোগ্রাম দূরের আরেক প্রোগ্রামের কাজ এমনভাবে ডাকে, যেন পাশেই আছে। লেখার বদলে ছোট সাংকেতিক তথ্য যায়, তাই খুব দ্রুত।</p>
@@ -400,6 +580,16 @@ message Tea        { string name = 1; int32 price = 2; }</pre></details>
     </article>
     <article class="topic" id="t19">
       <h2><span class="num">19</span><span><span class="t-en">Webhooks</span><span class="t-bn" lang="bn">ওয়েবহুক</span></span></h2>
+      <div class="anim" data-scene="19" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>বারবার "হয়েছে?" জিজ্ঞেস না করে নিজের ঠিকানা দিয়ে আসা। কিছু ঘটলে ওরাই জানাবে।</p>
@@ -417,6 +607,16 @@ message Tea        { string name = 1; int32 price = 2; }</pre></details>
     </article>
     <article class="topic" id="t20">
       <h2><span class="num">20</span><span><span class="t-en">OpenAPI Docs</span><span class="t-bn" lang="bn">ওপেনএপিআই ডকস</span></span></h2>
+      <div class="anim" data-scene="20" hidden>
+        <div class="stage"><button type="button" class="p-big"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play · চালান</span></button></div>
+        <div class="ctrl">
+          <button type="button" class="p-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 4L6 12l11 8zM4 4h2v16H4z"/></svg></button>
+          <button type="button" class="p-play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button type="button" class="p-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l11 8-11 8zM18 4h2v16h-2z"/></svg></button>
+          <span class="p-count"></span>
+        </div>
+        <div class="cap" aria-live="polite"><p class="cap-bn for-bn" lang="bn">চালান চাপলে গল্পটা শুরু হবে।</p><p class="cap-en for-en">Press play to start the story.</p></div>
+      </div>
       <div class="pair">
         <div class="side bn" lang="bn">
           <h3>সহজ কথায়</h3><p>ওপেনএপিআই হলো এপিআইয়ের বিবরণ লেখার বাঁধা নিয়ম: কোন ঠিকানা আছে, কী পাঠাতে হবে, কী ফেরত আসবে।</p>
@@ -442,6 +642,8 @@ paths:
     </article>
     <div class="btns pager"><a class="btn ghost" href="../sql/">&larr; SQL</a><a class="btn" href="../microservices/">Next: Microservices &rarr;</a></div>
   </main>
+  <script src="scenes.js" defer></script>
+  <script src="../anim.js" defer></script>
 
   <footer>
     <div class="wrap">
