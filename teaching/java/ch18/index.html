@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 18: java.lang: the tools you always have | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 18: java.lang: the tools you always have, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 18</div>
+      <h1>java.lang: the tools you always have</h1>
+      <div class="role for-bn" lang="bn">java.lang: সবসময় হাতের কাছের টুল</div>
+      <p class="for-bn" lang="bn">এই প্যাকেজ import ছাড়াই থাকে। সবচেয়ে কাজের ড্রয়ারগুলো ঘুরে দেখা।</p><p class="for-en">This package is there without any import. A walk through its most useful drawers.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>7 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s18-1"><b>18.1</b> <span class="for-en">What the number boxes can do</span> <span class="for-bn t-bn" lang="bn">সংখ্যার বাক্সগুলো কী পারে</span></a></li><li><a href="#s18-2"><b>18.2</b> <span class="for-en">The machine itself: Runtime and Process</span> <span class="for-bn t-bn" lang="bn">যন্ত্রটা নিজে: Runtime ও Process</span></a></li><li><a href="#s18-3"><b>18.3</b> <span class="for-en">System: clock, copy machine, settings</span> <span class="for-bn t-bn" lang="bn">System: ঘড়ি, কপি মেশিন, সেটিং</span></a></li><li><a href="#s18-4"><b>18.4</b> <span class="for-en">Copying an object, and asking a class</span> <span class="for-bn t-bn" lang="bn">অবজেক্ট কপি, আর ক্লাসকে জিজ্ঞেস</span></a></li><li><a href="#s18-5"><b>18.5</b> <span class="for-en">Math</span> <span class="for-bn t-bn" lang="bn">Math</span></a></li><li><a href="#s18-6"><b>18.6</b> <span class="for-en">Where am I? Stack traces and thread pockets</span> <span class="for-bn t-bn" lang="bn">আমি কোথায়? স্ট্যাক ট্রেস ও থ্রেডের পকেট</span></a></li><li><a href="#s18-7"><b>18.7</b> <span class="for-en">Four small promises</span> <span class="for-bn t-bn" lang="bn">চারটা ছোট প্রতিশ্রুতি</span></a></li></ol></details>
+    <article class="topic" id="s18-1">
+      <h2><span class="num">18.1</span> <span class="for-en t-en">What the number boxes can do</span> <span class="for-bn t-bn" lang="bn">সংখ্যার বাক্সগুলো কী পারে</span></h2>
+      <div class="cv" data-kind="story" data-id="s18-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Integer</code>, <code>Double</code>, <code>Character</code> সাহায্যকারীতে ভরা: লেখা থেকে সংখ্যা, বাইনারিতে দেখানো, সবচেয়ে বড় মান, অক্ষর পরীক্ষা। <code>Double</code> দুটো অদ্ভুত মানও চেনে: <code>Infinity</code> আর <code>NaN</code>, "সংখ্যা নয়"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Integer</code>, <code>Double</code> and <code>Character</code> are full of helpers: turn text into numbers, show a number in binary, ask for the biggest value, test letters. <code>Double</code> also knows two odd values: <code>Infinity</code> and <code>NaN</code>, "not a number".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s18-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/NumberTools.java">NumberTools.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">চার্টে হঠাৎ NaN দেখলে বুঝবেন কেউ 0.0-কে 0.0 দিয়ে ভাগ করেছে। জিজ্ঞেস করুন <code>Double.isNaN(x)</code>।</p><p class="for-en">If a chart suddenly shows NaN, somebody divided 0.0 by 0.0. Ask with <code>Double.isNaN(x)</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>x == Double.NaN</code> সবসময় মিথ্যা, NaN-এর নিজের বেলায়ও।</p><p class="for-en"><code>x == Double.NaN</code> is always false, even for NaN itself.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>parseInt(), parseDouble() <span class="for-bn" lang="bn">লেখা থেকে সংখ্যা</span></dt><dd class="for-en">Turn text into a number.</dd><dd class="for-bn" lang="bn">লেখাকে সংখ্যা বানায়।</dd></div><div><dt>NaN <span class="for-bn" lang="bn">সংখ্যা নয়</span></dt><dd class="for-en">The result of an impossible calculation.</dd><dd class="for-bn" lang="bn">অসম্ভব হিসাবের ফল।</dd></div><div><dt>Number <span class="for-bn" lang="bn">নাম্বার</span></dt><dd class="for-en">The parent of all number boxes.</dd><dd class="for-bn" lang="bn">সব সংখ্যার বাক্সের মা-বাবা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s18-2">
+      <h2><span class="num">18.2</span> <span class="for-en t-en">The machine itself: Runtime and Process</span> <span class="for-bn t-bn" lang="bn">যন্ত্রটা নিজে: Runtime ও Process</span></h2>
+      <div class="cv" data-kind="story" data-id="s18-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Runtime</code> বলে কয়টা প্রসেসর আর কত মেমরি। <code>ProcessBuilder</code> আরেক প্রোগ্রাম চালায়, সে কী বলে আর কোন সংখ্যায় শেষ হয় তা পড়তে দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Runtime</code> tells how many processors and how much memory you have. <code>ProcessBuilder</code> starts another program and lets you read what it says and which number it ends with.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s18-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Machine.java">Machine.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Maven-এর মতো টুল এভাবেই কম্পাইলার, টেস্ট, Git চালায়।</p><p class="for-en">Build tools such as Maven start the compiler, the tests and Git in this way.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অচেনা কারও লেখা দিয়ে কমান্ড বানাবেন না।</p><p class="for-en">Never build a command out of text that a stranger typed.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Runtime <span class="for-bn" lang="bn">রানটাইম</span></dt><dd class="for-en">Facts about the running Java machine.</dd><dd class="for-bn" lang="bn">চলমান জাভা মেশিনের তথ্য।</dd></div><div><dt>ProcessBuilder, Process <span class="for-bn" lang="bn">অন্য প্রোগ্রাম চালানো</span></dt><dd class="for-en">Starts another program and holds on to it.</dd><dd class="for-bn" lang="bn">আরেক প্রোগ্রাম চালায় ও ধরে রাখে।</dd></div><div><dt>exit value <span class="for-bn" lang="bn">শেষের সংখ্যা</span></dt><dd class="for-en">0: success. Anything else: trouble.</dd><dd class="for-bn" lang="bn">০: সফল। অন্য কিছু: সমস্যা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s18-3">
+      <h2><span class="num">18.3</span> <span class="for-en t-en">System: clock, copy machine, settings</span> <span class="for-bn t-bn" lang="bn">System: ঘড়ি, কপি মেশিন, সেটিং</span></h2>
+      <div class="cv" data-kind="story" data-id="s18-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>System.nanoTime()</code> মাপে কতক্ষণ লাগল। <code>System.arraycopy</code> অ্যারের টুকরো খুব দ্রুত কপি করে। <code>System.getProperty</code> জাভার সেটিং পড়ে, <code>System.getenv</code> কম্পিউটারের। <code>System.exit(0)</code> সঙ্গে সঙ্গে শেষ করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>System.nanoTime()</code> measures how long something takes. <code>System.arraycopy</code> copies pieces of arrays very quickly. <code>System.getProperty</code> reads Java's settings, <code>System.getenv</code> those of the computer. <code>System.exit(0)</code> ends the program at once.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s18-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SystemTools.java">SystemTools.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>ArrayList</code> বাড়ে <code>arraycopy</code> দিয়ে: ভরে গেলে বড় অ্যারে বানিয়ে সব কপি করে।</p><p class="for-en"><code>ArrayList</code> grows with <code>arraycopy</code>: when it is full it makes a bigger array and copies everything over.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ঘড়ি ঠিক করলে <code>currentTimeMillis</code> লাফ দেয়। মাপতে <code>nanoTime</code> নিন।</p><p class="for-en"><code>currentTimeMillis</code> jumps when the clock is set. For measuring take <code>nanoTime</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>nanoTime() <span class="for-bn" lang="bn">ন্যানো সময়</span></dt><dd class="for-en">A stopwatch, in billionths of a second.</dd><dd class="for-bn" lang="bn">স্টপওয়াচ, সেকেন্ডের শতকোটি ভাগে।</dd></div><div><dt>arraycopy() <span class="for-bn" lang="bn">অ্যারে কপি</span></dt><dd class="for-en">Copies a piece of an array.</dd><dd class="for-bn" lang="bn">অ্যারের একটা টুকরো কপি করে।</dd></div><div><dt>property <span class="for-bn" lang="bn">সেটিং</span></dt><dd class="for-en">A name with a value, such as <code>os.name</code>.</dd><dd class="for-bn" lang="bn">মানসহ নাম, যেমন <code>os.name</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s18-4">
+      <h2><span class="num">18.4</span> <span class="for-en t-en">Copying an object, and asking a class</span> <span class="for-bn t-bn" lang="bn">অবজেক্ট কপি, আর ক্লাসকে জিজ্ঞেস</span></h2>
+      <div class="cv" data-kind="story" data-id="s18-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>clone()</code> অবজেক্টের কপি বানায়, তবে শুধু ওপরের স্তর: ভেতরের জিনিস তখনো ভাগের। ক্লাসকে <code>Cloneable</code> দিয়ে অনুমতি দিতে হয়। আর <code>getClass()</code> দেয় একটা <code>Class</code> অবজেক্ট, যাকে নাম আর মা-বাবা জিজ্ঞেস করা যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>clone()</code> makes a copy of an object, but only the top layer: things inside are still shared. The class must allow it with <code>Cloneable</code>. And <code>getClass()</code> gives you a <code>Class</code> object, where you can ask for its name and its parent.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s18-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Copies.java">Copies.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অনেক দল এর বদলে "কপি কনস্ট্রাক্টর" লেখে: <code>new Order(oldOrder)</code>। clone-এর চেয়ে পরিষ্কার।</p><p class="for-en">Many teams write a "copy constructor" instead: <code>new Order(oldOrder)</code>. It is clearer than clone.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ওপরের স্তরের কপির পর ভেতরের অ্যারে বদলালে দুটোই বদলায়।</p><p class="for-en">After a shallow copy, changing an array inside changes both.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>clone(), Cloneable <span class="for-bn" lang="bn">কপি</span></dt><dd class="for-en">Copies the top layer of an object.</dd><dd class="for-bn" lang="bn">অবজেক্টের ওপরের স্তর কপি করে।</dd></div><div><dt>shallow copy <span class="for-bn" lang="bn">অগভীর কপি</span></dt><dd class="for-en">The things inside are shared, not copied.</dd><dd class="for-bn" lang="bn">ভেতরের জিনিস কপি হয় না, ভাগে থাকে।</dd></div><div><dt>Class, ClassLoader <span class="for-bn" lang="bn">ক্লাসের পরিচয়</span></dt><dd class="for-en">Facts about a class, and who brings it into memory.</dd><dd class="for-bn" lang="bn">ক্লাসের তথ্য, আর কে তাকে মেমরিতে আনে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s18-5">
+      <h2><span class="num">18.5</span> <span class="for-en t-en">Math</span> <span class="for-bn t-bn" lang="bn">Math</span></h2>
+      <div class="cv" data-kind="story" data-id="s18-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>মূল, ঘাত, গোল করা, দুটোর বড়টা, এলোমেলো সংখ্যা: <code>Math</code>-এ সব আছে। <code>round</code> কাছেরটায় যায়, <code>floor</code> নিচে, <code>ceil</code> ওপরে। <code>addExact</code> সংখ্যা উপচালে চুপ না থেকে অভিযোগ করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Roots, powers, rounding, the bigger of two, a random number: <code>Math</code> has it. <code>round</code> goes to the nearest, <code>floor</code> down, <code>ceil</code> up. <code>addExact</code> complains when a number runs over instead of being silent.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s18-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Maths.java">Maths.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">২৫টা ডিম, প্রতি বাক্সে ১২টা। কয় বাক্স? <code>Math.ceil(25 / 12.0)</code>: ৩।</p><p class="for-en">How many boxes for 25 eggs, 12 in each? <code>Math.ceil(25 / 12.0)</code>: 3.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>Math.sin(90)</code> ১ নয়: কোণ রেডিয়ানে। <code>Math.toRadians(90)</code> নিন।</p><p class="for-en"><code>Math.sin(90)</code> is not 1: angles are in radians. Use <code>Math.toRadians(90)</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>floor(), ceil(), round() <span class="for-bn" lang="bn">নিচে, ওপরে, কাছে</span></dt><dd class="for-en">Three ways to make a whole number.</dd><dd class="for-bn" lang="bn">পূর্ণ সংখ্যা বানানোর তিন উপায়।</dd></div><div><dt>addExact() <span class="for-bn" lang="bn">নিখুঁত যোগ</span></dt><dd class="for-en">Throws an exception instead of running over.</dd><dd class="for-bn" lang="bn">উপচে পড়ার বদলে এক্সেপশন ছোড়ে।</dd></div><div><dt>radians <span class="for-bn" lang="bn">রেডিয়ান</span></dt><dd class="for-en">Angles measured so that a full turn is 2π.</dd><dd class="for-bn" lang="bn">কোণের মাপ, পুরো পাক মানে 2π।</dd></div></dl>
+    </article>
+    <article class="topic" id="s18-6">
+      <h2><span class="num">18.6</span> <span class="for-en t-en">Where am I? Stack traces and thread pockets</span> <span class="for-bn t-bn" lang="bn">আমি কোথায়? স্ট্যাক ট্রেস ও থ্রেডের পকেট</span></h2>
+      <div class="cv" data-kind="story" data-id="s18-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতিটা এক্সেপশনের সঙ্গে থাকে পায়ের ছাপ: কোন মেথড কাকে ডেকেছে। ওপর থেকে পড়ুন; সেখানেই ঘটেছে। <code>StackWalker</code> যেকোনো সময় একই ছাপ দেখায়। <code>ThreadLocal</code> হলো পকেট: প্রতিটা থ্রেডের নিজের জিনিস।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Every exception carries a trail: which method called which. Read it from the top; there it happened. <code>StackWalker</code> shows the same trail at any time. A <code>ThreadLocal</code> is a pocket: every thread has its own content in it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s18-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Trail.java">Trail.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রোগ্রামারকে ভুল জানালে পুরো স্ট্যাক ট্রেস দিন। ওটাই তার গুপ্তধনের মানচিত্র।</p><p class="for-en">When you report an error to a programmer, always send the whole stack trace. It is his treasure map.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ওপরের লাইন লাইব্রেরির ভেতরের হতে পারে। নিজের ক্লাসের প্রথম লাইন খুঁজুন।</p><p class="for-en">The top line may be inside the library. Look for the first line with your own class.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>StackTraceElement <span class="for-bn" lang="bn">ছাপের একটা ধাপ</span></dt><dd class="for-en">One line of the trail: class, method, line.</dd><dd class="for-bn" lang="bn">ছাপের এক লাইন: ক্লাস, মেথড, লাইন।</dd></div><div><dt>StackWalker <span class="for-bn" lang="bn">ছাপ দেখার টুল</span></dt><dd class="for-en">Looks at the calls at any time.</dd><dd class="for-bn" lang="bn">যেকোনো সময় ডাকগুলো দেখে।</dd></div><div><dt>ThreadLocal <span class="for-bn" lang="bn">থ্রেডের পকেট</span></dt><dd class="for-en">A variable with its own value for each thread.</dd><dd class="for-bn" lang="bn">প্রতি থ্রেডে আলাদা মানের ভ্যারিয়েবল।</dd></div></dl>
+    </article>
+    <article class="topic" id="s18-7">
+      <h2><span class="num">18.7</span> <span class="for-en t-en">Four small promises</span> <span class="for-bn t-bn" lang="bn">চারটা ছোট প্রতিশ্রুতি</span></h2>
+      <div class="cv" data-kind="story" data-id="s18-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Comparable</code>: আমাকে সাজানো যায়। <code>Iterable</code>: for-each দিয়ে আমার ভেতর হাঁটা যায়। <code>CharSequence</code>: আমাকে লেখার মতো পড়া যায়। <code>AutoCloseable</code>: আমি নিজে বন্ধ হই। আপনার ক্লাস এতে সই করলে পুরো লাইব্রেরি তাকে নিয়ে কাজ করতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Comparable</code>: I can be put in order. <code>Iterable</code>: you can walk through me with for-each. <code>CharSequence</code>: I am readable as text. <code>AutoCloseable</code>: I can close myself. If your class signs them, the whole library can work with it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s18-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Promises.java">Promises.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>java.lang</code>-এর নিচে ছোট প্যাকেজ আছে: <code>reflect</code>, <code>annotation</code>, <code>ref</code>, <code>management</code>, <code>invoke</code>। সরাসরি কমই লাগে।</p><p class="for-en">Below <code>java.lang</code> lie smaller packages: <code>reflect</code>, <code>annotation</code>, <code>ref</code>, <code>management</code>, <code>invoke</code>. You will rarely need them directly.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>compareTo</code> আর <code>equals</code> মিলতে হবে: সমান হলে ০ দেওয়া উচিত।</p><p class="for-en"><code>compareTo</code> must fit to <code>equals</code>: equal things should give 0.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Comparable <span class="for-bn" lang="bn">তুলনাযোগ্য</span></dt><dd class="for-en">Can be put in order with compareTo.</dd><dd class="for-bn" lang="bn">compareTo দিয়ে সাজানো যায়।</dd></div><div><dt>Iterable <span class="for-bn" lang="bn">হাঁটা যায়</span></dt><dd class="for-en">Can be used in a for-each loop.</dd><dd class="for-bn" lang="bn">for-each লুপে ব্যবহার করা যায়।</dd></div><div><dt>CharSequence <span class="for-bn" lang="bn">অক্ষরের সারি</span></dt><dd class="for-en">Everything readable as text: String, StringBuilder...</dd><dd class="for-bn" lang="bn">লেখার মতো পড়া যায় এমন সব: String, StringBuilder...</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch17/">&larr; Working with text: String and StringBuilder</a><a class="btn" href="../ch19/">Next: Collections: shelves for your objects &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

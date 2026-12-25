@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 14: Generics: a label on the box | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 14: Generics: a label on the box, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 14</div>
+      <h1>Generics: a label on the box</h1>
+      <div class="role for-bn" lang="bn">জেনেরিক: বাক্সের গায়ে লেবেল</div>
+      <p class="for-bn" lang="bn">যেকোনো ধরনের জিনিসে চলে এমন ক্লাস, অথচ ভুল কিছু ঢুকলে ঠিকই ধরে।</p><p class="for-en">Classes that work with any kind of thing, and still notice when something wrong goes in.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>6 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s14-1"><b>14.1</b> <span class="for-en">One class for all kinds: T</span> <span class="for-bn t-bn" lang="bn">সব ধরনের জন্য এক ক্লাস: T</span></a></li><li><a href="#s14-2"><b>14.2</b> <span class="for-en">Two gaps, and only certain things</span> <span class="for-bn t-bn" lang="bn">দুটো ঘর, আর শুধু কিছু জিনিস</span></a></li><li><a href="#s14-3"><b>14.3</b> <span class="for-en">"Some kind, I don't mind": the wildcard ?</span> <span class="for-bn t-bn" lang="bn">"যেকোনো একটা হলেই হলো": ?</span></a></li><li><a href="#s14-4"><b>14.4</b> <span class="for-en">Generic methods and interfaces</span> <span class="for-bn t-bn" lang="bn">জেনেরিক মেথড ও ইন্টারফেস</span></a></li><li><a href="#s14-5"><b>14.5</b> <span class="for-en">Children of generic classes, and old code</span> <span class="for-bn t-bn" lang="bn">জেনেরিক ক্লাসের সন্তান, আর পুরোনো কোড</span></a></li><li><a href="#s14-6"><b>14.6</b> <span class="for-en">The label is taken off: erasure</span> <span class="for-bn t-bn" lang="bn">লেবেল খুলে নেওয়া: ইরেজার</span></a></li></ol></details>
+    <article class="topic" id="s14-1">
+      <h2><span class="num">14.1</span> <span class="for-en t-en">One class for all kinds: T</span> <span class="for-bn t-bn" lang="bn">সব ধরনের জন্য এক ক্লাস: T</span></h2>
+      <div class="cv" data-kind="story" data-id="s14-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>আগে সাধারণ বাক্সে থাকত <code>Object</code>, কী বেরোবে আন্দাজ করতে হতো। জেনেরিকে লেবেল লেখেন: <code>Box&lt;String&gt;</code>। ক্লাসের ভেতরে <code>T</code> একটা ফাঁকা ঘর, পরে ভরা হয়। কম্পাইলার লেবেল পড়ে ভুল জিনিস ফিরিয়ে দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Before, a general box held <code>Object</code>, and you had to guess what came out. With generics you write a label: <code>Box&lt;String&gt;</code>. <code>T</code> in the class is a gap that is filled later. The compiler reads the label and refuses the wrong thing.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s14-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Jars.java">Jars.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>List&lt;Order&gt;</code> শুধু অর্ডার রাখে। "অর্ডারের তালিকায় গ্রাহক", এই ভুল প্রোগ্রাম চলার আগেই ধরা পড়ে।</p><p class="for-en"><code>List&lt;Order&gt;</code> can hold only orders. The mistake "a customer in the order list" is found before the program ever runs.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">শুধু অবজেক্ট চলে, সরল ধরন নয়: <code>Box&lt;Integer&gt;</code>, <code>Box&lt;int&gt;</code> নয়।</p><p class="for-en">Only objects fit, no simple kinds: <code>Box&lt;Integer&gt;</code>, not <code>Box&lt;int&gt;</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>generics <span class="for-bn" lang="bn">জেনেরিক</span></dt><dd class="for-en">Classes and methods with a gap for a type.</dd><dd class="for-bn" lang="bn">ধরনের জন্য ফাঁকা ঘরসহ ক্লাস ও মেথড।</dd></div><div><dt>type parameter T <span class="for-bn" lang="bn">ধরনের ফাঁকা ঘর</span></dt><dd class="for-en">The gap in the class.</dd><dd class="for-bn" lang="bn">ক্লাসের ভেতরের ফাঁকা ঘর।</dd></div><div><dt>type argument <span class="for-bn" lang="bn">ভরা ধরন</span></dt><dd class="for-en">What you write in: <code>&lt;String&gt;</code>.</dd><dd class="for-bn" lang="bn">আপনি যা লেখেন: <code>&lt;String&gt;</code>।</dd></div><div><dt>diamond &lt;&gt; <span class="for-bn" lang="bn">হীরা চিহ্ন</span></dt><dd class="for-en">"The same type as on the left."</dd><dd class="for-bn" lang="bn">"বাঁ পাশের মতোই ধরন।"</dd></div></dl>
+    </article>
+    <article class="topic" id="s14-2">
+      <h2><span class="num">14.2</span> <span class="for-en t-en">Two gaps, and only certain things</span> <span class="for-bn t-bn" lang="bn">দুটো ঘর, আর শুধু কিছু জিনিস</span></h2>
+      <div class="cv" data-kind="story" data-id="s14-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ক্লাসে দুটো ফাঁকা ঘর থাকতে পারে: <code>Pair&lt;K, V&gt;</code>। সীমাও দেওয়া যায়: <code>&lt;T extends Number&gt;</code> শুধু সংখ্যা নেয়। বদলে সংখ্যা যা পারে, তার সব ব্যবহার করা যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A class can have two gaps: <code>Pair&lt;K, V&gt;</code>. And you can limit a gap: <code>&lt;T extends Number&gt;</code> accepts only numbers. In return you may use everything that numbers can do.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s14-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Limits.java">Limits.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Map-এ দুটো ঘর: <code>Map&lt;String, Integer&gt;</code> মানে দামের তালিকা, নাম থেকে দাম।</p><p class="for-en">Maps have two gaps: <code>Map&lt;String, Integer&gt;</code> is a price list, name to price.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সীমা না দিলে <code>x.doubleValue()</code> কম্পাইল হয় না: T যেকোনো কিছু হতে পারে।</p><p class="for-en">Without the limit, <code>x.doubleValue()</code> does not compile: a T could be anything.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>bounded type <span class="for-bn" lang="bn">সীমা দেওয়া ধরন</span></dt><dd class="for-en"><code>&lt;T extends Number&gt;</code>: only this kind and its children.</dd><dd class="for-bn" lang="bn"><code>&lt;T extends Number&gt;</code>: শুধু এই ধরন আর তার সন্তান।</dd></div><div><dt>K, V, E, T <span class="for-bn" lang="bn">প্রচলিত অক্ষর</span></dt><dd class="for-en">Key, Value, Element, Type.</dd><dd class="for-bn" lang="bn">চাবি, মান, উপাদান, ধরন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s14-3">
+      <h2><span class="num">14.3</span> <span class="for-en t-en">"Some kind, I don't mind": the wildcard ?</span> <span class="for-bn t-bn" lang="bn">"যেকোনো একটা হলেই হলো": ?</span></h2>
+      <div class="cv" data-kind="story" data-id="s14-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>List&lt;Integer&gt;</code> কিন্তু <code>List&lt;Number&gt;</code> নয়, শুনতে অদ্ভুত হলেও। মেথড শুধু দেখতে চাইলে লিখুন <code>List&lt;?&gt;</code>: কিছু একটার তালিকা। <code>&lt;? extends Number&gt;</code> মানে পড়ার জন্য যেকোনো সংখ্যা, <code>&lt;? super Integer&gt;</code> মানে যে তালিকায় Integer রাখা যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>List&lt;Integer&gt;</code> is not a <code>List&lt;Number&gt;</code>, even if that sounds odd. If a method only wants to look, write <code>List&lt;?&gt;</code>: a list of something. <code>&lt;? extends Number&gt;</code> means numbers of any kind to read from, <code>&lt;? super Integer&gt;</code> means a list that can take in Integers.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s14-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Wild.java">Wild.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মনে রাখুন PECS: Producer extends, Consumer super। সে আপনাকে দিলে extends, আপনার থেকে নিলে super।</p><p class="for-en">Remember PECS: Producer extends, Consumer super. If it gives to you, extends; if it takes from you, super.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>List&lt;? extends Number&gt;</code>-এ কিছু যোগ করা যায় না: জাভা জানে না ঠিক কোন ধরন।</p><p class="for-en">You can't add anything to a <code>List&lt;? extends Number&gt;</code>: Java doesn't know which kind it is.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>wildcard ? <span class="for-bn" lang="bn">ওয়াইল্ডকার্ড</span></dt><dd class="for-en">An unknown type.</dd><dd class="for-bn" lang="bn">অজানা কোনো ধরন।</dd></div><div><dt>? extends X <span class="for-bn" lang="bn">X বা তার সন্তান</span></dt><dd class="for-en">You can read X from it.</dd><dd class="for-bn" lang="bn">এখান থেকে X পড়া যায়।</dd></div><div><dt>? super X <span class="for-bn" lang="bn">X বা তার মা-বাবা</span></dt><dd class="for-en">You can put X into it.</dd><dd class="for-bn" lang="bn">এখানে X রাখা যায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s14-4">
+      <h2><span class="num">14.4</span> <span class="for-en t-en">Generic methods and interfaces</span> <span class="for-bn t-bn" lang="bn">জেনেরিক মেথড ও ইন্টারফেস</span></h2>
+      <div class="cv" data-kind="story" data-id="s14-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>একটা মেথডেরও নিজের ফাঁকা ঘর থাকতে পারে: <code>static &lt;T&gt; T first(T[] a)</code>। আপনি যা দেন তা দেখে জাভা ধরন বুঝে নেয়। ইন্টারফেসেও থাকে, যেমন <code>Comparable&lt;T&gt;</code>: "আমাকে T-এর সঙ্গে তুলনা করা যায়"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A single method can have its own gap: <code>static &lt;T&gt; T first(T[] a)</code>. Java usually finds the type from what you give. Interfaces have gaps as well, such as <code>Comparable&lt;T&gt;</code>: "I can be compared with a T".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s14-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Biggest.java">Biggest.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>Collections.max(list)</code> একটাই জেনেরিক মেথড, সংখ্যা, লেখা, তারিখ, সবার জন্য।</p><p class="for-en"><code>Collections.max(list)</code> is one generic method for numbers, texts and dates alike.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>&lt;T&gt;</code> বসে ফেরতের ধরনের আগে। ভুলে গেলে জাভা T নামের ক্লাস খোঁজে।</p><p class="for-en">The <code>&lt;T&gt;</code> stands before the return type. Forget it and Java looks for a class called T.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>generic method <span class="for-bn" lang="bn">জেনেরিক মেথড</span></dt><dd class="for-en">A method with its own type gap.</dd><dd class="for-bn" lang="bn">নিজের ধরনের ঘরসহ মেথড।</dd></div><div><dt>Comparable&lt;T&gt; <span class="for-bn" lang="bn">তুলনাযোগ্য</span></dt><dd class="for-en">"I know which of us comes first."</dd><dd class="for-bn" lang="bn">"আমাদের মধ্যে কে আগে, আমি জানি।"</dd></div></dl>
+    </article>
+    <article class="topic" id="s14-5">
+      <h2><span class="num">14.5</span> <span class="for-en t-en">Children of generic classes, and old code</span> <span class="for-bn t-bn" lang="bn">জেনেরিক ক্লাসের সন্তান, আর পুরোনো কোড</span></h2>
+      <div class="cv" data-kind="story" data-id="s14-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জেনেরিক ক্লাসের সন্তান হতে পারে, আর সন্তান ধরনটা এগিয়ে দেয়: <code>class Safe&lt;T&gt; extends Jar&lt;T&gt;</code>। ২০০৪-এর আগের কোডে লেবেল নেই: raw type। চলে এখনো, তবে কম্পাইলার আর রক্ষা করতে পারে না, সতর্ক করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A generic class can have children, and the child passes the type on: <code>class Safe&lt;T&gt; extends Jar&lt;T&gt;</code>. Old code from before 2004 has no labels: a raw type. It still works, but the compiler can no longer protect you and warns.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s14-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Safes.java">Safes.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>var</code> দিয়ে লম্বা ধরন ছোট হয়: <code>var m = new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code>।</p><p class="for-en">With <code>var</code> long types get short: <code>var m = new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">নতুন কোডে <code>List l = new ArrayList();</code>। সবসময় লেবেল লিখুন।</p><p class="for-en"><code>List l = new ArrayList();</code> in new code. Always write the label.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>raw type <span class="for-bn" lang="bn">লেবেল ছাড়া ধরন</span></dt><dd class="for-en">A generic class used without its type.</dd><dd class="for-bn" lang="bn">ধরন ছাড়া ব্যবহার করা জেনেরিক ক্লাস।</dd></div><div><dt>unchecked warning <span class="for-bn" lang="bn">অনিশ্চিত সতর্কতা</span></dt><dd class="for-en">"I can't guarantee the types here."</dd><dd class="for-bn" lang="bn">"এখানে ধরনের নিশ্চয়তা দিতে পারছি না।"</dd></div></dl>
+    </article>
+    <article class="topic" id="s14-6">
+      <h2><span class="num">14.6</span> <span class="for-en t-en">The label is taken off: erasure</span> <span class="for-bn t-bn" lang="bn">লেবেল খুলে নেওয়া: ইরেজার</span></h2>
+      <div class="cv" data-kind="story" data-id="s14-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>লেবেল শুধু কম্পাইলারের জন্য। পরীক্ষার পরে সে খুলে নেয়: তৈরি বাইটকোডে <code>Jar&lt;String&gt;</code> আর <code>Jar&lt;Integer&gt;</code> একই ক্লাস <code>Jar</code>। তাই কিছু সীমা: <code>new T()</code> নেই, <code>new T[10]</code> নেই, T ধরনের static ফিল্ড নেই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The labels are only for the compiler. After checking, it takes them off: in the finished bytecode <code>Jar&lt;String&gt;</code> and <code>Jar&lt;Integer&gt;</code> are the same class <code>Jar</code>. That explains some limits: no <code>new T()</code>, no <code>new T[10]</code>, no static field of type T.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s14-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Erased.java">Erased.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এটা করা হয়েছে যাতে ১৯৯৮ সালের প্রোগ্রামও নতুনের সঙ্গে চলে। জাভা পুরোনো কথা রাখে।</p><p class="for-en">It was done so that programs from 1998 still run together with new ones. Java keeps old promises.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>show(List&lt;String&gt;)</code> আর <code>show(List&lt;Integer&gt;)</code> পাশাপাশি থাকতে পারে না: ইরেজারের পরে দুটো এক।</p><p class="for-en"><code>show(List&lt;String&gt;)</code> and <code>show(List&lt;Integer&gt;)</code> can't stand side by side: after erasure they are equal.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>erasure <span class="for-bn" lang="bn">ইরেজার</span></dt><dd class="for-en">The compiler removes the type labels.</dd><dd class="for-bn" lang="bn">কম্পাইলার ধরনের লেবেল মুছে ফেলে।</dd></div><div><dt>bridge method <span class="for-bn" lang="bn">সেতু মেথড</span></dt><dd class="for-en">A hidden method the compiler adds, so that overriding still works.</dd><dd class="for-bn" lang="bn">ওভাররাইড ঠিক রাখতে কম্পাইলারের যোগ করা লুকানো মেথড।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch13/">&larr; Reading, writing, and some small words</a><a class="btn" href="../ch15/">Next: Lambdas: handing over an action &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

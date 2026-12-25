@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 30: Searching patterns, time, and a look inside | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 30: Searching patterns, time, and a look inside, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 30</div>
+      <h1>Searching patterns, time, and a look inside</h1>
+      <div class="role for-bn" lang="bn">ছাঁচে খোঁজা, সময়, আর ভেতরে উঁকি</div>
+      <p class="for-bn" lang="bn">রেগুলার এক্সপ্রেশন, রিফ্লেকশন, অন্য কম্পিউটারকে ডাকা, আর তারিখ।</p><p class="for-en">Regular expressions, reflection, calling another computer, and dates.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s30-1"><b>30.1</b> <span class="for-en">Searching with a stencil: regular expressions</span> <span class="for-bn t-bn" lang="bn">ছাঁচ দিয়ে খোঁজা: রেগুলার এক্সপ্রেশন</span></a></li><li><a href="#s30-2"><b>30.2</b> <span class="for-en">Looking into a class: reflection</span> <span class="for-bn t-bn" lang="bn">ক্লাসের ভেতরে উঁকি: রিফ্লেকশন</span></a></li><li><a href="#s30-3"><b>30.3</b> <span class="for-en">Calling a method on another computer: RMI</span> <span class="for-bn t-bn" lang="bn">অন্য কম্পিউটারের মেথড ডাকা: RMI</span></a></li><li><a href="#s30-4"><b>30.4</b> <span class="for-en">Dates as text, the old way</span> <span class="for-bn t-bn" lang="bn">লেখা হিসেবে তারিখ, পুরোনো উপায়</span></a></li><li><a href="#s30-5"><b>30.5</b> <span class="for-en">Time done right: java.time</span> <span class="for-bn t-bn" lang="bn">সময়, ঠিকঠাক: java.time</span></a></li></ol></details>
+    <article class="topic" id="s30-1">
+      <h2><span class="num">30.1</span> <span class="for-en t-en">Searching with a stencil: regular expressions</span> <span class="for-bn t-bn" lang="bn">ছাঁচ দিয়ে খোঁজা: রেগুলার এক্সপ্রেশন</span></h2>
+      <div class="cv" data-kind="story" data-id="s30-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্যাটার্ন বলে লেখা দেখতে কেমন হবে: <code>\d</code> একটা সংখ্যা, <code>+</code> এক বা বেশি, <code>[a-z]</code> একটা অক্ষর, <code>.</code> যেকোনো চিহ্ন। ফোন নম্বর হলো <code>01\d{9}</code>। <code>Pattern</code> হলো ছাঁচ, <code>Matcher</code> সেটা লেখার ওপর বসায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A pattern describes what a text should look like: <code>\d</code> a digit, <code>+</code> one or more, <code>[a-z]</code> a letter, <code>.</code> any sign. A phone number is <code>01\d{9}</code>. <code>Pattern</code> is the stencil, <code>Matcher</code> lays it on the text.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s30-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Stencil.java">Stencil.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফর্মে ইমেইল আর পোস্টকোড এভাবেই পরীক্ষা হয়, এডিটরের "খুঁজে বদলানো"-ও।</p><p class="for-en">Forms check e-mail addresses and postcodes this way, and editors use it for "search and replace".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">জাভার লেখায় ব্যাকস্ল্যাশ দুবার: <code>"\\d+"</code>।</p><p class="for-en">In Java text a backslash is written twice: <code>"\\d+"</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>regular expression <span class="for-bn" lang="bn">রেগুলার এক্সপ্রেশন</span></dt><dd class="for-en">A pattern that describes texts.</dd><dd class="for-bn" lang="bn">লেখা বর্ণনা করা ছাঁচ।</dd></div><div><dt>Pattern, Matcher <span class="for-bn" lang="bn">ছাঁচ, মেলানো</span></dt><dd class="for-en">The compiled pattern, and the search in one text.</dd><dd class="for-bn" lang="bn">তৈরি ছাঁচ, আর এক লেখায় খোঁজা।</dd></div><div><dt>group <span class="for-bn" lang="bn">দল</span></dt><dd class="for-en">The part in brackets that you can take out.</dd><dd class="for-bn" lang="bn">বন্ধনীর অংশ, আলাদা করে নেওয়া যায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s30-2">
+      <h2><span class="num">30.2</span> <span class="for-en t-en">Looking into a class: reflection</span> <span class="for-bn t-bn" lang="bn">ক্লাসের ভেতরে উঁকি: রিফ্লেকশন</span></h2>
+      <div class="cv" data-kind="story" data-id="s30-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>রিফ্লেকশনে প্রোগ্রাম চলার সময় ক্লাস দেখতে পারে: কী মেথড, কী ফিল্ড, কী কনস্ট্রাক্টর? এমনকি এইমাত্র লেখা হিসেবে পাওয়া নামের মেথডও ডাকতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>With reflection a program can look at a class while it runs: which methods, which fields, which constructors? It can even call a method whose name it only learns now, as text.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s30-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Xray.java">Xray.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Spring এভাবেই আপনার ক্লাস খোঁজে, JUnit টেস্ট, আর JSON লাইব্রেরি ফিল্ড।</p><p class="for-en">Spring finds your classes like this, JUnit your tests, and JSON libraries your fields.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ধীর, সহজে ভাঙে। সাধারণ প্রোগ্রামে ইন্টারফেস নিন।</p><p class="for-en">Slow and easy to break. For normal programs take interfaces.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>reflection <span class="for-bn" lang="bn">রিফ্লেকশন</span></dt><dd class="for-en">Looking at classes and using them by name while running.</dd><dd class="for-bn" lang="bn">চলার সময় ক্লাস দেখা, নাম ধরে ব্যবহার।</dd></div><div><dt>Method, Field, Constructor <span class="for-bn" lang="bn">ক্লাসের অংশ</span></dt><dd class="for-en">Objects that describe the parts of a class.</dd><dd class="for-bn" lang="bn">ক্লাসের অংশ বর্ণনা করা অবজেক্ট।</dd></div></dl>
+    </article>
+    <article class="topic" id="s30-3">
+      <h2><span class="num">30.3</span> <span class="for-en t-en">Calling a method on another computer: RMI</span> <span class="for-bn t-bn" lang="bn">অন্য কম্পিউটারের মেথড ডাকা: RMI</span></h2>
+      <div class="cv" data-kind="story" data-id="s30-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>RMI-তে আপনি ডাকেন <code>shop.price("tea")</code>, আর কাজ করে অন্য কম্পিউটারের অবজেক্ট। রেজিস্ট্রি হলো ফোন বই: সার্ভার নাম রাখে, ক্লায়েন্ট খুঁজে পায় একজন প্রতিনিধি, স্টাব।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>With RMI you call <code>shop.price("tea")</code>, and the work is done by an object on another computer. A registry is the phone book: the server puts a name in, the client looks it up and gets a stand-in, the stub.</p></div>
+      </div>
+      <pre class="plain">import java.rmi.*;
+import java.rmi.registry.*;
+import java.rmi.server.UnicastRemoteObject;
+
+public class FarAway {
+    interface Shop extends Remote {                 // what can be called
+        int price(String what) throws RemoteException;
+    }
+
+    static class ShopServer implements Shop {
+        public int price(String what) {
+            System.out.println("server: somebody asks for " + what);
+            return what.equals("tea") ? 12 : 0;
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        ShopServer real = new ShopServer();
+        Remote stub = UnicastRemoteObject.exportObject(real, 0);
+        Registry book = LocateRegistry.createRegistry(20990);
+        book.rebind("shop", stub);                  // into the phone book
+
+        // this part would run on another computer
+        Registry there = LocateRegistry.getRegistry("localhost", 20990);
+        Shop shop = (Shop) there.lookup("shop");
+        System.out.println("client: tea costs " + shop.price("tea"));
+
+        UnicastRemoteObject.unexportObject(real, true);
+        UnicastRemoteObject.unexportObject(book, true);
+    }
+}</pre><pre class="plain res">server: somebody asks for tea
+client: tea costs 12
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/FarAway.java">FarAway.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">আজ বেশিরভাগ সিস্টেম এ জন্য ওয়েব সার্ভিস (REST) বা gRPC নেয়। ধারণা একই।</p><p class="for-en">Today most systems use web services (REST) or gRPC for this. The idea is the same.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">প্রতিটা ডাক ব্যর্থ হতে পারে, কারণ নেট ব্যর্থ হতে পারে: <code>RemoteException</code>।</p><p class="for-en">Every call can fail, because the net can fail: <code>RemoteException</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>RMI <span class="for-bn" lang="bn">আরএমআই</span></dt><dd class="for-en">Remote Method Invocation: calling objects on other computers.</dd><dd class="for-bn" lang="bn">অন্য কম্পিউটারের অবজেক্টের মেথড ডাকা।</dd></div><div><dt>stub <span class="for-bn" lang="bn">স্টাব</span></dt><dd class="for-en">The stand-in that passes the call on.</dd><dd class="for-bn" lang="bn">যে প্রতিনিধি ডাক পৌঁছে দেয়।</dd></div><div><dt>registry <span class="for-bn" lang="bn">রেজিস্ট্রি</span></dt><dd class="for-en">The phone book for remote objects.</dd><dd class="for-bn" lang="bn">দূরের অবজেক্টের ফোন বই।</dd></div></dl>
+    </article>
+    <article class="topic" id="s30-4">
+      <h2><span class="num">30.4</span> <span class="for-en t-en">Dates as text, the old way</span> <span class="for-bn t-bn" lang="bn">লেখা হিসেবে তারিখ, পুরোনো উপায়</span></h2>
+      <div class="cv" data-kind="story" data-id="s30-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>SimpleDateFormat</code> ছাঁচ দিয়ে <code>Date</code>-কে লেখা বানায়: <code>dd.MM.yyyy</code>। উল্টোটাও: <code>parse</code> লেখাকে Date বানায়। <code>DateFormat</code> প্রতি দেশের তৈরি রূপ দেয়, <code>NumberFormat</code> সংখ্যা আর টাকার জন্য একই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>SimpleDateFormat</code> turns a <code>Date</code> into text with a pattern: <code>dd.MM.yyyy</code>. And back: <code>parse</code> turns text into a Date. <code>DateFormat</code> gives ready forms for each country, <code>NumberFormat</code> does the same for numbers and money.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s30-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/OldFormat.java">OldFormat.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পুরোনো প্রোগ্রামে দেখবেন। নতুনে পরের পাঠের <code>DateTimeFormatter</code> নিন।</p><p class="for-en">You meet it in older programs. In new ones take <code>DateTimeFormatter</code> from the next lesson.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>MM</code> মাস, <code>mm</code> মিনিট। আর SimpleDateFormat কয়েক থ্রেডে ভাগ করা যাবে না।</p><p class="for-en"><code>MM</code> is the month, <code>mm</code> the minute. And a SimpleDateFormat must not be shared by threads.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>SimpleDateFormat <span class="for-bn" lang="bn">তারিখের ছাঁচ</span></dt><dd class="for-en">Dates to text and back, with a pattern.</dd><dd class="for-bn" lang="bn">ছাঁচ দিয়ে তারিখ থেকে লেখা, আর উল্টো।</dd></div><div><dt>parse() <span class="for-bn" lang="bn">লেখা থেকে</span></dt><dd class="for-en">Reads a value out of a text.</dd><dd class="for-bn" lang="bn">লেখা থেকে মান পড়ে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s30-5">
+      <h2><span class="num">30.5</span> <span class="for-en t-en">Time done right: java.time</span> <span class="for-bn t-bn" lang="bn">সময়, ঠিকঠাক: java.time</span></h2>
+      <div class="cv" data-kind="story" data-id="s30-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>LocalDate</code> একটা দিন, <code>LocalTime</code> দিনের সময়, <code>LocalDateTime</code> দুটোই, <code>ZonedDateTime</code> সময় অঞ্চলসহ। এরা বদলায় না: <code>plusDays(7)</code> নতুন তারিখ দেয়। <code>Period</code> আর <code>Duration</code> মাঝের সময় মাপে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>LocalDate</code> is a day, <code>LocalTime</code> a time of day, <code>LocalDateTime</code> both, <code>ZonedDateTime</code> with a time zone. They never change: <code>plusDays(7)</code> gives a new date. <code>Period</code> and <code>Duration</code> measure the time between.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s30-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/NewTime.java">NewTime.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">গ্রাহকের বয়স কি ১৮? <code>Period.between(birthday, today).getYears() &gt;= 18</code>। লিপ ইয়ার নিজে সামলায়।</p><p class="for-en">Is a customer 18? <code>Period.between(birthday, today).getYears() &gt;= 18</code>. Leap years are handled.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">শুধু <code>date.plusDays(7);</code> কিছু করে না। লিখুন <code>date = date.plusDays(7);</code>।</p><p class="for-en"><code>date.plusDays(7);</code> alone does nothing. Write <code>date = date.plusDays(7);</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>LocalDate, LocalTime <span class="for-bn" lang="bn">দিন, সময়</span></dt><dd class="for-en">A day without a clock, a time without a day.</dd><dd class="for-bn" lang="bn">ঘড়ি ছাড়া দিন, দিন ছাড়া সময়।</dd></div><div><dt>ZonedDateTime <span class="for-bn" lang="bn">অঞ্চলসহ সময়</span></dt><dd class="for-en">Date and time in a certain part of the world.</dd><dd class="for-bn" lang="bn">পৃথিবীর নির্দিষ্ট জায়গার তারিখ ও সময়।</dd></div><div><dt>Period, Duration <span class="for-bn" lang="bn">ব্যবধান</span></dt><dd class="for-en">Years, months, days; or hours, minutes, seconds.</dd><dd class="for-bn" lang="bn">বছর, মাস, দিন; বা ঘণ্টা, মিনিট, সেকেন্ড।</dd></div><div><dt>DateTimeFormatter <span class="for-bn" lang="bn">নতুন ছাঁচ</span></dt><dd class="for-en">Turns dates into text, safe for threads.</dd><dd class="for-bn" lang="bn">তারিখকে লেখা বানায়, থ্রেডে নিরাপদ।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch29/">&larr; Streams: an assembly line for data</a><a class="btn" href="../ch31/">Next: Swing: nicer windows &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 2: A first look at Java | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 2: A first look at Java, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 2</div>
+      <h1>A first look at Java</h1>
+      <div class="role for-bn" lang="bn">জাভা, প্রথম দেখা</div>
+      <p class="for-bn" lang="bn">বড় ধারণাগুলো, আপনার প্রথম প্রোগ্রাম, আর প্রোগ্রাম যেসব ছোট টুকরো দিয়ে গড়া।</p><p class="for-en">The big ideas, your first program, and the small pieces a program is made of.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s2-1"><b>2.1</b> <span class="for-en">Thinking in objects</span> <span class="for-bn t-bn" lang="bn">অবজেক্ট দিয়ে ভাবা</span></a></li><li><a href="#s2-2"><b>2.2</b> <span class="for-en">Your first program</span> <span class="for-bn t-bn" lang="bn">আপনার প্রথম প্রোগ্রাম</span></a></li><li><a href="#s2-3"><b>2.3</b> <span class="for-en">A box with a name: variables</span> <span class="for-bn t-bn" lang="bn">নাম দেওয়া কৌটা: ভ্যারিয়েবল</span></a></li><li><a href="#s2-4"><b>2.4</b> <span class="for-en">If, for, and blocks</span> <span class="for-bn t-bn" lang="bn">if, for আর ব্লক</span></a></li><li><a href="#s2-5"><b>2.5</b> <span class="for-en">The small pieces, and a huge library</span> <span class="for-bn t-bn" lang="bn">ছোট টুকরো, আর বিশাল লাইব্রেরি</span></a></li></ol></details>
+    <article class="topic" id="s2-1">
+      <h2><span class="num">2.1</span> <span class="for-en t-en">Thinking in objects</span> <span class="for-bn t-bn" lang="bn">অবজেক্ট দিয়ে ভাবা</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>রান্নাঘরে তাকান: রাইস কুকার, ফ্রিজ, ফ্যান। প্রতিটা কিছু জানে (গরম না ঠান্ডা), কিছু পারে (রান্না, ঠান্ডা করা)। জাভা প্রোগ্রাম এভাবেই গড়া। তিনটা ধারণা কাজে লাগে: ভেতরটা ঢেকে রাখা (এনক্যাপসুলেশন), মা-বাবা থেকে পাওয়া (ইনহেরিটেন্স), আর এক শব্দে অনেক জিনিস (পলিমরফিজম)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Look around the kitchen: a rice cooker, a fridge, a fan. Each has things it knows (hot or cold) and things it can do (cook, cool). Java programs are built the same way. Three ideas help: hide the inside (encapsulation), take over from a parent (inheritance), and one word that fits many things (polymorphism).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Kitchen.java">Kitchen.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেলিভারি অ্যাপে থাকে Order, Rider, Customer-এর মতো অবজেক্ট। প্রতিটা দল নিজের অবজেক্ট নিয়ে কাজ করে, অন্যেরটা না ভেঙে।</p><p class="for-en">In a delivery app there are objects such as Order, Rider and Customer. Each team can work on its own object without breaking the others.</p></div>
+      
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>encapsulation <span class="for-bn" lang="bn">এনক্যাপসুলেশন</span></dt><dd class="for-en">Data and the code that works on it in one closed box.</dd><dd class="for-bn" lang="bn">তথ্য আর তার কাজ এক বন্ধ বাক্সে।</dd></div><div><dt>inheritance <span class="for-bn" lang="bn">ইনহেরিটেন্স</span></dt><dd class="for-en">A new kind takes over everything from an older one.</dd><dd class="for-bn" lang="bn">নতুন ধরন পুরোনোটার সবকিছু পায়।</dd></div><div><dt>polymorphism <span class="for-bn" lang="bn">পলিমরফিজম</span></dt><dd class="for-en">One name, many forms: each object answers in its own way.</dd><dd class="for-bn" lang="bn">এক নাম, অনেক রূপ: প্রতিটা অবজেক্ট নিজের মতো সাড়া দেয়।</dd></div><div><dt>abstraction <span class="for-bn" lang="bn">অ্যাবস্ট্রাকশন</span></dt><dd class="for-en">Using a thing without thinking of all its details.</dd><dd class="for-bn" lang="bn">খুঁটিনাটি না ভেবে জিনিস ব্যবহার করা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-2">
+      <h2><span class="num">2.2</span> <span class="for-en t-en">Your first program</span> <span class="for-bn t-bn" lang="bn">আপনার প্রথম প্রোগ্রাম</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতিটা জাভা প্রোগ্রাম থাকে একটা ক্লাসে, আর শুরু হয় <code>main</code> থেকে। <code>System.out.println</code> পর্দায় এক লাইন লেখে। ফাইলের নাম হবে ক্লাসের নামে, কম্পাইল <code>javac Hello.java</code>, চালানো <code>java Hello</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Every Java program lives in a class, and it starts in <code>main</code>. <code>System.out.println</code> writes a line on the screen. Save the file under the name of the class, compile with <code>javac Hello.java</code>, run with <code>java Hello</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Hello.java">Hello.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">জাভা ১১ থেকে দুটো একসঙ্গে করা যায়: <code>java Hello.java</code>। ছোট টুলের জন্য সুবিধা।</p><p class="for-en">Since Java 11 you can do both at once: <code>java Hello.java</code>. That is handy for small tools.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ফাইলের নাম আর ক্লাসের নাম হুবহু এক হতে হবে, বড় হাতের অক্ষরও। <code>public class Hello</code> থাকলে <code>hello.java</code> ভুল।</p><p class="for-en">File name and class name must match exactly, capital letters too. <code>hello.java</code> for <code>class Hello</code> is an error.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>class <span class="for-bn" lang="bn">ক্লাস</span></dt><dd class="for-en">The unit every Java program is built of.</dd><dd class="for-bn" lang="bn">জাভা প্রোগ্রাম যে একক দিয়ে গড়া।</dd></div><div><dt>main() <span class="for-bn" lang="bn">মেইন মেথড</span></dt><dd class="for-en">The method where the program starts.</dd><dd class="for-bn" lang="bn">যে মেথড থেকে প্রোগ্রাম শুরু হয়।</dd></div><div><dt>System.out.println() <span class="for-bn" lang="bn">পর্দায় লেখা</span></dt><dd class="for-en">Writes a text and goes to a new line.</dd><dd class="for-bn" lang="bn">লেখা দেখায়, তারপর নতুন লাইনে যায়।</dd></div><div><dt>javac <span class="for-bn" lang="bn">জাভাসি</span></dt><dd class="for-en">The compiler: turns .java into .class.</dd><dd class="for-bn" lang="bn">কম্পাইলার: .java থেকে .class বানায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-3">
+      <h2><span class="num">2.3</span> <span class="for-en t-en">A box with a name: variables</span> <span class="for-bn t-bn" lang="bn">নাম দেওয়া কৌটা: ভ্যারিয়েবল</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ভ্যারিয়েবল হলো লেবেল লাগানো কৌটা। আগে বলতে হয় কী ধরনের জিনিস থাকবে (<code>int</code> = পূর্ণ সংখ্যা), তারপর নাম। ভেতরের জিনিস বদলানো যায়, ধরন যায় না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A variable is a tin with a label. First you say what kind of thing goes in (<code>int</code> = whole number), then its name. You can change what is inside, but not the kind.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/RiceBill.java">RiceBill.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লেখার সঙ্গে <code>+</code> জোড়া লাগায়: <code>"Total: " + 120</code> হয় <code>Total: 120</code>। লগের বার্তায় সবখানে এটা দেখবেন।</p><p class="for-en"><code>+</code> with a text joins: <code>"Total: " + 120</code> becomes <code>Total: 120</code>. You see this in log messages everywhere.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">মান দেওয়ার আগেই ভ্যারিয়েবল ব্যবহার। জাভা কম্পাইলই করবে না।</p><p class="for-en">Using a variable before giving it a value. Java refuses to compile that.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>variable <span class="for-bn" lang="bn">ভ্যারিয়েবল</span></dt><dd class="for-en">A named place for a value.</dd><dd class="for-bn" lang="bn">মান রাখার নাম দেওয়া জায়গা।</dd></div><div><dt>declaration <span class="for-bn" lang="bn">ঘোষণা</span></dt><dd class="for-en">Saying kind and name: <code>int kg;</code></dd><dd class="for-bn" lang="bn">ধরন আর নাম বলা: <code>int kg;</code></dd></div><div><dt>+ with text <span class="for-bn" lang="bn">লেখা জোড়া</span></dt><dd class="for-en">Joins texts and numbers into one text.</dd><dd class="for-bn" lang="bn">লেখা আর সংখ্যা জুড়ে এক লেখা বানায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-4">
+      <h2><span class="num">2.4</span> <span class="for-en t-en">If, for, and blocks</span> <span class="for-bn t-bn" lang="bn">if, for আর ব্লক</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>শর্ত সত্য হলেই <code>if</code> কিছু করে। <code>for</code> কিছু একটা কয়েকবার করে। বাঁকা বন্ধনী <code>{ }</code> কয়েকটা লাইন এক ব্লকে বাঁধে, যাতে সবগুলো <code>if</code> বা <code>for</code>-এর অংশ হয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>if</code> does something only when a condition is true. <code>for</code> repeats something a number of times. Curly brackets <code>{ }</code> tie several lines into one block, so that all of them belong to the <code>if</code> or the <code>for</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Prize.java">Prize.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">"আজকের প্রতিটা অর্ডার: দাম বাকি থাকলে মনে করিয়ে দাও।" বেশিরভাগ ব্যবসার প্রোগ্রাম এই বাক্যটাই, বারবার।</p><p class="for-en">"For every order of today: if it is unpaid, send a reminder." Most business programs are this sentence, again and again.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>if (...)</code>-এর ঠিক পরেই <code>;</code> দিলে সেখানেই শেষ। পরের লাইন তখন সবসময় চলে।</p><p class="for-en">A <code>;</code> right after <code>if (...)</code> ends it at once. The next line is then always done.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>if <span class="for-bn" lang="bn">যদি</span></dt><dd class="for-en">Does something only when the condition is true.</dd><dd class="for-bn" lang="bn">শর্ত সত্য হলেই কিছু করে।</dd></div><div><dt>for <span class="for-bn" lang="bn">ফর লুপ</span></dt><dd class="for-en">Repeats: start, condition, step.</dd><dd class="for-bn" lang="bn">বারবার করে: শুরু, শর্ত, ধাপ।</dd></div><div><dt>block { } <span class="for-bn" lang="bn">ব্লক</span></dt><dd class="for-en">Several lines that belong together.</dd><dd class="for-bn" lang="bn">একসঙ্গে থাকা কয়েক লাইন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-5">
+      <h2><span class="num">2.5</span> <span class="for-en t-en">The small pieces, and a huge library</span> <span class="for-bn t-bn" lang="bn">ছোট টুকরো, আর বিশাল লাইব্রেরি</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রোগ্রাম গড়া হয় আপনার দেওয়া নাম, মান, মন্তব্য, <code>;</code> আর <code>( )</code>-এর মতো চিহ্ন, আর জাভার নিজের প্রায় ৬০টা কিওয়ার্ড দিয়ে। বাকি সব আসে ক্লাস লাইব্রেরি থেকে: হাজার হাজার তৈরি টুল।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A program is made of names you choose, values, comments, signs like <code>;</code> and <code>( )</code>, and about 60 keywords that belong to Java. Everything else comes from the class library: thousands of ready-made tools.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Pieces.java">Pieces.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">রীতি হলো ক্লাসের নাম বড় হাতের অক্ষরে শুরু (<code>RiceBill</code>), ভ্যারিয়েবল ছোট হাতের (<code>totalPrice</code>)। সারা দুনিয়ার জাভা দল এভাবেই লেখে।</p><p class="for-en">By custom, class names begin with a capital letter (<code>RiceBill</code>) and variables with a small one (<code>totalPrice</code>). Every Java team in the world writes like this.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">নামে বড়-ছোট হাতের অক্ষর আলাদা: <code>total</code> আর <code>Total</code> দুটো আলাদা নাম।</p><p class="for-en">Names are case-sensitive: <code>total</code> and <code>Total</code> are two different names.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>identifier <span class="for-bn" lang="bn">আইডেন্টিফায়ার</span></dt><dd class="for-en">A name you choose.</dd><dd class="for-bn" lang="bn">আপনার দেওয়া নাম।</dd></div><div><dt>keyword <span class="for-bn" lang="bn">কিওয়ার্ড</span></dt><dd class="for-en">A word that belongs to Java, such as <code>class</code> or <code>if</code>.</dd><dd class="for-bn" lang="bn">জাভার নিজের শব্দ, যেমন <code>class</code> বা <code>if</code>।</dd></div><div><dt>literal <span class="for-bn" lang="bn">লিটারাল</span></dt><dd class="for-en">A value written directly: <code>60</code>, <code>"tea"</code>.</dd><dd class="for-bn" lang="bn">সরাসরি লেখা মান: <code>60</code>, <code>"tea"</code>।</dd></div><div><dt>comment <span class="for-bn" lang="bn">মন্তব্য</span></dt><dd class="for-en">A note for people: <code>//</code>, <code>/* */</code> or <code>/** */</code>.</dd><dd class="for-bn" lang="bn">মানুষের জন্য নোট: <code>//</code>, <code>/* */</code> বা <code>/** */</code>।</dd></div><div><dt>class library <span class="for-bn" lang="bn">ক্লাস লাইব্রেরি</span></dt><dd class="for-en">The ready-made classes that come with Java.</dd><dd class="for-bn" lang="bn">জাভার সঙ্গে আসা তৈরি ক্লাস।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch1/">&larr; Where Java came from</a><a class="btn" href="../ch3/">Next: Kinds of data, variables and arrays &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

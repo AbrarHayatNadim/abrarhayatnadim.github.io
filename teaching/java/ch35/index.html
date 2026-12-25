@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 35: Servlets: Java behind the web page | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 35: Servlets: Java behind the web page, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 35</div>
+      <h1>Servlets: Java behind the web page</h1>
+      <div class="role for-bn" lang="bn">সার্ভলেট: ওয়েব পাতার পেছনে জাভা</div>
+      <p class="for-bn" lang="bn">সার্ভারের ছোট প্রোগ্রাম, যা প্রতি দর্শকের জন্য পাতা বানায়। এখানকার সব উদাহরণ সত্যিই Tomcat সার্ভারে চালানো।</p><p class="for-en">A small program on the server that makes a page for each visitor. All examples here really ran in a Tomcat server.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>3 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s35-1"><b>35.1</b> <span class="for-en">A cook in the server's kitchen</span> <span class="for-bn t-bn" lang="bn">সার্ভারের রান্নাঘরের রাঁধুনি</span></a></li><li><a href="#s35-2"><b>35.2</b> <span class="for-en">What did the visitor write? Parameters</span> <span class="for-bn t-bn" lang="bn">দর্শক কী লিখল? প্যারামিটার</span></a></li><li><a href="#s35-3"><b>35.3</b> <span class="for-en">Do we know each other? Cookies and sessions</span> <span class="for-bn t-bn" lang="bn">আমরা কি পরিচিত? কুকি ও সেশন</span></a></li></ol></details>
+    <article class="topic" id="s35-1">
+      <h2><span class="num">35.1</span> <span class="for-en t-en">A cook in the server's kitchen</span> <span class="for-bn t-bn" lang="bn">সার্ভারের রান্নাঘরের রাঁধুনি</span></h2>
+      <div class="cv" data-kind="story" data-id="s35-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সার্ভলেট থাকে Tomcat-এর মতো সার্ভারের ভেতরে। সার্ভার একবার <code>init</code> ডাকে, তারপর প্রতি দর্শকে <code>service</code> (বা <code>doGet</code>), একদম শেষে <code>destroy</code>। আপনি লেখেন উত্তরে কী যাবে, ব্রাউজার দেখায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A servlet lives inside a server such as Tomcat. The server calls <code>init</code> once, then <code>service</code> (or <code>doGet</code>) for every visitor, and <code>destroy</code> at the very end. You write what goes into the response, and the browser shows it.</p></div>
+      </div>
+      <p class="fn">Hello.java</p><pre class="plain">import java.io.*;
+import javax.servlet.*;
+import javax.servlet.annotation.WebServlet;
+
+@WebServlet("/hello")                       // for this address
+public class Hello extends GenericServlet {
+    private static final long serialVersionUID = 1;
+    private int visitors = 0;
+
+    @Override
+    public void init() {
+        System.out.println("(server) init");
+    }
+
+    @Override
+    public void service(ServletRequest q, ServletResponse r) throws IOException {
+        r.setContentType("text/html; charset=UTF-8");
+        PrintWriter out = r.getWriter();
+        int n;
+        synchronized (this) {               // many visitors at once
+            n = ++visitors;
+        }
+        out.println("&lt;h1&gt;Hello, visitor " + n + "&lt;/h1&gt;");
+        out.println("&lt;p&gt;Tea is ready.&lt;/p&gt;");
+    }
+
+    @Override
+    public void destroy() {
+        System.out.println("(server) destroy");
+    }
+}</pre><pre class="plain res">$ javac -cp "$SERVLET" Hello.java
+# now Tomcat starts, and curl plays the browser
+$ curl http://localhost:8080/hello
+(server) init
+&lt;h1&gt;Hello, visitor 1&lt;/h1&gt;
+&lt;p&gt;Tea is ready.&lt;/p&gt;
+$ curl http://localhost:8080/hello
+&lt;h1&gt;Hello, visitor 2&lt;/h1&gt;
+&lt;p&gt;Tea is ready.&lt;/p&gt;
+(server) destroy
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/servlet1">servlet1</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">২০২০ থেকে প্যাকেজের নাম <code>javax.servlet</code>-এর বদলে <code>jakarta.servlet</code>। বাকিটা একই। Spring Boot সার্ভলেটের ওপর চলে।</p><p class="for-en">Since 2020 the package is called <code>jakarta.servlet</code> instead of <code>javax.servlet</code>. The rest stayed the same. Spring Boot runs on top of servlets.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এক সার্ভলেট অবজেক্ট একসঙ্গে সব দর্শককে সেবা দেয়। দর্শকের তথ্য তার ফিল্ডে রাখবেন না।</p><p class="for-en">One servlet object serves all visitors at the same time. Don't keep a visitor's data in its fields.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>servlet <span class="for-bn" lang="bn">সার্ভলেট</span></dt><dd class="for-en">A Java class that answers web requests on a server.</dd><dd class="for-bn" lang="bn">সার্ভারে ওয়েবের অনুরোধের উত্তর দেওয়া জাভা ক্লাস।</dd></div><div><dt>Tomcat <span class="for-bn" lang="bn">টমক্যাট</span></dt><dd class="for-en">A server in which servlets live.</dd><dd class="for-bn" lang="bn">যে সার্ভারে সার্ভলেট থাকে।</dd></div><div><dt>init(), service(), destroy() <span class="for-bn" lang="bn">জীবনচক্র</span></dt><dd class="for-en">Once at the start, for each visitor, once at the end.</dd><dd class="for-bn" lang="bn">শুরুতে একবার, প্রতি দর্শকে, শেষে একবার।</dd></div></dl>
+    </article>
+    <article class="topic" id="s35-2">
+      <h2><span class="num">35.2</span> <span class="for-en t-en">What did the visitor write? Parameters</span> <span class="for-bn t-bn" lang="bn">দর্শক কী লিখল? প্যারামিটার</span></h2>
+      <div class="cv" data-kind="story" data-id="s35-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফর্ম তার ঘরগুলো পাঠায়: <code>?name=Rina&amp;tea=2</code>। সার্ভলেট পড়ে <code>getParameter("name")</code> দিয়ে। GET-এ থাকে ঠিকানায়, POST-এ যায় ভেতরে করে। <code>HttpServlet</code>-এর দুটো মেথড: <code>doGet</code> আর <code>doPost</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A form sends its fields along: <code>?name=Rina&amp;tea=2</code>. The servlet reads them with <code>getParameter("name")</code>. With GET they stand in the address, with POST they travel inside. <code>HttpServlet</code> has a method for each: <code>doGet</code> and <code>doPost</code>.</p></div>
+      </div>
+      <p class="fn">TeaShop.java</p><pre class="plain">import java.io.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/tea")
+public class TeaShop extends HttpServlet {
+    private static final long serialVersionUID = 1;
+
+    private static String safe(String s) {          // no foreign HTML
+        return s == null ? "guest" : s.replace("&amp;", "&amp;amp;").replace("&lt;", "&amp;lt;");
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest q, HttpServletResponse r) throws IOException {
+        r.setContentType("text/html; charset=UTF-8");
+        r.getWriter().println("&lt;form method=post&gt;"
+            + "Name &lt;input name=name&gt; Cups &lt;input name=cups&gt;&lt;button&gt;Order&lt;/button&gt;&lt;/form&gt;"
+            + "&lt;p&gt;Welcome, " + safe(q.getParameter("name")) + "&lt;/p&gt;");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest q, HttpServletResponse r) throws IOException {
+        r.setContentType("text/plain; charset=UTF-8");
+        try {
+            int cups = Integer.parseInt(q.getParameter("cups"));
+            r.getWriter().println(safe(q.getParameter("name")) + " pays " + cups * 12);
+        } catch (NumberFormatException e) {
+            r.sendError(HttpServletResponse.SC_BAD_REQUEST);    // 400
+        }
+    }
+}</pre><pre class="plain res">$ javac -cp "$SERVLET" TeaShop.java
+$ curl "http://localhost:8080/tea?name=Rina"
+&lt;form method=post&gt;Name &lt;input name=name&gt; Cups &lt;input name=cups&gt;&lt;button&gt;Order&lt;/button&gt;&lt;/form&gt;&lt;p&gt;Welcome, Rina&lt;/p&gt;
+$ curl "http://localhost:8080/tea?name=%3Cscript%3E" | grep Welcome
+&lt;form method=post&gt;Name &lt;input name=name&gt; Cups &lt;input name=cups&gt;&lt;button&gt;Order&lt;/button&gt;&lt;/form&gt;&lt;p&gt;Welcome, &amp;lt;script&gt;&lt;/p&gt;
+$ curl -d "name=Rina&amp;cups=3" http://localhost:8080/tea
+Rina pays 36
+$ curl -o /dev/null -w "%{http_code}\n" -d "cups=many" http://localhost:8080/tea
+400
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/servlet2">servlet2</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দেখার জন্য GET, বদলানোর জন্য POST। তাই "রিলোড" চাপলেও কেউ দুবার কেনে না।</p><p class="for-en">GET for looking, POST for changing. So nobody buys something twice by pressing "reload".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">প্যারামিটার যেমন আছে তেমন পাতায় দেবেন না। কেউ <code>&lt;script&gt;</code> পাঠাতে পারে। <code>&lt;</code> বদলে <code>&amp;lt;</code> করুন।</p><p class="for-en">Never put a parameter into the page as it is. A visitor could send <code>&lt;script&gt;</code>. Replace <code>&lt;</code> with <code>&amp;lt;</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>request parameter <span class="for-bn" lang="bn">অনুরোধের তথ্য</span></dt><dd class="for-en">A field that the visitor sends along.</dd><dd class="for-bn" lang="bn">দর্শকের পাঠানো ঘর।</dd></div><div><dt>doGet(), doPost() <span class="for-bn" lang="bn">দেখা, পাঠানো</span></dt><dd class="for-en">Called for GET and for POST.</dd><dd class="for-bn" lang="bn">GET আর POST-এর জন্য ডাকা হয়।</dd></div><div><dt>HttpServlet <span class="for-bn" lang="bn">এইচটিটিপি সার্ভলেট</span></dt><dd class="for-en">The parent of nearly all servlets.</dd><dd class="for-bn" lang="bn">প্রায় সব সার্ভলেটের মা-বাবা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s35-3">
+      <h2><span class="num">35.3</span> <span class="for-en t-en">Do we know each other? Cookies and sessions</span> <span class="for-bn t-bn" lang="bn">আমরা কি পরিচিত? কুকি ও সেশন</span></h2>
+      <div class="cv" data-kind="story" data-id="s35-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ওয়েব ভুলে যায়: প্রতিটা অনুরোধ যেন প্রথমবার। কুকি হলো নোট, ব্রাউজার আবার সঙ্গে আনে। সেশন আরও এগোয়: সার্ভার প্রতি দর্শকের জন্য একটা ড্রয়ার রাখে, কুকিতে থাকে শুধু তার নম্বর।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The web forgets: every request is like the first. A cookie is a note that the browser brings along again. A session goes further: the server keeps a drawer for each visitor, and the cookie holds only its number.</p></div>
+      </div>
+      <p class="fn">Basket.java</p><pre class="plain">import java.io.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/basket")
+public class Basket extends HttpServlet {
+    private static final long serialVersionUID = 1;
+
+    @Override
+    protected void doGet(HttpServletRequest q, HttpServletResponse r) throws IOException {
+        HttpSession s = q.getSession();                 // the drawer
+        Integer n = (Integer) s.getAttribute("teas");
+        n = n == null ? 1 : n + 1;
+        s.setAttribute("teas", n);
+
+        String language = "unknown";
+        if (q.getCookies() != null)
+            for (Cookie c : q.getCookies())
+                if (c.getName().equals("language"))
+                    language = c.getValue();
+        Cookie note = new Cookie("language", "bn");     // our own note
+        note.setMaxAge(60 * 60 * 24);                   // for one day
+        note.setHttpOnly(true);
+        r.addCookie(note);
+        r.getWriter().println((s.isNew() ? "new guest" : "known guest")
+            + ", teas: " + n + ", language: " + language);
+    }
+}</pre><pre class="plain res">$ javac -cp "$SERVLET" Basket.java
+# without a cookie jar: always a stranger
+$ curl http://localhost:8080/basket
+new guest, teas: 1, language: unknown
+$ curl http://localhost:8080/basket
+new guest, teas: 1, language: unknown
+# with a cookie jar (-c keeps cookies, -b brings them along)
+$ curl -c jar http://localhost:8080/basket
+new guest, teas: 1, language: unknown
+$ curl -c jar -b jar http://localhost:8080/basket
+known guest, teas: 2, language: bn
+$ curl -c jar -b jar http://localhost:8080/basket
+known guest, teas: 3, language: bn
+$ grep -o -E "JSESSIONID|language.*" jar
+language	bn
+JSESSIONID
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/servlet3">servlet3</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">বাজারের ঝুড়ি আর "এখনো লগইন", দুটোই থাকে সেশনে।</p><p class="for-en">Your shopping basket and "still logged in" both live in the session.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সেশন নম্বর যার কাছে, সে-ই আপনি। তাই কুকি https-এ, <code>setSecure(true)</code> আর <code>setHttpOnly(true)</code> সহ।</p><p class="for-en">Whoever has the session number is you. So cookies belong on https, with <code>setSecure(true)</code> and <code>setHttpOnly(true)</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Cookie <span class="for-bn" lang="bn">কুকি</span></dt><dd class="for-en">A small note, kept by the browser.</dd><dd class="for-bn" lang="bn">ছোট নোট, ব্রাউজার রাখে।</dd></div><div><dt>HttpSession <span class="for-bn" lang="bn">সেশন</span></dt><dd class="for-en">The server's drawer for one visitor.</dd><dd class="for-bn" lang="bn">এক দর্শকের জন্য সার্ভারের ড্রয়ার।</dd></div><div><dt>stateless <span class="for-bn" lang="bn">ভুলোমনা</span></dt><dd class="for-en">HTTP itself remembers nothing between two requests.</dd><dd class="for-bn" lang="bn">দুই অনুরোধের মাঝে HTTP নিজে কিছু মনে রাখে না।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch34/">&larr; Java Beans: parts that fit together</a><a class="btn" href="../appendix/">Next: Handbook comments, JShell, and what came later &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

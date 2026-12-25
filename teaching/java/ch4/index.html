@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 4: Operators: the working signs | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 4: Operators: the working signs, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 4</div>
+      <h1>Operators: the working signs</h1>
+      <div class="role for-bn" lang="bn">অপারেটর: কাজের চিহ্নগুলো</div>
+      <p class="for-bn" lang="bn">যোগ, বিয়োগ, তুলনা, সিদ্ধান্ত, আর একেকটা বিট নিয়ে খেলা।</p><p class="for-en">Plus, minus, comparing, deciding, and playing with single bits.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>6 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s4-1"><b>4.1</b> <span class="for-en">Calculating, and the rest: %</span> <span class="for-bn t-bn" lang="bn">হিসাব, আর ভাগশেষ: %</span></a></li><li><a href="#s4-2"><b>4.2</b> <span class="for-en">Short ways: += and ++</span> <span class="for-bn t-bn" lang="bn">ছোট পথ: += আর ++</span></a></li><li><a href="#s4-3"><b>4.3</b> <span class="for-en">Eight switches in one number: &amp; | ^ ~</span> <span class="for-bn t-bn" lang="bn">এক সংখ্যায় আটটা সুইচ</span></a></li><li><a href="#s4-4"><b>4.4</b> <span class="for-en">Moving the bits: &lt;&lt; &gt;&gt; &gt;&gt;&gt;</span> <span class="for-bn t-bn" lang="bn">বিট সরানো: << >> >>></span></a></li><li><a href="#s4-5"><b>4.5</b> <span class="for-en">Comparing and deciding: == &amp;&amp; || !</span> <span class="for-bn t-bn" lang="bn">তুলনা আর সিদ্ধান্ত</span></a></li><li><a href="#s4-6"><b>4.6</b> <span class="for-en">A small question in one line, and who goes first</span> <span class="for-bn t-bn" lang="bn">এক লাইনের ছোট প্রশ্ন, আর কে আগে</span></a></li></ol></details>
+    <article class="topic" id="s4-1">
+      <h2><span class="num">4.1</span> <span class="for-en t-en">Calculating, and the rest: %</span> <span class="for-bn t-bn" lang="bn">হিসাব, আর ভাগশেষ: %</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>+ - * /</code> স্কুলের মতোই, একটা ফাঁদ বাদে: পূর্ণ সংখ্যাকে পূর্ণ সংখ্যা দিয়ে ভাগ দিলে পূর্ণ সংখ্যাই হয়। <code>7 / 2</code> হলো ৩। <code>%</code> দেয় ভাগশেষ: <code>7 % 2</code> হলো ১।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>+ - * /</code> work as at school, with one trap: a whole number divided by a whole number gives a whole number. <code>7 / 2</code> is 3. The sign <code>%</code> gives what is left over: <code>7 % 2</code> is 1.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Mangoes.java">Mangoes.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>%</code> সবখানে: জোড় না বিজোড় (<code>n % 2</code>), ঘড়ি (<code>hour % 12</code>), সার্ভারের পালা (<code>request % 3</code>)।</p><p class="for-en"><code>%</code> is everywhere: even or odd (<code>n % 2</code>), clocks (<code>hour % 12</code>), taking turns between servers (<code>request % 3</code>).</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পূর্ণ সংখ্যাকে ০ দিয়ে ভাগ দিলে <code>ArithmeticException</code>। <code>double</code> হলে আসে <code>Infinity</code>।</p><p class="for-en">Dividing a whole number by 0 throws <code>ArithmeticException</code>. With <code>double</code> you get <code>Infinity</code> instead.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>arithmetic operators <span class="for-bn" lang="bn">হিসাবের চিহ্ন</span></dt><dd class="for-en"><code>+ - * / %</code></dd><dd class="for-bn" lang="bn"><code>+ - * / %</code></dd></div><div><dt>modulus % <span class="for-bn" lang="bn">ভাগশেষ</span></dt><dd class="for-en">What is left after dividing.</dd><dd class="for-bn" lang="bn">ভাগের পরে যা থাকে।</dd></div><div><dt>integer division <span class="for-bn" lang="bn">পূর্ণ সংখ্যার ভাগ</span></dt><dd class="for-en">The part after the point is dropped.</dd><dd class="for-bn" lang="bn">দশমিকের পরের অংশ বাদ যায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-2">
+      <h2><span class="num">4.2</span> <span class="for-en t-en">Short ways: += and ++</span> <span class="for-bn t-bn" lang="bn">ছোট পথ: += আর ++</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>money += 50</code> মানে <code>money = money + 50</code>। <code>n++</code> এক বাড়ায়। একই সময়ে মানটাও নিলে জায়গাটা জরুরি: <code>n++</code> আগে পুরোনো মান দেয়, পরে বাড়ায়; <code>++n</code> আগে বাড়ায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>money += 50</code> means <code>money = money + 50</code>. <code>n++</code> adds one. If you use the value at the same moment, the place matters: <code>n++</code> gives the old value and then adds, <code>++n</code> adds first.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Shortcuts.java">Shortcuts.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রোগ্রামের প্রতিটা গোনার পেছনে <code>++</code>: পাতা দেখা, লাইক, না পড়া বার্তা।</p><p class="for-en">Every counter in a program is a <code>++</code>: page views, likes, unread messages.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>a = b++ + ++b</code>-এর মতো চালাকি সবাইকে গোলমালে ফেলে। দুই লাইনে লিখুন।</p><p class="for-en">Clever lines like <code>a = b++ + ++b</code> confuse everybody. Write two lines.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>compound assignment <span class="for-bn" lang="bn">যৌথ বসানো</span></dt><dd class="for-en"><code>+= -= *= /= %=</code>: calculate and store in one step.</dd><dd class="for-bn" lang="bn"><code>+= -= *= /= %=</code>: এক ধাপে হিসাব ও রাখা।</dd></div><div><dt>increment, decrement <span class="for-bn" lang="bn">এক বাড়ানো, কমানো</span></dt><dd class="for-en"><code>++</code> and <code>--</code>.</dd><dd class="for-bn" lang="bn"><code>++</code> আর <code>--</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-3">
+      <h2><span class="num">4.3</span> <span class="for-en t-en">Eight switches in one number: &amp; | ^ ~</span> <span class="for-bn t-bn" lang="bn">এক সংখ্যায় আটটা সুইচ</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ভেতরে সংখ্যা হলো সুইচের সারি, চালু (১) বা বন্ধ (০)। <code>&amp;</code> রাখে যা দুটোতেই চালু, <code>|</code> যা অন্তত একটাতে চালু, <code>^</code> যা আলাদা, আর <code>~</code> সব সুইচ উল্টে দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Inside, a number is a row of switches, on (1) or off (0). <code>&amp;</code> keeps what is on in both, <code>|</code> what is on in at least one, <code>^</code> what is different, and <code>~</code> turns every switch over.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Rights.java">Rights.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অনুমতি এভাবে চলে: পড়া = ৪, লেখা = ২, চালানো = ১। ৬ মানে "পড়া আর লেখা"।</p><p class="for-en">Permissions work like this: READ = 4, WRITE = 2, RUN = 1. The number 6 means "read and write".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>if (rights &amp; READ)</code> C-তে চলে, জাভায় নয়। লিখুন <code>(rights &amp; READ) != 0</code>।</p><p class="for-en"><code>if (rights &amp; READ)</code> works in C but not in Java. Write <code>(rights &amp; READ) != 0</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>bit <span class="for-bn" lang="bn">বিট</span></dt><dd class="for-en">One switch: 0 or 1.</dd><dd class="for-bn" lang="bn">একটা সুইচ: ০ বা ১।</dd></div><div><dt>bitwise operators <span class="for-bn" lang="bn">বিটের চিহ্ন</span></dt><dd class="for-en"><code>&amp; | ^ ~</code> work on every bit.</dd><dd class="for-bn" lang="bn"><code>&amp; | ^ ~</code> প্রতিটা বিটে কাজ করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-4">
+      <h2><span class="num">4.4</span> <span class="for-en t-en">Moving the bits: &lt;&lt; &gt;&gt; &gt;&gt;&gt;</span> <span class="for-bn t-bn" lang="bn">বিট সরানো: << >> >>></span></h2>
+      <div class="cv" data-kind="story" data-id="s4-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>&lt;&lt;</code> সব বিট বাঁয়ে ঠেলে; প্রতি ধাপে সংখ্যা দ্বিগুণ। <code>&gt;&gt;</code> ডানে ঠেলে, অর্ধেক হয়, মাইনাস চিহ্ন থাকে। <code>&gt;&gt;&gt;</code>-ও ডানে ঠেলে, তবে সবসময় ০ দিয়ে ভরে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>&lt;&lt;</code> pushes all bits to the left; each step doubles the number. <code>&gt;&gt;</code> pushes to the right and halves it, keeping the minus sign. <code>&gt;&gt;&gt;</code> also pushes right but always fills with 0.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Shifts.java">Shifts.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">রং এভাবে প্যাক করা হয়: <code>red &lt;&lt; 16 | green &lt;&lt; 8 | blue</code>: এক <code>int</code>-এ তিনটা ছোট সংখ্যা।</p><p class="for-en">A colour is packed as <code>red &lt;&lt; 16 | green &lt;&lt; 8 | blue</code>: three small numbers in one <code>int</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বেশি ঠেলা। শেষ প্রান্তে যা পড়ে যায়, তা আর ফেরে না।</p><p class="for-en">Pushing too far. The bits that fall off at the end are gone.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>left shift &lt;&lt; <span class="for-bn" lang="bn">বাঁয়ে সরানো</span></dt><dd class="for-en">Moves bits left; doubles for each step.</dd><dd class="for-bn" lang="bn">বিট বাঁয়ে; প্রতি ধাপে দ্বিগুণ।</dd></div><div><dt>right shift &gt;&gt; <span class="for-bn" lang="bn">ডানে সরানো</span></dt><dd class="for-en">Moves bits right and keeps the sign.</dd><dd class="for-bn" lang="bn">বিট ডানে, চিহ্ন একই থাকে।</dd></div><div><dt>unsigned right shift &gt;&gt;&gt; <span class="for-bn" lang="bn">চিহ্ন ছাড়া ডানে</span></dt><dd class="for-en">Moves bits right and fills with zeros.</dd><dd class="for-bn" lang="bn">বিট ডানে, ফাঁকায় শূন্য।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-5">
+      <h2><span class="num">4.5</span> <span class="for-en t-en">Comparing and deciding: == &amp;&amp; || !</span> <span class="for-bn t-bn" lang="bn">তুলনা আর সিদ্ধান্ত</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>== != &lt; &gt; &lt;= &gt;=</code> তুলনা করে, দেয় সত্য বা মিথ্যা। <code>&amp;&amp;</code> মানে "এবং", <code>||</code> মানে "অথবা", <code>!</code> মানে "না"। <code>&amp;&amp;</code> ভালো অর্থে অলস: প্রথমটা মিথ্যা হলে দ্বিতীয়টা দেখেই না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>== != &lt; &gt; &lt;= &gt;=</code> compare and give true or false. <code>&amp;&amp;</code> means "and", <code>||</code> means "or", <code>!</code> means "not". <code>&amp;&amp;</code> is lazy in a good way: if the first part is false, it doesn't look at the second.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Entry.java">Entry.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>if (user != null &amp;&amp; user.isActive())</code> নিরাপদ, কারণ ব্যবহারকারী থাকলেই দ্বিতীয় প্রশ্নটা হয়।</p><p class="for-en"><code>if (user != null &amp;&amp; user.isActive())</code> is safe, because the second question is asked only if there is a user.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>=</code> রাখে, <code>==</code> মেলায়। <code>if (x = 5)</code> জাভায় কম্পাইলই হয় না।</p><p class="for-en"><code>=</code> stores, <code>==</code> compares. <code>if (x = 5)</code> does not even compile in Java.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>relational operators <span class="for-bn" lang="bn">তুলনার চিহ্ন</span></dt><dd class="for-en"><code>== != &lt; &gt; &lt;= &gt;=</code> give a boolean.</dd><dd class="for-bn" lang="bn"><code>== != &lt; &gt; &lt;= &gt;=</code> দেয় boolean।</dd></div><div><dt>short-circuit &amp;&amp; and || <span class="for-bn" lang="bn">আগেই থামা</span></dt><dd class="for-en">The second part is skipped if the first already decides.</dd><dd class="for-bn" lang="bn">প্রথমটাতেই উত্তর হলে দ্বিতীয়টা দেখে না।</dd></div><div><dt>&amp; and | with booleans <span class="for-bn" lang="bn">সবটা দেখা</span></dt><dd class="for-en">The same answer, but both sides are always worked out.</dd><dd class="for-bn" lang="bn">উত্তর একই, তবে দুই পাশই সবসময় হিসাব হয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-6">
+      <h2><span class="num">4.6</span> <span class="for-en t-en">A small question in one line, and who goes first</span> <span class="for-bn t-bn" lang="bn">এক লাইনের ছোট প্রশ্ন, আর কে আগে</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>a &gt; b ? a : b</code> প্রশ্ন করে দুই মানের একটা নেয়। লম্বা লাইনে <code>*</code> আর <code>/</code> আগে, তারপর <code>+</code> আর <code>-</code>, তারপর তুলনা, তারপর <code>&amp;&amp;</code>, তারপর <code>||</code>, আর <code>=</code> সবার শেষে। সন্দেহ হলে বন্ধনী দিন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>a &gt; b ? a : b</code> asks a question and takes one of two values. In longer lines <code>*</code> and <code>/</code> go before <code>+</code> and <code>-</code>, then comes comparing, then <code>&amp;&amp;</code>, then <code>||</code>, and <code>=</code> is last. When in doubt, use brackets.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Choose.java">Choose.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>count + (count == 1 ? " item" : " items")</code> দিয়ে দোকান লেখে "1 item" আর "2 items"।</p><p class="for-en"><code>count + (count == 1 ? " item" : " items")</code> is how shops write "1 item" and "2 items".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এক <code>?</code>-এর ভেতর আরেকটা। তিন স্তর হলে কেউ পড়তে পারে না। <code>if</code> নিন।</p><p class="for-en">Putting one <code>?</code> inside another. Three levels deep nobody can read it. Use <code>if</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>ternary operator ?: <span class="for-bn" lang="bn">তিন অংশের চিহ্ন</span></dt><dd class="for-en">question ? value if true : value if false</dd><dd class="for-bn" lang="bn">প্রশ্ন ? সত্য হলে মান : মিথ্যা হলে মান</dd></div><div><dt>precedence <span class="for-bn" lang="bn">অগ্রাধিকার</span></dt><dd class="for-en">Which sign is worked out first.</dd><dd class="for-bn" lang="bn">কোন চিহ্নের কাজ আগে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch3/">&larr; Kinds of data, variables and arrays</a><a class="btn" href="../ch5/">Next: Control: choosing and repeating &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

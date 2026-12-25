@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 28: Teamwork made easy: the concurrency tools | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 28: Teamwork made easy: the concurrency tools, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 28</div>
+      <h1>Teamwork made easy: the concurrency tools</h1>
+      <div class="role for-bn" lang="bn">দলের কাজ সহজ: কনকারেন্সির টুল</div>
+      <p class="for-bn" lang="bn">থ্রেডের জন্য তৈরি সাহায্যকারী: অনুমতিপত্র, মিলনস্থল, থ্রেডের দল, নিরাপদ গণনা।</p><p class="for-en">Ready-made helpers for threads: permits, meeting points, thread pools and safe counters.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s28-1"><b>28.1</b> <span class="for-en">Only so many at once: Semaphore</span> <span class="for-bn t-bn" lang="bn">একসঙ্গে এতজনই: Semaphore</span></a></li><li><a href="#s28-2"><b>28.2</b> <span class="for-en">Meeting points: latch, barrier, exchanger, phaser</span> <span class="for-bn t-bn" lang="bn">মিলনস্থল: latch, barrier, exchanger, phaser</span></a></li><li><a href="#s28-3"><b>28.3</b> <span class="for-en">Hiring a team: Executor, Callable, Future</span> <span class="for-bn t-bn" lang="bn">দল ভাড়া: Executor, Callable, Future</span></a></li><li><a href="#s28-4"><b>28.4</b> <span class="for-en">Safe shelves, locks and counters</span> <span class="for-bn t-bn" lang="bn">নিরাপদ তাক, তালা, গণনা</span></a></li><li><a href="#s28-5"><b>28.5</b> <span class="for-en">Cut it in half: Fork/Join</span> <span class="for-bn t-bn" lang="bn">অর্ধেক করো: Fork/Join</span></a></li></ol></details>
+    <article class="topic" id="s28-1">
+      <h2><span class="num">28.1</span> <span class="for-en t-en">Only so many at once: Semaphore</span> <span class="for-bn t-bn" lang="bn">একসঙ্গে এতজনই: Semaphore</span></h2>
+      <div class="cv" data-kind="story" data-id="s28-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>তিনটা টয়লেট, দশজন অতিথি। <code>Semaphore</code> অনুমতিপত্র দেয়: <code>acquire()</code> একটা নেয় বা অপেক্ষা করে, <code>release()</code> ফেরত দেয়। একটা অনুমতিপত্র থাকলে তালার মতো কাজ করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Three toilets, ten guests. A <code>Semaphore</code> hands out permits: <code>acquire()</code> takes one or waits, <code>release()</code> gives it back. With one permit it works like a lock.</p></div>
+      </div>
+      <pre class="plain">import java.util.concurrent.Semaphore;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class CarPark {
+    static final Semaphore PLACES = new Semaphore(2);
+    static final AtomicInteger inside = new AtomicInteger(), most = new AtomicInteger();
+
+    static void car() {
+        try {
+            PLACES.acquire();                   // take a permit or wait
+            try {
+                int now = inside.incrementAndGet();
+                most.accumulateAndGet(now, Math::max);
+                Thread.sleep(50);
+                inside.decrementAndGet();
+            } finally {
+                PLACES.release();               // in any case
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread[] t = new Thread[6];
+        for (int i = 0; i &lt; t.length; i++) {
+            t[i] = new Thread(CarPark::car);
+            t[i].start();
+        }
+        for (Thread x : t)
+            x.join();
+        System.out.println("6 cars came, never more than " + most + " inside");
+    }
+}</pre><pre class="plain res">6 cars came, never more than 2 inside
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/CarPark.java">CarPark.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">"একসঙ্গে সর্বোচ্চ ১০টা ডাউনলোড" মানে ১০ অনুমতিপত্রের semaphore।</p><p class="for-en">"At most 10 downloads at the same time" is a semaphore with 10 permits.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এক্সেপশন এলে <code>release()</code> বাদ পড়া। <code>finally</code>-তে রাখুন।</p><p class="for-en">Forgetting <code>release()</code> when an exception comes. Put it into <code>finally</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Semaphore <span class="for-bn" lang="bn">সেমাফোর</span></dt><dd class="for-en">Hands out a fixed number of permits.</dd><dd class="for-bn" lang="bn">নির্দিষ্ট সংখ্যক অনুমতিপত্র দেয়।</dd></div><div><dt>java.util.concurrent <span class="for-bn" lang="bn">কনকারেন্ট প্যাকেজ</span></dt><dd class="for-en">The package with all these tools.</dd><dd class="for-bn" lang="bn">এসব টুলের প্যাকেজ।</dd></div></dl>
+    </article>
+    <article class="topic" id="s28-2">
+      <h2><span class="num">28.2</span> <span class="for-en t-en">Meeting points: latch, barrier, exchanger, phaser</span> <span class="for-bn t-bn" lang="bn">মিলনস্থল: latch, barrier, exchanger, phaser</span></h2>
+      <div class="cv" data-kind="story" data-id="s28-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>CountDownLatch</code>: গোনা ০ হলে দরজা খোলে (তিন বন্ধু আসতে হবে)। <code>CyclicBarrier</code>: সবাই একে অন্যের অপেক্ষা করে একসঙ্গে এগোয়, বারবার। <code>Exchanger</code>: দুজন কিছু অদলবদল করে। <code>Phaser</code>: ধাপে ধাপে কাজ, সবাই এক ধাপ শেষ করলে পরেরটা।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>CountDownLatch</code>: the door opens when the count is 0 (three friends must arrive). <code>CyclicBarrier</code>: all wait for each other and then go on together, again and again. <code>Exchanger</code>: two swap something. <code>Phaser</code>: work in phases, everybody finishes one before the next begins.</p></div>
+      </div>
+      <pre class="plain">import java.util.concurrent.*;
+
+public class Meeting {
+    public static void main(String[] args) throws Exception {
+        CountDownLatch bus = new CountDownLatch(3);
+        for (int i = 0; i &lt; 3; i++)
+            new Thread(bus::countDown).start();
+        bus.await();                                // until the count is 0
+        System.out.println("bus leaves, count " + bus.getCount());
+
+        CyclicBarrier table = new CyclicBarrier(2,
+            () -&gt; System.out.println("both are here: next course"));
+        Runnable eater = () -&gt; {
+            try {
+                table.await();                      // soup
+                table.await();                      // rice
+            } catch (InterruptedException | BrokenBarrierException e) {
+                System.out.println(e);
+            }
+        };
+        Thread a = new Thread(eater), b = new Thread(eater);
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+
+        Exchanger&lt;String&gt; swap = new Exchanger&lt;&gt;();
+        Thread c = new Thread(() -&gt; {
+            try {
+                swap.exchange("sugar");
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        });
+        c.start();
+        System.out.println("I gave salt and got " + swap.exchange("salt"));
+
+        Phaser p = new Phaser(1);
+        System.out.println("phase " + p.getPhase());
+        p.arriveAndAwaitAdvance();
+        System.out.println("phase " + p.getPhase());
+        p.arriveAndDeregister();
+    }
+}</pre><pre class="plain res">bus leaves, count 0
+both are here: next course
+both are here: next course
+I gave salt and got sugar
+phase 0
+phase 1
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Meeting.java">Meeting.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেটাবেস, ক্যাশ আর সেটিং তৈরি হলে তবেই সার্ভার দর্শক নেয়: ৩-এর latch।</p><p class="for-en">A server starts taking visitors only after the database, the cache and the settings are ready: a latch with 3.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">latch একবারই চলে। বারবারের জন্য CyclicBarrier বা Phaser।</p><p class="for-en">A latch works only once. For repeating take a CyclicBarrier or a Phaser.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>CountDownLatch <span class="for-bn" lang="bn">উল্টো গোনার দরজা</span></dt><dd class="for-en">Opens when the count reaches 0, once.</dd><dd class="for-bn" lang="bn">গোনা ০ হলে খোলে, একবার।</dd></div><div><dt>CyclicBarrier <span class="for-bn" lang="bn">সবার অপেক্ষা</span></dt><dd class="for-en">All wait until everybody is there, again and again.</dd><dd class="for-bn" lang="bn">সবাই না আসা পর্যন্ত অপেক্ষা, বারবার।</dd></div><div><dt>Exchanger, Phaser <span class="for-bn" lang="bn">অদলবদল, ধাপ</span></dt><dd class="for-en">Two threads swap; many work in phases.</dd><dd class="for-bn" lang="bn">দুই থ্রেড অদলবদল করে; অনেকে ধাপে কাজ করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s28-3">
+      <h2><span class="num">28.3</span> <span class="for-en t-en">Hiring a team: Executor, Callable, Future</span> <span class="for-bn t-bn" lang="bn">দল ভাড়া: Executor, Callable, Future</span></h2>
+      <div class="cv" data-kind="story" data-id="s28-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতিটা ছোট কাজে নতুন থ্রেড নয়। ছোট একটা দল রাখুন, থ্রেড পুল, আর কাজ জমা দিন। <code>Callable</code> হলো উত্তরসহ কাজ। সঙ্গে সঙ্গে পাবেন <code>Future</code>, একটা রসিদ; তৈরি হলে <code>get()</code> দিয়ে উত্তর নেবেন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Don't make a thread for every little job. Keep a small team, the thread pool, and hand in the jobs. A <code>Callable</code> is a job with an answer. You get a <code>Future</code> at once, a receipt; with <code>get()</code> you fetch the answer when it is ready.</p></div>
+      </div>
+      <pre class="plain">import java.util.*;
+import java.util.concurrent.*;
+
+public class Laundry {
+    static class Sum implements Callable&lt;Integer&gt; {
+        private final int to;
+        Sum(int to) {
+            this.to = to;
+        }
+        public Integer call() {                 // like run, with an answer
+            int s = 0;
+            for (int i = 1; i &lt;= to; i++)
+                s += i;
+            return s;
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        ExecutorService team = Executors.newFixedThreadPool(2);
+        Future&lt;Integer&gt; a = team.submit(new Sum(100));      // receipts
+        Future&lt;Integer&gt; b = team.submit(new Sum(10));
+        System.out.println("other things meanwhile");
+        System.out.println(a.get() + " " + b.get());        // may wait
+
+        List&lt;Callable&lt;String&gt;&gt; jobs = List.of(() -&gt; "shirt", () -&gt; "sari");
+        for (Future&lt;String&gt; f : team.invokeAll(jobs))
+            System.out.println(f.get(1, TimeUnit.SECONDS) + " clean");
+
+        team.shutdown();                        // no new jobs
+        System.out.println(team.awaitTermination(1, TimeUnit.SECONDS));
+        System.out.println(TimeUnit.HOURS.toMinutes(2) + " minutes");
+    }
+}</pre><pre class="plain res">other things meanwhile
+5050 55
+shirt clean
+sari clean
+true
+120 minutes
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Laundry.java">Laundry.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েব সার্ভার এভাবেই চলে: ২০০ থ্রেড হাজার হাজার দর্শককে একের পর এক সেবা দেয়।</p><p class="for-en">Web servers work like this: 200 threads serve ten thousands of visitors, one request after the other.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>shutdown()</code> না দিলে দল চিরকাল অপেক্ষা করে, প্রোগ্রাম শেষ হয় না।</p><p class="for-en">Without <code>shutdown()</code> the team waits for ever and the program doesn't end.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>ExecutorService, thread pool <span class="for-bn" lang="bn">কর্মীর দল</span></dt><dd class="for-en">A team of threads that takes jobs.</dd><dd class="for-bn" lang="bn">কাজ নেওয়া থ্রেডের দল।</dd></div><div><dt>Callable <span class="for-bn" lang="bn">উত্তরসহ কাজ</span></dt><dd class="for-en">A job that returns something.</dd><dd class="for-bn" lang="bn">যে কাজ কিছু ফেরত দেয়।</dd></div><div><dt>Future <span class="for-bn" lang="bn">রসিদ</span></dt><dd class="for-en">A receipt for an answer that comes later.</dd><dd class="for-bn" lang="bn">পরে আসা উত্তরের রসিদ।</dd></div></dl>
+    </article>
+    <article class="topic" id="s28-4">
+      <h2><span class="num">28.4</span> <span class="for-en t-en">Safe shelves, locks and counters</span> <span class="for-bn t-bn" lang="bn">নিরাপদ তাক, তালা, গণনা</span></h2>
+      <div class="cv" data-kind="story" data-id="s28-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>ConcurrentHashMap</code> আর <code>CopyOnWriteArrayList</code> অনেক থ্রেড একসঙ্গে ব্যবহার করতে পারে। <code>BlockingQueue</code> খালি বা ভরা হলে নিজেই অপেক্ষা করে। <code>ReentrantLock</code> synchronized-এর চেয়ে বেশি পারে, যেমন <code>tryLock</code>। <code>AtomicInteger</code> তালা ছাড়াই ঠিক গোনে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>ConcurrentHashMap</code> and <code>CopyOnWriteArrayList</code> may be used by many threads at once. <code>BlockingQueue</code> waits by itself when it is empty or full. <code>ReentrantLock</code> is a lock with more skills than synchronized, such as <code>tryLock</code>. <code>AtomicInteger</code> counts correctly without any lock.</p></div>
+      </div>
+      <pre class="plain">import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class SafeThings {
+    public static void main(String[] args) throws InterruptedException {
+        ConcurrentHashMap&lt;String, Integer&gt; map = new ConcurrentHashMap&lt;&gt;();
+        AtomicInteger clicks = new AtomicInteger();
+        ReentrantLock lock = new ReentrantLock();
+        int[] money = {0};
+
+        Runnable job = () -&gt; {
+            for (int i = 0; i &lt; 10_000; i++) {
+                clicks.incrementAndGet();
+                map.merge("tea", 1, Integer::sum);
+                lock.lock();
+                try {
+                    money[0]++;
+                } finally {
+                    lock.unlock();
+                }
+            }
+        };
+        Thread a = new Thread(job), b = new Thread(job);
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        System.out.println(clicks + " " + map + " " + money[0]);
+
+        BlockingQueue&lt;String&gt; q = new ArrayBlockingQueue&lt;&gt;(1);
+        new Thread(() -&gt; {
+            try {
+                Thread.sleep(50);
+                q.put("a letter");
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }).start();
+        System.out.println("waited for " + q.take());   // waits by itself
+        System.out.println(lock.tryLock());
+    }
+}</pre><pre class="plain res">20000 {tea=20000} 20000
+waited for a letter
+true
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SafeThings.java">SafeThings.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অনেক থ্রেড থেকে পাতার ক্লিক গোনা: <code>AtomicLong.incrementAndGet()</code>। দ্রুত, নির্ভুল।</p><p class="for-en">Counting clicks of a page from many threads: <code>AtomicLong.incrementAndGet()</code>. Quick and right.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">Lock হাতে খুলতে হয়: <code>finally { lock.unlock(); }</code>।</p><p class="for-en">A Lock must be opened by hand: <code>finally { lock.unlock(); }</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>concurrent collections <span class="for-bn" lang="bn">নিরাপদ কালেকশন</span></dt><dd class="for-en">Maps, lists and queues for many threads.</dd><dd class="for-bn" lang="bn">অনেক থ্রেডের জন্য ম্যাপ, তালিকা, সারি।</dd></div><div><dt>ReentrantLock <span class="for-bn" lang="bn">তালা</span></dt><dd class="for-en">A lock you close and open by hand.</dd><dd class="for-bn" lang="bn">হাতে বন্ধ ও খোলা তালা।</dd></div><div><dt>atomic operation <span class="for-bn" lang="bn">এক ধাপের কাজ</span></dt><dd class="for-en">Happens in one piece; nobody can come between.</dd><dd class="for-bn" lang="bn">এক টানে হয়; মাঝে কেউ ঢুকতে পারে না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s28-5">
+      <h2><span class="num">28.5</span> <span class="for-en t-en">Cut it in half: Fork/Join</span> <span class="for-bn t-bn" lang="bn">অর্ধেক করো: Fork/Join</span></h2>
+      <div class="cv" data-kind="story" data-id="s28-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>বড় কাজ অর্ধেক করা হয়, সেগুলো আবার, যতক্ষণ না প্রতিটা টুকরো যথেষ্ট ছোট। তারপর সব প্রসেসর টুকরোগুলোতে কাজ করে, উত্তর জোড়া হয়। এটাই "ভাগ করো, জয় করো"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A big job is cut into halves, and those again, until each piece is small enough. Then all processors work on the pieces, and the answers are put together. That is "divide and conquer".</p></div>
+      </div>
+      <pre class="plain">import java.util.concurrent.*;
+
+public class Halves {
+    static class Sum extends RecursiveTask&lt;Long&gt; {
+        private static final long serialVersionUID = 1;
+        private final int from, to;
+
+        Sum(int from, int to) {
+            this.from = from;
+            this.to = to;
+        }
+
+        @Override
+        protected Long compute() {
+            if (to - from &lt; 100) {                  // small enough
+                long s = 0;
+                for (int i = from; i &lt;= to; i++)
+                    s += i;
+                return s;
+            }
+            int middle = (from + to) / 2;
+            Sum left = new Sum(from, middle), right = new Sum(middle + 1, to);
+            left.fork();                            // somebody else
+            return right.compute() + left.join();   // I and he
+        }
+    }
+
+    public static void main(String[] args) {
+        ForkJoinPool pool = ForkJoinPool.commonPool();
+        System.out.println(pool.invoke(new Sum(1, 1000)));
+        Sum later = new Sum(1, 10);
+        pool.execute(later);
+        System.out.println(later.join() + " " + later.isCompletedNormally());
+    }
+}</pre><pre class="plain res">500500
+55 true
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Halves.java">Halves.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>parallelSort</code> আর parallel stream পেছনে ঠিক এই পুলই ব্যবহার করে।</p><p class="for-en"><code>parallelSort</code> and parallel streams use exactly this pool in the background.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">খুব ছোট টুকরোয় লাভের চেয়ে খরচ বেশি। প্রতি টুকরোয় কয়েক হাজার ধাপ ভালো শুরু।</p><p class="for-en">Too small pieces cost more than they save. Some thousand steps for each piece is a good beginning.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Fork/Join <span class="for-bn" lang="bn">ভাগ করা, জোড়া</span></dt><dd class="for-en">Split a job, then put the results together.</dd><dd class="for-bn" lang="bn">কাজ ভাগ করা, তারপর ফল জোড়া।</dd></div><div><dt>RecursiveTask, RecursiveAction <span class="for-bn" lang="bn">ভাগ হওয়া কাজ</span></dt><dd class="for-en">A job that can split itself, with or without a result.</dd><dd class="for-bn" lang="bn">নিজেকে ভাগ করতে পারা কাজ, ফলসহ বা ছাড়া।</dd></div><div><dt>divide and conquer <span class="for-bn" lang="bn">ভাগ করো, জয় করো</span></dt><dd class="for-en">Make big problems small.</dd><dd class="for-bn" lang="bn">বড় সমস্যা ছোট করো।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch27/">&larr; Pictures</a><a class="btn" href="../ch29/">Next: Streams: an assembly line for data &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

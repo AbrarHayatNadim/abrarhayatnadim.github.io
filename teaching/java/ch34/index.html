@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 34: Java Beans: parts that fit together | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 34: Java Beans: parts that fit together, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 34</div>
+      <h1>Java Beans: parts that fit together</h1>
+      <div class="role for-bn" lang="bn">জাভা বিন: একে অন্যে মেলা অংশ</div>
+      <p class="for-bn" lang="bn">সহজ নামের নিয়ম মানা ক্লাস, যাতে টুল তাদের নিয়ে কাজ করতে পারে।</p><p class="for-en">Classes that follow simple naming rules, so that tools can work with them.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>2 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s34-1"><b>34.1</b> <span class="for-en">Getters, setters and a machine that reads them</span> <span class="for-bn t-bn" lang="bn">গেটার, সেটার, আর তা পড়া যন্ত্র</span></a></li><li><a href="#s34-2"><b>34.2</b> <span class="for-en">"Tell me when it changes": bound and constrained</span> <span class="for-bn t-bn" lang="bn">"বদলালে জানিও": bound ও constrained</span></a></li></ol></details>
+    <article class="topic" id="s34-1">
+      <h2><span class="num">34.1</span> <span class="for-en t-en">Getters, setters and a machine that reads them</span> <span class="for-bn t-bn" lang="bn">গেটার, সেটার, আর তা পড়া যন্ত্র</span></h2>
+      <div class="cv" data-kind="story" data-id="s34-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>বিন হলো সাধারণ ক্লাস, যে নিয়ম মানে: খালি কনস্ট্রাক্টর, আর প্রতিটা বৈশিষ্ট্য X-এর জন্য <code>getX</code>/<code>setX</code>। boolean হলে <code>isX</code>। নাম দেখে টুল নিজেই বোঝে বিনের কী কী আছে: ইন্ট্রোস্পেকশন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A bean is an ordinary class that keeps to rules: an empty constructor, and <code>getX</code>/<code>setX</code> for each property X. For booleans <code>isX</code>. Because of the names, a tool can find out by itself what the bean has: introspection.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s34-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/BeanLook.java">BeanLook.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Spring, Hibernate, JSON লাইব্রেরি ঠিক এই নামই খোঁজে। তাই প্রতিটা জাভা এডিটর এগুলো লিখে দিতে পারে।</p><p class="for-en">Spring, Hibernate and JSON libraries look for exactly these names. That is why every Java editor can write them for you.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ছোট n দিয়ে <code>getname()</code> লিখলে পাওয়া যায় না।</p><p class="for-en"><code>getname()</code> with a small n is not found.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Java Bean <span class="for-bn" lang="bn">জাভা বিন</span></dt><dd class="for-en">A class with an empty constructor, getters and setters.</dd><dd class="for-bn" lang="bn">খালি কনস্ট্রাক্টর, গেটার, সেটারসহ ক্লাস।</dd></div><div><dt>property <span class="for-bn" lang="bn">বৈশিষ্ট্য</span></dt><dd class="for-en">Something you can read and set by get/set.</dd><dd class="for-bn" lang="bn">get/set দিয়ে পড়া ও বদলানো যায় এমন কিছু।</dd></div><div><dt>introspection <span class="for-bn" lang="bn">ইন্ট্রোস্পেকশন</span></dt><dd class="for-en">A tool finds out what a bean can do.</dd><dd class="for-bn" lang="bn">বিন কী পারে, টুল তা বের করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s34-2">
+      <h2><span class="num">34.2</span> <span class="for-en t-en">"Tell me when it changes": bound and constrained</span> <span class="for-bn t-bn" lang="bn">"বদলালে জানিও": bound ও constrained</span></h2>
+      <div class="cv" data-kind="story" data-id="s34-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>bound বৈশিষ্ট্য বদলালে শ্রোতাদের জানায়। constrained আগে জিজ্ঞেস করে: যে কোনো শ্রোতা না বলতে পারে (ভেটো)। <code>XMLEncoder</code> দিয়ে বিন জমা রেখে পরে ফেরানো যায়: পারসিস্টেন্স।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A bound property tells its listeners when it has changed. A constrained one asks first: any listener may say no (a veto). With <code>XMLEncoder</code> a bean can be saved and brought back later: persistence.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s34-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Heating.java">Heating.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Swing সবখানে এভাবে চলে: লেবেলের লেখা বদলালে উইন্ডো খবর পায়, নতুন করে আঁকে।</p><p class="for-en">Swing works like this everywhere: change the text of a label, and the window hears of it and paints anew.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">মান বদলানোর পরে ইভেন্ট দিন, পুরোনো আর নতুন মানসহ।</p><p class="for-en">Fire the event after changing the value, with the old value and the new.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>bound property <span class="for-bn" lang="bn">খবর দেওয়া বৈশিষ্ট্য</span></dt><dd class="for-en">Reports each change.</dd><dd class="for-bn" lang="bn">প্রতিটা বদল জানায়।</dd></div><div><dt>constrained property <span class="for-bn" lang="bn">অনুমতি চাওয়া বৈশিষ্ট্য</span></dt><dd class="for-en">Others may refuse the change.</dd><dd class="for-bn" lang="bn">অন্যরা বদল মানা করতে পারে।</dd></div><div><dt>veto <span class="for-bn" lang="bn">ভেটো</span></dt><dd class="for-en">"No, not that value."</dd><dd class="for-bn" lang="bn">"না, এই মান নয়।"</dd></div><div><dt>persistence <span class="for-bn" lang="bn">জমিয়ে রাখা</span></dt><dd class="for-en">Saving a bean and bringing it back later.</dd><dd class="for-bn" lang="bn">বিন জমা রেখে পরে ফেরানো।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch33/">&larr; Menus in Swing</a><a class="btn" href="../ch35/">Next: Servlets: Java behind the web page &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

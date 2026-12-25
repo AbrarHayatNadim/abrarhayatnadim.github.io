@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 25: AWT: windows, drawing and writing | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 25: AWT: windows, drawing and writing, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 25</div>
+      <h1>AWT: windows, drawing and writing</h1>
+      <div class="role for-bn" lang="bn">AWT: উইন্ডো, আঁকা ও লেখা</div>
+      <p class="for-bn" lang="bn">জাভার গ্রাফিক্সের সবচেয়ে পুরোনো অংশ। Swing (অধ্যায় ৩১) এর ওপরেই গড়া।</p><p class="for-en">The oldest part of Java's graphics. Swing, chapter 31, is built on it.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>4 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s25-1"><b>25.1</b> <span class="for-en">Your first window: Frame</span> <span class="for-bn t-bn" lang="bn">প্রথম উইন্ডো: Frame</span></a></li><li><a href="#s25-2"><b>25.2</b> <span class="for-en">Lines, boxes and circles: Graphics</span> <span class="for-bn t-bn" lang="bn">দাগ, বাক্স, বৃত্ত: Graphics</span></a></li><li><a href="#s25-3"><b>25.3</b> <span class="for-en">Colours, and drawing over</span> <span class="for-bn t-bn" lang="bn">রং, আর ওপরে আঁকা</span></a></li><li><a href="#s25-4"><b>25.4</b> <span class="for-en">Letters of all sizes: Font and FontMetrics</span> <span class="for-bn t-bn" lang="bn">নানা মাপের অক্ষর: Font ও FontMetrics</span></a></li></ol></details>
+    <article class="topic" id="s25-1">
+      <h2><span class="num">25.1</span> <span class="for-en t-en">Your first window: Frame</span> <span class="for-bn t-bn" lang="bn">প্রথম উইন্ডো: Frame</span></h2>
+      <div class="cv" data-kind="story" data-id="s25-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Frame</code> হলো শিরোনাম আর কিনারাসহ উইন্ডো। মাপ দিন, <code>setVisible(true)</code> দিয়ে দেখান, আর বন্ধের ব্যবস্থা রাখুন। <code>paint</code>-এ যা থাকে, উইন্ডোর দরকার হলেই আঁকা হয়; <code>repaint()</code> সেটা চায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>Frame</code> is a window with title and border. Set a size, show it with <code>setVisible(true)</code>, and take care of closing. What stands in <code>paint</code> is drawn whenever the window needs it, and <code>repaint()</code> asks for it.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.event.*;
+
+public class FirstFrame extends Frame {
+    private int clicks = 0;
+
+    FirstFrame() {
+        super("My first window");
+        setBackground(new Color(255, 248, 225));
+        setForeground(Color.BLUE);
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                clicks++;
+                repaint();                  // please draw again
+            }
+        });
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                System.exit(0);             // the X works
+            }
+        });
+        setSize(320, 200);
+        setVisible(true);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        g.drawString("Hello, Grandma!", 40, 90);
+        g.drawString("clicks: " + clicks, 40, 120);
+    }
+
+    public static void main(String[] args) {
+        new FirstFrame();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="320" height="200" src="../assets/shots/FirstFrame-1.png" alt="Just opened."><figcaption class="for-bn" lang="bn">এইমাত্র খোলা।</figcaption><figcaption class="for-en">Just opened.</figcaption></figure><figure class="shot"><img loading="lazy" width="320" height="200" src="../assets/shots/FirstFrame-2.png" alt="After three clicks."><figcaption class="for-bn" lang="bn">তিনটা ক্লিকের পরে।</figcaption><figcaption class="for-en">After three clicks.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/FirstFrame.java">FirstFrame.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পরিবার: Component, তার নিচে Container, তার নিচে Window, তার নিচে Frame। বোতামও Component।</p><p class="for-en">The family: Component, below it Container, below it Window, below it Frame. Buttons are Components, too.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">নিজে <code>paint</code> ডাকবেন না। <code>repaint()</code> দিয়ে চান।</p><p class="for-en">Never call <code>paint</code> yourself. Ask with <code>repaint()</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Frame <span class="for-bn" lang="bn">ফ্রেম</span></dt><dd class="for-en">A window with title and border.</dd><dd class="for-bn" lang="bn">শিরোনাম আর কিনারাসহ উইন্ডো।</dd></div><div><dt>paint(), repaint() <span class="for-bn" lang="bn">আঁকা, আবার আঁকা</span></dt><dd class="for-en">What is drawn, and the wish to draw it again.</dd><dd class="for-bn" lang="bn">যা আঁকা হয়, আর আবার আঁকার অনুরোধ।</dd></div><div><dt>Component, Container <span class="for-bn" lang="bn">উপাদান, পাত্র</span></dt><dd class="for-en">Everything visible, and what can hold others.</dd><dd class="for-bn" lang="bn">যা কিছু দেখা যায়, আর যা অন্যকে ধরে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s25-2">
+      <h2><span class="num">25.2</span> <span class="for-en t-en">Lines, boxes and circles: Graphics</span> <span class="for-bn t-bn" lang="bn">দাগ, বাক্স, বৃত্ত: Graphics</span></h2>
+      <div class="cv" data-kind="story" data-id="s25-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Graphics</code> অবজেক্ট আপনার পেনসিল বক্স: <code>drawLine</code>, <code>drawRect</code>, <code>drawOval</code>, <code>drawArc</code>, <code>drawPolygon</code>। <code>draw</code>-এর বদলে <code>fill</code> লিখলে ভেতর ভরা হয়। ০,০ বিন্দু ওপরে বাঁয়ে, আর y বাড়ে নিচের দিকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The <code>Graphics</code> object is your pencil case: <code>drawLine</code>, <code>drawRect</code>, <code>drawOval</code>, <code>drawArc</code>, <code>drawPolygon</code>. With <code>fill</code> instead of <code>draw</code> the shape is filled. The point 0,0 is at the top left, and y grows downwards.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+
+public class House extends Frame {
+    House() {
+        super("A house from shapes");
+        setSize(340, 260);
+        setVisible(true);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        g.setColor(new Color(243, 210, 150));
+        g.fillRect(90, 130, 130, 90);
+        g.setColor(new Color(176, 65, 62));
+        g.fillPolygon(new int[] {75, 155, 235}, new int[] {130, 70, 130}, 3);
+        g.setColor(new Color(110, 70, 40));
+        g.fillRoundRect(140, 165, 30, 55, 10, 10);
+        g.setColor(Color.ORANGE);
+        g.fillOval(260, 50, 45, 45);
+        g.setColor(Color.DARK_GRAY);
+        g.drawRect(105, 145, 22, 22);
+        g.drawLine(20, 220, 320, 220);
+        g.drawArc(20, 180, 60, 80, 0, 180);         // a hill
+    }
+
+    public static void main(String[] args) {
+        new House();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="340" height="260" src="../assets/shots/House-1.png" alt="Every shape is one line in paint."><figcaption class="for-bn" lang="bn">প্রতিটা আকৃতি paint-এর এক লাইন।</figcaption><figcaption class="for-en">Every shape is one line in paint.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/House.java">House.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">চার্ট, ম্যাপ, গেমের চরিত্র সবই এই কয়টা আকৃতি থেকে।</p><p class="for-en">Charts, maps and game figures all come from these few shapes.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ওপরে শিরোনামের পট্টি একটু ঢেকে রাখে। Frame-এ y = ৪০ থেকে শুরু করুন।</p><p class="for-en">At the top the title bar covers a strip. Begin at about y = 40 in a Frame.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Graphics <span class="for-bn" lang="bn">গ্রাফিক্স</span></dt><dd class="for-en">The object with which you draw.</dd><dd class="for-bn" lang="bn">যে অবজেক্ট দিয়ে আঁকা হয়।</dd></div><div><dt>coordinates <span class="for-bn" lang="bn">স্থানাঙ্ক</span></dt><dd class="for-en">x to the right, y downwards, in pixels.</dd><dd class="for-bn" lang="bn">x ডানে, y নিচে, পিক্সেলে।</dd></div><div><dt>draw..., fill... <span class="for-bn" lang="bn">দাগ, ভরা</span></dt><dd class="for-en">Only the outline, or filled.</dd><dd class="for-bn" lang="bn">শুধু রেখা, বা ভেতর ভরা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s25-3">
+      <h2><span class="num">25.3</span> <span class="for-en t-en">Colours, and drawing over</span> <span class="for-bn t-bn" lang="bn">রং, আর ওপরে আঁকা</span></h2>
+      <div class="cv" data-kind="story" data-id="s25-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Color</code> হলো লাল, সবুজ, নীল, প্রতিটা ০ থেকে ২৫৫। <code>setColor</code> পরেরটা না বাছা পর্যন্ত থাকে। সাধারণত নতুন রং পুরোনোটা ঢাকে। XOR মোডে মেশে, আর একই জিনিস দুবার আঁকলে মিলিয়ে যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>Color</code> is made of red, green and blue, each from 0 to 255. <code>setColor</code> holds until you choose another. Normally new paint covers the old. In XOR mode it mixes, and drawing the same thing twice makes it vanish.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+
+public class Colors extends Frame {
+    Colors() {
+        super("Mixing light");
+        setSize(360, 220);
+        setVisible(true);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        Color[] c = {Color.RED, new Color(255, 255, 0), Color.decode("#FF8800"),
+            Color.getHSBColor(0.55f, 1, 1)};
+        for (int i = 0; i &lt; c.length; i++) {
+            g.setColor(c[i]);
+            g.fillRect(20 + i * 80, 50, 70, 60);
+            g.setColor(Color.BLACK);
+            g.drawString(c[i].getRed() + "," + c[i].getGreen() + ","
+                + c[i].getBlue(), 20 + i * 80, 128);
+        }
+        g.setXORMode(Color.WHITE);              // mix with what is there
+        g.fillOval(60, 60, 220, 40);
+        g.setPaintMode();                       // back to normal
+        g.drawString("the oval was drawn in XOR mode", 60, 170);
+    }
+
+    public static void main(String[] args) {
+        new Colors();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="360" height="220" src="../assets/shots/Colors-1.png" alt="Four colours with their numbers, and an oval that mixes with them."><figcaption class="for-bn" lang="bn">চার রং আর তাদের সংখ্যা, আর একটা ডিম্বাকৃতি, যেটা মিশে যায়।</figcaption><figcaption class="for-en">Four colours with their numbers, and an oval that mixes with them.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Colors.java">Colors.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েব ডিজাইনারদের রং দেখতে #FF8800। <code>Color.decode("#FF8800")</code> তা বোঝে।</p><p class="for-en">Colours from web designers look like #FF8800. <code>Color.decode("#FF8800")</code> understands them.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">লাল আর সবুজ আলো মিলে হলুদ, বাদামি নয়: আলো মেশানো আর রং মেশানো এক নয়।</p><p class="for-en">Red plus green light is yellow, not brown: mixing light is not mixing paint.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>RGB <span class="for-bn" lang="bn">লাল-সবুজ-নীল</span></dt><dd class="for-en">Red, green, blue, each 0 to 255.</dd><dd class="for-bn" lang="bn">লাল, সবুজ, নীল, প্রতিটা ০ থেকে ২৫৫।</dd></div><div><dt>paint mode <span class="for-bn" lang="bn">আঁকার ধরন</span></dt><dd class="for-en">Cover (normal) or mix (XOR).</dd><dd class="for-bn" lang="bn">ঢাকা (সাধারণ) বা মেশানো (XOR)।</dd></div></dl>
+    </article>
+    <article class="topic" id="s25-4">
+      <h2><span class="num">25.4</span> <span class="for-en t-en">Letters of all sizes: Font and FontMetrics</span> <span class="for-bn t-bn" lang="bn">নানা মাপের অক্ষর: Font ও FontMetrics</span></h2>
+      <div class="cv" data-kind="story" data-id="s25-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Font</code>-এর আছে নাম, ধরন, মাপ। <code>FontMetrics</code> মাপে: লেখাটা কত চওড়া, লাইন কত উঁচু? লেখা মাঝে বসাতে বা লাইন ভাঙতে এটা লাগে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>Font</code> has a name, a style and a size. <code>FontMetrics</code> measures: how wide is this text, how high is a line? You need that to put text in the middle or to break lines.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+
+public class Fonts extends Frame {
+    Fonts() {
+        super("Fonts and measuring");
+        setSize(380, 230);
+        setVisible(true);
+    }
+
+    private void middle(Graphics g, String s, int y) {
+        FontMetrics m = g.getFontMetrics();
+        int x = (getWidth() - m.stringWidth(s)) / 2;
+        g.drawString(s, x, y);
+        g.drawLine(x, y + 3, x + m.stringWidth(s), y + 3);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        g.setFont(new Font("Serif", Font.BOLD, 34));
+        middle(g, "Eid Mubarak", 80);
+        g.setFont(new Font("SansSerif", Font.ITALIC, 20));
+        middle(g, "come and eat with us", 125);
+        g.setFont(new Font("Monospaced", Font.PLAIN, 14));
+        FontMetrics m = g.getFontMetrics();
+        middle(g, "one line is " + m.getHeight() + " pixels high", 170);
+    }
+
+    public static void main(String[] args) {
+        new Fonts();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="380" height="230" src="../assets/shots/Fonts-1.png" alt="Three fonts, each line measured and centred."><figcaption class="for-bn" lang="bn">তিন ফন্ট, প্রতিটা লাইন মেপে মাঝে বসানো।</figcaption><figcaption class="for-en">Three fonts, each line measured and centred.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Fonts.java">Fonts.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রতিটা লেখার এডিটর লাইন কোথায় শেষ হবে ঠিক করার আগে এভাবেই শব্দ মাপে।</p><p class="for-en">Every text editor measures each word like this before it decides where the line ends.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সব কম্পিউটারে সব ফন্ট নেই। <code>SansSerif</code>-এর মতো নাম সবসময় চলে।</p><p class="for-en">Not every computer has every font. Logical names such as <code>SansSerif</code> always work.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Font <span class="for-bn" lang="bn">ফন্ট</span></dt><dd class="for-en">Name, style and size of the letters.</dd><dd class="for-bn" lang="bn">অক্ষরের নাম, ধরন, মাপ।</dd></div><div><dt>FontMetrics <span class="for-bn" lang="bn">ফন্টের মাপ</span></dt><dd class="for-en">Measures width and height of text.</dd><dd class="for-bn" lang="bn">লেখার চওড়া আর উঁচু মাপে।</dd></div><div><dt>baseline <span class="for-bn" lang="bn">ভিত্তিরেখা</span></dt><dd class="for-en">The line on which the letters stand.</dd><dd class="for-bn" lang="bn">যে রেখায় অক্ষর দাঁড়ায়।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch24/">&larr; Events: when somebody clicks</a><a class="btn" href="../ch26/">Next: AWT controls, layouts and menus &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

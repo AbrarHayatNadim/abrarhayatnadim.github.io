@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 9: Packages and interfaces | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 9: Packages and interfaces, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 9</div>
+      <h1>Packages and interfaces</h1>
+      <div class="role for-bn" lang="bn">প্যাকেজ ও ইন্টারফেস</div>
+      <p class="for-bn" lang="bn">ক্লাসের জন্য ফোল্ডার, আর ক্লাসের দেওয়া প্রতিশ্রুতি।</p><p class="for-en">Folders for classes, and promises that classes can make.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s9-1"><b>9.1</b> <span class="for-en">Folders for classes: packages</span> <span class="for-bn t-bn" lang="bn">ক্লাসের ফোল্ডার: প্যাকেজ</span></a></li><li><a href="#s9-2"><b>9.2</b> <span class="for-en">Four kinds of doors</span> <span class="for-bn t-bn" lang="bn">চার রকমের দরজা</span></a></li><li><a href="#s9-3"><b>9.3</b> <span class="for-en">A promise: interface</span> <span class="for-bn t-bn" lang="bn">প্রতিশ্রুতি: ইন্টারফেস</span></a></li><li><a href="#s9-4"><b>9.4</b> <span class="for-en">Promises with help inside: default, static, private</span> <span class="for-bn t-bn" lang="bn">সাহায্যসহ প্রতিশ্রুতি</span></a></li><li><a href="#s9-5"><b>9.5</b> <span class="for-en">Shared numbers, and interfaces that grow</span> <span class="for-bn t-bn" lang="bn">ভাগের সংখ্যা, আর বেড়ে ওঠা ইন্টারফেস</span></a></li></ol></details>
+    <article class="topic" id="s9-1">
+      <h2><span class="num">9.1</span> <span class="for-en t-en">Folders for classes: packages</span> <span class="for-bn t-bn" lang="bn">ক্লাসের ফোল্ডার: প্যাকেজ</span></h2>
+      <div class="cv" data-kind="story" data-id="s9-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>দুজন মানুষই <code>Menu</code> ক্লাস লিখতে পারে। প্যাকেজ থাকলে গোলমাল হয় না: <code>kitchen.Menu</code> আর <code>screen.Menu</code>। প্যাকেজ হলো ডিস্কের ফোল্ডার, ফাইলের প্রথম লাইন বলে কোনটা।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Two people may both write a class <code>Menu</code>. With packages they don't get mixed up: <code>kitchen.Menu</code> and <code>screen.Menu</code>. A package is a folder on the disk, and the first line of the file says which one.</p></div>
+      </div>
+      <p class="fn">kitchen/Menu.java</p><pre class="plain">package kitchen;                // must be the first line
+
+public class Menu {
+    public String today() {
+        return "khichuri";
+    }
+}</pre><p class="fn">shop/Main.java</p><pre class="plain">package shop;
+
+import kitchen.Menu;            // now "Menu" is enough
+
+public class Main {
+    public static void main(String[] args) {
+        Menu m = new Menu();
+        System.out.println("Today: " + m.today());
+    }
+}</pre><pre class="plain res">$ ls *
+kitchen:
+Menu.java
+
+shop:
+Main.java
+$ javac shop/Main.java
+$ java shop.Main
+Today: khichuri
+$ java -cp /tmp shop.Main 2&gt;&amp;1 | head -1
+Error: Could not find or load main class shop.Main
+$ java -cp . shop.Main
+Today: khichuri
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/packages">packages</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">কোম্পানিগুলো নিজের ওয়েব ঠিকানা উল্টে লেখে: <code>com.google.gson</code>। তাতে নাম সারা পৃথিবীতে আলাদা থাকে।</p><p class="for-en">Companies turn their web address round: <code>com.google.gson</code>. That makes the name unique in the whole world.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ফোল্ডারের ওপর থেকে পুরো নামে চালান: <code>java shop.Main</code>, <code>cd shop; java Main</code> নয়।</p><p class="for-en">Run from above the folder, with the full name: <code>java shop.Main</code>, not <code>cd shop; java Main</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>package <span class="for-bn" lang="bn">প্যাকেজ</span></dt><dd class="for-en">A folder with a name for classes that belong together.</dd><dd class="for-bn" lang="bn">একসঙ্গে থাকা ক্লাসের নাম দেওয়া ফোল্ডার।</dd></div><div><dt>import <span class="for-bn" lang="bn">ইমপোর্ট</span></dt><dd class="for-en">Lets you use the short name of a class.</dd><dd class="for-bn" lang="bn">ক্লাসের ছোট নাম ব্যবহার করতে দেয়।</dd></div><div><dt>CLASSPATH <span class="for-bn" lang="bn">ক্লাসপাথ</span></dt><dd class="for-en">The list of places where Java looks for classes.</dd><dd class="for-bn" lang="bn">জাভা যেসব জায়গায় ক্লাস খোঁজে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s9-2">
+      <h2><span class="num">9.2</span> <span class="for-en t-en">Four kinds of doors</span> <span class="for-bn t-bn" lang="bn">চার রকমের দরজা</span></h2>
+      <div class="cv" data-kind="story" data-id="s9-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>private</code>: শুধু এই ক্লাস। কিছু না লিখলে: একই প্যাকেজের সবাই। <code>protected</code>: প্যাকেজ, আর অন্য জায়গার সন্তানেরাও। <code>public</code>: সারা দুনিয়া।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>private</code>: only this class. Nothing written: everybody in the same package. <code>protected</code>: the package, and children elsewhere. <code>public</code>: the whole world.</p></div>
+      </div>
+      <p class="fn">city/Son.java</p><pre class="plain">package city;
+
+public class Son extends home.Parent {
+    void tell() {
+        System.out.println(land);           // protected: allowed
+        System.out.println(road);           // public: allowed
+    }
+
+    public static void main(String[] args) {
+        new Son().tell();
+    }
+}</pre><p class="fn">city/Stranger.java</p><pre class="plain">package city;
+
+public class Stranger {
+    public static void main(String[] args) {
+        home.Parent p = new home.Parent();
+        System.out.println(p.road);
+        System.out.println(p.land);
+        System.out.println(p.kitchen);
+        System.out.println(p.diary);
+    }
+}</pre><p class="fn">home/Parent.java</p><pre class="plain">package home;
+
+public class Parent {
+    private String diary = "secret";
+    String kitchen = "rice";                // no word: this package
+    protected String land = "10 decimals";
+    public String road = "open";
+}</pre><pre class="plain res">$ javac city/Son.java &amp;&amp; java city.Son
+10 decimals
+open
+$ javac city/Stranger.java
+city/Stranger.java:7: error: land has protected access in Parent
+        System.out.println(p.land);
+                            ^
+city/Stranger.java:8: error: kitchen is not public in Parent; cannot be accessed from outside package
+        System.out.println(p.kitchen);
+                            ^
+city/Stranger.java:9: error: diary has private access in Parent
+        System.out.println(p.diary);
+                            ^
+3 errors
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/access">access</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লাইব্রেরির নির্মাতারা সাহায্যকারী ক্লাস প্যাকেজের ভেতরেই রাখে। তাই আপনার প্রোগ্রাম না ভেঙে যখন খুশি বদলাতে পারে।</p><p class="for-en">Library makers keep their helpers "package-private". So they can change them any time without breaking your program.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">কিছু না লিখলে মানে "প্যাকেজ", "public" নয়, "private"-ও নয়।</p><p class="for-en">Forgetting a word means "package", not "public" and not "private".</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>private <span class="for-bn" lang="bn">প্রাইভেট</span></dt><dd class="for-en">Only inside the same class.</dd><dd class="for-bn" lang="bn">শুধু একই ক্লাসে।</dd></div><div><dt>default access <span class="for-bn" lang="bn">কিছু না লেখা</span></dt><dd class="for-en">Everybody in the same package.</dd><dd class="for-bn" lang="bn">একই প্যাকেজের সবাই।</dd></div><div><dt>protected <span class="for-bn" lang="bn">প্রোটেক্টেড</span></dt><dd class="for-en">The package, plus children in other packages.</dd><dd class="for-bn" lang="bn">প্যাকেজ, আর অন্য প্যাকেজের সন্তান।</dd></div></dl>
+    </article>
+    <article class="topic" id="s9-3">
+      <h2><span class="num">9.3</span> <span class="for-en t-en">A promise: interface</span> <span class="for-bn t-bn" lang="bn">প্রতিশ্রুতি: ইন্টারফেস</span></h2>
+      <div class="cv" data-kind="story" data-id="s9-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ইন্টারফেস হলো প্রতিশ্রুতির তালিকা: "যে সই করবে, সে <code>fly()</code> পারে"। ক্লাস সই করে <code>implements</code> দিয়ে, আর প্রতিটা কথা রাখতে হয়। মা-বাবা একটাই হলেও ক্লাস অনেক ইন্টারফেসে সই করতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>An interface is a list of promises: "whoever signs this can <code>fly()</code>". A class signs with <code>implements</code> and must keep every promise. A class can sign many interfaces, although it has only one parent.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s9-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Flying.java">Flying.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দেয়ালের সকেট একটা ইন্টারফেস: বাতি, ফ্রিজ, চার্জার, সবার প্লাগ লাগে। জাভায় <code>List</code> সকেট, <code>ArrayList</code> প্লাগ।</p><p class="for-en">A wall socket is an interface: lamp, fridge or charger, all plugs fit. In Java <code>List</code> is such a socket, and <code>ArrayList</code> a plug.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ইন্টারফেসের মেথড public। ক্লাসেও <code>public</code> লিখতে হবে।</p><p class="for-en">Methods of an interface are public. In the class you must write <code>public</code> as well.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>interface <span class="for-bn" lang="bn">ইন্টারফেস</span></dt><dd class="for-en">A list of methods a class promises to have.</dd><dd class="for-bn" lang="bn">যেসব মেথড থাকবে বলে ক্লাস কথা দেয়।</dd></div><div><dt>implements <span class="for-bn" lang="bn">ইমপ্লিমেন্টস</span></dt><dd class="for-en">"I keep these promises."</dd><dd class="for-bn" lang="bn">"আমি এই কথাগুলো রাখি।"</dd></div></dl>
+    </article>
+    <article class="topic" id="s9-4">
+      <h2><span class="num">9.4</span> <span class="for-en t-en">Promises with help inside: default, static, private</span> <span class="for-bn t-bn" lang="bn">সাহায্যসহ প্রতিশ্রুতি</span></h2>
+      <div class="cv" data-kind="story" data-id="s9-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভা ৮ থেকে ইন্টারফেস তৈরি শরীরও আনতে পারে: <code>default</code>। তখন পুরোনো ক্লাস না ভেঙেই নতুন মেথড যোগ করা যায়। <code>static</code> মেথড ইন্টারফেসের নিজের। <code>private</code> (জাভা ৯) ভেতরের সাহায্যকারী।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Since Java 8 an interface may bring a ready-made body: <code>default</code>. Then a new method can be added without breaking old classes. <code>static</code> methods belong to the interface itself. <code>private</code> ones (Java 9) are helpers inside.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s9-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Greeters.java">Greeters.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">২০১৪ সালে <code>list.forEach(...)</code> এভাবেই সব তালিকায় যোগ হয়, কাউকে ক্লাস বদলাতে হয়নি।</p><p class="for-en"><code>list.forEach(...)</code> was added to all lists in the world in this way, in 2014, and nobody had to change his class.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">দুই ইন্টারফেস একই default মেথড আনলে ক্লাসকে বেছে নিতে হয়: <code>A.super.hello()</code>।</p><p class="for-en">If two interfaces bring the same default method, your class must choose: <code>A.super.hello()</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>default method <span class="for-bn" lang="bn">ডিফল্ট মেথড</span></dt><dd class="for-en">An interface method with a ready body.</dd><dd class="for-bn" lang="bn">তৈরি শরীরসহ ইন্টারফেসের মেথড।</dd></div><div><dt>static interface method <span class="for-bn" lang="bn">স্ট্যাটিক ইন্টারফেস মেথড</span></dt><dd class="for-en">Called on the interface itself.</dd><dd class="for-bn" lang="bn">ইন্টারফেসের নামেই ডাকা হয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s9-5">
+      <h2><span class="num">9.5</span> <span class="for-en t-en">Shared numbers, and interfaces that grow</span> <span class="for-bn t-bn" lang="bn">ভাগের সংখ্যা, আর বেড়ে ওঠা ইন্টারফেস</span></h2>
+      <div class="cv" data-kind="story" data-id="s9-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ইন্টারফেসের ভ্যারিয়েবল সবসময় ধ্রুবক: <code>public static final</code>, না লিখলেও। ইন্টারফেস অন্য ইন্টারফেসকে extend করতে পারে, ক্লাসের ভেতরেও থাকতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A variable in an interface is always a constant: <code>public static final</code>, even if you don't write it. Interfaces can extend other interfaces, and they may stand inside a class.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s9-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Growing.java">Growing.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>Collection</code> extend করে <code>Iterable</code>-কে, <code>List</code> করে <code>Collection</code>-কে। ধাপে ধাপে প্রতিশ্রুতি বাড়ে।</p><p class="for-en"><code>Collection</code> extends <code>Iterable</code>, <code>List</code> extends <code>Collection</code>. Step by step the promises grow.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">শুধু ধ্রুবক রাখতে ইন্টারফেস এখন আর চলে না। <code>enum</code> বা final ক্লাস নিন।</p><p class="for-en">Using interfaces only as a box for constants is out of fashion. Take an <code>enum</code> or a final class.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>interface constant <span class="for-bn" lang="bn">ইন্টারফেসের ধ্রুবক</span></dt><dd class="for-en">A variable in an interface; it can't be changed.</dd><dd class="for-bn" lang="bn">ইন্টারফেসের ভ্যারিয়েবল; বদলানো যায় না।</dd></div><div><dt>nested interface <span class="for-bn" lang="bn">ভেতরের ইন্টারফেস</span></dt><dd class="for-en">An interface written inside a class.</dd><dd class="for-bn" lang="bn">ক্লাসের ভেতরে লেখা ইন্টারফেস।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch8/">&larr; Inheritance: what children get from parents</a><a class="btn" href="../ch10/">Next: When things go wrong: exceptions &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

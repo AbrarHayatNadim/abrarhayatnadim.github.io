@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 27: Pictures | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 27: Pictures, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 27</div>
+      <h1>Pictures</h1>
+      <div class="role for-bn" lang="bn">ছবি</div>
+      <p class="for-bn" lang="bn">ছবি হলো রঙের সংখ্যার ছক। মানে: প্রোগ্রাম তা বানাতেও পারে, বদলাতেও পারে।</p><p class="for-en">A picture is a table of colour numbers. That means: a program can make it and change it.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>3 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s27-1"><b>27.1</b> <span class="for-en">Making, loading, showing</span> <span class="for-bn t-bn" lang="bn">বানানো, আনা, দেখানো</span></a></li><li><a href="#s27-2"><b>27.2</b> <span class="for-en">A picture is made of numbers</span> <span class="for-bn t-bn" lang="bn">ছবি সংখ্যা দিয়ে গড়া</span></a></li><li><a href="#s27-3"><b>27.3</b> <span class="for-en">Coloured glasses for pictures: filters</span> <span class="for-bn t-bn" lang="bn">ছবির রঙিন চশমা: ফিল্টার</span></a></li></ol></details>
+    <article class="topic" id="s27-1">
+      <h2><span class="num">27.1</span> <span class="for-en t-en">Making, loading, showing</span> <span class="for-bn t-bn" lang="bn">বানানো, আনা, দেখানো</span></h2>
+      <div class="cv" data-kind="story" data-id="s27-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাইল থেকে ছবি আনা যায় (GIF, JPEG, PNG), বা খালি একটা বানিয়ে তাতে আঁকা যায়। <code>drawImage</code> সেটা উইন্ডোতে বসায়, বড় বা ছোট করেও। আগে সব লুকানো ছবিতে এঁকে একবারে দেখালে কাঁপে না: ডাবল বাফারিং।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You can load a picture from a file (GIF, JPEG, PNG), or make an empty one and draw on it. <code>drawImage</code> puts it on the window, also bigger or smaller. If you first draw everything on a hidden picture and then show it at once, nothing flickers: double buffering.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.*;
+import javax.imageio.ImageIO;
+
+public class Pictures extends Frame {
+    private final BufferedImage stamp;
+
+    Pictures() throws IOException {
+        super("One picture, three sizes");
+        BufferedImage hidden = new BufferedImage(60, 60, BufferedImage.TYPE_INT_RGB);
+        Graphics g = hidden.getGraphics();          // draw behind the curtain
+        g.setColor(new Color(0, 106, 78));
+        g.fillRect(0, 0, 60, 60);
+        g.setColor(new Color(244, 42, 65));
+        g.fillOval(12, 12, 36, 36);
+        g.dispose();
+
+        File f = new File("stamp.png");
+        ImageIO.write(hidden, "png", f);            // save it
+        stamp = ImageIO.read(f);                    // and load it again
+        System.out.println(stamp.getWidth() + " x " + stamp.getHeight()
+            + ", " + f.length() + " bytes");
+        setSize(360, 200);
+        setVisible(true);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        g.drawImage(stamp, 20, 60, this);
+        g.drawImage(stamp, 100, 60, 120, 120, this);    // bigger
+        g.drawImage(stamp, 240, 60, 100, 40, this);     // squeezed
+    }
+
+    public static void main(String[] args) throws IOException {
+        new Pictures();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="360" height="200" src="../assets/shots/Pictures-1.png" alt="The same picture in three sizes."><figcaption class="for-bn" lang="bn">একই ছবি তিন মাপে।</figcaption><figcaption class="for-en">The same picture in three sizes.</figcaption></figure><pre class="plain res">60 x 60, 393 bytes
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Pictures.java">Pictures.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Swing নিজেই ডাবল বাফারিং করে। গেম করে সেকেন্ডে ৬০ বার।</p><p class="for-en">Swing does double buffering by itself. Games do it 60 times a second.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ধারালো কিনারার আঁকায় JPEG নষ্ট করে। সেখানে PNG নিন।</p><p class="for-en">JPEG spoils drawings with sharp edges. For those take PNG.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Image, BufferedImage <span class="for-bn" lang="bn">ছবি</span></dt><dd class="for-en">A picture in memory.</dd><dd class="for-bn" lang="bn">মেমরিতে রাখা ছবি।</dd></div><div><dt>double buffering <span class="for-bn" lang="bn">ডাবল বাফারিং</span></dt><dd class="for-en">Draw hidden first, then show all at once.</dd><dd class="for-bn" lang="bn">আগে লুকিয়ে আঁকা, পরে একবারে দেখানো।</dd></div><div><dt>GIF, JPEG, PNG <span class="for-bn" lang="bn">ছবির ফরম্যাট</span></dt><dd class="for-en">Few colours, photos, drawings without loss.</dd><dd class="for-bn" lang="bn">কম রং, ফটো, ক্ষতি ছাড়া আঁকা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s27-2">
+      <h2><span class="num">27.2</span> <span class="for-en t-en">A picture is made of numbers</span> <span class="for-bn t-bn" lang="bn">ছবি সংখ্যা দিয়ে গড়া</span></h2>
+      <div class="cv" data-kind="story" data-id="s27-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>MemoryImageSource</code> int অ্যারে থেকে ছবি বানায়: প্রতি বিন্দুতে একটা সংখ্যা। <code>PixelGrabber</code> উল্টো পথে ছবি থেকে সংখ্যা তোলে। প্রতিটা সংখ্যায় চার বাইট: স্বচ্ছতা, লাল, সবুজ, নীল।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>MemoryImageSource</code> makes a picture out of an int array: one number for each point. <code>PixelGrabber</code> goes the other way and fetches the numbers out of a picture. In each number there are four bytes: transparency, red, green, blue.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.image.*;
+
+public class PixelNumbers extends Frame {
+    private final Image img;
+
+    PixelNumbers() throws InterruptedException {
+        super("A picture from numbers");
+        int w = 200, h = 120;
+        int[] pix = new int[w * h];
+        for (int y = 0; y &lt; h; y++)
+            for (int x = 0; x &lt; w; x++) {
+                int red = x * 255 / w, blue = y * 255 / h;
+                int green = (x ^ y) &amp; 0xFF;
+                pix[y * w + x] = 0xFF000000 | red &lt;&lt; 16 | green &lt;&lt; 8 | blue;
+            }
+        img = createImage(new MemoryImageSource(w, h, pix, 0, w));
+
+        int[] back = new int[1];                    // read one point again
+        new PixelGrabber(img, 199, 0, 1, 1, back, 0, 1).grabPixels();
+        System.out.println("point 199,0: red " + (back[0] &gt;&gt; 16 &amp; 0xFF));
+        setSize(260, 190);
+        setVisible(true);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        g.drawImage(img, 30, 45, this);
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        new PixelNumbers();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="260" height="190" src="../assets/shots/PixelNumbers-1.png" alt="24,000 numbers, calculated by two loops."><figcaption class="for-bn" lang="bn">দুই লুপে হিসাব করা ২৪,০০০ সংখ্যা।</figcaption><figcaption class="for-en">24,000 numbers, calculated by two loops.</figcaption></figure><pre class="plain res">point 199,0: red 253
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/PixelNumbers.java">PixelNumbers.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">চিকিৎসার ছবি, মুখ চেনা, ফটো ফিল্টার, সবার শুরু এই সংখ্যা তোলা দিয়ে।</p><p class="for-en">Medical image programs, face recognition and photo filters all begin with fetching these numbers.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">প্রথম বাইট স্বচ্ছতা। ০ হলে কিছুই দেখা যায় না: সামনে <code>0xFF000000 |</code> লিখুন।</p><p class="for-en">The first byte is the transparency. If it is 0, you see nothing: write <code>0xFF000000 |</code> in front.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>pixel <span class="for-bn" lang="bn">পিক্সেল</span></dt><dd class="for-en">One point of a picture.</dd><dd class="for-bn" lang="bn">ছবির একটা বিন্দু।</dd></div><div><dt>ImageProducer, ImageConsumer <span class="for-bn" lang="bn">ছবি দেয়, ছবি নেয়</span></dt><dd class="for-en">One delivers picture data, the other takes it.</dd><dd class="for-bn" lang="bn">একজন ছবির তথ্য দেয়, অন্যজন নেয়।</dd></div><div><dt>ARGB <span class="for-bn" lang="bn">চার বাইটের রং</span></dt><dd class="for-en">Transparency, red, green, blue in one int.</dd><dd class="for-bn" lang="bn">এক int-এ স্বচ্ছতা, লাল, সবুজ, নীল।</dd></div></dl>
+    </article>
+    <article class="topic" id="s27-3">
+      <h2><span class="num">27.3</span> <span class="for-en t-en">Coloured glasses for pictures: filters</span> <span class="for-bn t-bn" lang="bn">ছবির রঙিন চশমা: ফিল্টার</span></h2>
+      <div class="cv" data-kind="story" data-id="s27-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফিল্টার দাঁড়ায় ছবি আর উইন্ডোর মাঝে। <code>CropImageFilter</code> টুকরো কাটে। <code>RGBImageFilter</code>-এ একটা মেথড লেখেন, সেটা প্রতি বিন্দুতে ডাকা হয়: রং ঢোকে, নতুন রং বেরোয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A filter stands between picture and window. <code>CropImageFilter</code> cuts a piece out. With <code>RGBImageFilter</code> you write one method, and it is called for every point: colour in, new colour out.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.image.*;
+
+public class Filters extends Frame {
+    static class Gray extends RGBImageFilter {
+        @Override
+        public int filterRGB(int x, int y, int c) {
+            int g = (int) ((c &gt;&gt; 16 &amp; 255) * .30 + (c &gt;&gt; 8 &amp; 255) * .59
+                + (c &amp; 255) * .11);
+            return c &amp; 0xFF000000 | g &lt;&lt; 16 | g &lt;&lt; 8 | g;
+        }
+    }
+
+    private final Image color, gray, piece;
+
+    Filters() {
+        super("Original, grey, cut out");
+        BufferedImage b = new BufferedImage(110, 110, BufferedImage.TYPE_INT_ARGB);
+        Graphics g = b.getGraphics();
+        g.setColor(new Color(135, 206, 235));
+        g.fillRect(0, 0, 110, 110);
+        g.setColor(new Color(250, 190, 40));
+        g.fillOval(65, 8, 34, 34);
+        g.setColor(new Color(46, 125, 80));
+        g.fillOval(-20, 60, 160, 100);
+        g.setColor(new Color(192, 57, 43));
+        g.fillRect(30, 50, 34, 34);
+        color = b;
+        gray = createImage(new FilteredImageSource(b.getSource(), new Gray()));
+        piece = createImage(new FilteredImageSource(b.getSource(),
+            new CropImageFilter(25, 45, 45, 45)));
+        setSize(380, 190);
+        setVisible(true);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        g.drawImage(color, 20, 50, this);
+        g.drawImage(gray, 145, 50, this);
+        g.drawImage(piece, 270, 50, 90, 90, this);
+    }
+
+    public static void main(String[] args) {
+        new Filters();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="380" height="190" src="../assets/shots/Filters-1.png" alt="The original, the grey copy, and a piece made bigger."><figcaption class="for-bn" lang="bn">আসল, ধূসর কপি, আর বড় করা একটা টুকরো।</figcaption><figcaption class="for-en">The original, the grey copy, and a piece made bigger.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Filters.java">Filters.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফটো অ্যাপের প্রতিটা "সাদাকালো" বোতাম কয়েক মিলিয়ন বিন্দুতে এই হিসাব করে।</p><p class="for-en">Every "black and white" button in a photo app does this calculation for some million points.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ধূসরের জন্য সাধারণ গড় নয়। চোখ সবুজকে উজ্জ্বল দেখে: ৩০% লাল, ৫৯% সবুজ, ১১% নীল।</p><p class="for-en">For grey don't take the plain average. The eye sees green brighter: 30% red, 59% green, 11% blue.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>ImageFilter <span class="for-bn" lang="bn">ছবির ছাঁকনি</span></dt><dd class="for-en">Changes picture data on its way.</dd><dd class="for-bn" lang="bn">পথে ছবির তথ্য বদলায়।</dd></div><div><dt>RGBImageFilter <span class="for-bn" lang="bn">রঙের ছাঁকনি</span></dt><dd class="for-en">One method called for each point.</dd><dd class="for-bn" lang="bn">প্রতি বিন্দুতে ডাকা এক মেথড।</dd></div><div><dt>CropImageFilter <span class="for-bn" lang="bn">কাটার ছাঁকনি</span></dt><dd class="for-en">Cuts a rectangle out.</dd><dd class="for-bn" lang="bn">আয়ত টুকরো কাটে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch26/">&larr; AWT controls, layouts and menus</a><a class="btn" href="../ch28/">Next: Teamwork made easy: the concurrency tools &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

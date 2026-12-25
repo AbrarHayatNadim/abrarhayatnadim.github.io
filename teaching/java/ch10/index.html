@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 10: When things go wrong: exceptions | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 10: When things go wrong: exceptions, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 10</div>
+      <h1>When things go wrong: exceptions</h1>
+      <div class="role for-bn" lang="bn">ভুল হলে: এক্সেপশন</div>
+      <p class="for-bn" lang="bn">জাভা কীভাবে বিপদের খবর দেয়, আর আপনার প্রোগ্রাম কীভাবে দাঁড়িয়ে থাকে।</p><p class="for-en">How Java reports trouble, and how your program can stay on its feet.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>6 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s10-1"><b>10.1</b> <span class="for-en">try and catch: a net under the rope</span> <span class="for-bn t-bn" lang="bn">try আর catch: দড়ির নিচে জাল</span></a></li><li><a href="#s10-2"><b>10.2</b> <span class="for-en">Several nets</span> <span class="for-bn t-bn" lang="bn">কয়েকটা জাল</span></a></li><li><a href="#s10-3"><b>10.3</b> <span class="for-en">throw and throws</span> <span class="for-bn t-bn" lang="bn">throw আর throws</span></a></li><li><a href="#s10-4"><b>10.4</b> <span class="for-en">finally: in any case</span> <span class="for-bn t-bn" lang="bn">finally: যা-ই হোক</span></a></li><li><a href="#s10-5"><b>10.5</b> <span class="for-en">Checked, unchecked, and errors</span> <span class="for-bn t-bn" lang="bn">চেক করা, না করা, আর এরর</span></a></li><li><a href="#s10-6"><b>10.6</b> <span class="for-en">Your own exceptions, and their causes</span> <span class="for-bn t-bn" lang="bn">নিজের এক্সেপশন, আর কারণ</span></a></li></ol></details>
+    <article class="topic" id="s10-1">
+      <h2><span class="num">10.1</span> <span class="for-en t-en">try and catch: a net under the rope</span> <span class="for-bn t-bn" lang="bn">try আর catch: দড়ির নিচে জাল</span></h2>
+      <div class="cv" data-kind="story" data-id="s10-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>অসম্ভব কিছু হলে, যেমন শূন্য দিয়ে ভাগ, জাভা একটা এক্সেপশন ছোড়ে। জাল না থাকলে প্রোগ্রাম পড়ে থেমে যায়। <code>try</code> দিয়ে বলেন "এখানে ভুল হতে পারে", আর <code>catch</code> হলো জাল, যেটা ধরে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>When something impossible happens, such as dividing by zero, Java throws an exception. Without a net the program falls and stops. With <code>try</code> you say "this may go wrong", and <code>catch</code> is the net that catches it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s10-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Net.java">Net.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">একটা খারাপ অর্ডারে যেন পুরো দোকানের সার্ভার না থামে। প্রতিটা অনুরোধ ঘিরে থাকে একটা try।</p><p class="for-en">One bad order must not stop the whole shop server. Around each request stands a try.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">খালি <code>catch { }</code> বিপদ লুকিয়ে ফেলে। অন্তত লগে লিখুন।</p><p class="for-en">An empty <code>catch { }</code> hides the trouble. At least write it into the log.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>exception <span class="for-bn" lang="bn">এক্সেপশন</span></dt><dd class="for-en">An object that reports trouble.</dd><dd class="for-bn" lang="bn">বিপদের খবর নিয়ে আসা অবজেক্ট।</dd></div><div><dt>try, catch <span class="for-bn" lang="bn">চেষ্টা, ধরা</span></dt><dd class="for-en">"This may go wrong" and "then do this".</dd><dd class="for-bn" lang="bn">"ভুল হতে পারে" আর "তখন এটা করো"।</dd></div><div><dt>stack trace <span class="for-bn" lang="bn">স্ট্যাক ট্রেস</span></dt><dd class="for-en">The list of methods that led to the trouble.</dd><dd class="for-bn" lang="bn">যে মেথডগুলো ধরে বিপদ এলো, তার তালিকা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s10-2">
+      <h2><span class="num">10.2</span> <span class="for-en t-en">Several nets</span> <span class="for-bn t-bn" lang="bn">কয়েকটা জাল</span></h2>
+      <div class="cv" data-kind="story" data-id="s10-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>আলাদা বিপদে আলাদা ব্যবস্থা লাগে, তাই কয়েকটা <code>catch</code> থাকতে পারে। যেটা আগে মেলে, সেটাই চলে। <code>try</code>-এর ভেতর <code>try</code>-ও হয়: ভেতরেরটা না ধরলে বাইরেরটা ধরে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Different troubles need different answers, so there may be several <code>catch</code> parts. The first one that fits is taken. A <code>try</code> can also stand inside another <code>try</code>: what the inner one doesn't catch goes to the outer.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s10-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Nets.java">Nets.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফাইল নেই: অন্যটা চাও। অনুমতি নেই: জানাও। ডিস্ক ভরা: থামো। তিনটা catch।</p><p class="for-en">File missing: ask for another. No permission: tell the user. Disk full: stop. Three catches.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বিশেষগুলো আগে, <code>Exception</code> শেষে। উল্টো হলে কম্পাইল হয় না।</p><p class="for-en">Put the special ones first and <code>Exception</code> last. The other way round it doesn't compile.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>multiple catch <span class="for-bn" lang="bn">কয়েকটা catch</span></dt><dd class="for-en">One net for each kind of trouble.</dd><dd class="for-bn" lang="bn">প্রতি রকম বিপদের জন্য এক জাল।</dd></div><div><dt>nested try <span class="for-bn" lang="bn">ভেতরে ভেতরে try</span></dt><dd class="for-en">A try inside a try.</dd><dd class="for-bn" lang="bn">try-এর ভেতর try।</dd></div></dl>
+    </article>
+    <article class="topic" id="s10-3">
+      <h2><span class="num">10.3</span> <span class="for-en t-en">throw and throws</span> <span class="for-bn t-bn" lang="bn">throw আর throws</span></h2>
+      <div class="cv" data-kind="story" data-id="s10-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>আপনি নিজেও বিপদের খবর দিতে পারেন: <code>throw new IllegalArgumentException("...")</code>। আর মেথডের মাথায় <code>throws</code> হলো সতর্কচিহ্ন: "সাবধান, এটা হতে পারে, ব্যবস্থা রাখুন"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You can report trouble yourself: <code>throw new IllegalArgumentException("...")</code>. And <code>throws</code> in the head of a method is a warning sign: "careful, this may happen, please deal with it".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s10-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Alarm.java">Alarm.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফাইল খোলা প্রতিটা মেথড বলে <code>throws IOException</code>। কম্পাইলার আপনাকে ভুলতে দেয় না।</p><p class="for-en">Every method that opens a file says <code>throws IOException</code>. The compiler does not let you forget it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">গুলিয়ে ফেলা: <code>throw</code> কাজটা করে, <code>throws</code> শুধু জানায়।</p><p class="for-en">Mixing them up: <code>throw</code> does it, <code>throws</code> only announces it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>throw <span class="for-bn" lang="bn">ছোড়া</span></dt><dd class="for-en">Reports trouble now.</dd><dd class="for-bn" lang="bn">এখনই বিপদের খবর দেয়।</dd></div><div><dt>throws <span class="for-bn" lang="bn">আগাম খবর</span></dt><dd class="for-en">Announces in the method's head what may happen.</dd><dd class="for-bn" lang="bn">মেথডের মাথায় বলে কী হতে পারে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s10-4">
+      <h2><span class="num">10.4</span> <span class="for-en t-en">finally: in any case</span> <span class="for-bn t-bn" lang="bn">finally: যা-ই হোক</span></h2>
+      <div class="cv" data-kind="story" data-id="s10-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>finally</code>-তে যা থাকে তা হবেই: সব ঠিক থাকুক, কিছু ছোড়া হোক, বা মেথড আগেই ফিরুক। গুছিয়ে রাখার জায়গা এটা।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>What stands in <code>finally</code> is done in any case: whether all went well, something was thrown, or the method returned early. It is the place for tidying up.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s10-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Stove.java">Stove.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফাইল আর ডেটাবেসের সংযোগ বন্ধ করার জায়গা এটা। এখন বেশিরভাগ ক্ষেত্রে আরও সুন্দর উপায় আছে: try-with-resources (১৩.৫)।</p><p class="for-en">Closing files and database connections belongs here. For most of that there is now a nicer way: try-with-resources (13.5).</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>finally</code>-র ভেতরে <code>return</code> দেবেন না। এক্সেপশন গিলে ফেলে।</p><p class="for-en">Don't <code>return</code> inside <code>finally</code>. It swallows the exception.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>finally <span class="for-bn" lang="bn">ফাইনালি</span></dt><dd class="for-en">Is done in any case, at the end of try.</dd><dd class="for-bn" lang="bn">try-এর শেষে হবেই।</dd></div></dl>
+    </article>
+    <article class="topic" id="s10-5">
+      <h2><span class="num">10.5</span> <span class="for-en t-en">Checked, unchecked, and errors</span> <span class="for-bn t-bn" lang="bn">চেক করা, না করা, আর এরর</span></h2>
+      <div class="cv" data-kind="story" data-id="s10-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>পরিবারটা: <code>Throwable</code>-এর দুই সন্তান। <code>Error</code> বড় দুর্যোগ, যেমন মেমরি শেষ; কিছু করার নেই। <code>Exception</code> আপনার জন্য। তার সন্তান <code>RuntimeException</code> মানে প্রোগ্রামের ভুল, আগে জানাতে হয় না। বাকি সব "checked": কম্পাইলার জোর করে ব্যবস্থা নিতে বলে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The family: <code>Throwable</code> has two children. <code>Error</code> is for disasters such as no memory; you can hardly help. <code>Exception</code> is for you. Its child <code>RuntimeException</code> means mistakes in the program, and you need not announce them. All others are "checked": the compiler insists that you deal with them.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s10-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Kinds.java">Kinds.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Checked: নেটওয়ার্ক নেই (<code>IOException</code>)। Unchecked: null পরীক্ষা করতে ভুলেছেন (<code>NullPointerException</code>)।</p><p class="for-en">Checked: the network is down (<code>IOException</code>). Unchecked: you forgot to test for null (<code>NullPointerException</code>).</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>Throwable</code> ধরলে দুর্যোগও ধরা পড়ে, আর ঢাকা পড়ে।</p><p class="for-en">Catching <code>Throwable</code> catches disasters too, and hides them.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Throwable, Error <span class="for-bn" lang="bn">ছোড়া যায়, এরর</span></dt><dd class="for-en">The top of the family, and the disasters.</dd><dd class="for-bn" lang="bn">পরিবারের মাথা, আর দুর্যোগ।</dd></div><div><dt>checked exception <span class="for-bn" lang="bn">চেক করা এক্সেপশন</span></dt><dd class="for-en">The compiler demands try or throws.</dd><dd class="for-bn" lang="bn">কম্পাইলার try বা throws চায়।</dd></div><div><dt>unchecked exception <span class="for-bn" lang="bn">চেক না করা এক্সেপশন</span></dt><dd class="for-en">RuntimeException and its children.</dd><dd class="for-bn" lang="bn">RuntimeException ও তার সন্তান।</dd></div></dl>
+    </article>
+    <article class="topic" id="s10-6">
+      <h2><span class="num">10.6</span> <span class="for-en t-en">Your own exceptions, and their causes</span> <span class="for-bn t-bn" lang="bn">নিজের এক্সেপশন, আর কারণ</span></h2>
+      <div class="cv" data-kind="story" data-id="s10-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Exception</code> extend করে নিজের ধরন বানান। বাড়তি তথ্যও রাখতে পারে। কারণ দিয়ে আসল বিপদটা পেছনে ঝোলানো যায়: "টাকা যায়নি, কারণ নেটওয়ার্ক ছিল না"। আরও তিনটা সুবিধা: <code>|</code> দিয়ে এক লাইনে দুই ধরন ধরা, জিনিস নিজে নিজে বন্ধ হওয়া, আর হুবহু আবার ছোড়া।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Make your own kind by extending <code>Exception</code>. It can carry extra facts. With a cause you hang the original trouble behind yours: "payment failed, because the network was down". Three handy extras: catch two kinds in one line with <code>|</code>, close things by themselves, and rethrow exactly.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s10-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Payment.java">Payment.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লগে প্রায়ই দেখবেন "Caused by: ..."। সাধারণত শেষেরটাই আসল কারণ।</p><p class="for-en">In a log you often read "Caused by: ...". The last one of these lines is usually the real reason.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এক্সেপশন অস্বাভাবিক কিছুর জন্য, সাধারণ বাছাইয়ের জন্য নয়। সেখানে <code>if</code> নিন।</p><p class="for-en">Exceptions are for the unusual, not for normal choices. For those take <code>if</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>custom exception <span class="for-bn" lang="bn">নিজের এক্সেপশন</span></dt><dd class="for-en">Your own class that extends Exception.</dd><dd class="for-bn" lang="bn">Exception extend করা নিজের ক্লাস।</dd></div><div><dt>chained exception, cause <span class="for-bn" lang="bn">শিকল ও কারণ</span></dt><dd class="for-en">An exception that carries the original one.</dd><dd class="for-bn" lang="bn">যে এক্সেপশন আসলটাকে সঙ্গে রাখে।</dd></div><div><dt>multi-catch <span class="for-bn" lang="bn">এক লাইনে কয়েক ধরন</span></dt><dd class="for-en"><code>catch (A | B e)</code></dd><dd class="for-bn" lang="bn"><code>catch (A | B e)</code></dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch9/">&larr; Packages and interfaces</a><a class="btn" href="../ch11/">Next: Several things at once: threads &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

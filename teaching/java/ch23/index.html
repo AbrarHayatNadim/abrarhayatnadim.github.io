@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 23: Networking: computers talking | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 23: Networking: computers talking, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 23</div>
+      <h1>Networking: computers talking</h1>
+      <div class="role for-bn" lang="bn">নেটওয়ার্ক: কম্পিউটারের কথা বলা</div>
+      <p class="for-bn" lang="bn">ঠিকানা, দরজা, চিঠি আর ওয়েব পাতা, আপনার নিজের প্রোগ্রাম থেকে।</p><p class="for-en">Addresses, doors, letters and web pages, from a program of your own.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s23-1"><b>23.1</b> <span class="for-en">House number and door number: IP and port</span> <span class="for-bn t-bn" lang="bn">বাড়ির নম্বর আর দরজার নম্বর: IP ও পোর্ট</span></a></li><li><a href="#s23-2"><b>23.2</b> <span class="for-en">A phone call: Socket and ServerSocket</span> <span class="for-bn t-bn" lang="bn">ফোন কল: Socket ও ServerSocket</span></a></li><li><a href="#s23-3"><b>23.3</b> <span class="for-en">Web addresses: URL, URI, cookies</span> <span class="for-bn t-bn" lang="bn">ওয়েব ঠিকানা: URL, URI, কুকি</span></a></li><li><a href="#s23-4"><b>23.4</b> <span class="for-en">Postcards: datagrams</span> <span class="for-bn t-bn" lang="bn">পোস্টকার্ড: ডেটাগ্রাম</span></a></li><li><a href="#s23-5"><b>23.5</b> <span class="for-en">The modern way: HttpClient</span> <span class="for-bn t-bn" lang="bn">আধুনিক উপায়: HttpClient</span></a></li></ol></details>
+    <article class="topic" id="s23-1">
+      <h2><span class="num">23.1</span> <span class="for-en t-en">House number and door number: IP and port</span> <span class="for-bn t-bn" lang="bn">বাড়ির নম্বর আর দরজার নম্বর: IP ও পোর্ট</span></h2>
+      <div class="cv" data-kind="story" data-id="s23-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>নেটের প্রতিটা কম্পিউটারের একটা ঠিকানা আছে, IP। প্রতিটায় অনেক দরজা, পোর্ট: ওয়েব পাতার ৮০ আর ৪৪৩, মেইলের ২৫। <code>InetAddress</code> নাম থেকে নম্বর খুঁজে দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Every computer in the net has an address, the IP. On each computer there are many doors, the ports: 80 and 443 for web pages, 25 for mail. <code>InetAddress</code> finds the number that belongs to a name.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s23-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Address.java">Address.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>localhost</code>, বা 127.0.0.1, সবসময় কম্পিউটার নিজে। ডেভেলপাররা সেখানে সার্ভার পরীক্ষা করেন।</p><p class="for-en"><code>localhost</code>, or 127.0.0.1, is always the computer itself. Developers test their servers there.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">IPv4 ঠিকানা (৪টা সংখ্যা) আছে, লম্বা IPv6-ও আছে। প্রোগ্রাম দুটোই সামলাবে।</p><p class="for-en">There are IPv4 addresses (4 numbers) and longer IPv6 ones. Your program should cope with both.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>IP address <span class="for-bn" lang="bn">আইপি ঠিকানা</span></dt><dd class="for-en">The number of a computer in the net.</dd><dd class="for-bn" lang="bn">নেটে কম্পিউটারের নম্বর।</dd></div><div><dt>port <span class="for-bn" lang="bn">পোর্ট</span></dt><dd class="for-en">A numbered door of a computer.</dd><dd class="for-bn" lang="bn">কম্পিউটারের নম্বর দেওয়া দরজা।</dd></div><div><dt>DNS <span class="for-bn" lang="bn">ডিএনএস</span></dt><dd class="for-en">The phone book: from names to numbers.</dd><dd class="for-bn" lang="bn">ফোন বই: নাম থেকে নম্বর।</dd></div></dl>
+    </article>
+    <article class="topic" id="s23-2">
+      <h2><span class="num">23.2</span> <span class="for-en t-en">A phone call: Socket and ServerSocket</span> <span class="for-bn t-bn" lang="bn">ফোন কল: Socket ও ServerSocket</span></h2>
+      <div class="cv" data-kind="story" data-id="s23-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সার্ভার <code>ServerSocket</code> দিয়ে দরজা খুলে <code>accept()</code>-এ অপেক্ষা করে। ক্লায়েন্ট <code>Socket</code> দিয়ে ফোন করে। তারপর দুজনেরই দুই দিকে নল, কথা বলা যায় ফোনের মতো। এটা TCP: কিছু হারায় না, ক্রমও ঠিক থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The server opens a door with <code>ServerSocket</code> and waits in <code>accept()</code>. The client calls with <code>Socket</code>. Then both have a pipe in each direction and can talk, like on the phone. This is TCP: nothing gets lost, and the order stays right.</p></div>
+      </div>
+      <pre class="plain">import java.io.*;
+import java.net.*;
+
+public class PhoneCall {
+    static void serve(ServerSocket door) {
+        try (Socket s = door.accept();              // wait for a call
+             BufferedReader in = new BufferedReader(
+                 new InputStreamReader(s.getInputStream()));
+             PrintWriter out = new PrintWriter(s.getOutputStream(), true)) {
+            String question = in.readLine();
+            System.out.println("server heard: " + question);
+            out.println("yes, two liters");
+        } catch (IOException e) {
+            System.out.println("server: " + e);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        try (ServerSocket door = new ServerSocket(0)) {     // any free port
+            Thread t = new Thread(() -&gt; serve(door));
+            t.start();
+
+            try (Socket s = new Socket("localhost", door.getLocalPort());
+                 PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+                 BufferedReader in = new BufferedReader(
+                     new InputStreamReader(s.getInputStream()))) {
+                out.println("is there milk?");
+                System.out.println("client heard: " + in.readLine());
+            }
+            t.join();
+        }
+    }
+}</pre><pre class="plain res">server heard: is there milk?
+client heard: yes, two liters
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/PhoneCall.java">PhoneCall.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েব, মেইল, ডেটাবেস সবাই TCP সকেটে কথা বলে। লাইব্রেরি শুধু সেটা আড়াল করে।</p><p class="for-en">Web, mail and databases all speak over TCP sockets. Libraries only hide it from you.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এক থ্রেডে সবাইকে সেবা দিলে দ্বিতীয়জন অপেক্ষায় থাকে। প্রতিজনকে একটা থ্রেড দিন।</p><p class="for-en">A server that serves everybody in one thread lets the second caller wait. Give each one a thread.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>socket <span class="for-bn" lang="bn">সকেট</span></dt><dd class="for-en">One end of a connection.</dd><dd class="for-bn" lang="bn">সংযোগের এক প্রান্ত।</dd></div><div><dt>ServerSocket, accept() <span class="for-bn" lang="bn">দরজা খোলা, অপেক্ষা</span></dt><dd class="for-en">Opens a port and waits for a caller.</dd><dd class="for-bn" lang="bn">পোর্ট খুলে কলের অপেক্ষা করে।</dd></div><div><dt>TCP <span class="for-bn" lang="bn">টিসিপি</span></dt><dd class="for-en">A safe line: nothing lost, order kept.</dd><dd class="for-bn" lang="bn">নিরাপদ লাইন: কিছু হারায় না, ক্রম থাকে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s23-3">
+      <h2><span class="num">23.3</span> <span class="for-en t-en">Web addresses: URL, URI, cookies</span> <span class="for-bn t-bn" lang="bn">ওয়েব ঠিকানা: URL, URI, কুকি</span></h2>
+      <div class="cv" data-kind="story" data-id="s23-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>URL-এর কয়েক অংশ: প্রোটোকল, কম্পিউটার, পোর্ট, পাথ, প্রশ্ন। জাভা ভাঙতে পারে। <code>HttpURLConnection</code> পাতা আনে, আর উত্তরের নম্বর বলে: ২০০ ঠিক, ৪০৪ পাওয়া যায়নি। কুকি হলো ছোট নোট, সার্ভার চায় পরেরবার সঙ্গে আনুন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A URL has parts: protocol, computer, port, path and question. Java can take it apart. <code>HttpURLConnection</code> fetches the page and tells the answer number: 200 fine, 404 not found. Cookies are small notes that a server asks you to bring along next time.</p></div>
+      </div>
+      <pre class="plain">import com.sun.net.httpserver.HttpServer;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+
+public class WebAddress {
+    public static void main(String[] args) throws Exception {
+        URI u = new URI("https://shop.bd:8443/tea/list?n=2#top");
+        System.out.println(u.getScheme() + " | " + u.getHost() + " | " + u.getPort());
+        System.out.println(u.getPath() + " | " + u.getQuery() + " | " + u.getFragment());
+        System.out.println(URLEncoder.encode("green tea", StandardCharsets.UTF_8));
+
+        HttpServer shop = HttpServer.create(new InetSocketAddress(0), 0);
+        shop.createContext("/tea", x -&gt; {               // our own tiny server
+            byte[] page = "&lt;b&gt;tea&lt;/b&gt;".getBytes();
+            x.getResponseHeaders().add("Set-Cookie", "guest=7");
+            x.sendResponseHeaders(200, page.length);
+            x.getResponseBody().write(page);
+            x.close();
+        });
+        shop.start();
+
+        CookieManager jar = new CookieManager();
+        CookieHandler.setDefault(jar);
+        URL url = new URL("http://localhost:" + shop.getAddress().getPort() + "/tea");
+        HttpURLConnection c = (HttpURLConnection) url.openConnection();
+        System.out.println(c.getResponseCode() + " " + c.getContentLength());
+        System.out.println(new String(c.getInputStream().readAllBytes()));
+        System.out.println(jar.getCookieStore().getCookies());
+
+        HttpURLConnection d = (HttpURLConnection) new URL(url, "/gold").openConnection();
+        System.out.println(d.getResponseCode());
+        shop.stop(0);
+    }
+}</pre><pre class="plain res">https | shop.bd | 8443
+/tea/list | n=2 | top
+green+tea
+200 10
+&lt;b&gt;tea&lt;/b&gt;
+[guest=7]
+404
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/WebAddress.java">WebAddress.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পাতা থেকে পাতায় গেলেও লগইন থাকে, এটা কুকির কাজ।</p><p class="for-en">That you stay logged in while clicking from page to page is the work of a cookie.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">URL-এ ফাঁকা আর বাংলা অক্ষর এনকোড করতে হয়: <code>URLEncoder.encode(text, UTF_8)</code>।</p><p class="for-en">Spaces and Bangla letters in a URL must be encoded: <code>URLEncoder.encode(text, UTF_8)</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>URL, URI <span class="for-bn" lang="bn">ওয়েব ঠিকানা</span></dt><dd class="for-en">The full address of something in the net.</dd><dd class="for-bn" lang="bn">নেটের কোনো কিছুর পুরো ঠিকানা।</dd></div><div><dt>HTTP status code <span class="for-bn" lang="bn">উত্তরের নম্বর</span></dt><dd class="for-en">200 fine, 404 not found, 500 server trouble.</dd><dd class="for-bn" lang="bn">২০০ ঠিক, ৪০৪ নেই, ৫০০ সার্ভারে সমস্যা।</dd></div><div><dt>cookie <span class="for-bn" lang="bn">কুকি</span></dt><dd class="for-en">A small note the browser brings along next time.</dd><dd class="for-bn" lang="bn">ছোট নোট, ব্রাউজার পরেরবার সঙ্গে আনে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s23-4">
+      <h2><span class="num">23.4</span> <span class="for-en t-en">Postcards: datagrams</span> <span class="for-bn t-bn" lang="bn">পোস্টকার্ড: ডেটাগ্রাম</span></h2>
+      <div class="cv" data-kind="story" data-id="s23-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>UDP হলো পোস্টকার্ড পাঠানোর মতো: দ্রুত, আগে ফোন লাগে না। তবে একটা হারাতে পারে, বা দ্বিতীয়টা আগে পৌঁছাতে পারে। বাইট ভরেন <code>DatagramPacket</code>-এ, পাঠান <code>DatagramSocket</code> দিয়ে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>UDP is like sending postcards: quick, without a call first. But one may get lost, or the second arrives before the first. You pack bytes into a <code>DatagramPacket</code> and throw it in with a <code>DatagramSocket</code>.</p></div>
+      </div>
+      <pre class="plain">import java.net.*;
+
+public class Postcards {
+    public static void main(String[] args) throws Exception {
+        try (DatagramSocket receiver = new DatagramSocket(0);
+             DatagramSocket sender = new DatagramSocket()) {
+            receiver.setSoTimeout(500);         // don't wait for ever
+
+            byte[] text = "Greetings from Dhaka".getBytes();
+            DatagramPacket card = new DatagramPacket(text, text.length,
+                InetAddress.getByName("localhost"), receiver.getLocalPort());
+            sender.send(card);
+
+            DatagramPacket in = new DatagramPacket(new byte[100], 100);
+            receiver.receive(in);
+            System.out.println(new String(in.getData(), 0, in.getLength()));
+            try {
+                receiver.receive(in);           // no second card comes
+            } catch (SocketTimeoutException e) {
+                System.out.println("nothing more arrived");
+            }
+        }
+    }
+}</pre><pre class="plain res">Greetings from Dhaka
+nothing more arrived
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Postcards.java">Postcards.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ভিডিও কল আর অনলাইন গেমে UDP: একটা ছবি হারালে ক্ষতি নেই, দেরি হলে আছে।</p><p class="for-en">Video calls and online games use UDP: a lost picture doesn't matter, a late one does.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ব্যাংকের আদেশ পোস্টকার্ডে নয়। প্রতিটা টুকরো জরুরি হলে TCP নিন।</p><p class="for-en">Don't send bank orders by postcard. If each piece counts, take TCP.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>UDP, datagram <span class="for-bn" lang="bn">ইউডিপি, ডেটাগ্রাম</span></dt><dd class="for-en">A postcard in the net: quick, without a guarantee.</dd><dd class="for-bn" lang="bn">নেটের পোস্টকার্ড: দ্রুত, নিশ্চয়তা নেই।</dd></div><div><dt>timeout <span class="for-bn" lang="bn">সময়সীমা</span></dt><dd class="for-en">How long to wait before giving up.</dd><dd class="for-bn" lang="bn">হাল ছাড়ার আগে কতক্ষণ অপেক্ষা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s23-5">
+      <h2><span class="num">23.5</span> <span class="for-en t-en">The modern way: HttpClient</span> <span class="for-bn t-bn" lang="bn">আধুনিক উপায়: HttpClient</span></h2>
+      <div class="cv" data-kind="story" data-id="s23-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভা ১১ থেকে আছে <code>java.net.http</code>। তিনটা জিনিস: client (জানালা ছাড়া ব্রাউজার), request (কী চান), response (কী এলো)। <code>sendAsync</code> দিয়ে পেছনে বসেও চাওয়া যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Since Java 11 there is <code>java.net.http</code>. Three things: a client (your browser without a window), a request (what you want), a response (what came). It can also ask in the background with <code>sendAsync</code>.</p></div>
+      </div>
+      <pre class="plain">import com.sun.net.httpserver.HttpServer;
+import java.net.*;
+import java.net.http.*;
+
+public class Client {
+    public static void main(String[] args) throws Exception {
+        HttpServer s = HttpServer.create(new InetSocketAddress(0), 0);
+        s.createContext("/price", x -&gt; {
+            String got = new String(x.getRequestBody().readAllBytes());
+            byte[] b = (x.getRequestMethod() + " " + got + " 180 taka").getBytes();
+            x.sendResponseHeaders(200, b.length);
+            x.getResponseBody().write(b);
+            x.close();
+        });
+        s.start();
+        URI u = URI.create("http://localhost:" + s.getAddress().getPort() + "/price");
+
+        HttpClient client = HttpClient.newHttpClient();
+        HttpRequest q = HttpRequest.newBuilder(u).build();          // GET
+        HttpResponse&lt;String&gt; r = client.send(q, HttpResponse.BodyHandlers.ofString());
+        System.out.println(r.statusCode() + ": " + r.body());
+
+        HttpRequest post = HttpRequest.newBuilder(u)
+            .POST(HttpRequest.BodyPublishers.ofString("oil")).build();
+        client.sendAsync(post, HttpResponse.BodyHandlers.ofString())
+            .thenAccept(a -&gt; System.out.println("later: " + a.body()))
+            .join();
+        s.stop(0);
+    }
+}</pre><pre class="plain res">200: GET  180 taka
+later: POST oil 180 taka
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Client.java">Client.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">জাভা প্রোগ্রাম এভাবেই অন্য সেবার সঙ্গে কথা বলে: আবহাওয়া, ম্যাপ, বিকাশ, বা এআই মডেল।</p><p class="for-en">This is how Java programs talk to other services: weather, maps, bKash, or an AI model.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">৪০৪ কোনো এক্সেপশন নয়। নিজে <code>statusCode()</code> দেখুন।</p><p class="for-en">A 404 is no exception. Look at <code>statusCode()</code> yourself.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>HttpClient <span class="for-bn" lang="bn">এইচটিটিপি ক্লায়েন্ট</span></dt><dd class="for-en">Sends requests to web servers.</dd><dd class="for-bn" lang="bn">ওয়েব সার্ভারে অনুরোধ পাঠায়।</dd></div><div><dt>request, response <span class="for-bn" lang="bn">অনুরোধ, উত্তর</span></dt><dd class="for-en">What you want, and what comes back.</dd><dd class="for-bn" lang="bn">কী চান, আর কী ফেরে।</dd></div><div><dt>GET, POST <span class="for-bn" lang="bn">পাওয়া, পাঠানো</span></dt><dd class="for-en">"Give me" and "take this".</dd><dd class="for-bn" lang="bn">"আমাকে দাও" আর "এটা নাও"।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch22/">&larr; The newer way with files: NIO</a><a class="btn" href="../ch24/">Next: Events: when somebody clicks &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

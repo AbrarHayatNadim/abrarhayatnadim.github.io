@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 3: Kinds of data, variables and arrays | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 3: Kinds of data, variables and arrays, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 3</div>
+      <h1>Kinds of data, variables and arrays</h1>
+      <div class="role for-bn" lang="bn">তথ্যের ধরন, ভ্যারিয়েবল ও অ্যারে</div>
+      <p class="for-bn" lang="bn">প্রতিটা কৌটায় ঠিক কী ধরনের জিনিস, জাভা জানতে চায়।</p><p class="for-en">Java wants to know exactly what kind of thing is in every tin.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>9 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s3-1"><b>3.1</b> <span class="for-en">Whole numbers: byte, short, int, long</span> <span class="for-bn t-bn" lang="bn">পূর্ণ সংখ্যা: byte, short, int, long</span></a></li><li><a href="#s3-2"><b>3.2</b> <span class="for-en">Numbers with a point: float and double</span> <span class="for-bn t-bn" lang="bn">দশমিক সংখ্যা: float ও double</span></a></li><li><a href="#s3-3"><b>3.3</b> <span class="for-en">Letters and yes-or-no: char and boolean</span> <span class="for-bn t-bn" lang="bn">অক্ষর আর হ্যাঁ-না: char ও boolean</span></a></li><li><a href="#s3-4"><b>3.4</b> <span class="for-en">Ways to write a value: literals</span> <span class="for-bn t-bn" lang="bn">মান লেখার নানা উপায়: লিটারাল</span></a></li><li><a href="#s3-5"><b>3.5</b> <span class="for-en">How long a variable lives: scope</span> <span class="for-bn t-bn" lang="bn">ভ্যারিয়েবল কতক্ষণ থাকে: স্কোপ</span></a></li><li><a href="#s3-6"><b>3.6</b> <span class="for-en">Pouring from one tin into another: casting</span> <span class="for-bn t-bn" lang="bn">এক কৌটা থেকে আরেকটায়: কাস্টিং</span></a></li><li><a href="#s3-7"><b>3.7</b> <span class="for-en">A row of boxes: arrays</span> <span class="for-bn t-bn" lang="bn">এক সারি ঘর: অ্যারে</span></a></li><li><a href="#s3-8"><b>3.8</b> <span class="for-en">Tables: arrays of arrays</span> <span class="for-bn t-bn" lang="bn">ছক: অ্যারের অ্যারে</span></a></li><li><a href="#s3-9"><b>3.9</b> <span class="for-en">Let Java find the kind: var</span> <span class="for-bn t-bn" lang="bn">ধরনটা জাভাই বুঝে নিক: var</span></a></li></ol></details>
+    <article class="topic" id="s3-1">
+      <h2><span class="num">3.1</span> <span class="for-en t-en">Whole numbers: byte, short, int, long</span> <span class="for-bn t-bn" lang="bn">পূর্ণ সংখ্যা: byte, short, int, long</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভা কড়া: প্রতিটা কৌটার ধরন আছে, অন্য কিছু ঢোকে না। পূর্ণ সংখ্যার চার মাপ। <code>byte</code> ধরে ১২৭ পর্যন্ত, <code>short</code> ৩২,৭৬৭, <code>int</code> প্রায় ২১৪ কোটি, <code>long</code> আরও অনেক বেশি। সাধারণত <code>int</code> নিন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Java is strict: every tin has a kind, and only that kind goes in. For whole numbers there are four sizes. <code>byte</code> holds up to 127, <code>short</code> up to 32,767, <code>int</code> about 2 billion, <code>long</code> far more. Usually you take <code>int</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Sizes.java">Sizes.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">সময় রাখা হয় <code>long</code>-এ: ১৯৭০ থেকে মিলিসেকেন্ড <code>int</code>-এর জন্য অনেক বড়।</p><p class="for-en">Times are kept in <code>long</code>: milliseconds since 1970 are already far too big for an <code>int</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>int</code> বেশি বড় হলে কোনো বার্তা ছাড়াই ঋণাত্মক দিক থেকে শুরু হয়। বড় হিসাবে <code>long</code> নিন।</p><p class="for-en">An <code>int</code> that gets too big starts again at the negative end, without any message. Use <code>long</code> for big sums.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>strongly typed <span class="for-bn" lang="bn">কড়া ধরনের ভাষা</span></dt><dd class="for-en">Every variable has a fixed kind, and Java checks it.</dd><dd class="for-bn" lang="bn">প্রতিটা ভ্যারিয়েবলের ধরন বাঁধা, জাভা মিলিয়ে দেখে।</dd></div><div><dt>primitive type <span class="for-bn" lang="bn">মৌলিক ধরন</span></dt><dd class="for-en">The eight simple kinds: byte, short, int, long, float, double, char, boolean.</dd><dd class="for-bn" lang="bn">আটটা সরল ধরন: byte, short, int, long, float, double, char, boolean।</dd></div><div><dt>int, long <span class="for-bn" lang="bn">পূর্ণ সংখ্যা</span></dt><dd class="for-en">Whole numbers with 32 and 64 bits.</dd><dd class="for-bn" lang="bn">৩২ ও ৬৪ বিটের পূর্ণ সংখ্যা।</dd></div><div><dt>overflow <span class="for-bn" lang="bn">উপচে পড়া</span></dt><dd class="for-en">A number too big for its kind starts again from the other end.</dd><dd class="for-bn" lang="bn">ধরনের চেয়ে বড় সংখ্যা অন্য প্রান্ত থেকে শুরু হয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-2">
+      <h2><span class="num">3.2</span> <span class="for-en t-en">Numbers with a point: float and double</span> <span class="for-bn t-bn" lang="bn">দশমিক সংখ্যা: float ও double</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>মাপা জিনিসের জন্য <code>double</code>: ওজন, দূরত্ব, তাপমাত্রা। খুব নিখুঁত, তবে পুরোপুরি নয়: ০.১ ঠিকঠাক রাখা যায় না, যেমন ১/৩ পুরো লেখা যায় না। <code>float</code> অর্ধেক মাপের, কম নিখুঁত।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>double</code> is for measured things: weight, distance, temperature. It is very exact, but not perfect: 0.1 can't be stored exactly, just as 1/3 can't be written out in full. <code>float</code> is half the size and less exact.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Decimals.java">Decimals.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ব্যাংক কখনো <code>double</code>-এ টাকা রাখে না। <code>long</code>-এ পয়সা গোনে, বা <code>BigDecimal</code> ক্লাস নেয়।</p><p class="for-en">Banks never keep money in <code>double</code>. They count in paisa with <code>long</code>, or use the class <code>BigDecimal</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>==</code> দিয়ে মেলানো। <code>0.1 + 0.2 == 0.3</code> মিথ্যা!</p><p class="for-en">Comparing with <code>==</code>. <code>0.1 + 0.2 == 0.3</code> is false!</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>double <span class="for-bn" lang="bn">ডাবল</span></dt><dd class="for-en">A number with a point, 64 bits.</dd><dd class="for-bn" lang="bn">দশমিক সংখ্যা, ৬৪ বিট।</dd></div><div><dt>float <span class="for-bn" lang="bn">ফ্লোট</span></dt><dd class="for-en">A smaller, less exact one: 32 bits.</dd><dd class="for-bn" lang="bn">ছোট, কম নিখুঁত: ৩২ বিট।</dd></div><div><dt>rounding error <span class="for-bn" lang="bn">গোল করার ভুল</span></dt><dd class="for-en">The tiny difference because digits had to end.</dd><dd class="for-bn" lang="bn">অঙ্ক কোথাও থামাতে হয় বলে ছোট পার্থক্য।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-3">
+      <h2><span class="num">3.3</span> <span class="for-en t-en">Letters and yes-or-no: char and boolean</span> <span class="for-bn t-bn" lang="bn">অক্ষর আর হ্যাঁ-না: char ও boolean</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>char</code> একটা অক্ষর, এক উদ্ধৃতি চিহ্নে: <code>'A'</code>, এমনকি <code>'ক'</code>, কারণ জাভা প্রায় সব ভাষার অক্ষর চেনে (ইউনিকোড)। <code>boolean</code> শুধু <code>true</code> বা <code>false</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>char</code> is one character in single quotes: <code>'A'</code>, and also <code>'ক'</code>, because Java knows the letters of nearly all languages (Unicode). A <code>boolean</code> is only <code>true</code> or <code>false</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Letters.java">Letters.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অ্যাপের প্রতিটা পরীক্ষার শেষে একটা boolean: পাসওয়ার্ড ঠিক? দোকান খোলা? টাকা আছে?</p><p class="for-en">Every check in an app ends in a boolean: is the password right, is the shop open, is there enough money?</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>'A'</code> হলো char, <code>"A"</code> হলো লেখা। ধরন আলাদা।</p><p class="for-en"><code>'A'</code> is a char, <code>"A"</code> is a text. They are different kinds.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>char <span class="for-bn" lang="bn">ক্যারেক্টার</span></dt><dd class="for-en">One character, 16 bits.</dd><dd class="for-bn" lang="bn">একটা অক্ষর, ১৬ বিট।</dd></div><div><dt>Unicode <span class="for-bn" lang="bn">ইউনিকোড</span></dt><dd class="for-en">One list with numbers for the letters of all languages.</dd><dd class="for-bn" lang="bn">সব ভাষার অক্ষরের নম্বর দেওয়া এক তালিকা।</dd></div><div><dt>boolean <span class="for-bn" lang="bn">বুলিয়ান</span></dt><dd class="for-en"><code>true</code> or <code>false</code>, nothing else.</dd><dd class="for-bn" lang="bn"><code>true</code> বা <code>false</code>, আর কিছু নয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-4">
+      <h2><span class="num">3.4</span> <span class="for-en t-en">Ways to write a value: literals</span> <span class="for-bn t-bn" lang="bn">মান লেখার নানা উপায়: লিটারাল</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>একই সংখ্যা নানাভাবে লেখা যায়: <code>255</code>, <code>0xFF</code> (হেক্স), <code>0b11111111</code> (বাইনারি), বা সহজে পড়তে আন্ডারস্কোরসহ <code>1_000_000</code>। লেখার ভেতরে <code>\n</code> মানে নতুন লাইন, <code>\t</code> একটা লাফ, <code>\"</code> উদ্ধৃতি চিহ্ন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The same number can be written in different ways: <code>255</code>, <code>0xFF</code> (hex), <code>0b11111111</code> (binary), or <code>1_000_000</code> with underscores to read it more easily. In texts <code>\n</code> means a new line, <code>\t</code> a jump, <code>\"</code> a quote sign.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Writing.java">Writing.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েবের রং হেক্সে: <code>0xFF8800</code> কমলা, লাল, সবুজ, নীলের জন্য দুই অঙ্ক করে।</p><p class="for-en">Web colours are hex: <code>0xFF8800</code> is orange, with two digits each for red, green and blue.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সামনে শূন্য মানে অক্টাল: <code>010</code> হলো ৮, ১০ নয়।</p><p class="for-en">A zero in front means octal: <code>010</code> is 8, not 10.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>hexadecimal, binary <span class="for-bn" lang="bn">হেক্সাডেসিমাল, বাইনারি</span></dt><dd class="for-en">Numbers in base 16 and base 2.</dd><dd class="for-bn" lang="bn">১৬ আর ২ ভিত্তিক সংখ্যা।</dd></div><div><dt>escape sequence <span class="for-bn" lang="bn">এস্কেপ চিহ্ন</span></dt><dd class="for-en">Two signs that mean one: <code>\n</code>, <code>\t</code>, <code>\"</code>.</dd><dd class="for-bn" lang="bn">দুই চিহ্নে এক মানে: <code>\n</code>, <code>\t</code>, <code>\"</code>।</dd></div><div><dt>string literal <span class="for-bn" lang="bn">স্ট্রিং লিটারাল</span></dt><dd class="for-en">A text in double quotes.</dd><dd class="for-bn" lang="bn">দুই উদ্ধৃতি চিহ্নে লেখা কথা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-5">
+      <h2><span class="num">3.5</span> <span class="for-en t-en">How long a variable lives: scope</span> <span class="for-bn t-bn" lang="bn">ভ্যারিয়েবল কতক্ষণ থাকে: স্কোপ</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>যে ব্লকে <code>{ }</code> ভ্যারিয়েবল বানানো, শুধু সেখানেই সেটা চেনা। ব্লক শেষ, ভ্যারিয়েবলও শেষ। শুরুর মান হিসাব করেও দেওয়া যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A variable is known only inside the block <code>{ }</code> where it was made. When the block ends, it is gone. It can start with a calculated value, too.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/ScopeDemo.java">ScopeDemo.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছোট স্কোপে গোলমাল কম। ভালো নিয়ম: ভ্যারিয়েবল যত দেরিতে, যত ভেতরে পারা যায় বানান।</p><p class="for-en">Small scopes prevent mix-ups. A good rule: make a variable as late and as deep inside as possible.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বাইরের <code>x</code> থাকতে ভেতরে আরেকটা <code>x</code> বানানো। C-তে চলে, জাভায় চলে না।</p><p class="for-en">Making a second <code>x</code> inside while an outer <code>x</code> still lives. Unlike C, Java does not allow it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>scope <span class="for-bn" lang="bn">স্কোপ</span></dt><dd class="for-en">The part of the program where a name is known.</dd><dd class="for-bn" lang="bn">প্রোগ্রামের যেটুকুতে নাম চেনা।</dd></div><div><dt>lifetime <span class="for-bn" lang="bn">আয়ু</span></dt><dd class="for-en">How long a variable exists.</dd><dd class="for-bn" lang="bn">ভ্যারিয়েবল কতক্ষণ থাকে।</dd></div><div><dt>dynamic initialization <span class="for-bn" lang="bn">হিসাব করে শুরু</span></dt><dd class="for-en">Giving the first value by a calculation.</dd><dd class="for-bn" lang="bn">হিসাব করে প্রথম মান দেওয়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-6">
+      <h2><span class="num">3.6</span> <span class="for-en t-en">Pouring from one tin into another: casting</span> <span class="for-bn t-bn" lang="bn">এক কৌটা থেকে আরেকটায়: কাস্টিং</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ছোট কৌটা থেকে বড়টায় নিজেই যায়: <code>int</code> থেকে <code>double</code>। বড় থেকে ছোটয় আদেশ দিতে হয়: <code>(int) 3.9</code> দেয় ৩, বাকিটা কাটা পড়ে। হিসাবের সময় জাভা ছোট ধরনকে আগে <code>int</code> বানায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>From a small tin into a big one goes by itself: <code>int</code> into <code>double</code>. From big to small you must order it: <code>(int) 3.9</code> gives 3, the rest is cut off. When calculating, Java turns small kinds into <code>int</code> first.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Pouring.java">Pouring.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">শতকরা এভাবেই ভুল হয়: int দিয়ে <code>done / all * 100</code> দেয় ০। লিখুন <code>100.0 * done / all</code>।</p><p class="for-en">Percentages go wrong like this: <code>done / all * 100</code> with ints gives 0. Write <code>100.0 * done / all</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>b = b * 2;</code> কম্পাইল হয় না যদি b একটা <code>byte</code> হয়: ফল <code>int</code>। <code>(byte)</code> লাগে।</p><p class="for-en"><code>byte b = b * 2;</code> does not compile: the result is an <code>int</code>. You need <code>(byte)</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>widening conversion <span class="for-bn" lang="bn">বড়তে যাওয়া</span></dt><dd class="for-en">From a small kind to a bigger one, by itself.</dd><dd class="for-bn" lang="bn">ছোট ধরন থেকে বড়টায়, নিজে নিজে।</dd></div><div><dt>cast <span class="for-bn" lang="bn">কাস্ট</span></dt><dd class="for-en">An order to change the kind: <code>(int) x</code>.</dd><dd class="for-bn" lang="bn">ধরন বদলানোর আদেশ: <code>(int) x</code>।</dd></div><div><dt>type promotion <span class="for-bn" lang="bn">ধরন বাড়ানো</span></dt><dd class="for-en">byte, short and char become int in calculations.</dd><dd class="for-bn" lang="bn">হিসাবে byte, short, char হয়ে যায় int।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-7">
+      <h2><span class="num">3.7</span> <span class="for-en t-en">A row of boxes: arrays</span> <span class="for-bn t-bn" lang="bn">এক সারি ঘর: অ্যারে</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>অ্যারে হলো এক ধরনের ঘরের সারি, নম্বর শুরু ০ থেকে। <code>new int[4]</code> চারটা ঘর বানায়, সবগুলোতে ০। জাভা প্রতিটা নম্বর পরীক্ষা করে, তাই ভুলে সারির বাইরে যাওয়া যায় না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>An array is a row of boxes of one kind, numbered from 0. <code>new int[4]</code> makes four boxes, all filled with 0. Java checks every number, so you can't walk out of the row by mistake.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Bakery.java">Bakery.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">একটা গান লম্বা এক অ্যারে: প্রতি সেকেন্ডের শব্দে ৪৪,১০০টা সংখ্যা।</p><p class="for-en">A song is a long array: 44,100 numbers for every second of sound.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">চারটা ঘর মানে ০, ১, ২, ৩। ৪ নম্বর চাইলে আসে <code>ArrayIndexOutOfBoundsException</code>।</p><p class="for-en">Four boxes are 0, 1, 2, 3. Asking for box 4 throws <code>ArrayIndexOutOfBoundsException</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>array <span class="for-bn" lang="bn">অ্যারে</span></dt><dd class="for-en">A numbered row of values of one kind.</dd><dd class="for-bn" lang="bn">এক ধরনের মানের নম্বর দেওয়া সারি।</dd></div><div><dt>index <span class="for-bn" lang="bn">ইনডেক্স</span></dt><dd class="for-en">The number of a box, starting at 0.</dd><dd class="for-bn" lang="bn">ঘরের নম্বর, শুরু ০ থেকে।</dd></div><div><dt>new <span class="for-bn" lang="bn">নিউ</span></dt><dd class="for-en">Makes an array or an object in memory.</dd><dd class="for-bn" lang="bn">মেমরিতে অ্যারে বা অবজেক্ট বানায়।</dd></div><div><dt>length <span class="for-bn" lang="bn">দৈর্ঘ্য</span></dt><dd class="for-en">How many boxes an array has.</dd><dd class="for-bn" lang="bn">অ্যারেতে কয়টা ঘর।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-8">
+      <h2><span class="num">3.8</span> <span class="for-en t-en">Tables: arrays of arrays</span> <span class="for-bn t-bn" lang="bn">ছক: অ্যারের অ্যারে</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>int[][]</code> একটা ছক: সারি, আর প্রতি সারিতে কলাম। জাভায় প্রতিটা সারি নিজেই একটা অ্যারে, তাই সারিগুলোর দৈর্ঘ্য আলাদাও হতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>int[][]</code> is a table: rows, and in each row columns. In Java every row is an array of its own, so the rows may even have different lengths.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Tables.java">Tables.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">সিনেমার আসন: <code>boolean[][] taken</code>। ৫ নম্বর সারির ১২ নম্বর আসন <code>taken[4][11]</code>।</p><p class="for-en">Seats in a cinema: <code>boolean[][] taken</code>. Row 5, seat 12 is <code>taken[4][11]</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>t.length</code> হলো সারির সংখ্যা। কলামের সংখ্যা <code>t[0].length</code>।</p><p class="for-en"><code>t.length</code> is the number of rows. The number of columns is <code>t[0].length</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>multidimensional array <span class="for-bn" lang="bn">বহুমাত্রিক অ্যারে</span></dt><dd class="for-en">An array whose boxes are arrays.</dd><dd class="for-bn" lang="bn">যে অ্যারের ঘরে ঘরে অ্যারে।</dd></div><div><dt>irregular array <span class="for-bn" lang="bn">অসমান অ্যারে</span></dt><dd class="for-en">A table with rows of different lengths.</dd><dd class="for-bn" lang="bn">নানা দৈর্ঘ্যের সারির ছক।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-9">
+      <h2><span class="num">3.9</span> <span class="for-en t-en">Let Java find the kind: var</span> <span class="for-bn t-bn" lang="bn">ধরনটা জাভাই বুঝে নিক: var</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>var</code> লিখলে ধরন বলতে হয় না, জাভা মান দেখে বুঝে নেয়: <code>var kg = 3;</code> বানায় <code>int</code>। ধরন তবু চিরকালের জন্য বাঁধা। চলে শুধু লোকাল ভ্যারিয়েবলে, যেটা সঙ্গে সঙ্গে মান পায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>With <code>var</code> you leave out the kind, and Java reads it from the value: <code>var kg = 3;</code> makes an <code>int</code>. The kind is still fixed for ever. It works only for local variables that get a value at once.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/VarDemo.java">VarDemo.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>var orders = new HashMap&lt;Customer, List&lt;Order&gt;&gt;();</code> লিখলে লম্বা ধরন দুবার লিখতে হয় না।</p><p class="for-en"><code>var orders = new HashMap&lt;Customer, List&lt;Order&gt;&gt;();</code> saves writing the long kind twice.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>var x;</code> বা <code>var x = null;</code> চলে না: ধরন বোঝার কিছু নেই।</p><p class="for-en"><code>var x;</code> or <code>var x = null;</code> does not work: there is nothing to read the kind from.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>var <span class="for-bn" lang="bn">ভার</span></dt><dd class="for-en">"Work out the kind yourself." Since Java 10.</dd><dd class="for-bn" lang="bn">"ধরনটা নিজেই বুঝে নাও।" জাভা ১০ থেকে।</dd></div><div><dt>type inference <span class="for-bn" lang="bn">ধরন অনুমান</span></dt><dd class="for-en">The compiler finds the kind from the value.</dd><dd class="for-bn" lang="bn">কম্পাইলার মান দেখে ধরন বের করে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch2/">&larr; A first look at Java</a><a class="btn" href="../ch4/">Next: Operators: the working signs &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

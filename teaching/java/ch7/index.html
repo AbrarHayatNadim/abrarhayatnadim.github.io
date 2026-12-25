@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 7: A closer look at methods and classes | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 7: A closer look at methods and classes, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 7</div>
+      <h1>A closer look at methods and classes</h1>
+      <div class="role for-bn" lang="bn">মেথড ও ক্লাস, আরও কাছ থেকে</div>
+      <p class="for-bn" lang="bn">একই নাম, কপি, গোপন জিনিস, সবার ভাগের জিনিস, আর ক্লাসের ভেতর ক্লাস।</p><p class="for-en">Same names, copies, secrets, things shared by all, and classes inside classes.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>9 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s7-1"><b>7.1</b> <span class="for-en">One name, several methods: overloading</span> <span class="for-bn t-bn" lang="bn">এক নাম, কয়েকটা মেথড: ওভারলোডিং</span></a></li><li><a href="#s7-2"><b>7.2</b> <span class="for-en">Giving things to a method: copies and references</span> <span class="for-bn t-bn" lang="bn">মেথডে জিনিস দেওয়া: কপি ও রেফারেন্স</span></a></li><li><a href="#s7-3"><b>7.3</b> <span class="for-en">A method that calls itself: recursion</span> <span class="for-bn t-bn" lang="bn">নিজেকে ডাকা মেথড: রিকার্শন</span></a></li><li><a href="#s7-4"><b>7.4</b> <span class="for-en">Private and public</span> <span class="for-bn t-bn" lang="bn">নিজের আর সবার</span></a></li><li><a href="#s7-5"><b>7.5</b> <span class="for-en">One for all: static</span> <span class="for-bn t-bn" lang="bn">সবার জন্য একটা: static</span></a></li><li><a href="#s7-6"><b>7.6</b> <span class="for-en">Never again: final</span> <span class="for-bn t-bn" lang="bn">আর বদলাবে না: final</span></a></li><li><a href="#s7-7"><b>7.7</b> <span class="for-en">A class inside a class</span> <span class="for-bn t-bn" lang="bn">ক্লাসের ভেতর ক্লাস</span></a></li><li><a href="#s7-8"><b>7.8</b> <span class="for-en">Text is an object, and words from the command line</span> <span class="for-bn t-bn" lang="bn">লেখাও অবজেক্ট, আর কমান্ড লাইনের শব্দ</span></a></li><li><a href="#s7-9"><b>7.9</b> <span class="for-en">As many as you like: varargs</span> <span class="for-bn t-bn" lang="bn">যত খুশি: varargs</span></a></li></ol></details>
+    <article class="topic" id="s7-1">
+      <h2><span class="num">7.1</span> <span class="for-en t-en">One name, several methods: overloading</span> <span class="for-bn t-bn" lang="bn">এক নাম, কয়েকটা মেথড: ওভারলোডিং</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্যারামিটার আলাদা হলে কয়েকটা মেথডের নাম এক হতে পারে। আপনি কী দিলেন তা দেখে জাভা ঠিকটা বাছে। কনস্ট্রাক্টরের বেলায়ও তাই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Several methods may have the same name if their parameters differ. Java picks the right one by looking at what you give. The same goes for constructors.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/TeaStall.java">TeaStall.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>println</code> দশবার ওভারলোড করা: int, double, char, লেখা... তাই সে সবকিছু নেয়।</p><p class="for-en"><code>println</code> is overloaded ten times: for int, double, char, text... That is why it takes everything.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">শুধু ফেরতের ধরন আলাদা হলে চলে না। প্যারামিটার আলাদা হতে হবে।</p><p class="for-en">A different return type alone is not enough. The parameters must differ.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>method overloading <span class="for-bn" lang="bn">ওভারলোডিং</span></dt><dd class="for-en">Same name, different parameters.</dd><dd class="for-bn" lang="bn">একই নাম, আলাদা প্যারামিটার।</dd></div><div><dt>signature <span class="for-bn" lang="bn">স্বাক্ষর</span></dt><dd class="for-en">Name plus kinds of the parameters.</dd><dd class="for-bn" lang="bn">নাম আর প্যারামিটারের ধরন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-2">
+      <h2><span class="num">7.2</span> <span class="for-en t-en">Giving things to a method: copies and references</span> <span class="for-bn t-bn" lang="bn">মেথডে জিনিস দেওয়া: কপি ও রেফারেন্স</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভা সবসময় কপি দেয়। সংখ্যা হলে সংখ্যার কপি, তাই আপনারটা নিরাপদ। অবজেক্ট হলে রেফারেন্সের কপি, যেটা একই অবজেক্টে যায়। তাই মেথড অবজেক্টটা বদলাতে পারে। মেথড নতুন অবজেক্ট বানিয়ে ফেরতও দিতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Java always passes a copy. For a number, that is a copy of the number, so your own stays safe. For an object it is a copy of the reference, and that leads to the same object. So the method can change the object. A method can also build a new object and return it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Passing.java">Passing.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এ জন্যই সাবধানি ক্লাস ভেতরের তালিকার কপি দেয়: নইলে বাইরের কেউ বদলে দিত।</p><p class="for-en">That is why careful classes return copies of their inner lists: otherwise a stranger could change them.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">মেথডের ভেতরে <code>x = new Box();</code> লিখলে বাইরের বাক্স বদলায় না। শুধু রেফারেন্সের কপি বদলায়।</p><p class="for-en"><code>x = new Box();</code> inside a method does not replace the caller's box. Only the copy of the reference changes.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>call-by-value <span class="for-bn" lang="bn">কপি দিয়ে ডাকা</span></dt><dd class="for-en">The method gets a copy of the value.</dd><dd class="for-bn" lang="bn">মেথড মানের কপি পায়।</dd></div><div><dt>passing a reference <span class="for-bn" lang="bn">রেফারেন্স দেওয়া</span></dt><dd class="for-en">The copy of a reference leads to the same object.</dd><dd class="for-bn" lang="bn">রেফারেন্সের কপি একই অবজেক্টে যায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-3">
+      <h2><span class="num">7.3</span> <span class="for-en t-en">A method that calls itself: recursion</span> <span class="for-bn t-bn" lang="bn">নিজেকে ডাকা মেথড: রিকার্শন</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>মেথড ছোট কাজ দিয়ে নিজেকেই ডাকতে পারে, যতক্ষণ না কাজটা এত ছোট হয় যে উত্তর জানাই। তখন উত্তর ওপরে ফিরতে থাকে। প্রতিটা ডাকের নিজের ভ্যারিয়েবল।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A method may call itself with a smaller task, until the task is so small that the answer is clear. Then the answers travel back up. Every call has its own variables.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Factorial.java">Factorial.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফোল্ডারের ভেতর ফোল্ডার। মাপ জানতে প্রোগ্রাম প্রতিটা ভেতরের ফোল্ডারকে মাপ জিজ্ঞেস করে: রিকার্শন।</p><p class="for-en">Folders contain folders. To find the size of a folder, a program asks each subfolder for its size: recursion.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">থামার জায়গা না থাকলে আসে <code>StackOverflowError</code>।</p><p class="for-en">Without a stopping point you get <code>StackOverflowError</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>recursion <span class="for-bn" lang="bn">রিকার্শন</span></dt><dd class="for-en">A method calls itself with a smaller task.</dd><dd class="for-bn" lang="bn">মেথড ছোট কাজ দিয়ে নিজেকে ডাকে।</dd></div><div><dt>base case <span class="for-bn" lang="bn">থামার জায়গা</span></dt><dd class="for-en">The smallest task, whose answer is known.</dd><dd class="for-bn" lang="bn">সবচেয়ে ছোট কাজ, যার উত্তর জানা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-4">
+      <h2><span class="num">7.4</span> <span class="for-en t-en">Private and public</span> <span class="for-bn t-bn" lang="bn">নিজের আর সবার</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>public</code> মানে সবাই ব্যবহার করতে পারে। <code>private</code> মানে শুধু এই ক্লাস। তথ্য private রাখুন, আর public মেথড দিন। তাহলে কেউ আপনার অবজেক্টে উল্টোপাল্টা রাখতে পারবে না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>public</code> means everybody may use it. <code>private</code> means only this class. Keep the data private and offer public methods. Then nobody can put nonsense into your object.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Bank.java">Bank.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>getName()</code> আর <code>setName()</code> জাভার প্রচলিত দরজা। Spring-এর মতো ফ্রেমওয়ার্ক ঠিক এই নামই খোঁজে।</p><p class="for-en"><code>getName()</code> and <code>setName()</code> are the usual doors in Java. Frameworks such as Spring look for exactly these names.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">"আপাতত" সব public রাখা। পরে কেউ আর বদলাতে সাহস পায় না।</p><p class="for-en">Making everything public "for now". Later nobody dares to change it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>access modifier <span class="for-bn" lang="bn">প্রবেশের অনুমতি</span></dt><dd class="for-en">public, protected, private or nothing: who may use it.</dd><dd class="for-bn" lang="bn">public, protected, private বা কিছু না: কে ব্যবহার করতে পারে।</dd></div><div><dt>getter, setter <span class="for-bn" lang="bn">গেটার, সেটার</span></dt><dd class="for-en">Methods that read and change a private value.</dd><dd class="for-bn" lang="bn">private মান পড়া আর বদলানোর মেথড।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-5">
+      <h2><span class="num">7.5</span> <span class="for-en t-en">One for all: static</span> <span class="for-bn t-bn" lang="bn">সবার জন্য একটা: static</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সাধারণ ফিল্ড প্রতিটা অবজেক্টের আলাদা। <code>static</code> ফিল্ড পুরো ক্লাসের জন্য একটাই। static মেথড ক্লাসের, অবজেক্ট লাগে না। তাই <code>main</code> static: শুরুতে কোনো অবজেক্টই নেই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A normal field exists once for each object. A <code>static</code> field exists only once, for the whole class. A static method belongs to the class and needs no object. That is why <code>main</code> is static: at the start there are no objects yet.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Pupils.java">Pupils.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>Math.sqrt</code> আর <code>Integer.parseInt</code> static: টুল, যাদের অবজেক্ট লাগে না।</p><p class="for-en"><code>Math.sqrt</code> and <code>Integer.parseInt</code> are static: tools that need no object.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">static মেথড সাধারণ ফিল্ড সরাসরি নিতে পারে না। কার ফিল্ড নেবে?</p><p class="for-en">A static method can't use normal fields directly. Whose field should it be?</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>static <span class="for-bn" lang="bn">স্ট্যাটিক</span></dt><dd class="for-en">Belongs to the class, not to one object.</dd><dd class="for-bn" lang="bn">ক্লাসের জিনিস, কোনো এক অবজেক্টের নয়।</dd></div><div><dt>static block <span class="for-bn" lang="bn">স্ট্যাটিক ব্লক</span></dt><dd class="for-en">Runs once when the class is loaded.</dd><dd class="for-bn" lang="bn">ক্লাস লোড হলে একবার চলে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-6">
+      <h2><span class="num">7.6</span> <span class="for-en t-en">Never again: final</span> <span class="for-bn t-bn" lang="bn">আর বদলাবে না: final</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>final</code> ভ্যারিয়েবল একবারই মান পায়, চিরকাল সেটাই থাকে। অবজেক্টের বেলায় মানে নামটা সবসময় একই অবজেক্ট ধরে, তবে ভেতরটা বদলাতে পারে। অ্যারেরও এমন final ফিল্ড আছে: <code>length</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>final</code> variable gets its value once and keeps it for ever. For an object it means that the name always holds the same object, but its inside may still change. Arrays have such a final field too: <code>length</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Finals.java">Finals.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ধ্রুবক লেখা হয় বড় হাতের অক্ষরে: <code>MAX_LOGIN_TRIES</code>। এক জায়গায় বদলালে পুরো প্রোগ্রাম মানে।</p><p class="for-en">Constants are written in capitals: <code>MAX_LOGIN_TRIES</code>. One change at one place, and the whole program follows.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>final int[] a</code> ঘরগুলোকে রক্ষা করে না। <code>a[0] = 5;</code> এখনো চলে।</p><p class="for-en"><code>final int[] a</code> does not protect the boxes. <code>a[0] = 5;</code> is still allowed.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>final <span class="for-bn" lang="bn">ফাইনাল</span></dt><dd class="for-en">May be given a value only once.</dd><dd class="for-bn" lang="bn">একবারই মান দেওয়া যায়।</dd></div><div><dt>constant <span class="for-bn" lang="bn">ধ্রুবক</span></dt><dd class="for-en">A <code>static final</code> value, written in capitals.</dd><dd class="for-bn" lang="bn"><code>static final</code> মান, বড় হাতের অক্ষরে লেখা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-7">
+      <h2><span class="num">7.7</span> <span class="for-en t-en">A class inside a class</span> <span class="for-bn t-bn" lang="bn">ক্লাসের ভেতর ক্লাস</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>যে ছোট ক্লাসের মানে শুধু আরেকটার ভেতরে, সে সেখানেই থাকতে পারে। ইনার ক্লাস বাইরের ক্লাসের একটা অবজেক্টের অংশ, তার private জিনিসও দেখে। <code>static</code> নেস্টেড ক্লাসের এমন অবজেক্ট লাগে না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A small class that only makes sense inside another may live there. An inner class belongs to an object of the outer class and can see even its private things. A <code>static</code> nested class doesn't need such an object.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Inside.java">Inside.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লাইব্রেরির <code>LinkedList</code> ভেতরে ছোট <code>Node</code> ক্লাস লুকিয়ে রাখে। ব্যবহারকারী দেখেই না।</p><p class="for-en">In the library, <code>LinkedList</code> hides its little <code>Node</code> class inside. Users never see it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">main-এর মতো static মেথড থেকে আগে বাইরের অবজেক্ট লাগে: <code>outer.new Inner()</code>।</p><p class="for-en">From a static method like main you need an outer object first: <code>outer.new Inner()</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>nested class <span class="for-bn" lang="bn">নেস্টেড ক্লাস</span></dt><dd class="for-en">A class written inside another class.</dd><dd class="for-bn" lang="bn">আরেক ক্লাসের ভেতরে লেখা ক্লাস।</dd></div><div><dt>inner class <span class="for-bn" lang="bn">ইনার ক্লাস</span></dt><dd class="for-en">A nested class tied to an object of the outer class.</dd><dd class="for-bn" lang="bn">বাইরের ক্লাসের অবজেক্টের সঙ্গে বাঁধা নেস্টেড ক্লাস।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-8">
+      <h2><span class="num">7.8</span> <span class="for-en t-en">Text is an object, and words from the command line</span> <span class="for-bn t-bn" lang="bn">লেখাও অবজেক্ট, আর কমান্ড লাইনের শব্দ</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>String</code> একটা অবজেক্ট, অনেক দক্ষতা তার: <code>length()</code>, <code>charAt(0)</code>, <code>equals(...)</code>। লেখা মেলান <code>equals</code> দিয়ে, <code>==</code> নয়। আর <code>main</code> পায় একটা String অ্যারে: প্রোগ্রামের নামের পরে লেখা শব্দগুলো।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>String</code> is an object with many skills: <code>length()</code>, <code>charAt(0)</code>, <code>equals(...)</code>. Compare texts with <code>equals</code>, not with <code>==</code>. And <code>main</code> gets a String array: the words typed after the program's name.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Greet.java">Greet.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>java -jar shop.jar --port 8080</code>: <code>--port</code> আর <code>8080</code> শব্দ দুটো আসে <code>args</code>-এ।</p><p class="for-en"><code>java -jar shop.jar --port 8080</code>: the words <code>--port</code> and <code>8080</code> arrive in <code>args</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>args</code>-এর সবকিছু লেখা, <code>8080</code>-ও। সংখ্যা বানান <code>Integer.parseInt</code> দিয়ে।</p><p class="for-en">Everything in <code>args</code> is text, even <code>8080</code>. Turn it into a number with <code>Integer.parseInt</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>String <span class="for-bn" lang="bn">স্ট্রিং</span></dt><dd class="for-en">A text. It is an object and never changes.</dd><dd class="for-bn" lang="bn">লেখা। এটা অবজেক্ট, কখনো বদলায় না।</dd></div><div><dt>equals() <span class="for-bn" lang="bn">সমান কি না</span></dt><dd class="for-en">Compares the letters of two texts.</dd><dd class="for-bn" lang="bn">দুই লেখার অক্ষর মেলায়।</dd></div><div><dt>command-line arguments <span class="for-bn" lang="bn">কমান্ড লাইনের শব্দ</span></dt><dd class="for-en">The words after the program's name, in <code>args</code>.</dd><dd class="for-bn" lang="bn">প্রোগ্রামের নামের পরের শব্দ, <code>args</code>-এ।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-9">
+      <h2><span class="num">7.9</span> <span class="for-en t-en">As many as you like: varargs</span> <span class="for-bn t-bn" lang="bn">যত খুশি: varargs</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>int... numbers</code> নেয় শূন্য, এক বা একশোটা মান। মেথডের ভেতরে এটা সাধারণ একটা অ্যারে। এমন প্যারামিটার একটাই হতে পারে, আর সবার শেষে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>int... numbers</code> takes no value, one, or a hundred. Inside the method it is simply an array. There can be only one such parameter, and it must be the last.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/AddAll.java">AddAll.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>String.format("%s owes %d", name, sum)</code> আর <code>List.of(1, 2, 3)</code> এভাবেই বানানো।</p><p class="for-en"><code>String.format("%s owes %d", name, sum)</code> and <code>List.of(1, 2, 3)</code> are built with this.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">varargs মেথড ওভারলোড করলে জাভা গোলমালে পড়ে: <code>test(int...)</code> আর <code>test(boolean...)</code> থাকলে <code>test()</code> ভুল।</p><p class="for-en">Overloading varargs methods can confuse Java: with <code>test(int...)</code> and <code>test(boolean...)</code>, the call <code>test()</code> is an error.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>varargs (...) <span class="for-bn" lang="bn">যত খুশি মান</span></dt><dd class="for-en">A parameter that takes any number of values.</dd><dd class="for-bn" lang="bn">যেকোনো সংখ্যক মান নেওয়া প্যারামিটার।</dd></div><div><dt>ambiguity <span class="for-bn" lang="bn">দ্ব্যর্থতা</span></dt><dd class="for-en">Two methods fit equally well, so Java refuses.</dd><dd class="for-bn" lang="bn">দুই মেথড সমান মানায়, তাই জাভা মানা করে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch6/">&larr; Classes and objects</a><a class="btn" href="../ch8/">Next: Inheritance: what children get from parents &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

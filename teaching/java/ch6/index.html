@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 6: Classes and objects | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 6: Classes and objects, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 6</div>
+      <h1>Classes and objects</h1>
+      <div class="role for-bn" lang="bn">ক্লাস ও অবজেক্ট</div>
+      <p class="for-bn" lang="bn">জাভার প্রাণ: নকশা আঁকা, আর সেখান থেকে জিনিস বানানো।</p><p class="for-en">The heart of Java: drawing a plan, and building things from it.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>6 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s6-1"><b>6.1</b> <span class="for-en">The plan and the house</span> <span class="for-bn t-bn" lang="bn">নকশা আর বাড়ি</span></a></li><li><a href="#s6-2"><b>6.2</b> <span class="for-en">A name is a string to a balloon</span> <span class="for-bn t-bn" lang="bn">নাম হলো বেলুনের সুতো</span></a></li><li><a href="#s6-3"><b>6.3</b> <span class="for-en">What an object can do: methods</span> <span class="for-bn t-bn" lang="bn">অবজেক্ট কী পারে: মেথড</span></a></li><li><a href="#s6-4"><b>6.4</b> <span class="for-en">Ready from the first second: constructors</span> <span class="for-bn t-bn" lang="bn">শুরু থেকেই তৈরি: কনস্ট্রাক্টর</span></a></li><li><a href="#s6-5"><b>6.5</b> <span class="for-en">this, and the cleaner who comes by himself</span> <span class="for-bn t-bn" lang="bn">this, আর নিজে আসা ঝাড়ুদার</span></a></li><li><a href="#s6-6"><b>6.6</b> <span class="for-en">A pile of plates: a stack class</span> <span class="for-bn t-bn" lang="bn">থালার স্তূপ: স্ট্যাক ক্লাস</span></a></li></ol></details>
+    <article class="topic" id="s6-1">
+      <h2><span class="num">6.1</span> <span class="for-en t-en">The plan and the house</span> <span class="for-bn t-bn" lang="bn">নকশা আর বাড়ি</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ক্লাস হলো নকশা, অবজেক্ট হলো সেই নকশায় বানানো বাড়ি। এক নকশায় অনেক বাড়ি হয়। প্রতিটার নিজের রং, নিজের ঘরের সংখ্যা।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A class is a plan, an object is a house built from it. From one plan you can build many houses. Each has its own colour and its own number of rooms.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Houses.java">Houses.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দোকানের প্রোগ্রামে একটাই ক্লাস <code>Product</code>, আর হাজার হাজার পণ্যের অবজেক্ট, প্রতিটা জিনিসের একটা।</p><p class="for-en">In a shop program there is one class <code>Product</code> and thousands of product objects, one for each thing on sale.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">গুলিয়ে ফেলা। নকশায় থাকা যায় না: আগে <code>new</code>, তারপর ব্যবহার।</p><p class="for-en">Mixing them up. You can't live in a plan: first <code>new</code>, then use it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>object (instance) <span class="for-bn" lang="bn">অবজেক্ট</span></dt><dd class="for-en">A real thing built from a class.</dd><dd class="for-bn" lang="bn">ক্লাস থেকে বানানো আসল জিনিস।</dd></div><div><dt>instance variable (field) <span class="for-bn" lang="bn">অবজেক্টের ভ্যারিয়েবল</span></dt><dd class="for-en">A value every object has for itself.</dd><dd class="for-bn" lang="bn">প্রতিটা অবজেক্টের নিজের মান।</dd></div><div><dt>dot operator <span class="for-bn" lang="bn">ডট</span></dt><dd class="for-en">Goes into the object: <code>mine.rooms</code>.</dd><dd class="for-bn" lang="bn">অবজেক্টের ভেতরে যায়: <code>mine.rooms</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-2">
+      <h2><span class="num">6.2</span> <span class="for-en t-en">A name is a string to a balloon</span> <span class="for-bn t-bn" lang="bn">নাম হলো বেলুনের সুতো</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>House a = new House();</code> দুটো জিনিস বানায়: মেমরিতে অবজেক্ট, আর <code>a</code>, যেটা শুধু তাকে ধরে থাকে। <code>b = a</code> বাড়ি কপি করে না। তখন দুই নাম একই বাড়িতে যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>House a = new House();</code> makes two things: the object in memory, and <code>a</code>, which only holds on to it. <code>b = a</code> does not copy the house. Now two names lead to the same house.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/TwoNames.java">TwoNames.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এটা দ্রুত, মেমরিও বাঁচায়: বিশাল তালিকা মেথডে দিলে যায় শুধু রেফারেন্স।</p><p class="for-en">This is quick and saves memory: passing a huge list to a method passes only the reference.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">যে নাম কিছু ধরে নেই, সে <code>null</code>। ব্যবহার করলে <code>NullPointerException</code>, জাভার সবচেয়ে বিখ্যাত ভুল।</p><p class="for-en">A name that holds nothing is <code>null</code>. Using it gives <code>NullPointerException</code>, the most famous error in Java.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>reference <span class="for-bn" lang="bn">রেফারেন্স</span></dt><dd class="for-en">What an object variable holds: the way to the object.</dd><dd class="for-bn" lang="bn">অবজেক্ট ভ্যারিয়েবলে যা থাকে: অবজেক্টে যাওয়ার পথ।</dd></div><div><dt>null <span class="for-bn" lang="bn">নাল</span></dt><dd class="for-en">"Holds nothing."</dd><dd class="for-bn" lang="bn">"কিছু ধরে নেই।"</dd></div><div><dt>NullPointerException <span class="for-bn" lang="bn">নাল পয়েন্টার ভুল</span></dt><dd class="for-en">Using a name that holds nothing.</dd><dd class="for-bn" lang="bn">কিছু ধরে নেই এমন নাম ব্যবহার।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-3">
+      <h2><span class="num">6.3</span> <span class="for-en t-en">What an object can do: methods</span> <span class="for-bn t-bn" lang="bn">অবজেক্ট কী পারে: মেথড</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>মেথড হলো অবজেক্টের দক্ষতা। তার নাম আছে, বন্ধনীতে মান নিতে পারে, আর <code>return</code> দিয়ে উত্তর দিতে পারে। <code>void</code> মানে "উত্তর নেই"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A method is a skill of the object. It has a name, may take values in the brackets, and may give an answer back with <code>return</code>. <code>void</code> means "no answer".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/BoxVolume.java">BoxVolume.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>account.withdraw(500)</code> ব্যালান্স দেখে, বদলায়, আর সত্য বা মিথ্যা বলে। পর্দা, ওয়েবসাইট, এটিএম একই মেথড ব্যবহার করে।</p><p class="for-en"><code>account.withdraw(500)</code> checks the balance, changes it, and says true or false. The screen, the website and the ATM all use the same method.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">যে মেথড উত্তর দেওয়ার কথা দেয়, তার প্রতিটা পথে <code>return</code> থাকতে হবে।</p><p class="for-en">Every way through a method that promises an answer must reach a <code>return</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>method <span class="for-bn" lang="bn">মেথড</span></dt><dd class="for-en">A skill of a class: code with a name.</dd><dd class="for-bn" lang="bn">ক্লাসের দক্ষতা: নামসহ কোড।</dd></div><div><dt>parameter, argument <span class="for-bn" lang="bn">প্যারামিটার, আর্গুমেন্ট</span></dt><dd class="for-en">The name inside the method, and the value you give.</dd><dd class="for-bn" lang="bn">মেথডের ভেতরের নাম, আর আপনি যে মান দেন।</dd></div><div><dt>return, void <span class="for-bn" lang="bn">ফেরত, ভয়েড</span></dt><dd class="for-en">Gives an answer back. void: no answer.</dd><dd class="for-bn" lang="bn">উত্তর ফেরত দেয়। void: উত্তর নেই।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-4">
+      <h2><span class="num">6.4</span> <span class="for-en t-en">Ready from the first second: constructors</span> <span class="for-bn t-bn" lang="bn">শুরু থেকেই তৈরি: কনস্ট্রাক্টর</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>new</code> যখন অবজেক্ট বানায়, তখন কনস্ট্রাক্টর চলে। তার নাম ক্লাসের নামেই, ফেরতের ধরন নেই। এতে কোনো অবজেক্ট আধা তৈরি অবস্থায় শুরু হয় না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A constructor runs when <code>new</code> builds an object. It has the same name as the class and no return type. It makes sure that no object starts its life half finished.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Born.java">Born.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>new Connection("db.server", 5432)</code>-কে শুরু থেকেই ঠিকানা জানতে হয়। কনস্ট্রাক্টর সেটা চায়।</p><p class="for-en"><code>new Connection("db.server", 5432)</code> must know its address from the first moment. The constructor demands it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">আর্গুমেন্টসহ কনস্ট্রাক্টর লিখলেই আর্গুমেন্ট ছাড়া <code>new Box()</code> আর চলে না।</p><p class="for-en">As soon as you write a constructor with arguments, <code>new Box()</code> without arguments stops working.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>constructor <span class="for-bn" lang="bn">কনস্ট্রাক্টর</span></dt><dd class="for-en">Runs with <code>new</code> and prepares the object.</dd><dd class="for-bn" lang="bn"><code>new</code>-এর সঙ্গে চলে, অবজেক্ট তৈরি করে।</dd></div><div><dt>default constructor <span class="for-bn" lang="bn">ডিফল্ট কনস্ট্রাক্টর</span></dt><dd class="for-en">The empty one Java adds if you write none.</dd><dd class="for-bn" lang="bn">আপনি না লিখলে জাভা যে খালি কনস্ট্রাক্টর দেয়।</dd></div><div><dt>parameterized constructor <span class="for-bn" lang="bn">মানসহ কনস্ট্রাক্টর</span></dt><dd class="for-en">One that takes values.</dd><dd class="for-bn" lang="bn">যেটা মান নেয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-5">
+      <h2><span class="num">6.5</span> <span class="for-en t-en">this, and the cleaner who comes by himself</span> <span class="for-bn t-bn" lang="bn">this, আর নিজে আসা ঝাড়ুদার</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>this</code> মানে "আমি নিজে, এই অবজেক্ট"। প্যারামিটার আর ফিল্ডের নাম এক হলে লাগে: <code>this.name = name</code>। আর কোনো নামই যখন অবজেক্টকে ধরে নেই, গার্বেজ কালেক্টর সেটা সরিয়ে নেয়। C-এর মতো <code>free</code> ডাকতে হয় না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>this</code> means "I myself, this object". You need it when a parameter has the same name as a field: <code>this.name = name</code>. And when no name leads to an object any more, the garbage collector takes it away. You never have to call <code>free</code> as in C.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Myself.java">Myself.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">জাভাতেও মেমরি লিক হয়: কোনো তালিকা পুরোনো অবজেক্ট ধরে রাখলে ঝাড়ুদার ছুঁতে পারে না।</p><p class="for-en">Memory leaks still happen in Java: if a list keeps holding old objects, the cleaner may not touch them.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">কনস্ট্রাক্টরে <code>name = name;</code> কিছুই করে না। প্যারামিটারকে নিজের মধ্যেই কপি করে।</p><p class="for-en"><code>name = name;</code> in a constructor changes nothing. It copies the parameter into itself.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>this <span class="for-bn" lang="bn">দিস</span></dt><dd class="for-en">The object whose method is running.</dd><dd class="for-bn" lang="bn">যে অবজেক্টের মেথড চলছে, সে নিজে।</dd></div><div><dt>variable hiding <span class="for-bn" lang="bn">নাম ঢেকে যাওয়া</span></dt><dd class="for-en">A parameter with the same name covers the field.</dd><dd class="for-bn" lang="bn">একই নামের প্যারামিটার ফিল্ডকে ঢেকে দেয়।</dd></div><div><dt>garbage collection <span class="for-bn" lang="bn">গার্বেজ কালেকশন</span></dt><dd class="for-en">Java removes objects that nobody can reach.</dd><dd class="for-bn" lang="bn">যাকে কেউ ধরে নেই, জাভা সেই অবজেক্ট সরায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-6">
+      <h2><span class="num">6.6</span> <span class="for-en t-en">A pile of plates: a stack class</span> <span class="for-bn t-bn" lang="bn">থালার স্তূপ: স্ট্যাক ক্লাস</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>এবার সব একসঙ্গে: ভেতরে তথ্যসহ একটা ক্লাস, আর দুটো বোতাম, <code>push</code> (ওপরে রাখা) আর <code>pop</code> (ওপর থেকে নেওয়া)। শেষে যে ঢোকে, আগে সে বেরোয়। ভেতরে কীভাবে রাখা, ব্যবহারকারীর জানতে হয় না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Now everything together: a class with data inside and two buttons, <code>push</code> (put on top) and <code>pop</code> (take from the top). Last in, first out. Whoever uses it doesn't need to know how it is stored.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Plates.java">Plates.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ব্রাউজারের "পেছনে" বোতাম হলো পাতার স্ট্যাক, আর "আনডু" হলো বদলের স্ট্যাক।</p><p class="for-en">The "back" button of your browser is a stack of pages, and "undo" is a stack of changes.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">খালি স্ট্যাক থেকে pop। ভালো ক্লাস এটা দেখে আর জানায়।</p><p class="for-en">Popping from an empty stack. A good class checks this and tells you.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>stack <span class="for-bn" lang="bn">স্ট্যাক</span></dt><dd class="for-en">A pile: last in, first out.</dd><dd class="for-bn" lang="bn">স্তূপ: শেষে যে ঢোকে, আগে সে বেরোয়।</dd></div><div><dt>push, pop <span class="for-bn" lang="bn">রাখা, নেওয়া</span></dt><dd class="for-en">Put on top, take from the top.</dd><dd class="for-bn" lang="bn">ওপরে রাখা, ওপর থেকে নেওয়া।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch5/">&larr; Control: choosing and repeating</a><a class="btn" href="../ch7/">Next: A closer look at methods and classes &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

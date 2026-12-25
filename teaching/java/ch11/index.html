@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 11: Several things at once: threads | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 11: Several things at once: threads, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 11</div>
+      <h1>Several things at once: threads</h1>
+      <div class="role for-bn" lang="bn">একসঙ্গে কয়েকটা কাজ: থ্রেড</div>
+      <p class="for-bn" lang="bn">এক প্রোগ্রাম, অনেক হাত। ঠোকাঠুকি না করে কীভাবে কাজ ভাগ করে।</p><p class="for-en">One program, many hands. How they share the work without bumping into each other.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>6 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s11-1"><b>11.1</b> <span class="for-en">A second pair of hands</span> <span class="for-bn t-bn" lang="bn">দ্বিতীয় জোড়া হাত</span></a></li><li><a href="#s11-2"><b>11.2</b> <span class="for-en">Waiting for each other: join</span> <span class="for-bn t-bn" lang="bn">একে অন্যের অপেক্ষা: join</span></a></li><li><a href="#s11-3"><b>11.3</b> <span class="for-en">One at a time: synchronized</span> <span class="for-bn t-bn" lang="bn">একবারে একজন: synchronized</span></a></li><li><a href="#s11-4"><b>11.4</b> <span class="for-en">"Wake me when it's ready": wait and notify</span> <span class="for-bn t-bn" lang="bn">"তৈরি হলে জাগিও": wait ও notify</span></a></li><li><a href="#s11-5"><b>11.5</b> <span class="for-en">Nobody can move: deadlock</span> <span class="for-bn t-bn" lang="bn">কেউ নড়তে পারে না: ডেডলক</span></a></li><li><a href="#s11-6"><b>11.6</b> <span class="for-en">Pause, stop, and the states of a thread</span> <span class="for-bn t-bn" lang="bn">থামা, শেষ, আর থ্রেডের অবস্থা</span></a></li></ol></details>
+    <article class="topic" id="s11-1">
+      <h2><span class="num">11.1</span> <span class="for-en t-en">A second pair of hands</span> <span class="for-bn t-bn" lang="bn">দ্বিতীয় জোড়া হাত</span></h2>
+      <div class="cv" data-kind="story" data-id="s11-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>থ্রেড হলো কাজের একটা ধারা। প্রতিটা প্রোগ্রাম একটা দিয়ে শুরু, main থ্রেড। দ্বিতীয়টা পেতে <code>Thread</code>-কে একটা কাজ (<code>Runnable</code>) দিয়ে <code>start()</code> ডাকুন। বা <code>Thread</code> extend করে <code>run()</code> লিখুন। একজন অপেক্ষা করলে অন্যজন কাজ করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A thread is one line of work. Every program starts with one, the main thread. To get a second, give a <code>Thread</code> a job (a <code>Runnable</code>) and call <code>start()</code>. Or extend <code>Thread</code> and write <code>run()</code>. While one waits, the other can work.</p></div>
+      </div>
+      <pre class="plain">class Fish implements Runnable {            // way 1: a job
+    public void run() {
+        System.out.println("fish by " + Thread.currentThread().getName());
+    }
+}
+
+class Tea extends Thread {                  // way 2: a thread of its own
+    Tea() {
+        super("tea maker");
+    }
+    @Override
+    public void run() {
+        System.out.println("tea by " + getName());
+    }
+}
+
+public class TwoCooks {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.currentThread();
+        System.out.println("rice by " + t.getName());
+
+        Thread helper = new Thread(new Fish(), "helper");
+        helper.start();
+        Thread.sleep(100);                  // the main thread naps
+
+        Tea tea = new Tea();
+        tea.start();
+        Thread.sleep(100);
+        System.out.println("all served by " + t.getName());
+    }
+}</pre><pre class="plain res">rice by main
+fish by helper
+tea by tea maker
+all served by main
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/TwoCooks.java">TwoCooks.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ভিডিও চলার সময় আরেক থ্রেড পরের অংশ নামায়। তাই থামে না।</p><p class="for-en">While a video plays, another thread loads the next part. That is why it doesn't stop.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">নিজে <code>run()</code> ডাকলে থ্রেড শুরু হয় না, সাধারণ ডাক হয়। লাগবে <code>start()</code>।</p><p class="for-en">Calling <code>run()</code> yourself starts no thread. It is an ordinary call. You need <code>start()</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>thread <span class="for-bn" lang="bn">থ্রেড</span></dt><dd class="for-en">One line of work inside a program.</dd><dd class="for-bn" lang="bn">প্রোগ্রামের ভেতরে কাজের একটা ধারা।</dd></div><div><dt>Runnable <span class="for-bn" lang="bn">রানেবল</span></dt><dd class="for-en">A job with a method <code>run()</code>.</dd><dd class="for-bn" lang="bn"><code>run()</code> মেথডসহ একটা কাজ।</dd></div><div><dt>start() <span class="for-bn" lang="bn">শুরু</span></dt><dd class="for-en">Starts the new thread, which then calls run().</dd><dd class="for-bn" lang="bn">নতুন থ্রেড শুরু করে, সে run() ডাকে।</dd></div><div><dt>Thread.sleep() <span class="for-bn" lang="bn">ঘুম</span></dt><dd class="for-en">Lets the thread rest for some milliseconds.</dd><dd class="for-bn" lang="bn">থ্রেডকে কয়েক মিলিসেকেন্ড থামায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s11-2">
+      <h2><span class="num">11.2</span> <span class="for-en t-en">Waiting for each other: join</span> <span class="for-bn t-bn" lang="bn">একে অন্যের অপেক্ষা: join</span></h2>
+      <div class="cv" data-kind="story" data-id="s11-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>t.join()</code> মানে: "t শেষ না হওয়া পর্যন্ত আমি এখানে অপেক্ষা করি"। <code>isAlive()</code> জিজ্ঞেস করে সে এখনো কাজ করছে কি না। ১ থেকে ১০ অগ্রাধিকার শুধু একটা ইচ্ছা; ঠিক করে অপারেটিং সিস্টেম।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>t.join()</code> means: "I wait here until t is finished". <code>isAlive()</code> asks if it still works. A priority from 1 to 10 is only a wish; the operating system decides.</p></div>
+      </div>
+      <pre class="plain">class Adder implements Runnable {
+    int from, to;
+    long sum;
+
+    Adder(int from, int to) {
+        this.from = from;
+        this.to = to;
+    }
+
+    public void run() {
+        for (int i = from; i &lt;= to; i++)
+            sum += i;
+    }
+}
+
+public class Joining {
+    public static void main(String[] args) throws InterruptedException {
+        Adder a = new Adder(1, 500), b = new Adder(501, 1000);
+        Thread x = new Thread(a), y = new Thread(b);
+        x.setPriority(Thread.MAX_PRIORITY);     // only a wish
+        x.start();
+        y.start();
+
+        x.join();                               // wait for both
+        y.join();
+        System.out.println("still busy: " + (x.isAlive() || y.isAlive()));
+        System.out.println(a.sum + " + " + b.sum + " = " + (a.sum + b.sum));
+    }
+}</pre><pre class="plain res">still busy: false
+125250 + 375250 = 500500
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Joining.java">Joining.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">সারা বছরের হিসাব: বারো মাসে বারো থ্রেড, তারপর সবাইকে join, তারপর মোট ছাপা।</p><p class="for-en">Adding up a year: twelve threads for twelve months, then join them all, then print the total.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>join()</code>-এর আগে ফল পড়া। হয়তো তখনো তৈরি হয়নি।</p><p class="for-en">Reading the result before <code>join()</code>. Perhaps it isn't there yet.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>join() <span class="for-bn" lang="bn">যোগ দেওয়া</span></dt><dd class="for-en">Waits until another thread has finished.</dd><dd class="for-bn" lang="bn">আরেক থ্রেড শেষ হওয়া পর্যন্ত অপেক্ষা।</dd></div><div><dt>isAlive() <span class="for-bn" lang="bn">কাজ চলছে?</span></dt><dd class="for-en">Is this thread still running?</dd><dd class="for-bn" lang="bn">থ্রেডটা এখনো চলছে কি না।</dd></div><div><dt>priority <span class="for-bn" lang="bn">অগ্রাধিকার</span></dt><dd class="for-en">A wish from 1 to 10 for more computer time.</dd><dd class="for-bn" lang="bn">বেশি সময় পাওয়ার ইচ্ছা, ১ থেকে ১০।</dd></div></dl>
+    </article>
+    <article class="topic" id="s11-3">
+      <h2><span class="num">11.3</span> <span class="for-en t-en">One at a time: synchronized</span> <span class="for-bn t-bn" lang="bn">একবারে একজন: synchronized</span></h2>
+      <div class="cv" data-kind="story" data-id="s11-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>দুই থ্রেড একই মুহূর্তে একই জিনিস বদলালে কিছু হারায়। <code>synchronized</code> দরজায় একটা চাবি রাখে: যার হাতে চাবি সে ঢোকে, বাকিরা অপেক্ষা করে। জাভার প্রতিটা অবজেক্টের এমন চাবি আছে, নাম মনিটর।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>If two threads change the same thing at the same moment, something gets lost. <code>synchronized</code> puts a key on the door: whoever has the key goes in, the others wait. Every object in Java has such a key, its monitor.</p></div>
+      </div>
+      <pre class="plain">public class Counter {
+    static int unsafe = 0, safe = 0;
+    static final Object KEY = new Object();
+
+    static synchronized void addSafe() {        // a whole method
+        safe++;
+    }
+
+    static void work() {
+        for (int i = 0; i &lt; 100_000; i++) {
+            unsafe++;                           // no lock: some get lost
+            addSafe();
+        }
+        synchronized (KEY) {                    // or only a few lines
+            System.out.println("one finished");
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread a = new Thread(Counter::work), b = new Thread(Counter::work);
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        System.out.println("safe:   " + safe);
+        System.out.println("unsafe reached 200000: " + (unsafe == 200_000 ? "by luck" : "no, some were lost"));
+    }
+}</pre><pre class="plain res">one finished
+one finished
+safe:   200000
+unsafe reached 200000: no, some were lost
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Counter.java">Counter.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দুজন একই সেকেন্ডে এক অ্যাকাউন্ট থেকে টাকা তোলে। তালা না থাকলে দুজনেই ৫০০ দেখে, দুজনেই ৫০০ পায়।</p><p class="for-en">Two people take money from one account at the same second. Without a lock both see 500 and both get 500.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ভাগের তথ্য ছোঁয় এমন সব মেথডই synchronized হতে হবে, একটা নয়।</p><p class="for-en">All methods that touch the shared data must be synchronized, not only one.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>race condition <span class="for-bn" lang="bn">দৌড়ের গোলমাল</span></dt><dd class="for-en">The result depends on who is faster.</dd><dd class="for-bn" lang="bn">কে দ্রুত, তার ওপর ফল নির্ভর করে।</dd></div><div><dt>synchronized <span class="for-bn" lang="bn">একবারে একজন</span></dt><dd class="for-en">Only the thread with the key may go in.</dd><dd class="for-bn" lang="bn">যার হাতে চাবি, শুধু সেই থ্রেড ঢোকে।</dd></div><div><dt>monitor (lock) <span class="for-bn" lang="bn">তালা</span></dt><dd class="for-en">The key that every object has.</dd><dd class="for-bn" lang="bn">প্রতিটা অবজেক্টের চাবি।</dd></div></dl>
+    </article>
+    <article class="topic" id="s11-4">
+      <h2><span class="num">11.4</span> <span class="for-en t-en">"Wake me when it's ready": wait and notify</span> <span class="for-bn t-bn" lang="bn">"তৈরি হলে জাগিও": wait ও notify</span></h2>
+      <div class="cv" data-kind="story" data-id="s11-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>রাঁধুনি আর ওয়েটারের একটাই কাউন্টার। থালা না থাকলে ওয়েটার বারবার জিজ্ঞেস করবে না। সে <code>wait()</code> ডেকে ঘুমায়। রাঁধুনি থালা রেখে <code>notify()</code> ডাকে: জাগো!</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A cook and a waiter share one counter. If there is no plate, the waiter must not ask again and again. He calls <code>wait()</code> and sleeps. The cook puts a plate there and calls <code>notify()</code>: wake up!</p></div>
+      </div>
+      <pre class="plain">class Counter2 {
+    private int plate;
+    private boolean full = false;
+
+    synchronized void put(int n) throws InterruptedException {
+        while (full)
+            wait();                     // sleep until it is free
+        plate = n;
+        full = true;
+        System.out.println("cook puts   " + n);
+        notify();                       // wake the other one
+    }
+
+    synchronized int take() throws InterruptedException {
+        while (!full)
+            wait();                     // sleep until there is one
+        full = false;
+        System.out.println("waiter takes " + plate);
+        notify();
+        return plate;
+    }
+}
+
+public class Kitchen2 {
+    public static void main(String[] args) throws InterruptedException {
+        Counter2 c = new Counter2();
+        Thread cook = new Thread(() -&gt; {
+            try {
+                for (int i = 1; i &lt;= 3; i++)
+                    c.put(i);
+            } catch (InterruptedException e) {
+                System.out.println("stopped");
+            }
+        });
+        cook.start();
+        for (int i = 1; i &lt;= 3; i++)
+            c.take();
+        cook.join();
+    }
+}</pre><pre class="plain res">cook puts   1
+waiter takes 1
+cook puts   2
+waiter takes 2
+cook puts   3
+waiter takes 3
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Kitchen2.java">Kitchen2.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এর নাম প্রডিউসার ও কনজিউমার। Kafka-র মতো বড় সিস্টেমের বার্তার সারিও একই ধারণা।</p><p class="for-en">This is the producer and consumer pattern. Message queues between big systems, such as Kafka, are the same idea.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>wait()</code> রাখুন <code>while</code>-এ, <code>if</code>-এ নয়। থ্রেড কারণ ছাড়াও জাগতে পারে।</p><p class="for-en">Put <code>wait()</code> into a <code>while</code>, not an <code>if</code>. A thread may wake up without a reason.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>wait() <span class="for-bn" lang="bn">অপেক্ষা</span></dt><dd class="for-en">Gives the key back and sleeps.</dd><dd class="for-bn" lang="bn">চাবি ফেরত দিয়ে ঘুমায়।</dd></div><div><dt>notify(), notifyAll() <span class="for-bn" lang="bn">জাগানো</span></dt><dd class="for-en">Wakes one sleeper, or all of them.</dd><dd class="for-bn" lang="bn">একজনকে বা সবাইকে জাগায়।</dd></div><div><dt>producer and consumer <span class="for-bn" lang="bn">প্রডিউসার ও কনজিউমার</span></dt><dd class="for-en">One makes, the other uses, at their own speed.</dd><dd class="for-bn" lang="bn">একজন বানায়, অন্যজন ব্যবহার করে, যে যার গতিতে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s11-5">
+      <h2><span class="num">11.5</span> <span class="for-en t-en">Nobody can move: deadlock</span> <span class="for-bn t-bn" lang="bn">কেউ নড়তে পারে না: ডেডলক</span></h2>
+      <div class="cv" data-kind="story" data-id="s11-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>A-র হাতে চামচ, চায় হাঁড়ি। B-র হাতে হাঁড়ি, চায় চামচ। দুজনেই চিরকাল অপেক্ষায়: ডেডলক। ওষুধ সহজ: সবাই একই ক্রমে জিনিস নেবে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A has the spoon and wants the pot. B has the pot and wants the spoon. Both wait for ever: a deadlock. The cure is simple: everybody takes the things in the same order.</p></div>
+      </div>
+      <pre class="plain">public class SameOrder {
+    static final Object SPOON = new Object(), POT = new Object();
+
+    static void cook(String who) {
+        synchronized (SPOON) {              // everybody: spoon first
+            synchronized (POT) {            // then the pot
+                System.out.println(who + " cooks");
+            }
+        }
+        // If one of them took POT first, both could wait for ever.
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread a = new Thread(() -&gt; cook("A"));
+        Thread b = new Thread(() -&gt; cook("B"));
+        a.start();
+        a.join();
+        b.start();
+        b.join();
+        System.out.println("nobody is stuck");
+    }
+}</pre><pre class="plain res">A cooks
+B cooks
+nobody is stuck
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SameOrder.java">SameOrder.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেটাবেস এমন চক্র খুঁজে দুজনের একজনকে থামায়: "deadlock found, try restarting transaction"।</p><p class="for-en">Databases look for such circles and stop one of the two: "deadlock found, try restarting transaction".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">হাজারবার ঠিক চলে পরেরবার আটকাতে পারে। টেস্টে সহজে ধরা পড়ে না।</p><p class="for-en">It may work a thousand times and freeze on the next. Tests hardly find it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>deadlock <span class="for-bn" lang="bn">ডেডলক</span></dt><dd class="for-en">Two threads wait for each other for ever.</dd><dd class="for-bn" lang="bn">দুই থ্রেড চিরকাল একে অন্যের অপেক্ষায়।</dd></div><div><dt>lock order <span class="for-bn" lang="bn">নেওয়ার ক্রম</span></dt><dd class="for-en">All take the locks in the same order.</dd><dd class="for-bn" lang="bn">সবাই একই ক্রমে তালা নেয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s11-6">
+      <h2><span class="num">11.6</span> <span class="for-en t-en">Pause, stop, and the states of a thread</span> <span class="for-bn t-bn" lang="bn">থামা, শেষ, আর থ্রেডের অবস্থা</span></h2>
+      <div class="cv" data-kind="story" data-id="s11-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>পুরোনো মেথড <code>suspend</code>, <code>resume</code>, <code>stop</code> বিপজ্জনক। তার বদলে ভদ্রভাবে বলুন: একটা ফ্ল্যাগ, যেটা থ্রেড নিজেই দেখে। <code>getState()</code> বলে থ্রেডের অবস্থা: NEW, RUNNABLE, WAITING, TIMED_WAITING, BLOCKED, TERMINATED।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The old methods <code>suspend</code>, <code>resume</code> and <code>stop</code> are dangerous. Instead you ask politely: a flag that the thread itself looks at. <code>getState()</code> tells how a thread is: NEW, RUNNABLE, WAITING, TIMED_WAITING, BLOCKED, TERMINATED.</p></div>
+      </div>
+      <pre class="plain">public class Polite {
+    static volatile boolean stop = false;       // the flag
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -&gt; {
+            while (!stop) {
+                try {
+                    Thread.sleep(20);
+                } catch (InterruptedException e) {
+                    return;
+                }
+            }
+            System.out.println("tidying up");
+        });
+        System.out.println(t.getState());
+        t.start();
+        Thread.sleep(200);
+        System.out.println(t.isAlive() ? "working" : "ended");
+        stop = true;                            // please stop
+        t.join();
+        System.out.println(t.getState());
+    }
+}</pre><pre class="plain res">NEW
+working
+tidying up
+TERMINATED
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Polite.java">Polite.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডাউনলোডের "বাতিল" বোতাম এমন ফ্ল্যাগ বসায়। থ্রেড দেখে, আধা ফাইল মোছে, শেষ হয়।</p><p class="for-en">The "Cancel" button of a download sets such a flag. The thread sees it, deletes the half file and ends.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ফ্ল্যাগ <code>volatile</code> হতে হবে, নইলে থ্রেড বদলটা নাও দেখতে পারে।</p><p class="for-en">The flag must be <code>volatile</code>, or the thread may never see the change.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>thread state <span class="for-bn" lang="bn">থ্রেডের অবস্থা</span></dt><dd class="for-en">NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED.</dd><dd class="for-bn" lang="bn">NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED।</dd></div><div><dt>stop flag <span class="for-bn" lang="bn">থামার ফ্ল্যাগ</span></dt><dd class="for-en">A volatile boolean the thread checks itself.</dd><dd class="for-bn" lang="bn">volatile boolean, থ্রেড নিজেই দেখে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch10/">&larr; When things go wrong: exceptions</a><a class="btn" href="../ch12/">Next: Enums, boxed numbers and annotations &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

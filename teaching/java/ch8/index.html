@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 8: Inheritance: what children get from parents | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 8: Inheritance: what children get from parents, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 8</div>
+      <h1>Inheritance: what children get from parents</h1>
+      <div class="role for-bn" lang="bn">ইনহেরিটেন্স: সন্তান মা-বাবা থেকে যা পায়</div>
+      <p class="for-bn" lang="bn">পুরোনো ক্লাসের ওপর নতুন ক্লাস গড়া, আর প্রতিটা সন্তানকে নিজের মতো সাড়া দিতে দেওয়া।</p><p class="for-en">Building a new class on top of an old one, and letting each child answer in its own way.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>7 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s8-1"><b>8.1</b> <span class="for-en">extends: take over and add</span> <span class="for-bn t-bn" lang="bn">extends: পাও আর যোগ করো</span></a></li><li><a href="#s8-2"><b>8.2</b> <span class="for-en">super: calling the parent</span> <span class="for-bn t-bn" lang="bn">super: মা-বাবাকে ডাকা</span></a></li><li><a href="#s8-3"><b>8.3</b> <span class="for-en">Grandmother, mother, daughter</span> <span class="for-bn t-bn" lang="bn">দাদি, মা, মেয়ে</span></a></li><li><a href="#s8-4"><b>8.4</b> <span class="for-en">Each in its own way: overriding</span> <span class="for-bn t-bn" lang="bn">যে যার মতো: ওভাররাইডিং</span></a></li><li><a href="#s8-5"><b>8.5</b> <span class="for-en">A plan with gaps: abstract</span> <span class="for-bn t-bn" lang="bn">ফাঁকা রাখা নকশা: abstract</span></a></li><li><a href="#s8-6"><b>8.6</b> <span class="for-en">Don't touch: final methods and classes</span> <span class="for-bn t-bn" lang="bn">হাত দেবেন না: final মেথড ও ক্লাস</span></a></li><li><a href="#s8-7"><b>8.7</b> <span class="for-en">The mother of all classes: Object</span> <span class="for-bn t-bn" lang="bn">সব ক্লাসের মা: Object</span></a></li></ol></details>
+    <article class="topic" id="s8-1">
+      <h2><span class="num">8.1</span> <span class="for-en t-en">extends: take over and add</span> <span class="for-bn t-bn" lang="bn">extends: পাও আর যোগ করো</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>class Bus extends Vehicle</code> মানে: গাড়ি যা পারে বাস তার সব পারে, আরও কিছু পারে। শুধু নতুনটুকু লিখতে হয়। মা-বাবার ধরনের ভ্যারিয়েবল সন্তানকে ধরতে পারে, কারণ বাসও একটা গাড়ি।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>class Bus extends Vehicle</code> means: a bus can do all that a vehicle can, and something more. You write only what is new. A variable of the parent type may hold a child, because a bus is a vehicle.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Vehicles.java">Vehicles.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">জাভার প্রতিটা উইন্ডো একটা তৈরি উইন্ডো ক্লাসকে extend করে। বন্ধ, সরানো, মাপ বদলানো বিনা খরচে আসে।</p><p class="for-en">Every window in a Java program extends a ready-made window class. Closing, moving and resizing come for free.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">মা-বাবার private জিনিস সন্তানের মধ্যে আছে, কিন্তু সে সরাসরি ধরতে পারে না।</p><p class="for-en">Private members of the parent exist in the child, but the child can't touch them directly.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>superclass, subclass <span class="for-bn" lang="bn">মা-বাবা ও সন্তান ক্লাস</span></dt><dd class="for-en">The class you build on, and the one built on it.</dd><dd class="for-bn" lang="bn">যার ওপর গড়া, আর যেটা গড়া হলো।</dd></div><div><dt>extends <span class="for-bn" lang="bn">এক্সটেন্ডস</span></dt><dd class="for-en">"Is a kind of, plus something."</dd><dd class="for-bn" lang="bn">"এক ধরনের, সঙ্গে আরও কিছু।"</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-2">
+      <h2><span class="num">8.2</span> <span class="for-en t-en">super: calling the parent</span> <span class="for-bn t-bn" lang="bn">super: মা-বাবাকে ডাকা</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কনস্ট্রাক্টরের প্রথম লাইনে <code>super(...)</code> মা-বাবার কনস্ট্রাক্টর ডাকে, যাতে সে নিজের অংশ তৈরি করে। <code>super.name</code> দিয়ে মা-বাবার সেই জিনিসে যাওয়া যায়, যেটা নিজেরটা ঢেকে দিয়েছে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>super(...)</code> in the first line of a constructor calls the parent's constructor, so it can prepare its part. <code>super.name</code> reaches a parent's member that is covered by one of your own.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SuperCall.java">SuperCall.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">নিজের ভুলের ক্লাস শুরু হয় <code>super(message);</code> দিয়ে। বাকিটা লাইব্রেরি করে।</p><p class="for-en">Your own error class begins with <code>super(message);</code>. The library does the rest.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>super(...)</code> প্রথম স্টেটমেন্ট হতে হবে, নইলে কম্পাইল হবে না (জাভা ১১)।</p><p class="for-en"><code>super(...)</code> must be the first statement, or it won't compile (Java 11).</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>super(...) <span class="for-bn" lang="bn">মা-বাবার কনস্ট্রাক্টর</span></dt><dd class="for-en">Calls the parent's constructor, in the first line.</dd><dd class="for-bn" lang="bn">প্রথম লাইনে মা-বাবার কনস্ট্রাক্টর ডাকে।</dd></div><div><dt>super.member <span class="for-bn" lang="bn">মা-বাবার জিনিস</span></dt><dd class="for-en">Reaches a member covered by your own.</dd><dd class="for-bn" lang="bn">নিজেরটায় ঢাকা পড়া জিনিসে যায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-3">
+      <h2><span class="num">8.3</span> <span class="for-en t-en">Grandmother, mother, daughter</span> <span class="for-bn t-bn" lang="bn">দাদি, মা, মেয়ে</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ইনহেরিটেন্স অনেক স্তরে যেতে পারে। সবচেয়ে ছোটটা বানালে কনস্ট্রাক্টর চলে বড় থেকে ছোট: আগে দাদির, তারপর মায়ের, তারপর মেয়ের। বাড়িও ভিত থেকে ওপরে ওঠে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Inheritance can go through many levels. When you build the youngest, the constructors run from the oldest down: first the grandmother's, then the mother's, then the daughter's. A house is also built from the foundation up.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Generations.java">Generations.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Swing-এর <code>JButton</code>-এর ওপরে পাঁচ পূর্বপুরুষ। সে শত শত মেথড পেয়েছে।</p><p class="for-en">A <code>JButton</code> in Swing has five ancestors above it. It has inherited hundreds of methods.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">জাভায় মা-বাবা ক্লাস একটাই। আরও ক্ষমতা লাগলে ইন্টারফেস (অধ্যায় ৯)।</p><p class="for-en">Java allows only one parent class. For more abilities take interfaces (chapter 9).</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>multilevel hierarchy <span class="for-bn" lang="bn">কয়েক স্তরের পরিবার</span></dt><dd class="for-en">A child class that is itself a parent.</dd><dd class="for-bn" lang="bn">যে সন্তান ক্লাস নিজেও মা-বাবা।</dd></div><div><dt>constructor chain <span class="for-bn" lang="bn">কনস্ট্রাক্টরের শিকল</span></dt><dd class="for-en">Constructors run from the oldest ancestor down.</dd><dd class="for-bn" lang="bn">সবচেয়ে বড় পূর্বপুরুষ থেকে নিচে চলে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-4">
+      <h2><span class="num">8.4</span> <span class="for-en t-en">Each in its own way: overriding</span> <span class="for-bn t-bn" lang="bn">যে যার মতো: ওভাররাইডিং</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সন্তান মা-বাবার মেথডের নিজের সংস্করণ লিখতে পারে। প্রাণীর ওপর <code>speak()</code> ডাকলে বিড়াল এক কথা বলে, গরু আরেক। জাভা দেখে আসল অবজেক্ট, ভ্যারিয়েবলের ধরন নয়, আর ঠিক করে চলার সময়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A child may write its own version of a parent's method. Call <code>speak()</code> on an animal and a cat says one thing, a cow another. Java looks at the real object, not at the kind of the variable, and it decides while running.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Animals.java">Animals.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">আঁকার প্রোগ্রাম হাজার আকৃতির জন্য <code>shape.draw()</code> ডাকে। পরে নতুন আকৃতি যোগ হলেও এই লাইন বদলায় না।</p><p class="for-en">A drawing program calls <code>shape.draw()</code> for a thousand shapes. New shapes can be added later, and this line never changes.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ওপরে <code>@Override</code> লিখুন। নামে ভুল হলে কম্পাইলার জানাবে।</p><p class="for-en">Write <code>@Override</code> above it. Then the compiler tells you if you mistyped the name.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>overriding <span class="for-bn" lang="bn">ওভাররাইডিং</span></dt><dd class="for-en">The child's own version of a parent's method.</dd><dd class="for-bn" lang="bn">মা-বাবার মেথডের সন্তানের নিজের সংস্করণ।</dd></div><div><dt>dynamic method dispatch <span class="for-bn" lang="bn">চলার সময় বাছাই</span></dt><dd class="for-en">The real object decides which version runs.</dd><dd class="for-bn" lang="bn">কোন সংস্করণ চলবে, ঠিক করে আসল অবজেক্ট।</dd></div><div><dt>@Override <span class="for-bn" lang="bn">ওভাররাইড চিহ্ন</span></dt><dd class="for-en">"Check that this really replaces a parent's method."</dd><dd class="for-bn" lang="bn">"মিলিয়ে দেখো, সত্যিই মা-বাবার মেথড বদলাচ্ছে।"</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-5">
+      <h2><span class="num">8.5</span> <span class="for-en t-en">A plan with gaps: abstract</span> <span class="for-bn t-bn" lang="bn">ফাঁকা রাখা নকশা: abstract</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কখনো মা-বাবা জানে কিছু একটা থাকতেই হবে, কিন্তু কীভাবে তা জানে না। <code>abstract double area();</code>-র শরীর নেই। ক্লাসটাও তখন abstract: সেটা বানানো যায় না, শুধু সন্তানদের যায়, আর তাদের ফাঁকা ভরতেই হয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Sometimes the parent knows that something must exist, but not how. <code>abstract double area();</code> has no body. The class itself is then abstract, too: you can't build it, only its children, and they must fill the gap.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Shapes.java">Shapes.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পেমেন্ট সিস্টেমে থাকে <code>abstract boolean pay(int amount)</code>। কার্ড, বিকাশ, নগদ, যে যার মতো পূরণ করে।</p><p class="for-en">A payment system has <code>abstract boolean pay(int amount)</code>. Card, bKash and cash each fill it in differently.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">abstract ক্লাসে <code>new Shape()</code> ভুল, তবে <code>Shape s = new Circle(2);</code> ঠিক আছে।</p><p class="for-en"><code>new Shape()</code> for an abstract class is an error, but <code>Shape s = new Circle(2);</code> is fine.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>abstract method <span class="for-bn" lang="bn">অ্যাবস্ট্রাক্ট মেথড</span></dt><dd class="for-en">A method without a body. The children must write it.</dd><dd class="for-bn" lang="bn">শরীর ছাড়া মেথড। সন্তানদের লিখতেই হবে।</dd></div><div><dt>abstract class <span class="for-bn" lang="bn">অ্যাবস্ট্রাক্ট ক্লাস</span></dt><dd class="for-en">A class you can't build directly.</dd><dd class="for-bn" lang="bn">যে ক্লাস সরাসরি বানানো যায় না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-6">
+      <h2><span class="num">8.6</span> <span class="for-en t-en">Don't touch: final methods and classes</span> <span class="for-bn t-bn" lang="bn">হাত দেবেন না: final মেথড ও ক্লাস</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>মেথডের আগে <code>final</code> মানে সন্তান সেটা বদলাতে পারবে না। ক্লাসের আগে <code>final</code> মানে সন্তানই হবে না। <code>String</code> এমন ক্লাস, তাই কেউ নকল String বানাতে পারে না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>final</code> before a method forbids children to change it. <code>final</code> before a class forbids children altogether. <code>String</code> is such a class, so nobody can build a false String.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Recipe.java">Recipe.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>final boolean checkPassword(...)</code> নিশ্চিত করে, পরের কোনো ক্লাস যেন শুধু "সত্য" বলে না দেয়।</p><p class="for-en"><code>final boolean checkPassword(...)</code> makes sure that no later class can simply answer "true".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>abstract</code> আর <code>final</code> একসঙ্গে অর্থহীন: একটা সন্তান চায়, অন্যটা মানা করে।</p><p class="for-en"><code>abstract</code> and <code>final</code> together make no sense: one demands children, the other forbids them.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>final method <span class="for-bn" lang="bn">ফাইনাল মেথড</span></dt><dd class="for-en">Can't be overridden.</dd><dd class="for-bn" lang="bn">ওভাররাইড করা যায় না।</dd></div><div><dt>final class <span class="for-bn" lang="bn">ফাইনাল ক্লাস</span></dt><dd class="for-en">Can't be extended.</dd><dd class="for-bn" lang="bn">extend করা যায় না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-7">
+      <h2><span class="num">8.7</span> <span class="for-en t-en">The mother of all classes: Object</span> <span class="for-bn t-bn" lang="bn">সব ক্লাসের মা: Object</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ক্লাসের মা-বাবা না থাকলে জাভা দেয় একজন: <code>Object</code>। তাই প্রতিটা অবজেক্ট জন্ম থেকে কিছু পারে: <code>toString()</code> বলে সে কী, <code>equals()</code> মেলায়, <code>hashCode()</code> দ্রুত খোঁজার নম্বর দেয়, <code>getClass()</code> ক্লাসের নাম বলে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>If a class has no parent, Java gives it one: <code>Object</code>. So every object has a few skills from birth: <code>toString()</code> tells what it is, <code>equals()</code> compares, <code>hashCode()</code> gives a number for quick finding, <code>getClass()</code> names its class.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/ObjectDemo.java">ObjectDemo.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>equals</code> ওভাররাইড করলে <code>hashCode</code>-ও করুন। নইলে <code>HashMap</code> আপনার অবজেক্ট আর খুঁজে পাবে না।</p><p class="for-en">If you override <code>equals</code>, override <code>hashCode</code> as well. Otherwise a <code>HashMap</code> won't find your object again.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">নিজের <code>toString</code> না থাকলে ছাপালে আসে <code>Point@1b6d3586</code>-এর মতো কিছু।</p><p class="for-en">Printing an object without its own <code>toString</code> shows something like <code>Point@1b6d3586</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Object <span class="for-bn" lang="bn">অবজেক্ট ক্লাস</span></dt><dd class="for-en">The ancestor of all classes.</dd><dd class="for-bn" lang="bn">সব ক্লাসের পূর্বপুরুষ।</dd></div><div><dt>toString() <span class="for-bn" lang="bn">লেখা বানানো</span></dt><dd class="for-en">What the object says about itself.</dd><dd class="for-bn" lang="bn">অবজেক্ট নিজের সম্পর্কে যা বলে।</dd></div><div><dt>equals(), hashCode() <span class="for-bn" lang="bn">মেলানো ও নম্বর</span></dt><dd class="for-en">Same contents? And a number that fits to it.</dd><dd class="for-bn" lang="bn">ভেতরটা এক কি না, আর তার সঙ্গে মেলা নম্বর।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch7/">&larr; A closer look at methods and classes</a><a class="btn" href="../ch9/">Next: Packages and interfaces &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

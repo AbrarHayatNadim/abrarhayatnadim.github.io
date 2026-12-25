@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 1: Where Java came from | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 1: Where Java came from, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 1</div>
+      <h1>Where Java came from</h1>
+      <div class="role for-bn" lang="bn">জাভা কোথা থেকে এলো</div>
+      <p class="for-bn" lang="bn">ছোট একটা ইতিহাস: জাভা কেন বানানো হলো, কীভাবে সবখানে চলে, আর কী তাকে আলাদা করে।</p><p class="for-en">A short history: why Java was made, how it runs everywhere, and what makes it special.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s1-1"><b>1.1</b> <span class="for-en">The family: C, C++, Java</span> <span class="for-bn t-bn" lang="bn">পরিবার: C, C++, জাভা</span></a></li><li><a href="#s1-2"><b>1.2</b> <span class="for-en">Write once, run anywhere: bytecode</span> <span class="for-bn t-bn" lang="bn">একবার লেখো, সবখানে চালাও: বাইটকোড</span></a></li><li><a href="#s1-3"><b>1.3</b> <span class="for-en">Java and the Internet: safety, applets, servlets</span> <span class="for-bn t-bn" lang="bn">জাভা ও ইন্টারনেট: নিরাপত্তা, অ্যাপলেট, সার্ভলেট</span></a></li><li><a href="#s1-4"><b>1.4</b> <span class="for-en">The famous words about Java</span> <span class="for-bn t-bn" lang="bn">জাভাকে নিয়ে বিখ্যাত শব্দগুলো</span></a></li><li><a href="#s1-5"><b>1.5</b> <span class="for-en">How Java keeps growing</span> <span class="for-bn t-bn" lang="bn">জাভা কীভাবে বাড়ছে</span></a></li></ol></details>
+    <article class="topic" id="s1-1">
+      <h2><span class="num">1.1</span> <span class="for-en t-en">The family: C, C++, Java</span> <span class="for-bn t-bn" lang="bn">পরিবার: C, C++, জাভা</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ভাষারও মা-বাবা আছে। জাভা লেখার ধরন পেয়েছে C থেকে, অবজেক্টের ধারণা C++ থেকে। ভালোটা রেখেছে, বিপজ্জনক অনেক কিছু বাদ দিয়েছে, যেমন খোলা পয়েন্টার। C-এর পাঠ পড়ে থাকলে জাভার অনেকটাই চেনা লাগবে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Languages have parents too. C gave Java its way of writing. C++ gave it the idea of objects. Java kept the good things and left out many dangerous ones, such as free pointers. If you have read the C lessons, much of Java will look familiar.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Family.java">Family.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মাইক্রোসফটের C# জাভার কাছের আত্মীয়। একটা জানলে অন্যটা প্রায় সঙ্গে সঙ্গেই পড়া যায়।</p><p class="for-en">Microsoft's C# is a close relative of Java. A programmer who knows one can read the other almost at once.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">জাভা আর জাভাস্ক্রিপ্ট এক ভাষা নয়। শুধু নামে মিল।</p><p class="for-en">Java and JavaScript are not the same language. Only the names are alike.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Java <span class="for-bn" lang="bn">জাভা</span></dt><dd class="for-en">A programming language from 1995, made by James Gosling's team at Sun.</dd><dd class="for-bn" lang="bn">১৯৯৫ সালের প্রোগ্রামিং ভাষা, সান কোম্পানিতে জেমস গসলিংয়ের দলের বানানো।</dd></div><div><dt>object-oriented <span class="for-bn" lang="bn">অবজেক্টভিত্তিক</span></dt><dd class="for-en">Programs are built from objects that hold data and can do things.</dd><dd class="for-bn" lang="bn">প্রোগ্রাম গড়া হয় অবজেক্ট দিয়ে, যাদের তথ্য আছে, কাজও পারে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-2">
+      <h2><span class="num">1.2</span> <span class="for-en t-en">Write once, run anywhere: bytecode</span> <span class="for-bn t-bn" lang="bn">একবার লেখো, সবখানে চালাও: বাইটকোড</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভার কম্পাইলার কোনো এক ধরনের কম্পিউটারের জন্য লেখে না। সে লেখে বাইটকোড, আধা রান্না করা খাবার। প্রতিটা কম্পিউটারে আছে এক সাহায্যকারী, JVM, যে সেটা ওই যন্ত্রের মতো করে শেষ করে। তাই একই ফাইল চলে উইন্ডোজ, ম্যাক, লিনাক্সে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The Java compiler does not write for one kind of computer. It writes bytecode, a half-finished meal. On every computer sits a helper, the JVM, who finishes it for that machine. So the same file runs on Windows, Mac and Linux.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/WhereAmI.java">WhereAmI.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রোগ্রাম চলার সময় JVM দেখে কোন অংশ বেশি চলে, আর সেটাকে দ্রুত মেশিন কোড বানায়। এর নাম JIT কম্পাইলার।</p><p class="for-en">While a program runs, the JVM watches which parts are used most and turns those into fast machine code. This is the JIT compiler.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">JVM নিজে প্রতিটা সিস্টেমে আলাদা। নিজের কম্পিউটারের জাভাটাই নামাতে হয়, তবে আপনার প্রোগ্রাম একই থাকে।</p><p class="for-en">The JVM itself is different for each system. You download the Java for your own computer, but your programs stay the same.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>bytecode <span class="for-bn" lang="bn">বাইটকোড</span></dt><dd class="for-en">The half-finished form of a Java program, the same for all machines.</dd><dd class="for-bn" lang="bn">জাভা প্রোগ্রামের আধা তৈরি রূপ, সব যন্ত্রে এক।</dd></div><div><dt>JVM <span class="for-bn" lang="bn">জেভিএম</span></dt><dd class="for-en">Java Virtual Machine: the helper that runs bytecode.</dd><dd class="for-bn" lang="bn">জাভা ভার্চুয়াল মেশিন: যে বাইটকোড চালায়।</dd></div><div><dt>JIT <span class="for-bn" lang="bn">জিট</span></dt><dd class="for-en">Turns often-used bytecode into fast machine code while running.</dd><dd class="for-bn" lang="bn">চলার সময় বেশি ব্যবহৃত বাইটকোডকে দ্রুত মেশিন কোড বানায়।</dd></div><div><dt>portability <span class="for-bn" lang="bn">বহনযোগ্যতা</span></dt><dd class="for-en">The same program works on many kinds of computers.</dd><dd class="for-bn" lang="bn">একই প্রোগ্রাম নানা রকম কম্পিউটারে চলে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-3">
+      <h2><span class="num">1.3</span> <span class="for-en t-en">Java and the Internet: safety, applets, servlets</span> <span class="for-bn t-bn" lang="bn">জাভা ও ইন্টারনেট: নিরাপত্তা, অ্যাপলেট, সার্ভলেট</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>১৯৯৫ সালে জাভা বিখ্যাত হয় অ্যাপলেট দিয়ে: ওয়েব পাতার ভেতরের ছোট প্রোগ্রাম। চলত বেড়ার ভেতরে, তাই আপনার ফাইলের ক্ষতি করতে পারত না। অ্যাপলেট আজ আর নেই। রয়ে গেছে অন্য দিকটা: সার্ভলেট, সার্ভারের জাভা প্রোগ্রাম, যা আপনার দেখা পাতা বানায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>In 1995 Java became famous for applets: little programs inside a web page. They ran inside a fence, so they could not harm your files. Applets are gone today. What stayed is the other side: servlets, Java programs on the server that build the pages you see.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/TinyPage.java">TinyPage.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অনেক ব্যাংক, এয়ারলাইন, দোকানের সার্ভার চলে জাভায়। ব্যালান্স দেখলে প্রায়ই একটা জাভা প্রোগ্রাম উত্তর দেয়।</p><p class="for-en">Many banks, airlines and shops run their servers in Java. When you check your balance, a Java program often answers.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পুরোনো বই আর ভিডিওতে আগে অ্যাপলেট শেখায়। বাদ দিন: এখনকার ব্রাউজারে চলে না।</p><p class="for-en">Old books and videos teach applets first. Skip them: modern browsers can't run them.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>applet <span class="for-bn" lang="bn">অ্যাপলেট</span></dt><dd class="for-en">An old kind of Java program inside a web page. Not used any more.</dd><dd class="for-bn" lang="bn">ওয়েব পাতার ভেতরের পুরোনো ধরনের জাভা প্রোগ্রাম। এখন চলে না।</dd></div><div><dt>servlet <span class="for-bn" lang="bn">সার্ভলেট</span></dt><dd class="for-en">A Java program on a server that answers visitors.</dd><dd class="for-bn" lang="bn">সার্ভারের জাভা প্রোগ্রাম, যা দর্শকদের উত্তর দেয়।</dd></div><div><dt>security <span class="for-bn" lang="bn">নিরাপত্তা</span></dt><dd class="for-en">The JVM checks bytecode before it runs it.</dd><dd class="for-bn" lang="bn">চালানোর আগে JVM বাইটকোড পরীক্ষা করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-4">
+      <h2><span class="num">1.4</span> <span class="for-en t-en">The famous words about Java</span> <span class="for-bn t-bn" lang="bn">জাভাকে নিয়ে বিখ্যাত শব্দগুলো</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভার নির্মাতারা কয়েকটা শব্দে ভাষাটাকে বোঝান: সহজ, নিরাপদ, বহনযোগ্য, অবজেক্টভিত্তিক, মজবুত, মাল্টিথ্রেডেড আরও কিছু। "মজবুত" মানে সহজে ভেঙে পড়ে না। "মাল্টিথ্রেডেড" মানে একসঙ্গে কয়েকটা কাজ পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Java's makers described it in a list of words: simple, secure, portable, object-oriented, robust, multithreaded and more. "Robust" means it does not fall over easily. "Multithreaded" means it can do several things at the same time.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Robust.java">Robust.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মজবুত মানে কাজে: জাভা প্রতিটা অ্যারের ইনডেক্স পরীক্ষা করে, আর অব্যবহৃত মেমরি নিজেই পরিষ্কার করে। C-তে দুটোই আপনার কাজ।</p><p class="for-en">Robust in practice: Java checks every array index and cleans up unused memory by itself. In C both are your own job.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">"ইন্টারপ্রেটেড" মানে ধীর নয়। JIT কম্পাইলার থাকায় জাভা শেয়ারবাজার চালানোর মতো দ্রুত।</p><p class="for-en">"Interpreted" does not mean slow. With the JIT compiler Java is fast enough for stock exchanges.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>robust <span class="for-bn" lang="bn">মজবুত</span></dt><dd class="for-en">Mistakes are found early and do not silently destroy data.</dd><dd class="for-bn" lang="bn">ভুল আগেই ধরা পড়ে, চুপচাপ তথ্য নষ্ট করে না।</dd></div><div><dt>multithreaded <span class="for-bn" lang="bn">মাল্টিথ্রেডেড</span></dt><dd class="for-en">Can do several things at the same time.</dd><dd class="for-bn" lang="bn">একসঙ্গে কয়েকটা কাজ পারে।</dd></div><div><dt>architecture-neutral <span class="for-bn" lang="bn">যন্ত্রনিরপেক্ষ</span></dt><dd class="for-en">Does not depend on one kind of processor.</dd><dd class="for-bn" lang="bn">এক ধরনের প্রসেসরের ওপর নির্ভর করে না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-5">
+      <h2><span class="num">1.5</span> <span class="for-en t-en">How Java keeps growing</span> <span class="for-bn t-bn" lang="bn">জাভা কীভাবে বাড়ছে</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভা ১.০ আসে ১৯৯৬ সালে। বড় ধাপ ছিল জাভা ৫ (জেনেরিক), জাভা ৮ (ল্যাম্বডা), জাভা ৯ (মডিউল)। ২০১৮ সাল থেকে প্রতি ছয় মাসে নতুন সংস্করণ। কয়েক বছর পরপর একটা হয় LTS, যেটা অনেক বছর মেরামত পায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Java 1.0 came in 1996. Big steps were Java 5 (generics), Java 8 (lambdas) and Java 9 (modules). Since 2018 there is a new version every six months. Every few years one of them is an LTS version, which gets repairs for many years.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Version.java">Version.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">কোম্পানিগুলো সাধারণত LTS সংস্করণে থাকে: ৮, ১১, ১৭, ২১, ২৫। বইটা জাভা ১১ নিয়ে। এখানকার সব প্রোগ্রাম ১১ বা পরের সংস্করণে চলে, পাঠে আলাদা বলা না থাকলে।</p><p class="for-en">Companies usually stay on LTS versions: 8, 11, 17, 21, 25. The book describes Java 11, and all programs here run on 11 and later, unless a lesson says otherwise.</p></div>
+      
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>LTS <span class="for-bn" lang="bn">এলটিএস</span></dt><dd class="for-en">Long-term support: a version that is repaired for years.</dd><dd class="for-bn" lang="bn">লম্বা সময়ের সেবা: যে সংস্করণ বছরের পর বছর মেরামত পায়।</dd></div><div><dt>JDK <span class="for-bn" lang="bn">জেডিকে</span></dt><dd class="for-en">Java Development Kit: compiler, JVM and library together.</dd><dd class="for-bn" lang="bn">জাভা ডেভেলপমেন্ট কিট: কম্পাইলার, JVM আর লাইব্রেরি একসঙ্গে।</dd></div><div><dt>feature release <span class="for-bn" lang="bn">ফিচার সংস্করণ</span></dt><dd class="for-en">The version that comes every six months.</dd><dd class="for-bn" lang="bn">প্রতি ছয় মাসে আসা সংস্করণ।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../">&larr; Java home</a><a class="btn" href="../ch2/">Next: A first look at Java &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

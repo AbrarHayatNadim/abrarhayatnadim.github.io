@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 5: Control: choosing and repeating | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 5: Control: choosing and repeating, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 5</div>
+      <h1>Control: choosing and repeating</h1>
+      <div class="role for-bn" lang="bn">নিয়ন্ত্রণ: বাছাই ও বারবার করা</div>
+      <p class="for-bn" lang="bn">প্রোগ্রাম কীভাবে পথ বাছে, চক্কর দেয়, আবার বেরিয়ে আসে।</p><p class="for-en">How a program picks a way, goes round in circles, and gets out again.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>6 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s5-1"><b>5.1</b> <span class="for-en">if and else</span> <span class="for-bn t-bn" lang="bn">if আর else</span></a></li><li><a href="#s5-2"><b>5.2</b> <span class="for-en">switch: one value, many doors</span> <span class="for-bn t-bn" lang="bn">switch: এক মান, অনেক দরজা</span></a></li><li><a href="#s5-3"><b>5.3</b> <span class="for-en">while and do-while</span> <span class="for-bn t-bn" lang="bn">while আর do-while</span></a></li><li><a href="#s5-4"><b>5.4</b> <span class="for-en">for: a loop with a counter</span> <span class="for-bn t-bn" lang="bn">for: গণনাসহ লুপ</span></a></li><li><a href="#s5-5"><b>5.5</b> <span class="for-en">for-each: one after the other</span> <span class="for-bn t-bn" lang="bn">for-each: একে একে সবাই</span></a></li><li><a href="#s5-6"><b>5.6</b> <span class="for-en">Getting out: break, continue, return</span> <span class="for-bn t-bn" lang="bn">বেরিয়ে আসা: break, continue, return</span></a></li></ol></details>
+    <article class="topic" id="s5-1">
+      <h2><span class="num">5.1</span> <span class="for-en t-en">if and else</span> <span class="for-bn t-bn" lang="bn">if আর else</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>if</code> এক পথে যায়, <code>else</code> অন্য পথে। মইও বানানো যায়: <code>else if</code>, <code>else if</code>, <code>else</code>। জাভা ওপর থেকে নামে, প্রথম সত্য ধাপেই থামে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>if</code> takes one way, <code>else</code> the other. You can make a ladder: <code>else if</code>, <code>else if</code>, <code>else</code>. Java climbs down from the top and stops at the first step that is true.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Grades.java">Grades.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেলিভারির দাম: ২ কিমির কম ৩০ টাকা, ৫ কিমির কম ৬০, নইলে ১০০। এটা একটা if-মই।</p><p class="for-en">Delivery prices: under 2 km 30 taka, under 5 km 60 taka, else 100. That is an if-ladder.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>{ }</code> না দিলে শুধু পরের এক লাইনই <code>if</code>-এর, যতই ভেতরে সরিয়ে লিখুন।</p><p class="for-en">Without <code>{ }</code> only the next single line belongs to the <code>if</code>, however you indent.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>else <span class="for-bn" lang="bn">নইলে</span></dt><dd class="for-en">What to do when the condition is false.</dd><dd class="for-bn" lang="bn">শর্ত মিথ্যা হলে যা করতে হবে।</dd></div><div><dt>if-else-if ladder <span class="for-bn" lang="bn">if-মই</span></dt><dd class="for-en">Several conditions, from top to bottom. The first true one wins.</dd><dd class="for-bn" lang="bn">ওপর থেকে নিচে কয়েকটা শর্ত। প্রথম সত্যটা জেতে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-2">
+      <h2><span class="num">5.2</span> <span class="for-en t-en">switch: one value, many doors</span> <span class="for-bn t-bn" lang="bn">switch: এক মান, অনেক দরজা</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>switch</code> একটা মান দেখে ঠিক <code>case</code>-এ লাফ দেয়। <code>break</code> ভুলবেন না, নইলে জাভা পরের case-এও ঢুকে যায়। চলে পূর্ণ সংখ্যা, char, লেখা আর enum দিয়ে। <code>default</code> বাকি সবার জন্য।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>switch</code> looks at one value and jumps to the matching <code>case</code>. Don't forget <code>break</code>, or Java walks on into the next case. It works with whole numbers, char, texts and enums. <code>default</code> is for everything else.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Lift.java">Lift.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">জাভা ১৪ থেকে <code>break</code> ছাড়া ছোট রূপ আছে: <code>case "sat", "sun" -&gt; 0;</code>। নতুন কোডে খুব চলে।</p><p class="for-en">Since Java 14 there is a shorter form without <code>break</code>: <code>case "sat", "sun" -&gt; 0;</code>. New code uses it a lot.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>break</code> বাদ পড়াই এর সবচেয়ে পরিচিত ভুল।</p><p class="for-en">A missing <code>break</code> is the classic mistake of this statement.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>switch <span class="for-bn" lang="bn">সুইচ</span></dt><dd class="for-en">Jumps to the case that matches the value.</dd><dd class="for-bn" lang="bn">মানের সঙ্গে মেলা case-এ লাফ দেয়।</dd></div><div><dt>case, default <span class="for-bn" lang="bn">কেস, ডিফল্ট</span></dt><dd class="for-en">One door for each value, and one for all others.</dd><dd class="for-bn" lang="bn">প্রতি মানের এক দরজা, আর বাকিদের জন্য একটা।</dd></div><div><dt>fall through <span class="for-bn" lang="bn">গড়িয়ে পড়া</span></dt><dd class="for-en">Without break the next case is done too.</dd><dd class="for-bn" lang="bn">break না থাকলে পরের case-ও চলে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-3">
+      <h2><span class="num">5.3</span> <span class="for-en t-en">while and do-while</span> <span class="for-bn t-bn" lang="bn">while আর do-while</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>while</code> আগে জিজ্ঞেস করে, তারপর কাজ, যতক্ষণ উত্তর হ্যাঁ। <code>do ... while</code> আগে কাজ, পরে প্রশ্ন, তাই অন্তত একবার চলবেই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>while</code> asks first and then works, as long as the answer is yes. <code>do ... while</code> works first and asks afterwards, so it runs at least once.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Salt.java">Salt.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মেনুতে do-while: মেনু দেখাও, পছন্দ পড়ো, "বের হও" না বলা পর্যন্ত আবার।</p><p class="for-en">Menus use do-while: show the menu, read the choice, and repeat until "exit".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ভেতরে কিছুই শর্ত না বদলালে লুপ কখনো থামে না।</p><p class="for-en">If nothing inside changes the condition, the loop never ends.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>while <span class="for-bn" lang="bn">যতক্ষণ</span></dt><dd class="for-en">Repeats as long as the condition is true.</dd><dd class="for-bn" lang="bn">শর্ত সত্য থাকা পর্যন্ত বারবার করে।</dd></div><div><dt>do-while <span class="for-bn" lang="bn">আগে করা, পরে প্রশ্ন</span></dt><dd class="for-en">Runs once in any case.</dd><dd class="for-bn" lang="bn">একবার চলবেই।</dd></div><div><dt>infinite loop <span class="for-bn" lang="bn">অনন্ত লুপ</span></dt><dd class="for-en">A loop that never ends.</dd><dd class="for-bn" lang="bn">যে লুপ কখনো শেষ হয় না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-4">
+      <h2><span class="num">5.4</span> <span class="for-en t-en">for: a loop with a counter</span> <span class="for-bn t-bn" lang="bn">for: গণনাসহ লুপ</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>for (শুরু; শর্ত; ধাপ)</code> গোনার সব কথা এক লাইনে রাখে। উল্টো গোনা যায়, দশ করে লাফ দেওয়া যায়, কমা দিয়ে দুই গণনাও চলে। তিন অংশের যেকোনোটা খালি রাখা যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>for (start; condition; step)</code> keeps everything about counting in one line. You can count down, jump by tens, or run two counters with a comma. Any of the three parts may be left empty.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Counting.java">Counting.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>for (;;)</code>-এ কোনো শর্তই নেই। সার্ভার এটা ব্যবহার করে: দর্শকের অপেক্ষা, সেবা, আবার অপেক্ষা, চিরকাল।</p><p class="for-en"><code>for (;;)</code> has no condition at all. Servers use it: wait for a visitor, serve, wait again, for ever.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>&lt;</code> না <code>&lt;=</code>? ০ থেকে ১০ বার হলে লিখুন <code>i &lt; 10</code>।</p><p class="for-en"><code>&lt;</code> or <code>&lt;=</code>? For 10 rounds from 0 write <code>i &lt; 10</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>loop control variable <span class="for-bn" lang="bn">গণনার ভ্যারিয়েবল</span></dt><dd class="for-en">The counter of the loop, often <code>i</code>.</dd><dd class="for-bn" lang="bn">লুপের গণনাকারী, প্রায়ই <code>i</code>।</dd></div><div><dt>iteration <span class="for-bn" lang="bn">চক্কর</span></dt><dd class="for-en">One round of a loop.</dd><dd class="for-bn" lang="bn">লুপের এক চক্কর।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-5">
+      <h2><span class="num">5.5</span> <span class="for-en t-en">for-each: one after the other</span> <span class="for-bn t-bn" lang="bn">for-each: একে একে সবাই</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>for (String name : names)</code> প্রতিটা উপাদান একবার করে নেয়, প্রথম থেকে শেষ, কোনো গণনা ছাড়া। নম্বর না লাগলে এটাই সবচেয়ে সহজ লুপ।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>for (String name : names)</code> takes every element once, from first to last, without any counter. That is the simplest loop when you don't need the numbers.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/EachOne.java">EachOne.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অ্যারেতেও চলে, লাইব্রেরির সব তালিকাতেও: <code>for (Order o : orders) send(o);</code>।</p><p class="for-en">It works for arrays and for all lists of the library: <code>for (Order o : orders) send(o);</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">লুপের ভ্যারিয়েবল একটা কপি। ভেতরে <code>x = 0;</code> লিখলে অ্যারে বদলায় না।</p><p class="for-en">The loop variable is a copy. <code>x = 0;</code> inside changes nothing in the array.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>for-each loop <span class="for-bn" lang="bn">সবার জন্য লুপ</span></dt><dd class="for-en">Visits every element once.</dd><dd class="for-bn" lang="bn">প্রতিটা উপাদানে একবার যায়।</dd></div><div><dt>element <span class="for-bn" lang="bn">উপাদান</span></dt><dd class="for-en">One thing in an array or a list.</dd><dd class="for-bn" lang="bn">অ্যারে বা তালিকার একটা জিনিস।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-6">
+      <h2><span class="num">5.6</span> <span class="for-en t-en">Getting out: break, continue, return</span> <span class="for-bn t-bn" lang="bn">বেরিয়ে আসা: break, continue, return</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>লুপের ভেতর লুপ হতে পারে। <code>break</code> লুপ ছেড়ে দেয়। <code>continue</code> এই চক্করের বাকিটা বাদ দেয়। লেবেল দিলে বাইরের লুপও ছাড়া যায়। <code>return</code> পুরো মেথড ছেড়ে দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Loops may stand inside loops. <code>break</code> leaves the loop. <code>continue</code> skips the rest of this round. With a label you can leave the outer loop too. <code>return</code> leaves the whole method.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Picking.java">Picking.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">খোঁজা: গ্রাহক পাওয়া মাত্র <code>break</code>। না হলে প্রোগ্রাম শুধু শুধু আরও দশ লাখ সারি দেখত।</p><p class="for-en">Searching: as soon as the customer is found, <code>break</code>. Without it the program would look through a million more rows for nothing.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">লেবেল ছাড়া <code>break</code> শুধু সবচেয়ে ভেতরের লুপ ছাড়ে।</p><p class="for-en"><code>break</code> without a label leaves only the innermost loop.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>break <span class="for-bn" lang="bn">ব্রেক</span></dt><dd class="for-en">Leaves the loop or the switch.</dd><dd class="for-bn" lang="bn">লুপ বা switch ছেড়ে দেয়।</dd></div><div><dt>continue <span class="for-bn" lang="bn">কন্টিনিউ</span></dt><dd class="for-en">Goes on with the next round.</dd><dd class="for-bn" lang="bn">পরের চক্করে যায়।</dd></div><div><dt>label <span class="for-bn" lang="bn">লেবেল</span></dt><dd class="for-en">A name for a loop, so that break can leave it.</dd><dd class="for-bn" lang="bn">লুপের নাম, যাতে break সেটা ছাড়তে পারে।</dd></div><div><dt>nested loop <span class="for-bn" lang="bn">লুপের ভেতর লুপ</span></dt><dd class="for-en">A loop inside another loop.</dd><dd class="for-bn" lang="bn">এক লুপের ভেতর আরেকটা।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch4/">&larr; Operators: the working signs</a><a class="btn" href="../ch6/">Next: Classes and objects &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

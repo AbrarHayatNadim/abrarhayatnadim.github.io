@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 15: Lambdas: handing over an action | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 15: Lambdas: handing over an action, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 15</div>
+      <h1>Lambdas: handing over an action</h1>
+      <div class="role for-bn" lang="bn">ল্যাম্বডা: কাজ হাতে দেওয়া</div>
+      <p class="for-bn" lang="bn">এক ছোট লাইনে মেথডকে মেথড দেওয়া।</p><p class="for-en">Giving a method to a method, in one short line.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s15-1"><b>15.1</b> <span class="for-en">A small rule with an arrow</span> <span class="for-bn t-bn" lang="bn">তীর দেওয়া ছোট নিয়ম</span></a></li><li><a href="#s15-2"><b>15.2</b> <span class="for-en">Longer rules, and rules for any kind</span> <span class="for-bn t-bn" lang="bn">লম্বা নিয়ম, আর সব ধরনের নিয়ম</span></a></li><li><a href="#s15-3"><b>15.3</b> <span class="for-en">Passing rules along, and what they may see</span> <span class="for-bn t-bn" lang="bn">নিয়ম হাতবদল, আর তারা কী দেখতে পায়</span></a></li><li><a href="#s15-4"><b>15.4</b> <span class="for-en">"Take that method there": method references</span> <span class="for-bn t-bn" lang="bn">"ওই মেথডটা নাও": মেথড রেফারেন্স</span></a></li><li><a href="#s15-5"><b>15.5</b> <span class="for-en">The ready-made slots</span> <span class="for-bn t-bn" lang="bn">তৈরি ছাঁচগুলো</span></a></li></ol></details>
+    <article class="topic" id="s15-1">
+      <h2><span class="num">15.1</span> <span class="for-en t-en">A small rule with an arrow</span> <span class="for-bn t-bn" lang="bn">তীর দেওয়া ছোট নিয়ম</span></h2>
+      <div class="cv" data-kind="story" data-id="s15-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ল্যাম্বডা হলো নাম ছাড়া মেথড: <code>n -&gt; n * 2</code>। তীরের বাঁয়ে যা ঢোকে, ডানে যা বেরোয়। ঠিক একটা মেথডের ইন্টারফেস যেখানে লাগে, সেখানেই বসে: ফাংশনাল ইন্টারফেস।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A lambda is a method without a name: <code>n -&gt; n * 2</code>. Left of the arrow what goes in, right of it what comes out. It fits wherever an interface with exactly one method is wanted: a functional interface.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s15-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/FirstLambda.java">FirstLambda.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>button.addActionListener(e -&gt; save());</code> জাভা ৮-এর আগে ছিল পাঁচ লাইন।</p><p class="for-en"><code>button.addActionListener(e -&gt; save());</code> was five lines before Java 8.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ল্যাম্বডা লিখলেই কিছু হয় না। কেউ তার মেথড ডাকলে তবেই কাজ করে।</p><p class="for-en">A lambda does nothing when you write it. It works only when somebody calls its method.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>lambda expression <span class="for-bn" lang="bn">ল্যাম্বডা</span></dt><dd class="for-en">A method without a name: input -&gt; result.</dd><dd class="for-bn" lang="bn">নাম ছাড়া মেথড: ইনপুট -&gt; ফল।</dd></div><div><dt>functional interface <span class="for-bn" lang="bn">ফাংশনাল ইন্টারফেস</span></dt><dd class="for-en">An interface with exactly one abstract method.</dd><dd class="for-bn" lang="bn">ঠিক একটা abstract মেথডের ইন্টারফেস।</dd></div><div><dt>-&gt; (arrow operator) <span class="for-bn" lang="bn">তীর</span></dt><dd class="for-en">"goes to"</dd><dd class="for-bn" lang="bn">"হয়ে যায়"</dd></div></dl>
+    </article>
+    <article class="topic" id="s15-2">
+      <h2><span class="num">15.2</span> <span class="for-en t-en">Longer rules, and rules for any kind</span> <span class="for-bn t-bn" lang="bn">লম্বা নিয়ম, আর সব ধরনের নিয়ম</span></h2>
+      <div class="cv" data-kind="story" data-id="s15-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>এক লাইনে না হলে ব্লক নিন: <code>n -&gt; { ...; return x; }</code>। তখন <code>return</code> লিখতে হয়। ফাংশনাল ইন্টারফেস জেনেরিক হতে পারে, তাই একটাই লেখা আর সংখ্যা দুটোতে চলে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>If one line isn't enough, use a block: <code>n -&gt; { ...; return x; }</code>. Then you must write <code>return</code>. A functional interface may be generic, so one interface serves for texts and for numbers.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s15-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/BlockLambda.java">BlockLambda.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ল্যাম্বডা তিন-চার লাইনের বেশি হলে নাম দিন: সাধারণ মেথড বানান।</p><p class="for-en">If a lambda grows beyond three or four lines, give it a name: make it a normal method.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>n -&gt; { n * 2 }</code> ভুল। ব্লকে <code>return</code> আর <code>;</code> লাগে।</p><p class="for-en"><code>n -&gt; { n * 2 }</code> is wrong. In a block you need <code>return</code> and <code>;</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>block lambda <span class="for-bn" lang="bn">ব্লক ল্যাম্বডা</span></dt><dd class="for-en">A lambda with { } and return.</dd><dd class="for-bn" lang="bn">{ } আর return সহ ল্যাম্বডা।</dd></div><div><dt>target type <span class="for-bn" lang="bn">লক্ষ্য ধরন</span></dt><dd class="for-en">The interface that the lambda has to fit.</dd><dd class="for-bn" lang="bn">যে ইন্টারফেসে ল্যাম্বডাকে মানাতে হবে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s15-3">
+      <h2><span class="num">15.3</span> <span class="for-en t-en">Passing rules along, and what they may see</span> <span class="for-bn t-bn" lang="bn">নিয়ম হাতবদল, আর তারা কী দেখতে পায়</span></h2>
+      <div class="cv" data-kind="story" data-id="s15-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সেরা ব্যবহার: মেথডকে নিয়ম দেওয়া। "যেগুলোর জন্য এটা সত্য, সেগুলো রাখো।" ল্যাম্বডা আশপাশের লোকাল ভ্যারিয়েবল পড়তে পারে, তবে শুধু যদি সেগুলো কখনো না বদলায় (effectively final)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The best use: give a rule to a method. "Keep the numbers for which this is true." A lambda may read local variables around it, but only if they never change (effectively final).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s15-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Sieve.java">Sieve.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>list.removeIf(o -&gt; o.isCancelled())</code> সব বাতিল অর্ডার মোছে। হাঁটতে জানে তালিকা, আপনি শুধু নিয়ম দেন।</p><p class="for-en"><code>list.removeIf(o -&gt; o.isCancelled())</code> deletes all cancelled orders. The list knows how to walk, you only give the rule.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ল্যাম্বডার ভেতরে লোকাল ভ্যারিয়েবলে <code>count++</code> কম্পাইল হয় না।</p><p class="for-en"><code>count++</code> on a local variable inside a lambda does not compile.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>passing behavior <span class="for-bn" lang="bn">কাজ হাতে দেওয়া</span></dt><dd class="for-en">Giving a method an action, not only data.</dd><dd class="for-bn" lang="bn">মেথডকে শুধু তথ্য নয়, কাজও দেওয়া।</dd></div><div><dt>effectively final <span class="for-bn" lang="bn">কার্যত ফাইনাল</span></dt><dd class="for-en">A variable that is never changed after its first value.</dd><dd class="for-bn" lang="bn">প্রথম মানের পরে যেটা আর বদলায় না।</dd></div><div><dt>variable capture <span class="for-bn" lang="bn">আশপাশ দেখা</span></dt><dd class="for-en">A lambda uses a variable from outside.</dd><dd class="for-bn" lang="bn">ল্যাম্বডা বাইরের ভ্যারিয়েবল ব্যবহার করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s15-4">
+      <h2><span class="num">15.4</span> <span class="for-en t-en">"Take that method there": method references</span> <span class="for-bn t-bn" lang="bn">"ওই মেথডটা নাও": মেথড রেফারেন্স</span></h2>
+      <div class="cv" data-kind="story" data-id="s15-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ল্যাম্বডা যদি শুধু আগে থেকে থাকা মেথড ডাকে, আরও ছোট লিখুন: <code>s -&gt; s.length()</code>-এর বদলে <code>String::length</code>। দুই কোলন মানে "এই মেথড, তবে এখনই ডেকো না"। <code>ArrayList::new</code> কনস্ট্রাক্টরের জন্য একই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>If a lambda only calls an existing method, write it even shorter: <code>String::length</code> instead of <code>s -&gt; s.length()</code>. Two colons mean "this method, but don't call it yet". <code>ArrayList::new</code> does the same with a constructor.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s15-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/References.java">References.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>names.forEach(System.out::println);</code> পুরো তালিকা ছাপে। এই লাইন সবখানে দেখবেন।</p><p class="for-en"><code>names.forEach(System.out::println);</code> prints a whole list. You will see this line everywhere.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বন্ধনী নয়: <code>String::length()</code> ভুল।</p><p class="for-en">No brackets: <code>String::length()</code> is wrong.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>method reference :: <span class="for-bn" lang="bn">মেথড রেফারেন্স</span></dt><dd class="for-en">Names a method without calling it.</dd><dd class="for-bn" lang="bn">না ডেকে মেথডের নাম দেয়।</dd></div><div><dt>constructor reference <span class="for-bn" lang="bn">কনস্ট্রাক্টর রেফারেন্স</span></dt><dd class="for-en"><code>ArrayList::new</code>: how to make one.</dd><dd class="for-bn" lang="bn"><code>ArrayList::new</code>: কীভাবে বানাতে হয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s15-5">
+      <h2><span class="num">15.5</span> <span class="for-en t-en">The ready-made slots</span> <span class="for-bn t-bn" lang="bn">তৈরি ছাঁচগুলো</span></h2>
+      <div class="cv" data-kind="story" data-id="s15-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>নিজের ইন্টারফেস কমই লাগে। লাইব্রেরিতে আছে: <code>Predicate</code> (হ্যাঁ বা না), <code>Function</code> (একটাকে আরেকটা বানায়), <code>Consumer</code> (ব্যবহার করে ফেলে), <code>Supplier</code> (জোগান দেয়), <code>UnaryOperator</code> আর <code>BinaryOperator</code> (একই ধরন ঢোকে ও বেরোয়)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You rarely need your own interface. The library has them: <code>Predicate</code> (yes or no), <code>Function</code> (turns one into another), <code>Consumer</code> (uses it up), <code>Supplier</code> (delivers), <code>UnaryOperator</code> and <code>BinaryOperator</code> (same kind in and out).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s15-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Slots.java">Slots.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এই ছয়টা নাম জানলে Stream API-র (অধ্যায় ২৯) প্রতিটা মেথডের মাথা পড়তে পারবেন।</p><p class="for-en">Learn these six names and you can read the head of every method in the Stream API (chapter 29).</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ল্যাম্বডা checked exception ছুড়লে এগুলো খাপ খায় না। ভেতরেই ধরুন।</p><p class="for-en">If a lambda throws a checked exception, these interfaces don't fit. Catch it inside.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Predicate&lt;T&gt; <span class="for-bn" lang="bn">হ্যাঁ-না প্রশ্ন</span></dt><dd class="for-en">test(): T goes in, boolean comes out.</dd><dd class="for-bn" lang="bn">test(): T ঢোকে, boolean বেরোয়।</dd></div><div><dt>Function&lt;T, R&gt; <span class="for-bn" lang="bn">রূপান্তর</span></dt><dd class="for-en">apply(): T goes in, R comes out.</dd><dd class="for-bn" lang="bn">apply(): T ঢোকে, R বেরোয়।</dd></div><div><dt>Consumer&lt;T&gt;, Supplier&lt;T&gt; <span class="for-bn" lang="bn">নেয়, দেয়</span></dt><dd class="for-en">accept() only takes, get() only gives.</dd><dd class="for-bn" lang="bn">accept() শুধু নেয়, get() শুধু দেয়।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch14/">&larr; Generics: a label on the box</a><a class="btn" href="../ch16/">Next: Modules: big blocks with a fence &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

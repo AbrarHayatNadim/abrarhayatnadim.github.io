@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 33: Menus in Swing | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 33: Menus in Swing, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 33</div>
+      <h1>Menus in Swing</h1>
+      <div class="role for-bn" lang="bn">Swing-এর মেনু</div>
+      <p class="for-bn" lang="bn">মেনু, শর্টকাট, ডান ক্লিকের মেনু, আর অনেক জায়গার জন্য এক কাজ।</p><p class="for-en">Menus, shortcuts, the menu of the right mouse button, and one action for many places.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>2 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s33-1"><b>33.1</b> <span class="for-en">Menus and shortcuts</span> <span class="for-bn t-bn" lang="bn">মেনু আর শর্টকাট</span></a></li><li><a href="#s33-2"><b>33.2</b> <span class="for-en">Right click, toolbar, and one Action for all</span> <span class="for-bn t-bn" lang="bn">ডান ক্লিক, টুলবার, আর সবার জন্য এক Action</span></a></li></ol></details>
+    <article class="topic" id="s33-1">
+      <h2><span class="num">33.1</span> <span class="for-en t-en">Menus and shortcuts</span> <span class="for-bn t-bn" lang="bn">মেনু আর শর্টকাট</span></h2>
+      <div class="cv" data-kind="story" data-id="s33-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>JMenuBar</code> ধরে <code>JMenu</code>, তারা ধরে <code>JMenuItem</code>, টিক আর রেডিও লাইনও। নেমনিক হলো দাগ দেওয়া অক্ষর (Alt+F)। অ্যাক্সেলারেটর, যেমন Ctrl+S, মেনু না খুলেই কাজ করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>JMenuBar</code> holds <code>JMenu</code>s, these hold <code>JMenuItem</code>s, and also ticks and radio items. A mnemonic is the underlined letter (Alt+F). An accelerator such as Ctrl+S works without opening the menu.</p></div>
+      </div>
+      <pre class="plain">import java.awt.event.*;
+import javax.swing.*;
+
+public class SwingMenu {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            JFrame f = new JFrame("Menus");
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            JLabel show = new JLabel("nothing yet", JLabel.CENTER);
+            JMenuBar bar = new JMenuBar();
+            JMenu file = new JMenu("File");
+            file.setMnemonic(KeyEvent.VK_F);            // Alt+F
+
+            JMenuItem save = new JMenuItem("Save");
+            save.setAccelerator(KeyStroke.getKeyStroke(
+                KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
+            save.setToolTipText("Writes everything to the disk");
+            save.addActionListener(e -&gt; show.setText("saved!"));
+            file.add(new JMenuItem("New"));
+            file.add(save);
+            file.addSeparator();
+            file.add(new JCheckBoxMenuItem("Big letters", true));
+
+            JMenu color = new JMenu("Color");           // a menu in a menu
+            ButtonGroup g = new ButtonGroup();
+            for (String s : new String[] {"red", "green"}) {
+                JRadioButtonMenuItem r = new JRadioButtonMenuItem(s, s.equals("red"));
+                g.add(r);
+                color.add(r);
+            }
+            file.add(color);
+
+            bar.add(file);
+            f.setJMenuBar(bar);
+            f.add(show);
+            f.setSize(320, 200);
+            f.setVisible(true);
+        });
+    }
+}</pre><figure class="shot"><img loading="lazy" width="320" height="200" src="../assets/shots/SwingMenu-1.png" alt="A window with a menu bar."><figcaption class="for-bn" lang="bn">মেনু বারসহ উইন্ডো।</figcaption><figcaption class="for-en">A window with a menu bar.</figcaption></figure><figure class="shot"><img loading="lazy" width="320" height="200" src="../assets/shots/SwingMenu-2.png" alt="The File menu, with the shortcut beside Save."><figcaption class="for-bn" lang="bn">File মেনু, Save-এর পাশে শর্টকাট।</figcaption><figcaption class="for-en">The File menu, with the shortcut beside Save.</figcaption></figure><figure class="shot"><img loading="lazy" width="320" height="200" src="../assets/shots/SwingMenu-3.png" alt="Ctrl+S was pressed, with the menu closed."><figcaption class="for-bn" lang="bn">মেনু বন্ধ রেখেই Ctrl+S চাপা হলো।</figcaption><figcaption class="for-en">Ctrl+S was pressed, with the menu closed.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SwingMenu.java">SwingMenu.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রচলিত কি রাখুন: Ctrl+S জমা, Ctrl+Z ফেরত। মানুষের আঙুল চেনে।</p><p class="for-en">Keep to the usual keys: Ctrl+S saves, Ctrl+Z undoes. People's fingers know them.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">মেনুর ভেতর মেনুর ভেতর মেনু: কেউ কিছু খুঁজে পায় না।</p><p class="for-en">A menu inside a menu inside a menu: nobody finds anything there.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JMenuBar, JMenu, JMenuItem <span class="for-bn" lang="bn">মেনুর স্তর</span></dt><dd class="for-en">Bar, menu, entry.</dd><dd class="for-bn" lang="bn">বার, মেনু, লাইন।</dd></div><div><dt>mnemonic <span class="for-bn" lang="bn">দাগ দেওয়া অক্ষর</span></dt><dd class="for-en">Alt and this letter.</dd><dd class="for-bn" lang="bn">Alt আর এই অক্ষর।</dd></div><div><dt>accelerator <span class="for-bn" lang="bn">শর্টকাট</span></dt><dd class="for-en">A key combination that always works.</dd><dd class="for-bn" lang="bn">যে কি-জোড়া সবসময় কাজ করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s33-2">
+      <h2><span class="num">33.2</span> <span class="for-en t-en">Right click, toolbar, and one Action for all</span> <span class="for-bn t-bn" lang="bn">ডান ক্লিক, টুলবার, আর সবার জন্য এক Action</span></h2>
+      <div class="cv" data-kind="story" data-id="s33-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>JPopupMenu</code> ডান ক্লিকে মাউসের জায়গায় খোলে। <code>JToolBar</code> বেশি ব্যবহৃত বোতাম রাখে। <code>Action</code> নাম, ছবি আর কাজ একসঙ্গে রাখে। একই Action মেনু, টুলবার, পপআপে দিন, আর এক জায়গা থেকে সবখানে বন্ধ করুন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>JPopupMenu</code> opens at the mouse with the right button. <code>JToolBar</code> holds the most used buttons. An <code>Action</code> holds name, picture and work together. Put the same Action into menu, toolbar and popup, and switch it off everywhere at once.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class Actions {
+    static class Paint extends AbstractAction {
+        private static final long serialVersionUID = 1;
+        private final transient JPanel p;
+        private final Color c;
+
+        Paint(String name, Color c, JPanel p) {
+            super(name);
+            this.p = p;
+            this.c = c;
+            putValue(SHORT_DESCRIPTION, "paint it " + name);
+        }
+        public void actionPerformed(ActionEvent e) {
+            p.setBackground(c);
+            setEnabled(false);              // grey in all places at once
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            JFrame f = new JFrame("Toolbar and popup");
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            JPanel wall = new JPanel();
+            Action green = new Paint("Green", new Color(165, 214, 167), wall);
+            Action yellow = new Paint("Yellow", new Color(255, 236, 160), wall);
+
+            JToolBar bar = new JToolBar();
+            JPopupMenu pop = new JPopupMenu();
+            for (Action a : new Action[] {green, yellow}) {
+                bar.add(a);                 // the same action...
+                pop.add(a);                 // ...in two places
+            }
+            wall.setComponentPopupMenu(pop);
+            f.add(bar, BorderLayout.NORTH);
+            f.add(wall);
+            f.setSize(330, 200);
+            f.setVisible(true);
+        });
+    }
+}</pre><figure class="shot"><img loading="lazy" width="330" height="200" src="../assets/shots/Actions-1.png" alt="A toolbar with two actions."><figcaption class="for-bn" lang="bn">দুই Action-এর টুলবার।</figcaption><figcaption class="for-en">A toolbar with two actions.</figcaption></figure><figure class="shot"><img loading="lazy" width="330" height="200" src="../assets/shots/Actions-2.png" alt="Green was clicked: the wall is green, the button grey."><figcaption class="for-bn" lang="bn">Green ক্লিক হলো: দেয়াল সবুজ, বোতাম ধূসর।</figcaption><figcaption class="for-en">Green was clicked: the wall is green, the button grey.</figcaption></figure><figure class="shot"><img loading="lazy" width="330" height="200" src="../assets/shots/Actions-3.png" alt="Right click: in the popup Green is grey as well."><figcaption class="for-bn" lang="bn">ডান ক্লিক: পপআপেও Green ধূসর।</figcaption><figcaption class="for-en">Right click: in the popup Green is grey as well.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Actions.java">Actions.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">কিছু বাছা না থাকলে "Copy" সবখানে ধূসর: একটাই <code>action.setEnabled(false)</code>।</p><p class="for-en">"Copy" is grey everywhere if nothing is selected: one <code>action.setEnabled(false)</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>isPopupTrigger()</code> চাপার সময় আর ছাড়ার সময় দুবারই দেখুন: উইন্ডোজ আর লিনাক্সে আলাদা।</p><p class="for-en">Test <code>isPopupTrigger()</code> when pressing and when releasing: Windows and Linux do it differently.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JPopupMenu <span class="for-bn" lang="bn">পপআপ মেনু</span></dt><dd class="for-en">The menu of the right mouse button.</dd><dd class="for-bn" lang="bn">ডান ক্লিকের মেনু।</dd></div><div><dt>JToolBar <span class="for-bn" lang="bn">টুলবার</span></dt><dd class="for-en">A bar with the most used buttons.</dd><dd class="for-bn" lang="bn">বেশি ব্যবহৃত বোতামের পট্টি।</dd></div><div><dt>Action <span class="for-bn" lang="bn">অ্যাকশন</span></dt><dd class="for-en">Name, picture, state and work in one object.</dd><dd class="for-bn" lang="bn">নাম, ছবি, অবস্থা, কাজ এক অবজেক্টে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch32/">&larr; The Swing toolbox</a><a class="btn" href="../ch34/">Next: Java Beans: parts that fit together &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 16: Modules: big blocks with a fence | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 16: Modules: big blocks with a fence, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 16</div>
+      <h1>Modules: big blocks with a fence</h1>
+      <div class="role for-bn" lang="bn">মডিউল: বেড়া দেওয়া বড় ব্লক</div>
+      <p class="for-bn" lang="bn">জাভা ৯ থেকে বড় প্রোগ্রাম এমন ব্লক দিয়ে গড়া যায়, যারা বলে কী লাগে আর কী দেখায়।</p><p class="for-en">Since Java 9 large programs can be built from blocks that say what they need and what they show.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>4 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s16-1"><b>16.1</b> <span class="for-en">What I need and what I show</span> <span class="for-bn t-bn" lang="bn">আমার কী লাগে, আমি কী দেখাই</span></a></li><li><a href="#s16-2"><b>16.2</b> <span class="for-en">Only for friends, and passing on</span> <span class="for-bn t-bn" lang="bn">শুধু বন্ধুর জন্য, আর এগিয়ে দেওয়া</span></a></li><li><a href="#s16-3"><b>16.3</b> <span class="for-en">"Who can do this job?": services</span> <span class="for-bn t-bn" lang="bn">"কাজটা কে পারে?": সার্ভিস</span></a></li><li><a href="#s16-4"><b>16.4</b> <span class="for-en">Packing a program: jar, jlink, open modules</span> <span class="for-bn t-bn" lang="bn">প্রোগ্রাম প্যাক করা: jar, jlink, open</span></a></li></ol></details>
+    <article class="topic" id="s16-1">
+      <h2><span class="num">16.1</span> <span class="for-en t-en">What I need and what I show</span> <span class="for-bn t-bn" lang="bn">আমার কী লাগে, আমি কী দেখাই</span></h2>
+      <div class="cv" data-kind="story" data-id="s16-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>মডিউল হলো কয়েকটা প্যাকেজের দল, দরজায় একটা কাগজ: <code>module-info.java</code>। <code>requires</code> বলে আর কোন মডিউল লাগে, <code>exports</code> বলে কোন প্যাকেজ অন্যরা দেখতে পারে। বাকি সব নিজের, <code>public</code> হলেও।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A module is a group of packages with a paper at the door: <code>module-info.java</code>. <code>requires</code> says which other modules it needs, <code>exports</code> which of its packages others may see. Everything else stays private, even if it is <code>public</code>.</p></div>
+      </div>
+      <p class="fn">src/app/main/Main.java</p><pre class="plain">package main;
+
+import greet.words.Hello;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Hello.to("Grandma"));
+        System.out.println(Main.class.getModule());
+    }
+}</pre><p class="fn">src/app/module-info.java</p><pre class="plain">module app {
+    requires greeter;               // I need this one
+}</pre><p class="fn">src/greeter/greet/secret/Spice.java</p><pre class="plain">package greet.secret;               // not exported
+
+public class Spice {
+    public static final String MARK = "!";
+}</pre><p class="fn">src/greeter/greet/words/Hello.java</p><pre class="plain">package greet.words;
+
+import greet.secret.Spice;
+
+public class Hello {
+    public static String to(String name) {
+        return "Hello, " + name + Spice.MARK;
+    }
+}</pre><p class="fn">src/greeter/module-info.java</p><pre class="plain">module greeter {
+    exports greet.words;            // others may see this
+}</pre><pre class="plain res">$ javac -d out --module-source-path src --module app,greeter
+$ java --module-path out --module app/main.Main
+Hello, Grandma!
+module app
+$ java --module-path out --describe-module greeter | sed 's# file:.*##'
+greeter
+exports greet.words
+requires java.base mandated
+contains greet.secret
+# now Main tries to import greet.secret.Spice
+$ javac -d out --module-source-path src --module app,greeter
+src/app/main/Main.java:4: error: package greet.secret does not exist
+import greet.secret.Spice;
+                   ^
+1 error
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/modules">modules</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">জাভা নিজেই প্রায় ৭০টা মডিউলে ভাগ করা। সবার লাগে <code>java.base</code>; সেটা না চাইতেই পাওয়া যায়।</p><p class="for-en">Java itself was cut into about 70 modules. All of them need <code>java.base</code>; you get that one without asking.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ফাইলের নাম হুবহু <code>module-info.java</code>, আর থাকবে মডিউলের ফোল্ডারের একদম ওপরে।</p><p class="for-en">The file must be called exactly <code>module-info.java</code> and lie at the top of the module's folder.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>module <span class="for-bn" lang="bn">মডিউল</span></dt><dd class="for-en">A group of packages with a name and rules.</dd><dd class="for-bn" lang="bn">নাম ও নিয়মসহ প্যাকেজের দল।</dd></div><div><dt>module-info.java <span class="for-bn" lang="bn">মডিউলের কাগজ</span></dt><dd class="for-en">Says what the module needs and shows.</dd><dd class="for-bn" lang="bn">বলে মডিউলের কী লাগে, কী দেখায়।</dd></div><div><dt>requires, exports <span class="for-bn" lang="bn">লাগে, দেখায়</span></dt><dd class="for-en">Needs another module, opens a package.</dd><dd class="for-bn" lang="bn">আরেক মডিউল লাগে, প্যাকেজ খোলে।</dd></div><div><dt>module path <span class="for-bn" lang="bn">মডিউল পাথ</span></dt><dd class="for-en">Where Java looks for modules.</dd><dd class="for-bn" lang="bn">জাভা যেখানে মডিউল খোঁজে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s16-2">
+      <h2><span class="num">16.2</span> <span class="for-en t-en">Only for friends, and passing on</span> <span class="for-bn t-bn" lang="bn">শুধু বন্ধুর জন্য, আর এগিয়ে দেওয়া</span></h2>
+      <div class="cv" data-kind="story" data-id="s16-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>exports p to friend;</code> শুধু একটা মডিউলের জন্য প্যাকেজ খোলে। <code>requires transitive x;</code> মানে: আমাকে যার লাগে, সে x-ও পায়। আর মডিউল ছাড়া পুরোনো কোড থাকে "নামহীন মডিউলে": সে সব দেখতে পারে, তাই পুরোনো প্রোগ্রাম চলে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>exports p to friend;</code> opens a package for one module only. <code>requires transitive x;</code> means: whoever needs me gets x as well. And old code without any module lives in the "unnamed module": it may see everything, so old programs still run.</p></div>
+      </div>
+      <p class="fn">src/app/main/Main.java</p><pre class="plain">package main;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(base.open.Num.two());
+        System.out.println(tools.math.Add.code());
+    }
+}</pre><p class="fn">src/app/module-info.java</p><pre class="plain">module app {
+    requires tools;                     // base comes along
+}</pre><p class="fn">src/base/base/open/Num.java</p><pre class="plain">package base.open;
+
+public class Num {
+    public static int two() { return 2; }
+}</pre><p class="fn">src/base/base/secret/Key.java</p><pre class="plain">package base.secret;
+
+public class Key {
+    public static int code() { return 42; }
+}</pre><p class="fn">src/base/module-info.java</p><pre class="plain">module base {
+    exports base.open;
+    exports base.secret to tools;       // only for a friend
+}</pre><p class="fn">src/tools/module-info.java</p><pre class="plain">module tools {
+    requires transitive base;           // passed on
+    exports tools.math;
+}</pre><p class="fn">src/tools/tools/math/Add.java</p><pre class="plain">package tools.math;
+
+public class Add {
+    public static int code() { return base.secret.Key.code() + 1; }
+}</pre><pre class="plain res">$ javac -d out --module-source-path src --module app
+$ java -p out -m app/main.Main
+2
+43
+$ java --list-modules | grep -c java
+23
+$ java --describe-module java.sql | grep transitive
+requires java.transaction.xa transitive
+requires java.logging transitive
+requires java.xml transitive
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/transitive">transitive</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>java.sql</code>-এ আছে requires transitive <code>java.logging</code>। ডেটাবেসের মডিউল নিলে লগিং সঙ্গে আসে।</p><p class="for-en"><code>java.sql</code> requires transitive <code>java.logging</code>. If you use the database module, logging comes along.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>transitive</code> না দিলে তৃতীয় মডিউলে ভুল আসে, যদিও দ্বিতীয়টা প্রথমটাকে দেখে।</p><p class="for-en">Without <code>transitive</code> the third module gets an error, although the second one can see the first.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>qualified export <span class="for-bn" lang="bn">নির্দিষ্ট কারও জন্য</span></dt><dd class="for-en"><code>exports ... to ...</code>: only for named modules.</dd><dd class="for-bn" lang="bn"><code>exports ... to ...</code>: শুধু নাম বলা মডিউলের জন্য।</dd></div><div><dt>requires transitive <span class="for-bn" lang="bn">এগিয়ে দেওয়া</span></dt><dd class="for-en">Who needs me gets this one, too.</dd><dd class="for-bn" lang="bn">আমাকে যার লাগে, সে এটাও পায়।</dd></div><div><dt>unnamed module <span class="for-bn" lang="bn">নামহীন মডিউল</span></dt><dd class="for-en">The home of all code without module-info.</dd><dd class="for-bn" lang="bn">module-info ছাড়া সব কোডের ঘর।</dd></div></dl>
+    </article>
+    <article class="topic" id="s16-3">
+      <h2><span class="num">16.3</span> <span class="for-en t-en">"Who can do this job?": services</span> <span class="for-bn t-bn" lang="bn">"কাজটা কে পারে?": সার্ভিস</span></h2>
+      <div class="cv" data-kind="story" data-id="s16-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রোগ্রাম কাউন্টারে জিজ্ঞেস করতে পারে: "অনুবাদ পারে এমন কেউ আছে?" মডিউল নিজেকে জানায় <code>provides ... with ...</code> দিয়ে, প্রোগ্রাম চায় <code>uses</code> দিয়ে, আর খোঁজে <code>ServiceLoader</code>। পরে নতুন সাহায্যকারী যোগ হয়, প্রোগ্রাম না ছুঁয়েই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A program can ask at the counter: "Is there anybody who can translate?" Modules announce themselves with <code>provides ... with ...</code>, the program asks with <code>uses</code> and finds them by <code>ServiceLoader</code>. New helpers can be added later, without touching the program.</p></div>
+      </div>
+      <p class="fn">src/app/app/Main.java</p><pre class="plain">package app;
+
+import app.api.Greeter;
+import java.util.ServiceLoader;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = 0;
+        for (Greeter g : ServiceLoader.load(Greeter.class)) {
+            System.out.println(g.greet());
+            n++;
+        }
+        System.out.println(n + " found");
+    }
+}</pre><p class="fn">src/app/app/api/Greeter.java</p><pre class="plain">package app.api;
+
+public interface Greeter {
+    String greet();
+}</pre><p class="fn">src/app/module-info.java</p><pre class="plain">module app {
+    exports app.api;
+    uses app.api.Greeter;                       // I am looking for one
+}</pre><p class="fn">src/bangla/bangla/Greet.java</p><pre class="plain">package bangla;
+
+public class Greet implements app.api.Greeter {
+    public String greet() {
+        return "Shuprobhat";
+    }
+}</pre><p class="fn">src/bangla/module-info.java</p><pre class="plain">module bangla {
+    requires app;
+    provides app.api.Greeter with bangla.Greet; // I can do it
+}</pre><pre class="plain res">$ javac -d out --module-source-path src --module app
+$ java -p out -m app/app.Main
+0 found
+$ javac -d out --module-source-path src --module bangla
+$ java -p out -m app/app.Main
+Shuprobhat
+1 found
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/services">services</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেটাবেসের ড্রাইভার এভাবেই চলে। PostgreSQL-এর ফাইল পাথে রাখলে জাভা নিজেই খুঁজে পায়।</p><p class="for-en">Database drivers work like this. Put the PostgreSQL file into the path, and Java finds it by itself.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">যে চায় তার মডিউলে <code>uses</code> ভুলে যাওয়া। তখন <code>ServiceLoader</code> ভুল দেয়।</p><p class="for-en">Forgetting <code>uses</code> in the asking module. Then <code>ServiceLoader</code> throws an error.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>service <span class="for-bn" lang="bn">সার্ভিস</span></dt><dd class="for-en">A job described by an interface.</dd><dd class="for-bn" lang="bn">ইন্টারফেসে বর্ণনা করা কাজ।</dd></div><div><dt>provides ... with <span class="for-bn" lang="bn">জোগান দেওয়া</span></dt><dd class="for-en">"This class of mine can do it."</dd><dd class="for-bn" lang="bn">"আমার এই ক্লাস পারে।"</dd></div><div><dt>uses, ServiceLoader <span class="for-bn" lang="bn">চাওয়া ও খোঁজা</span></dt><dd class="for-en">Asks for a service and finds all who offer it.</dd><dd class="for-bn" lang="bn">সার্ভিস চায়, আর যারা পারে তাদের খুঁজে আনে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s16-4">
+      <h2><span class="num">16.4</span> <span class="for-en t-en">Packing a program: jar, jlink, open modules</span> <span class="for-bn t-bn" lang="bn">প্রোগ্রাম প্যাক করা: jar, jlink, open</span></h2>
+      <div class="cv" data-kind="story" data-id="s16-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>JAR হলো ক্লাস ফাইলের স্যুটকেস। <code>jlink</code> আরও এগোয়: আপনার মডিউলের সঙ্গে জাভার শুধু দরকারি অংশ প্যাক করে। তখন জাভা নেই এমন কম্পিউটারেও চলে। <code>open</code> মডিউল ফ্রেমওয়ার্ককে রিফ্লেকশন দিয়ে ভেতরে দেখতে দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A JAR is a suitcase for class files. <code>jlink</code> goes further: it packs your modules together with just the parts of Java they need. Then the program runs on a computer without Java. An <code>open</code> module lets frameworks look inside with reflection.</p></div>
+      </div>
+      <p class="fn">src/module-info.java</p><pre class="plain">open module trip {          // open: reflection may look inside
+}</pre><p class="fn">src/trip/Main.java</p><pre class="plain">package trip;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Have a good journey!");
+    }
+}</pre><pre class="plain res">$ javac -d out src/module-info.java src/trip/Main.java
+$ jar --create --file trip.jar --main-class trip.Main -C out .
+$ jar --list --file trip.jar
+META-INF/
+META-INF/MANIFEST.MF
+module-info.class
+trip/
+trip/Main.class
+$ java -jar trip.jar
+Have a good journey!
+$ jlink --module-path trip.jar --add-modules trip --launcher go=trip --strip-debug --output small
+$ ./small/bin/go
+Have a good journey!
+$ ./small/bin/java --list-modules | sed 's/@.*//'
+java.base
+trip open
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/packing">packing</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Docker-এ jlink অনেক বাঁচায়: পুরো JDK প্রায় ৩০০ এমবি, ছোট রানটাইম ৪০-৫০।</p><p class="for-en">In Docker images jlink saves a lot: a full JDK has some 300 MB, a small runtime about 40 to 50.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">jlink-এর প্যাকেট শুধু এক অপারেটিং সিস্টেমের জন্য।</p><p class="for-en">A jlink image is made for one operating system only.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JAR <span class="for-bn" lang="bn">জার ফাইল</span></dt><dd class="for-en">One file with all classes of a program.</dd><dd class="for-bn" lang="bn">প্রোগ্রামের সব ক্লাস এক ফাইলে।</dd></div><div><dt>jlink <span class="for-bn" lang="bn">জেলিংক</span></dt><dd class="for-en">Builds a small Java with only what you need.</dd><dd class="for-bn" lang="bn">শুধু যা লাগে তা নিয়ে ছোট জাভা বানায়।</dd></div><div><dt>open module, opens <span class="for-bn" lang="bn">খোলা মডিউল</span></dt><dd class="for-en">Allows reflection to look inside while running.</dd><dd class="for-bn" lang="bn">চলার সময় রিফ্লেকশনকে ভেতরে দেখতে দেয়।</dd></div><div><dt>automatic module <span class="for-bn" lang="bn">নিজে হওয়া মডিউল</span></dt><dd class="for-en">An old JAR put on the module path.</dd><dd class="for-bn" lang="bn">মডিউল পাথে রাখা পুরোনো JAR।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch15/">&larr; Lambdas: handing over an action</a><a class="btn" href="../ch17/">Next: Working with text: String and StringBuilder &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

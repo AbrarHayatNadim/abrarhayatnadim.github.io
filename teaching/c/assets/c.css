@@ -84,3 +84,6 @@ pre.res { background: var(--wash); color: var(--ink); margin-bottom: 18px; }
   .lang { display: flex; } .lang button { flex: 1; padding: 8px 4px; }
   .code { height: 250px; font-size: 12.5px; } .v-prog .side { height: auto; min-height: 230px; max-height: 420px; } .v-cap { min-height: 140px; }
 }
+
+.shot{margin:14px 0}.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line,#dde4ec);border-radius:8px}.shot figcaption{font-size:.95rem;margin-top:6px}
+.fn{font:600 .85rem/1.4 ui-monospace,Menlo,Consolas,monospace;margin:14px 0 4px}h2.part{margin:34px 0 6px;font-size:1.35rem}

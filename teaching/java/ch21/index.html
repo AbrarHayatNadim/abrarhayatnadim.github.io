@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 21: Files and streams: java.io | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 21: Files and streams: java.io, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 21</div>
+      <h1>Files and streams: java.io</h1>
+      <div class="role for-bn" lang="bn">ফাইল ও স্ট্রিম: java.io</div>
+      <p class="for-bn" lang="bn">ফোল্ডার, নলের ভেতর নল, আর পুরো অবজেক্ট জমিয়ে রাখা।</p><p class="for-en">Folders, pipes put into each other, and freezing whole objects.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s21-1"><b>21.1</b> <span class="for-en">A name on the disk: File</span> <span class="for-bn t-bn" lang="bn">ডিস্কের একটা নাম: File</span></a></li><li><a href="#s21-2"><b>21.2</b> <span class="for-en">The byte streams</span> <span class="for-bn t-bn" lang="bn">বাইটের স্ট্রিম</span></a></li><li><a href="#s21-3"><b>21.3</b> <span class="for-en">Pipes in pipes: buffered, data, random access</span> <span class="for-bn t-bn" lang="bn">নলের ভেতর নল</span></a></li><li><a href="#s21-4"><b>21.4</b> <span class="for-en">The character streams</span> <span class="for-bn t-bn" lang="bn">অক্ষরের স্ট্রিম</span></a></li><li><a href="#s21-5"><b>21.5</b> <span class="for-en">Freezing objects: serialization</span> <span class="for-bn t-bn" lang="bn">অবজেক্ট জমিয়ে রাখা: সিরিয়ালাইজেশন</span></a></li></ol></details>
+    <article class="topic" id="s21-1">
+      <h2><span class="num">21.1</span> <span class="for-en t-en">A name on the disk: File</span> <span class="for-bn t-bn" lang="bn">ডিস্কের একটা নাম: File</span></h2>
+      <div class="cv" data-kind="story" data-id="s21-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>File</code> অবজেক্ট শুধু একটা ঠিকানা: থাকতেও পারে, না-ও পারে। জিজ্ঞেস করা যায়: আছে? ফোল্ডার? কত বড়? নাম বদলানো, মোছা, ফোল্ডার বানানো, ভেতরে কী আছে দেখা যায়, ছাঁকনি দিয়েও।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>File</code> object is only an address: it may exist or not. You ask: does it exist, is it a folder, how big is it? You can rename, delete, create folders and list what is inside, also through a filter.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s21-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Folder.java">Folder.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছবির অ্যাপ শুধু <code>.jpg</code> শেষের নাম দেখায়: এটাই <code>FilenameFilter</code>।</p><p class="for-en">A photo app lists only names ending in <code>.jpg</code>: that is a <code>FilenameFilter</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>delete()</code> এক্সেপশন ছোড়ে না, false দেয়। উত্তরটা দেখুন।</p><p class="for-en"><code>delete()</code> doesn't throw, it returns false. Look at the answer.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>File <span class="for-bn" lang="bn">ফাইল</span></dt><dd class="for-en">The address of a file or folder.</dd><dd class="for-bn" lang="bn">ফাইল বা ফোল্ডারের ঠিকানা।</dd></div><div><dt>FilenameFilter <span class="for-bn" lang="bn">নামের ছাঁকনি</span></dt><dd class="for-en">Decides which names are listed.</dd><dd class="for-bn" lang="bn">কোন নাম দেখাবে, ঠিক করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s21-2">
+      <h2><span class="num">21.2</span> <span class="for-en t-en">The byte streams</span> <span class="for-bn t-bn" lang="bn">বাইটের স্ট্রিম</span></h2>
+      <div class="cv" data-kind="story" data-id="s21-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>InputStream</code> আর <code>OutputStream</code> দুই মা-বাবা। সন্তানদের তফাত শুধু পানি কোথা থেকে আসে: ফাইল, মেমরির বাইট অ্যারে, বা একটার পর একটা দুই উৎস (<code>SequenceInputStream</code>)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>InputStream</code> and <code>OutputStream</code> are the two parents. Their children differ only in where the water comes from: a file, a byte array in memory, or two sources one after the other (<code>SequenceInputStream</code>).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s21-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/ByteStreams.java">ByteStreams.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">সবার <code>read()</code> একই বলে যে মেথড <code>InputStream</code> নেয়, সে ফাইল, নেটওয়ার্ক, টেস্ট সবখানে চলে।</p><p class="for-en">Because all have the same <code>read()</code>, a method that takes an <code>InputStream</code> works for files, networks and tests alike.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>read()</code> দেয় int, byte নয়, কারণ "শেষ" বোঝাতে বাড়তি মান -1 লাগে।</p><p class="for-en"><code>read()</code> gives an int, not a byte, because it needs the extra value -1 for "the end".</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>InputStream, OutputStream <span class="for-bn" lang="bn">বাইট ঢোকা, বেরোনো</span></dt><dd class="for-en">The parents of all byte streams.</dd><dd class="for-bn" lang="bn">সব বাইট স্ট্রিমের মা-বাবা।</dd></div><div><dt>ByteArrayInputStream <span class="for-bn" lang="bn">মেমরি থেকে নল</span></dt><dd class="for-en">Reads from an array as if it were a file.</dd><dd class="for-bn" lang="bn">অ্যারে থেকে পড়ে, যেন ফাইল।</dd></div></dl>
+    </article>
+    <article class="topic" id="s21-3">
+      <h2><span class="num">21.3</span> <span class="for-en t-en">Pipes in pipes: buffered, data, random access</span> <span class="for-bn t-bn" lang="bn">নলের ভেতর নল</span></h2>
+      <div class="cv" data-kind="story" data-id="s21-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>স্ট্রিম একটার ভেতর আরেকটা বসানো যায়। <code>BufferedInputStream</code> বড় বালতি আনে, তাই দ্রুত। <code>DataOutputStream</code> সংখ্যা যেমন আছে তেমন লেখে। <code>RandomAccessFile</code> ফাইলের যেকোনো জায়গায় লাফ দিতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Streams can be put into each other. <code>BufferedInputStream</code> brings big buckets, so it is quick. <code>DataOutputStream</code> writes whole numbers and doubles as they are. <code>RandomAccessFile</code> can jump to any place in a file.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s21-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Layers.java">Layers.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>new GZIPOutputStream(new FileOutputStream("x.gz"))</code>: আরেক স্তর, আর ফাইল চাপা।</p><p class="for-en"><code>new GZIPOutputStream(new FileOutputStream("x.gz"))</code>: one more layer, and the file is compressed.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">DataInputStream-এ যে ক্রমে লিখেছেন ঠিক সেই ক্রমেই পড়ুন।</p><p class="for-en">With DataInputStream read in exactly the same order in which you wrote.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>filtered stream <span class="for-bn" lang="bn">স্তর দেওয়া স্ট্রিম</span></dt><dd class="for-en">A stream around another one, with extra skills.</dd><dd class="for-bn" lang="bn">আরেকটার চারপাশে বাড়তি দক্ষতার স্ট্রিম।</dd></div><div><dt>DataOutputStream <span class="for-bn" lang="bn">তথ্যের স্ট্রিম</span></dt><dd class="for-en">Writes int, double, boolean in raw form.</dd><dd class="for-bn" lang="bn">int, double, boolean কাঁচা আকারে লেখে।</dd></div><div><dt>RandomAccessFile <span class="for-bn" lang="bn">যেকোনো জায়গার ফাইল</span></dt><dd class="for-en">A file you can jump about in.</dd><dd class="for-bn" lang="bn">যে ফাইলে লাফিয়ে চলা যায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s21-4">
+      <h2><span class="num">21.4</span> <span class="for-en t-en">The character streams</span> <span class="for-bn t-bn" lang="bn">অক্ষরের স্ট্রিম</span></h2>
+      <div class="cv" data-kind="story" data-id="s21-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>লেখার জন্য নিন <code>Reader</code> আর <code>Writer</code>। <code>FileReader</code>, <code>readLine()</code> সহ <code>BufferedReader</code>, <code>FileWriter</code>, <code>PrintWriter</code>। <code>PushbackReader</code> আগেভাগে পড়া একটা অক্ষর ফেরত রাখতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>For text take <code>Reader</code> and <code>Writer</code>. <code>FileReader</code>, <code>BufferedReader</code> with <code>readLine()</code>, <code>FileWriter</code>, <code>PrintWriter</code>. A <code>PushbackReader</code> can put a character back that it read too early.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s21-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/TextFiles.java">TextFiles.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এনকোডিং সবসময় বলুন: <code>new FileReader("a.txt", StandardCharsets.UTF_8)</code>। নইলে কোনো কোনো কম্পিউটারে বাংলা ভাঙে।</p><p class="for-en">Always say the encoding: <code>new FileReader("a.txt", StandardCharsets.UTF_8)</code>. Otherwise Bangla breaks on some computers.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">writer-এ <code>close()</code> ভুললে শেষের লাইনগুলো বাফারে থেকে হারায়।</p><p class="for-en">Forgetting <code>close()</code> on a writer: the last lines stay in the buffer and are lost.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Reader, Writer <span class="for-bn" lang="bn">লেখা পড়া, লেখা</span></dt><dd class="for-en">The parents of all character streams.</dd><dd class="for-bn" lang="bn">সব অক্ষরের স্ট্রিমের মা-বাবা।</dd></div><div><dt>encoding (UTF-8) <span class="for-bn" lang="bn">এনকোডিং</span></dt><dd class="for-en">How letters are stored as bytes.</dd><dd class="for-bn" lang="bn">অক্ষর কীভাবে বাইট হয়ে থাকে।</dd></div><div><dt>Console <span class="for-bn" lang="bn">কনসোল</span></dt><dd class="for-en">Reads from the terminal, also passwords without showing them.</dd><dd class="for-bn" lang="bn">টার্মিনাল থেকে পড়ে, পাসওয়ার্ডও না দেখিয়ে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s21-5">
+      <h2><span class="num">21.5</span> <span class="for-en t-en">Freezing objects: serialization</span> <span class="for-bn t-bn" lang="bn">অবজেক্ট জমিয়ে রাখা: সিরিয়ালাইজেশন</span></h2>
+      <div class="cv" data-kind="story" data-id="s21-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ক্লাস <code>Serializable</code>-এ সই করলে <code>ObjectOutputStream</code> পুরো অবজেক্ট ফাইলে লিখতে পারে, ভেতরের সবকিছুসহ। পরে <code>ObjectInputStream</code> আবার জাগিয়ে তোলে। <code>transient</code> ফিল্ড বাদ থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>If a class signs <code>Serializable</code>, an <code>ObjectOutputStream</code> can write the whole object into a file, with everything it holds. Later an <code>ObjectInputStream</code> thaws it again. <code>transient</code> fields are left out.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s21-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Freezer.java">Freezer.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">আজ বেশিরভাগ প্রোগ্রাম এর বদলে JSON পাঠায়: পড়া যায়, অন্য ভাষাও বোঝে।</p><p class="for-en">Today most programs send JSON instead: readable, and other languages understand it too.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অচেনা কারও দেওয়া অবজেক্ট জাগাবেন না। এতে বড় বড় হামলা হয়েছে।</p><p class="for-en">Never thaw objects from a stranger. That has led to serious break-ins.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>serialization <span class="for-bn" lang="bn">জমিয়ে রাখা</span></dt><dd class="for-en">Turning an object into bytes.</dd><dd class="for-bn" lang="bn">অবজেক্টকে বাইট বানানো।</dd></div><div><dt>Serializable <span class="for-bn" lang="bn">জমানোর যোগ্য</span></dt><dd class="for-en">"I may be frozen."</dd><dd class="for-bn" lang="bn">"আমাকে জমানো যায়।"</dd></div><div><dt>serialVersionUID <span class="for-bn" lang="bn">সংস্করণের নম্বর</span></dt><dd class="for-en">Says whether an old frozen object still fits the class.</dd><dd class="for-bn" lang="bn">পুরোনো জমানো অবজেক্ট ক্লাসে মানায় কি না বলে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch20/">&larr; More helpers: java.util</a><a class="btn" href="../ch22/">Next: The newer way with files: NIO &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 12: Enums, boxed numbers and annotations | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 12: Enums, boxed numbers and annotations, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 12</div>
+      <h1>Enums, boxed numbers and annotations</h1>
+      <div class="role for-bn" lang="bn">enum, মোড়ানো সংখ্যা ও অ্যানোটেশন</div>
+      <p class="for-bn" lang="bn">নির্দিষ্ট পছন্দের তালিকা, অবজেক্টের পোশাকে সংখ্যা, আর কম্পাইলারের জন্য নোট।</p><p class="for-en">Lists of fixed choices, numbers dressed as objects, and notes for the compiler.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s12-1"><b>12.1</b> <span class="for-en">Only these choices: enum</span> <span class="for-bn t-bn" lang="bn">শুধু এই কটা পছন্দ: enum</span></a></li><li><a href="#s12-2"><b>12.2</b> <span class="for-en">Enums with a bag of their own</span> <span class="for-bn t-bn" lang="bn">নিজের থলেসহ enum</span></a></li><li><a href="#s12-3"><b>12.3</b> <span class="for-en">Numbers in a box: Integer and autoboxing</span> <span class="for-bn t-bn" lang="bn">বাক্সে মোড়া সংখ্যা: Integer</span></a></li><li><a href="#s12-4"><b>12.4</b> <span class="for-en">Notes stuck on the code: annotations</span> <span class="for-bn t-bn" lang="bn">কোডে লাগানো নোট: অ্যানোটেশন</span></a></li><li><a href="#s12-5"><b>12.5</b> <span class="for-en">The ready-made notes</span> <span class="for-bn t-bn" lang="bn">তৈরি নোটগুলো</span></a></li></ol></details>
+    <article class="topic" id="s12-1">
+      <h2><span class="num">12.1</span> <span class="for-en t-en">Only these choices: enum</span> <span class="for-bn t-bn" lang="bn">শুধু এই কটা পছন্দ: enum</span></h2>
+      <div class="cv" data-kind="story" data-id="s12-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>enum</code> হলো নির্দিষ্ট নামের তালিকা: <code>enum Light { RED, YELLOW, GREEN }</code>। এই ধরনের ভ্যারিয়েবলে শুধু এগুলোই থাকতে পারে। সংখ্যা হলে কেউ ১৭ নম্বর বাতি লিখে ফেলত। এখানে পারে না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>An <code>enum</code> is a list of fixed names: <code>enum Light { RED, YELLOW, GREEN }</code>. A variable of this kind can hold only these. With numbers somebody could write light 17. Here he can't.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s12-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Lights.java">Lights.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দোকানের অর্ডারের অবস্থা: NEW, PAID, SENT, DELIVERED। বানান ভুল ধরে কম্পাইলার, গ্রাহক নয়।</p><p class="for-en">Order states in a shop: NEW, PAID, SENT, DELIVERED. A typing mistake is found by the compiler, not by the customer.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">RED থাকলে <code>valueOf("red")</code> ব্যর্থ। বড়-ছোট হাতের অক্ষর জরুরি।</p><p class="for-en"><code>valueOf("red")</code> fails for RED. Capital letters matter.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>enum <span class="for-bn" lang="bn">এনাম</span></dt><dd class="for-en">A type with a fixed list of values.</dd><dd class="for-bn" lang="bn">নির্দিষ্ট মানের তালিকাসহ ধরন।</dd></div><div><dt>values(), valueOf() <span class="for-bn" lang="bn">সব মান, লেখা থেকে মান</span></dt><dd class="for-en">All constants, and the constant for a text.</dd><dd class="for-bn" lang="bn">সব ধ্রুবক, আর লেখা থেকে ধ্রুবক।</dd></div><div><dt>ordinal() <span class="for-bn" lang="bn">ক্রম</span></dt><dd class="for-en">The place in the list, from 0.</dd><dd class="for-bn" lang="bn">তালিকায় জায়গা, ০ থেকে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s12-2">
+      <h2><span class="num">12.2</span> <span class="for-en t-en">Enums with a bag of their own</span> <span class="for-bn t-bn" lang="bn">নিজের থলেসহ enum</span></h2>
+      <div class="cv" data-kind="story" data-id="s12-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতিটা enum ধ্রুবক আসল অবজেক্ট। তার নিজের ফিল্ড, কনস্ট্রাক্টর, মেথড থাকতে পারে। তাই মুদ্রা নিজের দাম জানতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Each enum constant is a real object. It can have its own fields, a constructor and methods. So a coin can know its value.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s12-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Coins.java">Coins.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>enum Country { BD("+880"), SG("+65") }</code>: ফোনের কোড দেশের পাশেই, আলাদা ছকে নয়।</p><p class="for-en"><code>enum Country { BD("+880"), SG("+65") }</code>: the phone code stands right beside the country, not in a second table.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>new Coin(...)</code> লেখা যায় না। ধ্রুবকগুলো শুরুতে একবারই বানানো হয়।</p><p class="for-en">You can't write <code>new Coin(...)</code>. The constants are made once, at the start.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>enum constructor <span class="for-bn" lang="bn">enum কনস্ট্রাক্টর</span></dt><dd class="for-en">Prepares each constant with its own values.</dd><dd class="for-bn" lang="bn">প্রতিটা ধ্রুবককে নিজের মান দিয়ে তৈরি করে।</dd></div><div><dt>java.lang.Enum <span class="for-bn" lang="bn">এনাম ক্লাস</span></dt><dd class="for-en">The parent of all enums.</dd><dd class="for-bn" lang="bn">সব enum-এর মা-বাবা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s12-3">
+      <h2><span class="num">12.3</span> <span class="for-en t-en">Numbers in a box: Integer and autoboxing</span> <span class="for-bn t-bn" lang="bn">বাক্সে মোড়া সংখ্যা: Integer</span></h2>
+      <div class="cv" data-kind="story" data-id="s12-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>তালিকা শুধু অবজেক্ট রাখে, সাধারণ <code>int</code> নয়। তাই প্রতিটা সরল ধরনের জন্য ছোট বাক্স আছে: <code>Integer</code>, <code>Double</code>, <code>Character</code>, <code>Boolean</code>। জাভা নিজেই মোড়ে আর খোলে: এর নাম অটোবক্সিং।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Lists can hold only objects, not plain <code>int</code>. So there is a small box for each simple kind: <code>Integer</code>, <code>Double</code>, <code>Character</code>, <code>Boolean</code>. Java packs and unpacks by itself: that is autoboxing.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s12-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Boxes.java">Boxes.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেটাবেসের কলামে সংখ্যা না-ও থাকতে পারে। <code>int</code> সেটা দেখাতে পারে না, <code>Integer</code> হতে পারে <code>null</code>।</p><p class="for-en">In a database column a number may be missing. <code>int</code> can't show that, but <code>Integer</code> can be <code>null</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বাক্স মেলান <code>equals</code> দিয়ে। <code>==</code> দেখে একই বাক্স কি না, বড় সংখ্যায় তা হয় না।</p><p class="for-en">Compare boxes with <code>equals</code>. <code>==</code> asks whether it is the same box, and for big numbers it isn't.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>type wrapper <span class="for-bn" lang="bn">মোড়ক ক্লাস</span></dt><dd class="for-en">Integer, Double, Character, Boolean...: a simple value as an object.</dd><dd class="for-bn" lang="bn">Integer, Double, Character, Boolean...: অবজেক্ট হিসেবে সরল মান।</dd></div><div><dt>autoboxing, unboxing <span class="for-bn" lang="bn">নিজে মোড়া, নিজে খোলা</span></dt><dd class="for-en">Java packs and unpacks values by itself.</dd><dd class="for-bn" lang="bn">জাভা নিজেই মান মোড়ে ও খোলে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s12-4">
+      <h2><span class="num">12.4</span> <span class="for-en t-en">Notes stuck on the code: annotations</span> <span class="for-bn t-bn" lang="bn">কোডে লাগানো নোট: অ্যানোটেশন</span></h2>
+      <div class="cv" data-kind="story" data-id="s12-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>অ্যানোটেশন শুরু হয় <code>@</code> দিয়ে। নিজে কিছু করে না; এটা অন্যদের জন্য নোট: কম্পাইলার, কোনো টুল, বা আপনার নিজের প্রোগ্রাম, যে চলার সময় পড়তে পারে। নিজেও বানানো যায়, মান আর ডিফল্টসহ।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>An annotation begins with <code>@</code>. It does nothing by itself; it is a note for others: the compiler, a tool, or your own program, which can read it while running. You can make your own, with values and defaults.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s12-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Notes.java">Notes.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">JUnit-এ <code>@Test</code>, Spring-এ <code>@GetMapping("/orders")</code>: ফ্রেমওয়ার্ক এই নোট পড়ে বোঝে কী করতে হবে।</p><p class="for-en"><code>@Test</code> in JUnit, <code>@GetMapping("/orders")</code> in Spring: the framework reads these notes and knows what to do.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>RetentionPolicy.RUNTIME</code> না দিলে চলার সময় নোট আর থাকে না।</p><p class="for-en">Without <code>RetentionPolicy.RUNTIME</code> the note is gone when the program runs.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>annotation <span class="for-bn" lang="bn">অ্যানোটেশন</span></dt><dd class="for-en">A note in the code, beginning with @.</dd><dd class="for-bn" lang="bn">কোডে নোট, শুরু @ দিয়ে।</dd></div><div><dt>retention policy <span class="for-bn" lang="bn">কতক্ষণ থাকবে</span></dt><dd class="for-en">SOURCE, CLASS or RUNTIME: how long the note is kept.</dd><dd class="for-bn" lang="bn">SOURCE, CLASS বা RUNTIME: নোট কতক্ষণ থাকে।</dd></div><div><dt>reflection <span class="for-bn" lang="bn">রিফ্লেকশন</span></dt><dd class="for-en">A program looks at its own classes while running.</dd><dd class="for-bn" lang="bn">চলার সময় প্রোগ্রাম নিজের ক্লাস দেখে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s12-5">
+      <h2><span class="num">12.5</span> <span class="for-en t-en">The ready-made notes</span> <span class="for-bn t-bn" lang="bn">তৈরি নোটগুলো</span></h2>
+      <div class="cv" data-kind="story" data-id="s12-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভার সঙ্গে কিছু আসে: <code>@Override</code> (মা-বাবার মেথড বদলাচ্ছে), <code>@Deprecated</code> (পুরোনো, ব্যবহার করবেন না), <code>@FunctionalInterface</code> (ঠিক একটা মেথড, ল্যাম্বডা দেখুন), <code>@SuppressWarnings</code> (জানি, চুপ)। মান ছাড়া নোটকে বলে মার্কার। নোট ধরনের ওপরও বসে, একাধিকবারও।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Java brings some along: <code>@Override</code> (this replaces a parent's method), <code>@Deprecated</code> (old, don't use), <code>@FunctionalInterface</code> (exactly one method, see lambdas), <code>@SuppressWarnings</code> (I know, be quiet). A note without values is a marker. A note can also stand on a type, or several times.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s12-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/ReadyNotes.java">ReadyNotes.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এডিটর <code>@Deprecated</code> নামের ওপর দাগ টানে। মানে নতুন উপায় খুঁজুন।</p><p class="for-en">Your editor strikes out names marked <code>@Deprecated</code>. That is your hint to look for the new way.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পুরো ক্লাসে <code>@SuppressWarnings</code> দিলে ভবিষ্যতের সতর্কতাও ঢাকা পড়ে। সবচেয়ে ছোট জায়গায় দিন।</p><p class="for-en"><code>@SuppressWarnings</code> on a whole class hides future warnings, too. Put it on the smallest place.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>marker annotation <span class="for-bn" lang="bn">মার্কার</span></dt><dd class="for-en">A note without values.</dd><dd class="for-bn" lang="bn">মান ছাড়া নোট।</dd></div><div><dt>@Deprecated <span class="for-bn" lang="bn">পুরোনো</span></dt><dd class="for-en">"Use the new way instead."</dd><dd class="for-bn" lang="bn">"নতুন উপায়টা নিন।"</dd></div><div><dt>@SuppressWarnings <span class="for-bn" lang="bn">সতর্কতা থামানো</span></dt><dd class="for-en">Switches a warning off at this place.</dd><dd class="for-bn" lang="bn">এই জায়গায় সতর্কতা বন্ধ করে।</dd></div><div><dt>repeating annotation <span class="for-bn" lang="bn">বারবার নোট</span></dt><dd class="for-en">The same note more than once at one place.</dd><dd class="for-bn" lang="bn">এক জায়গায় একই নোট একাধিকবার।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch11/">&larr; Several things at once: threads</a><a class="btn" href="../ch13/">Next: Reading, writing, and some small words &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

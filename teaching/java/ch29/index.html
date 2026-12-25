@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 29: Streams: an assembly line for data | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 29: Streams: an assembly line for data, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 29</div>
+      <h1>Streams: an assembly line for data</h1>
+      <div class="role for-bn" lang="bn">স্ট্রিম: তথ্যের কারখানার লাইন</div>
+      <p class="for-bn" lang="bn">কীভাবে লুপ চলবে নয়, কী চান সেটাই বলুন।</p><p class="for-en">Say what you want, not how to loop.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s29-1"><b>29.1</b> <span class="for-en">On the conveyor belt</span> <span class="for-bn t-bn" lang="bn">কনভেয়ার বেল্টে</span></a></li><li><a href="#s29-2"><b>29.2</b> <span class="for-en">Many into one: reduce, and working in parallel</span> <span class="for-bn t-bn" lang="bn">অনেক থেকে এক: reduce, আর একসঙ্গে কাজ</span></a></li><li><a href="#s29-3"><b>29.3</b> <span class="for-en">Changing on the way: map</span> <span class="for-bn t-bn" lang="bn">পথে বদলানো: map</span></a></li><li><a href="#s29-4"><b>29.4</b> <span class="for-en">Packing the result: collect</span> <span class="for-bn t-bn" lang="bn">ফল প্যাক করা: collect</span></a></li><li><a href="#s29-5"><b>29.5</b> <span class="for-en">One at a time, please: iterators and streams</span> <span class="for-bn t-bn" lang="bn">একটা একটা করে: ইটারেটর ও স্ট্রিম</span></a></li></ol></details>
+    <article class="topic" id="s29-1">
+      <h2><span class="num">29.1</span> <span class="for-en t-en">On the conveyor belt</span> <span class="for-bn t-bn" lang="bn">কনভেয়ার বেল্টে</span></h2>
+      <div class="cv" data-kind="story" data-id="s29-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>স্ট্রিম তালিকার উপাদানগুলো বেল্টে চালায়। পথের স্টেশন বাছাই করে (<code>filter</code>), বদলায় (<code>map</code>) বা সাজায় (<code>sorted</code>)। শেষ স্টেশন ফল চাইলে (<code>forEach</code>, <code>count</code>) তবেই বেল্ট চলে। তালিকা নিজে যেমন ছিল তেমনই থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A stream lets the elements of a list run over a belt. Stations on the way sort out (<code>filter</code>), change (<code>map</code>) or put in order (<code>sorted</code>). Only when a last station asks for the result (<code>forEach</code>, <code>count</code>) does the belt start moving. The list itself stays as it is.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s29-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Belt.java">Belt.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>orders.stream().filter(Order::isOpen).count()</code> প্রায় বাক্যের মতো পড়া যায়।</p><p class="for-en"><code>orders.stream().filter(Order::isOpen).count()</code> reads almost like a sentence.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">স্ট্রিম একবারই ব্যবহার করা যায়। দ্বিতীয়বারে <code>IllegalStateException</code>।</p><p class="for-en">A stream can be used only once. The second time you get <code>IllegalStateException</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>stream <span class="for-bn" lang="bn">স্ট্রিম</span></dt><dd class="for-en">Elements running through several stations.</dd><dd class="for-bn" lang="bn">কয়েক স্টেশন দিয়ে যাওয়া উপাদান।</dd></div><div><dt>intermediate operation <span class="for-bn" lang="bn">মাঝের স্টেশন</span></dt><dd class="for-en">filter, map, sorted: gives a stream again.</dd><dd class="for-bn" lang="bn">filter, map, sorted: আবার স্ট্রিম দেয়।</dd></div><div><dt>terminal operation <span class="for-bn" lang="bn">শেষ স্টেশন</span></dt><dd class="for-en">forEach, count, collect: starts the belt and ends it.</dd><dd class="for-bn" lang="bn">forEach, count, collect: বেল্ট চালায় ও শেষ করে।</dd></div><div><dt>lazy <span class="for-bn" lang="bn">অলস</span></dt><dd class="for-en">Nothing is done until a result is wanted.</dd><dd class="for-bn" lang="bn">ফল না চাওয়া পর্যন্ত কিছু হয় না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s29-2">
+      <h2><span class="num">29.2</span> <span class="for-en t-en">Many into one: reduce, and working in parallel</span> <span class="for-bn t-bn" lang="bn">অনেক থেকে এক: reduce, আর একসঙ্গে কাজ</span></h2>
+      <div class="cv" data-kind="story" data-id="s29-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>reduce</code> সব উপাদান চেপে একটা বানায়: যোগফল, গুণফল, সবচেয়ে লম্বা শব্দ। দেন শুরুটা আর দুটোর নিয়ম। <code>parallelStream()</code> দিলে কয়েক প্রসেসর কাজ ভাগ করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>reduce</code> presses all elements together into one: a sum, a product, the longest word. You give the beginning and the rule for two. With <code>parallelStream()</code> several processors share the work.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s29-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Reduce.java">Reduce.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">গুগল একই ধারণা হাজার কম্পিউটারে চালিয়ে বিখ্যাত হয়: MapReduce।</p><p class="for-en">Google became famous with the same idea on thousands of computers: MapReduce.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">একসঙ্গে চালালে ক্রমে তফাত হওয়া চলবে না। <code>a - b</code> উল্টোপাল্টা দেয়, <code>a + b</code> ঠিক।</p><p class="for-en">In parallel the order must not matter. <code>a - b</code> gives nonsense, <code>a + b</code> is fine.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>reduce() <span class="for-bn" lang="bn">চেপে এক করা</span></dt><dd class="for-en">Turns all elements into one value.</dd><dd class="for-bn" lang="bn">সব উপাদানকে এক মান বানায়।</dd></div><div><dt>identity <span class="for-bn" lang="bn">শুরুর মান</span></dt><dd class="for-en">0 for adding, 1 for multiplying.</dd><dd class="for-bn" lang="bn">যোগে ০, গুণে ১।</dd></div><div><dt>parallel stream <span class="for-bn" lang="bn">সমান্তরাল স্ট্রিম</span></dt><dd class="for-en">Several processors work on it together.</dd><dd class="for-bn" lang="bn">কয়েক প্রসেসর একসঙ্গে কাজ করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s29-3">
+      <h2><span class="num">29.3</span> <span class="for-en t-en">Changing on the way: map</span> <span class="for-bn t-bn" lang="bn">পথে বদলানো: map</span></h2>
+      <div class="cv" data-kind="story" data-id="s29-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>map</code> প্রতিটা উপাদান থেকে নতুন কিছু বানায়: মানুষ থেকে নাম, নাম থেকে দৈর্ঘ্য। <code>mapToInt</code> দেয় সংখ্যার স্ট্রিম, তাতে <code>sum()</code> আর <code>average()</code> আছে। <code>flatMap</code> বাক্স খোলে: অনেক তালিকা হয় এক বেল্ট।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>map</code> makes something new out of each element: from a person the name, from a name its length. <code>mapToInt</code> gives a number stream with <code>sum()</code> and <code>average()</code>. <code>flatMap</code> unpacks boxes: many lists become one belt.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s29-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Mapping.java">Mapping.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অর্ডারের তালিকা থেকে বিক্রি: <code>orders.stream().mapToInt(Order::getPrice).sum()</code>।</p><p class="for-en">From a list of orders to turnover: <code>orders.stream().mapToInt(Order::getPrice).sum()</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">কিছু ফেরত না দেওয়া মেথডে <code>map</code> কম্পাইল হয় না। তার জন্য <code>forEach</code>।</p><p class="for-en"><code>map</code> with a method that returns nothing doesn't compile. For that there is <code>forEach</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>map() <span class="for-bn" lang="bn">রূপান্তর</span></dt><dd class="for-en">One element in, one new thing out.</dd><dd class="for-bn" lang="bn">একটা ঢোকে, নতুন একটা বেরোয়।</dd></div><div><dt>mapToInt(), IntStream <span class="for-bn" lang="bn">সংখ্যার স্ট্রিম</span></dt><dd class="for-en">A stream of plain numbers with sum and average.</dd><dd class="for-bn" lang="bn">সাধারণ সংখ্যার স্ট্রিম, sum আর average সহ।</dd></div><div><dt>flatMap() <span class="for-bn" lang="bn">বাক্স খোলা</span></dt><dd class="for-en">Unpacks lists in lists into one stream.</dd><dd class="for-bn" lang="bn">তালিকার ভেতরের তালিকা খুলে এক স্ট্রিম করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s29-4">
+      <h2><span class="num">29.4</span> <span class="for-en t-en">Packing the result: collect</span> <span class="for-bn t-bn" lang="bn">ফল প্যাক করা: collect</span></h2>
+      <div class="cv" data-kind="story" data-id="s29-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>বেল্টের শেষে সাধারণত চাই তালিকা, সেট, ম্যাপ বা লেখা। <code>collect(Collectors.toList())</code> প্যাক করে। <code>groupingBy</code> ড্রয়ারেও ভাগ করে: সব মানুষ, শহর ধরে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>At the end of the belt you usually want a list, a set, a map or a text. <code>collect(Collectors.toList())</code> packs it. <code>groupingBy</code> even sorts into drawers: all people by their city.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s29-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Packing.java">Packing.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মাস ধরে বিক্রির হিসাব: <code>groupingBy(month, summingInt(price))</code>। বিশ লাইনের বদলে এক লাইন।</p><p class="for-en">A sales report by month: <code>groupingBy(month, summingInt(price))</code>. One line instead of twenty.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>toMap</code>-এ দুই চাবি এক হলে এক্সেপশন, যদি না বলেন কীভাবে মেলাবে।</p><p class="for-en"><code>toMap</code> with two equal keys throws an exception, unless you say how to merge them.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>collect(), Collectors <span class="for-bn" lang="bn">প্যাক করা</span></dt><dd class="for-en">Puts the elements into a list, set, map or text.</dd><dd class="for-bn" lang="bn">উপাদান তালিকা, সেট, ম্যাপ বা লেখায় রাখে।</dd></div><div><dt>groupingBy() <span class="for-bn" lang="bn">ভাগ করে রাখা</span></dt><dd class="for-en">A map: for each kind its elements.</dd><dd class="for-bn" lang="bn">একটা ম্যাপ: প্রতি ধরনের উপাদান।</dd></div></dl>
+    </article>
+    <article class="topic" id="s29-5">
+      <h2><span class="num">29.5</span> <span class="for-en t-en">One at a time, please: iterators and streams</span> <span class="for-bn t-bn" lang="bn">একটা একটা করে: ইটারেটর ও স্ট্রিম</span></h2>
+      <div class="cv" data-kind="story" data-id="s29-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কখনো বেল্ট থামিয়ে হাতে একটা একটা নিতে ইচ্ছে হয়। <code>stream.iterator()</code> দেয় <code>hasNext</code> আর <code>next</code>। স্ট্রিম অন্তহীনও হতে পারে: <code>Stream.iterate(1, n -&gt; n * 2)</code>; তখন <code>limit</code> দিয়ে থামাতে হয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Sometimes you want to hold the belt and take things by hand. <code>stream.iterator()</code> gives you <code>hasNext</code> and <code>next</code>. Streams can also be endless: <code>Stream.iterate(1, n -&gt; n * 2)</code>; then you must stop with <code>limit</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s29-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Endless.java">Endless.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লগের লাইন স্ট্রিমে পড়ে প্রথম ভুলেই থামা: <code>lines.filter(isError).findFirst()</code>।</p><p class="for-en">Reading log lines as a stream and stopping at the first error: <code>lines.filter(isError).findFirst()</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অন্তহীন স্ট্রিমে <code>limit</code> বা <code>findFirst</code> না দিলে কখনো শেষ হয় না।</p><p class="for-en">An endless stream without <code>limit</code> or <code>findFirst</code> never comes to an end.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>limit(), skip() <span class="for-bn" lang="bn">এতটাই, এতটা বাদ</span></dt><dd class="for-en">Only the first n; without the first n.</dd><dd class="for-bn" lang="bn">শুধু প্রথম n; প্রথম n বাদে।</dd></div><div><dt>findFirst(), anyMatch() <span class="for-bn" lang="bn">প্রথমটা, কেউ আছে?</span></dt><dd class="for-en">Stops as soon as the answer is clear.</dd><dd class="for-bn" lang="bn">উত্তর পেলেই থামে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch28/">&larr; Teamwork made easy: the concurrency tools</a><a class="btn" href="../ch30/">Next: Searching patterns, time, and a look inside &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

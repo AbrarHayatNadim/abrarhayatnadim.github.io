@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 31: Swing: nicer windows | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 31: Swing: nicer windows, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 31</div>
+      <h1>Swing: nicer windows</h1>
+      <div class="role for-bn" lang="bn">Swing: আরও সুন্দর উইন্ডো</div>
+      <p class="for-bn" lang="bn">AWT-র উত্তরসূরি। এর অংশগুলো নিজেদের নিজে আঁকে, সব কম্পিউটারে একই দেখায়।</p><p class="for-en">The successor of AWT. Its parts draw themselves and look the same on every computer.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>3 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s31-1"><b>31.1</b> <span class="for-en">What is different in Swing?</span> <span class="for-bn t-bn" lang="bn">Swing-এ আলাদা কী?</span></a></li><li><a href="#s31-2"><b>31.2</b> <span class="for-en">A Swing window with buttons</span> <span class="for-bn t-bn" lang="bn">বোতামসহ Swing উইন্ডো</span></a></li><li><a href="#s31-3"><b>31.3</b> <span class="for-en">Painting in Swing</span> <span class="for-bn t-bn" lang="bn">Swing-এ আঁকা</span></a></li></ol></details>
+    <article class="topic" id="s31-1">
+      <h2><span class="num">31.1</span> <span class="for-en t-en">What is different in Swing?</span> <span class="for-bn t-bn" lang="bn">Swing-এ আলাদা কী?</span></h2>
+      <div class="cv" data-kind="story" data-id="s31-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>AWT অপারেটিং সিস্টেমের বোতাম ধার নেয়। Swing নিজেরটা নিজে আঁকে: একে বলে লাইটওয়েট। তাই সে পোশাক বদলাতে পারে, "লুক অ্যান্ড ফিল"। আর প্রতিটা অংশ ভাগ করা: মডেল (তথ্য), ভিউ (চেহারা), কন্ট্রোলার (সাড়া)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>AWT borrows the buttons of the operating system. Swing paints its own: that is called lightweight. So it can change its clothes, the "look and feel". And each part is divided into model (the data), view (the look) and controller (the reaction).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s31-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/ModelView.java">ModelView.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">IntelliJ IDEA আর NetBeans-এর মতো প্রোগ্রাম Swing দিয়ে বানানো।</p><p class="for-en">Programs such as IntelliJ IDEA and NetBeans are built with Swing.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">Swing-এর সব নাম J দিয়ে শুরু: <code>JButton</code>, <code>Button</code> নয়। এক উইন্ডোতে দুই পরিবার মেশাবেন না।</p><p class="for-en">All Swing names begin with J: <code>JButton</code>, not <code>Button</code>. Don't mix the two families in one window.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>lightweight component <span class="for-bn" lang="bn">লাইটওয়েট</span></dt><dd class="for-en">Painted by Java itself, not by the system.</dd><dd class="for-bn" lang="bn">সিস্টেম নয়, জাভা নিজে আঁকে।</dd></div><div><dt>look and feel <span class="for-bn" lang="bn">চেহারা</span></dt><dd class="for-en">The exchangeable clothes of a program.</dd><dd class="for-bn" lang="bn">প্রোগ্রামের বদলানো যায় এমন পোশাক।</dd></div><div><dt>MVC <span class="for-bn" lang="bn">মডেল-ভিউ-কন্ট্রোলার</span></dt><dd class="for-en">Data, look and reaction kept apart.</dd><dd class="for-bn" lang="bn">তথ্য, চেহারা, সাড়া আলাদা রাখা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s31-2">
+      <h2><span class="num">31.2</span> <span class="for-en t-en">A Swing window with buttons</span> <span class="for-bn t-bn" lang="bn">বোতামসহ Swing উইন্ডো</span></h2>
+      <div class="cv" data-kind="story" data-id="s31-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>JFrame</code> হলো উইন্ডো। X চাপলে কী হবে বলুন: <code>EXIT_ON_CLOSE</code>। সবকিছু বানান ইভেন্ট থ্রেডে, <code>SwingUtilities.invokeLater</code> দিয়ে। এই থ্রেড আঁকে আর ক্লিকের সাড়া দেয়, তাই তাকে বেশিক্ষণ ব্যস্ত রাখবেন না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>JFrame</code> is the window. Say what the X should do: <code>EXIT_ON_CLOSE</code>. Build everything on the event thread, with <code>SwingUtilities.invokeLater</code>. That thread paints and answers clicks, so never keep it busy for long.</p></div>
+      </div>
+      <pre class="plain">import java.awt.FlowLayout;
+import javax.swing.*;
+
+public class SwingApp {
+    private int count = 0;
+
+    SwingApp() {
+        JFrame f = new JFrame("A Swing window");
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setLayout(new FlowLayout());
+
+        JButton plus = new JButton("+ 1"), minus = new JButton("- 1");
+        JLabel show = new JLabel("count: 0");
+        plus.addActionListener(e -&gt; show.setText("count: " + ++count));
+        minus.addActionListener(e -&gt; show.setText("count: " + --count));
+        f.add(plus);
+        f.add(minus);
+        f.add(show);
+
+        f.setSize(320, 110);
+        f.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(SwingApp::new);      // on the event thread
+    }
+}</pre><figure class="shot"><img loading="lazy" width="320" height="110" src="../assets/shots/SwingApp-1.png" alt="At the start."><figcaption class="for-bn" lang="bn">শুরুতে।</figcaption><figcaption class="for-en">At the start.</figcaption></figure><figure class="shot"><img loading="lazy" width="320" height="110" src="../assets/shots/SwingApp-2.png" alt="Three times + 1, once - 1."><figcaption class="for-bn" lang="bn">তিনবার + 1, একবার - 1।</figcaption><figcaption class="for-en">Three times + 1, once - 1.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SwingApp.java">SwingApp.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লম্বা ডাউনলোডে প্রোগ্রাম "জমে গেলে" বুঝবেন কেউ ইভেন্ট থ্রেডে কাজ করেছে। ওষুধ: <code>SwingWorker</code>।</p><p class="for-en">If a program "freezes" during a long download, somebody worked on the event thread. Cure: <code>SwingWorker</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>setDefaultCloseOperation</code> না দিলে উইন্ডো উধাও, কিন্তু প্রোগ্রাম চলতেই থাকে।</p><p class="for-en">Without <code>setDefaultCloseOperation</code> the window vanishes, but the program goes on running.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JFrame <span class="for-bn" lang="bn">জেফ্রেম</span></dt><dd class="for-en">The Swing window.</dd><dd class="for-bn" lang="bn">Swing-এর উইন্ডো।</dd></div><div><dt>event dispatching thread <span class="for-bn" lang="bn">ইভেন্ট থ্রেড</span></dt><dd class="for-en">The one thread that paints and answers events.</dd><dd class="for-bn" lang="bn">যে এক থ্রেড আঁকে ও ইভেন্টে সাড়া দেয়।</dd></div><div><dt>SwingWorker <span class="for-bn" lang="bn">পেছনের কর্মী</span></dt><dd class="for-en">Does long jobs in the background.</dd><dd class="for-bn" lang="bn">লম্বা কাজ পেছনে করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s31-3">
+      <h2><span class="num">31.3</span> <span class="for-en t-en">Painting in Swing</span> <span class="for-bn t-bn" lang="bn">Swing-এ আঁকা</span></h2>
+      <div class="cv" data-kind="story" data-id="s31-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>আঁকতে <code>JPanel</code> extend করে <code>paintComponent</code> ওভাররাইড করুন। আগে <code>super.paintComponent(g)</code> ডাকুন; সে বোর্ড মুছে পরিষ্কার করে। চওড়া, উঁচু আর <code>getInsets()</code> জিজ্ঞেস করুন, যাতে কিনারার ভেতরে থাকেন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>To draw, extend <code>JPanel</code> and override <code>paintComponent</code>. Call <code>super.paintComponent(g)</code> first; it wipes the board clean. Ask for width, height and <code>getInsets()</code>, so that you stay inside the border.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import javax.swing.*;
+
+public class Bars extends JPanel {
+    private final int[] sold = {30, 45, 20, 60, 38};
+    private final String[] day = {"Sat", "Sun", "Mon", "Tue", "Wed"};
+
+    Bars() {
+        setBorder(BorderFactory.createLineBorder(new Color(46, 125, 80), 6));
+        setBackground(Color.WHITE);
+        setPreferredSize(new Dimension(360, 210));
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);                    // wipe the board
+        Insets in = getInsets();                    // how thick is the border?
+        int w = (getWidth() - in.left - in.right) / sold.length;
+        int floor = getHeight() - in.bottom - 24;
+        for (int i = 0; i &lt; sold.length; i++) {
+            int x = in.left + i * w + 12, h = sold[i] * 2;
+            g.setColor(new Color(31, 94, 140));
+            g.fillRect(x, floor - h, w - 24, h);
+            g.setColor(Color.BLACK);
+            g.drawString(day[i], x + 6, floor + 16);
+            g.drawString("" + sold[i], x + 10, floor - h - 5);
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            JFrame f = new JFrame("Bread sold");
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            f.add(new Bars());
+            f.pack();                               // as big as needed
+            f.setVisible(true);
+        });
+    }
+}</pre><figure class="shot"><img loading="lazy" width="362" height="235" src="../assets/shots/Bars-1.png" alt="A bar chart, drawn by one loop."><figcaption class="for-bn" lang="bn">এক লুপে আঁকা বার চার্ট।</figcaption><figcaption class="for-en">A bar chart, drawn by one loop.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Bars.java">Bars.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অনেক হিসাবের প্রোগ্রামের চার্ট এমনই JPanel, <code>paintComponent</code>-এর ভেতরে একটা লুপ।</p><p class="for-en">Charts in many finance programs are such a JPanel with a loop inside <code>paintComponent</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">super না ডাকলে পুরোনো আঁকা ভেসে থাকে।</p><p class="for-en">Without the super call old drawings shine through.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>paintComponent() <span class="for-bn" lang="bn">নিজের আঁকা</span></dt><dd class="for-en">The place for your own drawing in Swing.</dd><dd class="for-bn" lang="bn">Swing-এ নিজের আঁকার জায়গা।</dd></div><div><dt>pack() <span class="for-bn" lang="bn">ঠিক মাপে</span></dt><dd class="for-en">Makes the window just as big as needed.</dd><dd class="for-bn" lang="bn">উইন্ডোকে ঠিক যতটা লাগে তত বড় করে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch30/">&larr; Searching patterns, time, and a look inside</a><a class="btn" href="../ch32/">Next: The Swing toolbox &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

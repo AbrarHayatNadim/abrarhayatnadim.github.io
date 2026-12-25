@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 17: Working with text: String and StringBuilder | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 17: Working with text: String and StringBuilder, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 17</div>
+      <h1>Working with text: String and StringBuilder</h1>
+      <div class="role for-bn" lang="bn">লেখা নিয়ে কাজ: String ও StringBuilder</div>
+      <p class="for-bn" lang="bn">লেখা বানানো, কাটা, মেলানো, জোড়া, আর লম্বা লেখা দ্রুত গড়ার উপায়।</p><p class="for-en">Making, cutting, comparing and joining texts, and the fast way to build long ones.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>5 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s17-1"><b>17.1</b> <span class="for-en">A text is carved in stone</span> <span class="for-bn t-bn" lang="bn">লেখা পাথরে খোদাই</span></a></li><li><a href="#s17-2"><b>17.2</b> <span class="for-en">Looking inside, and comparing</span> <span class="for-bn t-bn" lang="bn">ভেতরে দেখা, আর মেলানো</span></a></li><li><a href="#s17-3"><b>17.3</b> <span class="for-en">Finding, cutting, replacing</span> <span class="for-bn t-bn" lang="bn">খোঁজা, কাটা, বদলানো</span></a></li><li><a href="#s17-4"><b>17.4</b> <span class="for-en">Splitting, joining, turning into text</span> <span class="for-bn t-bn" lang="bn">ভাগ করা, জোড়া, লেখা বানানো</span></a></li><li><a href="#s17-5"><b>17.5</b> <span class="for-en">Clay instead of stone: StringBuilder</span> <span class="for-bn t-bn" lang="bn">পাথরের বদলে কাদামাটি: StringBuilder</span></a></li></ol></details>
+    <article class="topic" id="s17-1">
+      <h2><span class="num">17.1</span> <span class="for-en t-en">A text is carved in stone</span> <span class="for-bn t-bn" lang="bn">লেখা পাথরে খোদাই</span></h2>
+      <div class="cv" data-kind="story" data-id="s17-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>String</code> কখনো বদলায় না। যে মেথড বদলাচ্ছে বলে মনে হয়, সে আসলে নতুন লেখা দেয়, পুরোনোটা থাকে। <code>+</code> দিয়ে জোড়া, <code>length()</code> দিয়ে মাপ, আর অক্ষর থেকেও লেখা বানানো যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>String</code> never changes. Every method that seems to change it gives you a new text, and the old one stays. You join with <code>+</code>, ask for <code>length()</code>, and make texts from characters.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s17-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Stone.java">Stone.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">String বদলায় না বলে অনেক থ্রেড একসঙ্গে নিরাপদে পড়তে পারে।</p><p class="for-en">Because Strings never change, many threads may read them together safely.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">শুধু <code>s.toUpperCase();</code> লিখে লাভ নেই। লিখুন <code>s = s.toUpperCase();</code>।</p><p class="for-en"><code>s.toUpperCase();</code> alone does nothing useful. Write <code>s = s.toUpperCase();</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>immutable <span class="for-bn" lang="bn">অপরিবর্তনীয়</span></dt><dd class="for-en">Can't be changed after it is made.</dd><dd class="for-bn" lang="bn">বানানোর পরে বদলানো যায় না।</dd></div><div><dt>concatenation <span class="for-bn" lang="bn">জোড়া লাগানো</span></dt><dd class="for-en">Joining texts with <code>+</code>.</dd><dd class="for-bn" lang="bn"><code>+</code> দিয়ে লেখা জোড়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s17-2">
+      <h2><span class="num">17.2</span> <span class="for-en t-en">Looking inside, and comparing</span> <span class="for-bn t-bn" lang="bn">ভেতরে দেখা, আর মেলানো</span></h2>
+      <div class="cv" data-kind="story" data-id="s17-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>charAt(0)</code> দেয় প্রথম অক্ষর। <code>equals</code> হুবহু মেলায়, <code>equalsIgnoreCase</code> বড়-ছোট হাতের তফাত ধরে না। <code>startsWith</code> আর <code>endsWith</code> দুই প্রান্ত দেখে। <code>compareTo</code> বলে অভিধানে কে আগে: ০-র কম মানে "আগে"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>charAt(0)</code> gives the first letter. <code>equals</code> compares exactly, <code>equalsIgnoreCase</code> ignores capitals. <code>startsWith</code> and <code>endsWith</code> look at the edges. <code>compareTo</code> tells which one comes first in the dictionary: below 0 means "before".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s17-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Compare.java">Compare.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>file.endsWith(".jpg")</code> দেখে আপলোডটা ছবি কি না। ইমেইল ঠিকানায় <code>equalsIgnoreCase</code> চলে।</p><p class="for-en"><code>file.endsWith(".jpg")</code> decides whether an upload is a picture. <code>equalsIgnoreCase</code> is used for e-mail addresses.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>==</code> অবজেক্ট মেলায়, অক্ষর নয়। <code>equals</code> নিন।</p><p class="for-en"><code>==</code> compares the objects, not the letters. Use <code>equals</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>charAt() <span class="for-bn" lang="bn">নির্দিষ্ট অক্ষর</span></dt><dd class="for-en">The letter at a place, counted from 0.</dd><dd class="for-bn" lang="bn">০ থেকে গোনা জায়গার অক্ষর।</dd></div><div><dt>compareTo() <span class="for-bn" lang="bn">কে আগে</span></dt><dd class="for-en">Below 0: before. 0: equal. Above 0: after.</dd><dd class="for-bn" lang="bn">০-র কম: আগে। ০: সমান। বেশি: পরে।</dd></div><div><dt>startsWith(), endsWith() <span class="for-bn" lang="bn">শুরু ও শেষ</span></dt><dd class="for-en">Does the text begin or end like this?</dd><dd class="for-bn" lang="bn">লেখা কি এভাবে শুরু বা শেষ?</dd></div></dl>
+    </article>
+    <article class="topic" id="s17-3">
+      <h2><span class="num">17.3</span> <span class="for-en t-en">Finding, cutting, replacing</span> <span class="for-bn t-bn" lang="bn">খোঁজা, কাটা, বদলানো</span></h2>
+      <div class="cv" data-kind="story" data-id="s17-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>indexOf</code> জায়গা খোঁজে (-1: নেই)। <code>substring(from, to)</code> টুকরো কাটে; শেষেরটা বাদ থাকে। <code>replace</code> বদলায়, <code>strip</code> দুই প্রান্তের ফাঁকা সরায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>indexOf</code> finds a place (-1: not there). <code>substring(from, to)</code> cuts a piece out; the end is not included. <code>replace</code> exchanges, <code>strip</code> removes spaces at both ends.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s17-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Cutting.java">Cutting.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ইমেইল ঠিকানা ভাঙা: <code>@</code>-এর আগেরটা নাম, পরেরটা সার্ভার।</p><p class="for-en">Taking an e-mail address apart: everything before <code>@</code> is the name, everything after it the server.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>substring(2, 5)</code> দেয় ৩টা অক্ষর: ২, ৩, ৪ নম্বর।</p><p class="for-en"><code>substring(2, 5)</code> gives 3 letters: places 2, 3 and 4.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>indexOf() <span class="for-bn" lang="bn">কোথায় আছে</span></dt><dd class="for-en">The place of a letter or text, or -1.</dd><dd class="for-bn" lang="bn">অক্ষর বা লেখার জায়গা, বা -1।</dd></div><div><dt>substring() <span class="for-bn" lang="bn">টুকরো</span></dt><dd class="for-en">From a place up to, but without, another.</dd><dd class="for-bn" lang="bn">এক জায়গা থেকে আরেকটার আগ পর্যন্ত।</dd></div><div><dt>strip(), trim() <span class="for-bn" lang="bn">ফাঁকা সরানো</span></dt><dd class="for-en">Remove spaces at both ends.</dd><dd class="for-bn" lang="bn">দুই প্রান্তের ফাঁকা সরায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s17-4">
+      <h2><span class="num">17.4</span> <span class="for-en t-en">Splitting, joining, turning into text</span> <span class="for-bn t-bn" lang="bn">ভাগ করা, জোড়া, লেখা বানানো</span></h2>
+      <div class="cv" data-kind="story" data-id="s17-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>split(",")</code> লেখা থেকে অ্যারে বানায়, <code>String.join</code> অনেকগুলো থেকে এক লেখা। <code>String.valueOf(42)</code> যেকোনো কিছুকে লেখা বানায়। জাভা ১১ এনেছে <code>repeat</code>, <code>isBlank</code> আর <code>lines</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>split(",")</code> makes an array out of a text, <code>String.join</code> makes a text out of many. <code>String.valueOf(42)</code> turns anything into text. Java 11 brought <code>repeat</code>, <code>isBlank</code> and <code>lines</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s17-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SplitJoin.java">SplitJoin.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">CSV ফাইল পড়ার সবচেয়ে সহজ রূপ: প্রতি লাইনে <code>split(",")</code>।</p><p class="for-en">Reading a CSV file in its simplest form: for each line <code>split(",")</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>split(".")</code> কিছুই দেয় না: ওখানে ফোঁটার বিশেষ মানে (৩০.১)। লিখুন <code>split("\\.")</code>।</p><p class="for-en"><code>split(".")</code> gives nothing: the point has a special meaning there (30.1). Write <code>split("\\.")</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>split() <span class="for-bn" lang="bn">ভাগ করা</span></dt><dd class="for-en">Cuts a text into an array.</dd><dd class="for-bn" lang="bn">লেখা কেটে অ্যারে বানায়।</dd></div><div><dt>String.join() <span class="for-bn" lang="bn">জোড়া</span></dt><dd class="for-en">Joins texts with a sign between them.</dd><dd class="for-bn" lang="bn">মাঝে চিহ্ন দিয়ে লেখা জোড়ে।</dd></div><div><dt>valueOf() <span class="for-bn" lang="bn">লেখা বানানো</span></dt><dd class="for-en">Turns a value into text.</dd><dd class="for-bn" lang="bn">মানকে লেখা বানায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s17-5">
+      <h2><span class="num">17.5</span> <span class="for-en t-en">Clay instead of stone: StringBuilder</span> <span class="for-bn t-bn" lang="bn">পাথরের বদলে কাদামাটি: StringBuilder</span></h2>
+      <div class="cv" data-kind="story" data-id="s17-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>লেখা বারবার বদলাতে হলে কাদামাটি নিন: <code>StringBuilder</code>। <code>append</code> শেষে যোগ করে, <code>insert</code> মাঝে, <code>delete</code> সরায়, <code>reverse</code> উল্টে দেয়। <code>StringBuffer</code>-ও তাই পারে, কয়েক থ্রেডে নিরাপদ, তবে ধীর।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>If you change a text many times, take clay: <code>StringBuilder</code>. <code>append</code> adds at the end, <code>insert</code> in the middle, <code>delete</code> removes, <code>reverse</code> turns it round. <code>StringBuffer</code> can do the same and is safe for several threads, but slower.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s17-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Clay.java">Clay.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লুপে <code>+</code> দিয়ে ১ লাখ লাইন জোড়া মানে প্রতিবার সব আবার কপি। StringBuilder-এ চোখের পলক।</p><p class="for-en">Joining 100,000 lines with <code>+</code> in a loop copies everything again each time. With a StringBuilder it takes a blink.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">দুই বিল্ডার <code>equals</code> দিয়ে মেলালে লেখা মেলে না। আগে <code>toString()</code>।</p><p class="for-en">Comparing two builders with <code>equals</code> doesn't compare the text. Call <code>toString()</code> first.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>StringBuilder <span class="for-bn" lang="bn">স্ট্রিংবিল্ডার</span></dt><dd class="for-en">A text that can be changed.</dd><dd class="for-bn" lang="bn">বদলানো যায় এমন লেখা।</dd></div><div><dt>StringBuffer <span class="for-bn" lang="bn">স্ট্রিংবাফার</span></dt><dd class="for-en">The same, safe for several threads.</dd><dd class="for-bn" lang="bn">একই, কয়েক থ্রেডে নিরাপদ।</dd></div><div><dt>capacity <span class="for-bn" lang="bn">ধারণক্ষমতা</span></dt><dd class="for-en">The room already reserved inside.</dd><dd class="for-bn" lang="bn">ভেতরে আগে থেকে রাখা জায়গা।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch16/">&larr; Modules: big blocks with a fence</a><a class="btn" href="../ch18/">Next: java.lang: the tools you always have &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

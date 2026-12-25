@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 24: Events: when somebody clicks | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 24: Events: when somebody clicks, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 24</div>
+      <h1>Events: when somebody clicks</h1>
+      <div class="role for-bn" lang="bn">ইভেন্ট: কেউ ক্লিক করলে</div>
+      <p class="for-bn" lang="bn">উইন্ডোর প্রোগ্রাম অপেক্ষা করে, কিছু ঘটলে সাড়া দেয়।</p><p class="for-en">A program with windows waits, and answers when something happens.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>4 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s24-1"><b>24.1</b> <span class="for-en">The bell and the listener</span> <span class="for-bn t-bn" lang="bn">ঘণ্টা আর শ্রোতা</span></a></li><li><a href="#s24-2"><b>24.2</b> <span class="for-en">Which events are there?</span> <span class="for-bn t-bn" lang="bn">কী কী ইভেন্ট আছে?</span></a></li><li><a href="#s24-3"><b>24.3</b> <span class="for-en">Mouse and keyboard</span> <span class="for-bn t-bn" lang="bn">মাউস আর কিবোর্ড</span></a></li><li><a href="#s24-4"><b>24.4</b> <span class="for-en">Only what I need: adapters and nameless classes</span> <span class="for-bn t-bn" lang="bn">শুধু যা লাগে: অ্যাডাপ্টার ও নামহীন ক্লাস</span></a></li></ol></details>
+    <article class="topic" id="s24-1">
+      <h2><span class="num">24.1</span> <span class="for-en t-en">The bell and the listener</span> <span class="for-bn t-bn" lang="bn">ঘণ্টা আর শ্রোতা</span></h2>
+      <div class="cv" data-kind="story" data-id="s24-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>উইন্ডোর প্রোগ্রাম ওপর থেকে নিচে চলে শেষ হয় না। সে অপেক্ষা করে। বোতাম হলো উৎস। চাপলে সে একটা ইভেন্ট বানায়। যে শ্রোতা নাম লিখিয়েছে, তাকে ডাকা হয়। এটাই ডেলিগেশন মডেল: তারপর কী হবে, বোতাম জানে না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A window program doesn't run from top to bottom. It waits. A button is the source. When it is pressed, it makes an event. A listener that has put its name down is called. This is the delegation model: the button doesn't know what happens then.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s24-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Bell.java">Bell.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফোনের অ্যাপ, ওয়েব পাতা, গেম সবাই এভাবে চলে: <code>onClick</code>, <code>onSwipe</code>, <code>onKeyDown</code>।</p><p class="for-en">Phone apps, web pages and games all work like this: <code>onClick</code>, <code>onSwipe</code>, <code>onKeyDown</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">শ্রোতার নাম না লেখানো: বোতাম আছে, কিন্তু কিছুই হয় না।</p><p class="for-en">Forgetting to register the listener: the button is there, but nothing happens.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>event <span class="for-bn" lang="bn">ইভেন্ট</span></dt><dd class="for-en">An object that tells what happened.</dd><dd class="for-bn" lang="bn">কী ঘটল, তা বলা অবজেক্ট।</dd></div><div><dt>event source <span class="for-bn" lang="bn">উৎস</span></dt><dd class="for-en">The thing where it happened: a button, a window.</dd><dd class="for-bn" lang="bn">যেখানে ঘটল: বোতাম, উইন্ডো।</dd></div><div><dt>listener <span class="for-bn" lang="bn">শ্রোতা</span></dt><dd class="for-en">An object that is called when it happens.</dd><dd class="for-bn" lang="bn">ঘটলে যাকে ডাকা হয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s24-2">
+      <h2><span class="num">24.2</span> <span class="for-en t-en">Which events are there?</span> <span class="for-bn t-bn" lang="bn">কী কী ইভেন্ট আছে?</span></h2>
+      <div class="cv" data-kind="story" data-id="s24-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতি রকমের জন্য একটা ইভেন্ট ক্লাস আর মানানসই শ্রোতা: <code>ActionEvent</code> (বোতাম, মেনু), <code>ItemEvent</code> (চেক বক্স, পছন্দ), <code>KeyEvent</code> (কিবোর্ড), <code>MouseEvent</code>, <code>WindowEvent</code> (খোলা, বন্ধ), <code>TextEvent</code>, <code>FocusEvent</code>। খুঁটিনাটি থাকে ইভেন্টের ভেতরে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>For each kind there is an event class and a matching listener: <code>ActionEvent</code> (button, menu), <code>ItemEvent</code> (check box, choice), <code>KeyEvent</code> (keyboard), <code>MouseEvent</code>, <code>WindowEvent</code> (opened, closed), <code>TextEvent</code>, <code>FocusEvent</code>. In the event you find the details.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.event.*;
+
+public class EventKinds extends Frame {
+    private final TextArea log = new TextArea(7, 40);
+
+    EventKinds() {
+        super("Which events?");
+        setLayout(new FlowLayout());
+        Button b = new Button("Button");
+        Checkbox c = new Checkbox("Sugar");
+        TextField t = new TextField(8);
+        add(b);
+        add(c);
+        add(t);
+        add(log);
+
+        b.addActionListener(e -&gt; say("ActionEvent: " + e.getActionCommand()));
+        c.addItemListener(e -&gt; say("ItemEvent: " + e.getItem()
+            + " " + (e.getStateChange() == ItemEvent.SELECTED)));
+        t.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                say("FocusEvent: text field");
+            }
+        });
+        t.addTextListener(e -&gt; say("TextEvent: " + t.getText()));
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                System.exit(0);
+            }
+        });
+        setSize(360, 220);
+        setVisible(true);
+    }
+
+    private void say(String s) {
+        log.append(s + "\n");
+    }
+
+    public static void main(String[] args) {
+        new EventKinds();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="360" height="220" src="../assets/shots/EventKinds-1.png" alt="The window waits."><figcaption class="for-bn" lang="bn">উইন্ডো অপেক্ষা করছে।</figcaption><figcaption class="for-en">The window waits.</figcaption></figure><figure class="shot"><img loading="lazy" width="360" height="220" src="../assets/shots/EventKinds-2.png" alt="After a click on the button, on the box, on the field, and typing &quot;a&quot;."><figcaption class="for-bn" lang="bn">বোতামে, ঘরে, লেখার ঘরে ক্লিক, আর "a" লেখার পরে।</figcaption><figcaption class="for-en">After a click on the button, on the box, on the field, and typing "a".</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/EventKinds.java">EventKinds.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">নামগুলো নিয়ম মানে: <code>XyzEvent</code>, <code>XyzListener</code>, <code>addXyzListener</code>। একটা জানলে বাকিগুলোও জানা।</p><p class="for-en">The names follow a rule: <code>XyzEvent</code>, <code>XyzListener</code>, <code>addXyzListener</code>. If you know one, you know the others.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">"window closing"-এর শ্রোতা না থাকলে AWT উইন্ডো X চাপলেও সাড়া দেয় না।</p><p class="for-en">Without a listener for "window closing" an AWT window doesn't react to its X.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>ActionEvent <span class="for-bn" lang="bn">কাজের ইভেন্ট</span></dt><dd class="for-en">Button pressed, menu chosen, Enter in a field.</dd><dd class="for-bn" lang="bn">বোতাম চাপা, মেনু বাছা, ঘরে Enter।</dd></div><div><dt>ItemEvent <span class="for-bn" lang="bn">বাছাইয়ের ইভেন্ট</span></dt><dd class="for-en">Something was ticked or chosen.</dd><dd class="for-bn" lang="bn">কিছুতে টিক বা বাছাই।</dd></div><div><dt>WindowEvent <span class="for-bn" lang="bn">উইন্ডোর ইভেন্ট</span></dt><dd class="for-en">A window was opened, closed, made small...</dd><dd class="for-bn" lang="bn">উইন্ডো খোলা, বন্ধ, ছোট করা...</dd></div></dl>
+    </article>
+    <article class="topic" id="s24-3">
+      <h2><span class="num">24.3</span> <span class="for-en t-en">Mouse and keyboard</span> <span class="for-bn t-bn" lang="bn">মাউস আর কিবোর্ড</span></h2>
+      <div class="cv" data-kind="story" data-id="s24-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>MouseEvent</code> বলে জায়গা (<code>getX</code>, <code>getY</code>), কোন বোতাম, কয়টা ক্লিক। নড়াচড়া আর টানার আলাদা শ্রোতা। <code>KeyEvent</code> বলে অক্ষর, আর তীর বা F-কির জন্য কোড, যেমন <code>VK_LEFT</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>MouseEvent</code> tells the place (<code>getX</code>, <code>getY</code>), the button and how many clicks. Moving and dragging have a listener of their own. A <code>KeyEvent</code> tells the letter, and for arrows and F-keys a code such as <code>VK_LEFT</code>.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import java.util.List;
+
+public class Drawing extends Frame {
+    private final List&lt;int[]&gt; lines = new ArrayList&lt;&gt;();
+    private int x, y;
+    private String typed = "";
+
+    Drawing() {
+        super("Draw with the mouse");
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                x = e.getX();                       // here it begins
+                y = e.getY();
+            }
+        });
+        addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                lines.add(new int[] {x, y, e.getX(), e.getY()});
+                x = e.getX();
+                y = e.getY();
+                repaint();
+            }
+        });
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyTyped(KeyEvent e) {
+                typed += e.getKeyChar();
+                repaint();
+            }
+        });
+        setSize(320, 230);
+        setVisible(true);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        for (int[] l : lines)
+            g.drawLine(l[0], l[1], l[2], l[3]);
+        g.drawString("typed: " + typed, 20, 210);
+    }
+
+    public static void main(String[] args) {
+        new Drawing();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="320" height="230" src="../assets/shots/Drawing-1.png" alt="An empty window."><figcaption class="for-bn" lang="bn">খালি উইন্ডো।</figcaption><figcaption class="for-en">An empty window.</figcaption></figure><figure class="shot"><img loading="lazy" width="320" height="230" src="../assets/shots/Drawing-2.png" alt="Three strokes with the mouse, and a word from the keyboard."><figcaption class="for-bn" lang="bn">মাউসের তিন টান, আর কিবোর্ডের একটা শব্দ।</figcaption><figcaption class="for-en">Three strokes with the mouse, and a word from the keyboard.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Drawing.java">Drawing.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">আঁকার প্রোগ্রাম এটাই করে: মাউস টানার সময় আগের বিন্দু থেকে নতুন বিন্দু জোড়ো।</p><p class="for-en">Drawing programs do just this: while the mouse is dragged, connect the last point with the new one.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">কিবোর্ডের খবর পায় শুধু যার ফোকাস আছে।</p><p class="for-en">Only the element with the focus gets the keys.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>MouseEvent <span class="for-bn" lang="bn">মাউসের ইভেন্ট</span></dt><dd class="for-en">Pressed, released, clicked, moved, dragged, with the place.</dd><dd class="for-bn" lang="bn">চাপা, ছাড়া, ক্লিক, নড়া, টানা, জায়গাসহ।</dd></div><div><dt>KeyEvent <span class="for-bn" lang="bn">কিবোর্ডের ইভেন্ট</span></dt><dd class="for-en">Which key, and whether Shift or Ctrl was held.</dd><dd class="for-bn" lang="bn">কোন কি, আর Shift বা Ctrl চাপা ছিল কি না।</dd></div><div><dt>focus <span class="for-bn" lang="bn">ফোকাস</span></dt><dd class="for-en">Who gets the keyboard now.</dd><dd class="for-bn" lang="bn">কিবোর্ড এখন কার।</dd></div></dl>
+    </article>
+    <article class="topic" id="s24-4">
+      <h2><span class="num">24.4</span> <span class="for-en t-en">Only what I need: adapters and nameless classes</span> <span class="for-bn t-bn" lang="bn">শুধু যা লাগে: অ্যাডাপ্টার ও নামহীন ক্লাস</span></h2>
+      <div class="cv" data-kind="story" data-id="s24-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>MouseListener</code>-এ পাঁচটা মেথড। একটা লাগলে <code>MouseAdapter</code> extend করুন: তাতে পাঁচটাই আছে, খালি। বেশিরভাগ সময় এমন ক্লাস লেখা হয় নাম ছাড়া, ব্যবহারের জায়গাতেই: অ্যানোনিমাস ইনার ক্লাস।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>MouseListener</code> has five methods. If you need only one, extend <code>MouseAdapter</code>: it has all five, empty. Mostly you write such a class without a name, right at the place where it is used: an anonymous inner class.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s24-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Adapters.java">Adapters.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">শ্রোতার মেথড একটাই হলে (ActionListener) ল্যাম্বডা আরও ছোট।</p><p class="for-en">If the listener has only one method (ActionListener), a lambda is shorter still.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অ্যাডাপ্টারে নামের ভুল, <code>mousepressed</code>, কখনো ডাকাই হয় না। <code>@Override</code> সেটা ধরে।</p><p class="for-en">A wrong name in an adapter, <code>mousepressed</code>, is simply never called. <code>@Override</code> finds that.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>adapter class <span class="for-bn" lang="bn">অ্যাডাপ্টার ক্লাস</span></dt><dd class="for-en">A listener whose methods are all empty.</dd><dd class="for-bn" lang="bn">যে শ্রোতার সব মেথড খালি।</dd></div><div><dt>anonymous inner class <span class="for-bn" lang="bn">নামহীন ক্লাস</span></dt><dd class="for-en">A class written where it is needed, without a name.</dd><dd class="for-bn" lang="bn">দরকারের জায়গায় লেখা নাম ছাড়া ক্লাস।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch23/">&larr; Networking: computers talking</a><a class="btn" href="../ch25/">Next: AWT: windows, drawing and writing &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

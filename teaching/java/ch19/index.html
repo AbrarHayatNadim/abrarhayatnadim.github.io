@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 19: Collections: shelves for your objects | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 19: Collections: shelves for your objects, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 19</div>
+      <h1>Collections: shelves for your objects</h1>
+      <div class="role for-bn" lang="bn">কালেকশন: অবজেক্টের তাক</div>
+      <p class="for-bn" lang="bn">তালিকা, সেট, সারি, ম্যাপ। লাইব্রেরির যে অংশ প্রতিদিন লাগবে।</p><p class="for-en">Lists, sets, queues and maps. The part of the library you will use every day.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>10 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s19-1"><b>19.1</b> <span class="for-en">The right shelf for each thing</span> <span class="for-bn t-bn" lang="bn">প্রতিটা জিনিসের ঠিক তাক</span></a></li><li><a href="#s19-2"><b>19.2</b> <span class="for-en">Lists: ArrayList and LinkedList</span> <span class="for-bn t-bn" lang="bn">তালিকা: ArrayList ও LinkedList</span></a></li><li><a href="#s19-3"><b>19.3</b> <span class="for-en">Sets: nothing twice</span> <span class="for-bn t-bn" lang="bn">সেট: কিছুই দুবার নয়</span></a></li><li><a href="#s19-4"><b>19.4</b> <span class="for-en">Queues: who is next?</span> <span class="for-bn t-bn" lang="bn">কিউ: এবার কার পালা?</span></a></li><li><a href="#s19-5"><b>19.5</b> <span class="for-en">Walking through: iterators</span> <span class="for-bn t-bn" lang="bn">ভেতর দিয়ে হাঁটা: ইটারেটর</span></a></li><li><a href="#s19-6"><b>19.6</b> <span class="for-en">Maps: a name for each thing</span> <span class="for-bn t-bn" lang="bn">ম্যাপ: প্রতিটা জিনিসের নাম</span></a></li><li><a href="#s19-7"><b>19.7</b> <span class="for-en">In which order? Comparator</span> <span class="for-bn t-bn" lang="bn">কোন ক্রমে? Comparator</span></a></li><li><a href="#s19-8"><b>19.8</b> <span class="for-en">Ready-made work: Collections</span> <span class="for-bn t-bn" lang="bn">তৈরি কাজ: Collections</span></a></li><li><a href="#s19-9"><b>19.9</b> <span class="for-en">Tools for arrays: Arrays</span> <span class="for-bn t-bn" lang="bn">অ্যারের টুল: Arrays</span></a></li><li><a href="#s19-10"><b>19.10</b> <span class="for-en">Old-timers and Properties</span> <span class="for-bn t-bn" lang="bn">পুরোনোরা আর Properties</span></a></li></ol></details>
+    <article class="topic" id="s19-1">
+      <h2><span class="num">19.1</span> <span class="for-en t-en">The right shelf for each thing</span> <span class="for-bn t-bn" lang="bn">প্রতিটা জিনিসের ঠিক তাক</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>অ্যারে বাড়ে না। কালেকশন বাড়ে। চারটা পরিবার: <code>List</code> (ক্রমসহ সারি), <code>Set</code> (কিছুই দুবার নয়), <code>Queue</code> (অপেক্ষার লাইন), আর <code>Map</code> (প্রতিটা জিনিসের নাম)। লিখবেন ইন্টারফেস ধরে, পেছনে ক্লাস বেছে নেবেন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Arrays can't grow. Collections can. There are four families: <code>List</code> (a row with an order), <code>Set</code> (nothing twice), <code>Queue</code> (a waiting line), and <code>Map</code> (a name for each thing). You program with the interface and choose the class behind it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Shelves.java">Shelves.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">বাজারের ঝুড়ি: List। দেখা পাতা: Set। প্রিন্টের কাজ: Queue। কোড থেকে দাম: Map।</p><p class="for-en">Shopping cart: List. Visited pages: Set. Print jobs: Queue. Price by product code: Map.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সবকিছুতে ArrayList। "আগে থেকে আছে?" তালিকায় ধীর, সেটে সঙ্গে সঙ্গে।</p><p class="for-en">Choosing ArrayList for everything. "Is it already there?" takes long in a list and no time in a set.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Collections Framework <span class="for-bn" lang="bn">কালেকশন ফ্রেমওয়ার্ক</span></dt><dd class="for-en">The library's shelves and the tools for them.</dd><dd class="for-bn" lang="bn">লাইব্রেরির তাক আর তাদের টুল।</dd></div><div><dt>Collection <span class="for-bn" lang="bn">কালেকশন</span></dt><dd class="for-en">The common promise: add, remove, contains, size.</dd><dd class="for-bn" lang="bn">সাধারণ প্রতিশ্রুতি: add, remove, contains, size।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-2">
+      <h2><span class="num">19.2</span> <span class="for-en t-en">Lists: ArrayList and LinkedList</span> <span class="for-bn t-bn" lang="bn">তালিকা: ArrayList ও LinkedList</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>ArrayList</code> হলো নিজে বাড়া ঘরের সারি; ৫০০ নম্বরে সঙ্গে সঙ্গে যাওয়া যায়। <code>LinkedList</code> হলো শিকল; দুই মাথায় যোগ দ্রুত, কিন্তু ৫০০ নম্বরে যেতে হাঁটতে হয়। প্রায় সবসময় ArrayList নিন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>ArrayList</code> is a row of boxes that grows by itself; number 500 is reached at once. <code>LinkedList</code> is a chain; adding at both ends is quick, but to reach number 500 it must walk. Nearly always take ArrayList.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Lists.java">Lists.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পর্দার ছকের সারি, চ্যাটের বার্তা, খোঁজার ফল: সবই ArrayList।</p><p class="for-en">The rows of a screen table, the messages of a chat, the results of a search: ArrayLists.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">Integer-এর তালিকায় <code>list.remove(1)</code> মোছে ১ নম্বর জায়গা, সংখ্যা ১ নয়।</p><p class="for-en"><code>list.remove(1)</code> on a list of Integers removes place 1, not the number 1.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>ArrayList <span class="for-bn" lang="bn">অ্যারেলিস্ট</span></dt><dd class="for-en">A list made of an array that grows.</dd><dd class="for-bn" lang="bn">বাড়তে পারে এমন অ্যারের তালিকা।</dd></div><div><dt>LinkedList <span class="for-bn" lang="bn">লিংকডলিস্ট</span></dt><dd class="for-en">A chain: each element knows its neighbours.</dd><dd class="for-bn" lang="bn">শিকল: প্রতিটা উপাদান পাশেরজনকে চেনে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-3">
+      <h2><span class="num">19.3</span> <span class="for-en t-en">Sets: nothing twice</span> <span class="for-bn t-bn" lang="bn">সেট: কিছুই দুবার নয়</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>HashSet</code> সবচেয়ে দ্রুত, তবে ক্রম নেই। <code>LinkedHashSet</code> মনে রাখে কে আগে এসেছে। <code>TreeSet</code> সব সাজিয়ে রাখে, আর "৫-এর পরে কে?" বলতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>HashSet</code> is the quickest but has no order. <code>LinkedHashSet</code> remembers the order in which things came. <code>TreeSet</code> keeps everything sorted and can answer "what comes next after 5?".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Sets.java">Sets.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পাতার আলাদা দর্শক গোনা: প্রতিটা দর্শকের নম্বর HashSet-এ রেখে size দেখুন।</p><p class="for-en">Counting different visitors of a page: put every visitor number into a HashSet and ask for the size.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">নিজের ক্লাসের জন্য HashSet-এর <code>equals</code> আর <code>hashCode</code> লাগে।</p><p class="for-en">For your own class a HashSet needs <code>equals</code> and <code>hashCode</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Set <span class="for-bn" lang="bn">সেট</span></dt><dd class="for-en">A collection without doubles.</dd><dd class="for-bn" lang="bn">দুবার কিছু নেই এমন কালেকশন।</dd></div><div><dt>HashSet, LinkedHashSet <span class="for-bn" lang="bn">হ্যাশসেট</span></dt><dd class="for-en">Quick; the second one keeps the order of arrival.</dd><dd class="for-bn" lang="bn">দ্রুত; দ্বিতীয়টা আসার ক্রম রাখে।</dd></div><div><dt>TreeSet <span class="for-bn" lang="bn">ট্রিসেট</span></dt><dd class="for-en">Always sorted.</dd><dd class="for-bn" lang="bn">সবসময় সাজানো।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-4">
+      <h2><span class="num">19.4</span> <span class="for-en t-en">Queues: who is next?</span> <span class="for-bn t-bn" lang="bn">কিউ: এবার কার পালা?</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Queue</code>-তে যে আগে ঢোকে সে আগে বেরোয়। <code>ArrayDeque</code> দুই মাথায় কাজ করে, তাই কিউও, স্ট্যাকও। <code>PriorityQueue</code> সবসময় সবচেয়ে জরুরিটা আগে দেয়, হাসপাতালের মতো।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>In a <code>Queue</code> the first one in is the first one out. An <code>ArrayDeque</code> works at both ends, so it can be a queue and a stack. A <code>PriorityQueue</code> always gives the most important one first, like a hospital.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Queues.java">Queues.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ম্যাপের অ্যাপ PriorityQueue দিয়ে ছোট পথ খোঁজে: সবচেয়ে কাছেরটা আগে।</p><p class="for-en">Navigation apps find the shortest way with a PriorityQueue: always look at the nearest place first.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">PriorityQueue ছাপালে ভেতরের ক্রম দেখায়, সাজানো নয়। <code>poll()</code> দিয়ে বের করুন।</p><p class="for-en">Printing a PriorityQueue shows its inner order, not the sorted one. Take the things out with <code>poll()</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Queue: offer, poll, peek <span class="for-bn" lang="bn">লাইন</span></dt><dd class="for-en">Join the line, take the next, only look.</dd><dd class="for-bn" lang="bn">লাইনে দাঁড়ানো, পরেরজন নেওয়া, শুধু দেখা।</dd></div><div><dt>Deque <span class="for-bn" lang="bn">দুই মাথার লাইন</span></dt><dd class="for-en">A line open at both ends.</dd><dd class="for-bn" lang="bn">দুই মাথা খোলা লাইন।</dd></div><div><dt>PriorityQueue <span class="for-bn" lang="bn">জরুরি আগে</span></dt><dd class="for-en">The smallest (most urgent) comes out first.</dd><dd class="for-bn" lang="bn">সবচেয়ে ছোট (জরুরি) আগে বেরোয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-5">
+      <h2><span class="num">19.5</span> <span class="for-en t-en">Walking through: iterators</span> <span class="for-bn t-bn" lang="bn">ভেতর দিয়ে হাঁটা: ইটারেটর</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Iterator</code> হলো সারির ওপর একটা আঙুল: <code>hasNext()</code> জিজ্ঞেস করে আরও আছে কি না, <code>next()</code> সেটা দেয় আর এগোয়। হাঁটতে হাঁটতে মোছাও যায়। For-each এর ছোট রূপ। <code>Spliterator</code> কয়েক কর্মীর জন্য সারি ভাগ করতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>An <code>Iterator</code> is a finger on the row: <code>hasNext()</code> asks if there is more, <code>next()</code> gives it and moves on. With it you can also remove things while walking. For-each is the short form. A <code>Spliterator</code> can split the row for several workers.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Walking.java">Walking.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেটাবেসের ফল আসে ইটারেটর দিয়ে, একবারে এক সারি, দশ লাখ একসঙ্গে নয়।</p><p class="for-en">Results from a database come through an iterator, one row at a time, not a million at once.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">for-each-এর ভেতরে তালিকা বদলালে <code>ConcurrentModificationException</code>।</p><p class="for-en">Changing a list inside a for-each throws <code>ConcurrentModificationException</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Iterator <span class="for-bn" lang="bn">ইটারেটর</span></dt><dd class="for-en">Walks through a collection: hasNext, next, remove.</dd><dd class="for-bn" lang="bn">কালেকশনের ভেতর হাঁটে: hasNext, next, remove।</dd></div><div><dt>ListIterator <span class="for-bn" lang="bn">দুই দিকের ইটারেটর</span></dt><dd class="for-en">Walks both ways and can exchange.</dd><dd class="for-bn" lang="bn">দুই দিকে হাঁটে, বদলাতেও পারে।</dd></div><div><dt>Spliterator <span class="for-bn" lang="bn">ভাগ করা ইটারেটর</span></dt><dd class="for-en">An iterator that can split its work.</dd><dd class="for-bn" lang="bn">কাজ ভাগ করতে পারে এমন ইটারেটর।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-6">
+      <h2><span class="num">19.6</span> <span class="for-en t-en">Maps: a name for each thing</span> <span class="for-bn t-bn" lang="bn">ম্যাপ: প্রতিটা জিনিসের নাম</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Map</code> রাখে জোড়া: চাবি আর মান। <code>put("oil", 180)</code>, পরে <code>get("oil")</code>। প্রতিটা চাবি একবারই; আবার put করলে মান বদলায়। <code>HashMap</code> দ্রুত, <code>TreeMap</code> চাবি সাজিয়ে রাখে, <code>LinkedHashMap</code> আসার ক্রম রাখে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>Map</code> holds pairs: key and value. <code>put("oil", 180)</code> and later <code>get("oil")</code>. Each key exists once; a second put replaces the value. <code>HashMap</code> is quick, <code>TreeMap</code> keeps the keys sorted, <code>LinkedHashMap</code> keeps the order of arrival.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Maps.java">Maps.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">শব্দ গোনা এক লাইনে: <code>map.merge(word, 1, Integer::sum)</code>।</p><p class="for-en">Counting words is one line: <code>map.merge(word, 1, Integer::sum)</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অজানা চাবিতে <code>get</code> দেয় <code>null</code>। <code>getOrDefault(key, 0)</code> নিরাপদ।</p><p class="for-en"><code>get</code> for an unknown key gives <code>null</code>. <code>getOrDefault(key, 0)</code> is safer.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Map <span class="for-bn" lang="bn">ম্যাপ</span></dt><dd class="for-en">Pairs of key and value.</dd><dd class="for-bn" lang="bn">চাবি আর মানের জোড়া।</dd></div><div><dt>HashMap, TreeMap <span class="for-bn" lang="bn">হ্যাশম্যাপ, ট্রিম্যাপ</span></dt><dd class="for-en">Quick without order; sorted by key.</dd><dd class="for-bn" lang="bn">ক্রম ছাড়া দ্রুত; চাবি ধরে সাজানো।</dd></div><div><dt>Map.Entry <span class="for-bn" lang="bn">এক জোড়া</span></dt><dd class="for-en">One pair out of the map.</dd><dd class="for-bn" lang="bn">ম্যাপের একটা জোড়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-7">
+      <h2><span class="num">19.7</span> <span class="for-en t-en">In which order? Comparator</span> <span class="for-bn t-bn" lang="bn">কোন ক্রমে? Comparator</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Comparator</code> হলো ক্লাসের বাইরে রাখা সাজানোর নিয়ম। তাই একই মানুষদের আজ বয়সে, কাল নামে সাজানো যায়। <code>reversed()</code> দিয়ে উল্টানো যায়, <code>thenComparing</code> দিয়ে দ্বিতীয় নিয়ম যোগ।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>Comparator</code> is a rule for sorting that lies outside the class. So the same people can be sorted by age today and by name tomorrow. You can turn it round with <code>reversed()</code> and add a second rule with <code>thenComparing</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SortBy.java">SortBy.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েব দোকানের প্রতিটা "সাজান" একটা comparator: দাম, রেটিং, নতুন।</p><p class="for-en">Every "sort by" in a web shop is a comparator: price, rating, newest.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">খুব বড় সংখ্যায় <code>(a, b) -&gt; a - b</code> উপচে পড়ে। <code>Integer.compare(a, b)</code> নিন।</p><p class="for-en"><code>(a, b) -&gt; a - b</code> runs over with very big numbers. Use <code>Integer.compare(a, b)</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Comparator <span class="for-bn" lang="bn">তুলনার নিয়ম</span></dt><dd class="for-en">A sorting rule outside the class.</dd><dd class="for-bn" lang="bn">ক্লাসের বাইরে রাখা সাজানোর নিয়ম।</dd></div><div><dt>thenComparing() <span class="for-bn" lang="bn">তারপর তুলনা</span></dt><dd class="for-en">The second rule when the first says "equal".</dd><dd class="for-bn" lang="bn">প্রথমটা "সমান" বললে দ্বিতীয় নিয়ম।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-8">
+      <h2><span class="num">19.8</span> <span class="for-en t-en">Ready-made work: Collections</span> <span class="for-bn t-bn" lang="bn">তৈরি কাজ: Collections</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Collections</code> ক্লাস (শেষে s) সাজাতে, এলোমেলো করতে, উল্টাতে, সবচেয়ে বড়টা খুঁজতে, গুনতে পারে, আর এমন তালিকা বানাতে পারে যেটা কেউ বদলাতে পারে না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The class <code>Collections</code> (with an s) can sort, shuffle, reverse, find the biggest, count, and make a list that nobody may change.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Helpers.java">Helpers.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>Collections.unmodifiableList(orders)</code> দিলে বাইরের কেউ তালিকা পড়তে পারে, নষ্ট করতে পারে না।</p><p class="for-en">Give out <code>Collections.unmodifiableList(orders)</code>, and strangers can read your list but not spoil it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>binarySearch</code> শুধু সাজানো তালিকায় চলে।</p><p class="for-en"><code>binarySearch</code> works only in a sorted list.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Collections <span class="for-bn" lang="bn">কালেকশনের টুল</span></dt><dd class="for-en">Static helpers for lists, sets and maps.</dd><dd class="for-bn" lang="bn">তালিকা, সেট, ম্যাপের static সাহায্যকারী।</dd></div><div><dt>unmodifiable <span class="for-bn" lang="bn">বদলানো যায় না</span></dt><dd class="for-en">Readable, but every change throws an exception.</dd><dd class="for-bn" lang="bn">পড়া যায়, বদলাতে গেলে এক্সেপশন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-9">
+      <h2><span class="num">19.9</span> <span class="for-en t-en">Tools for arrays: Arrays</span> <span class="for-bn t-bn" lang="bn">অ্যারের টুল: Arrays</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Arrays.toString(a)</code> অ্যারে সুন্দর করে দেখায়। <code>sort</code>, <code>fill</code>, <code>equals</code>, <code>copyOf</code>, <code>asList</code> নিত্যদিনের কাজ করে। বড় অ্যারের জন্য আছে <code>parallelSort</code>, যেটা সব প্রসেসর লাগায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Arrays.toString(a)</code> shows an array nicely. <code>sort</code>, <code>fill</code>, <code>equals</code>, <code>copyOf</code> and <code>asList</code> do the usual work. For big arrays there is <code>parallelSort</code>, which uses all processors.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/ArrayTools.java">ArrayTools.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফিল্ড অ্যারে হলে নিজের <code>equals</code>-এ লাগে <code>Arrays.hashCode</code> আর <code>Arrays.equals</code>।</p><p class="for-en"><code>Arrays.hashCode</code> and <code>Arrays.equals</code> are what your own <code>equals</code> needs when a field is an array.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অ্যারে সরাসরি ছাপালে আসে <code>[I@1b6d3586</code>-এর মতো কিছু।</p><p class="for-en">Printing an array directly gives something like <code>[I@1b6d3586</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Arrays <span class="for-bn" lang="bn">অ্যারের টুল</span></dt><dd class="for-en">Static helpers for arrays.</dd><dd class="for-bn" lang="bn">অ্যারের static সাহায্যকারী।</dd></div><div><dt>deepToString() <span class="for-bn" lang="bn">ভেতরসহ দেখানো</span></dt><dd class="for-en">Shows arrays inside arrays, too.</dd><dd class="for-bn" lang="bn">ভেতরের অ্যারেও দেখায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s19-10">
+      <h2><span class="num">19.10</span> <span class="for-en t-en">Old-timers and Properties</span> <span class="for-bn t-bn" lang="bn">পুরোনোরা আর Properties</span></h2>
+      <div class="cv" data-kind="story" data-id="s19-10"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>১৯৯৮-এর আগে ছিল <code>Vector</code>, <code>Stack</code>, <code>Hashtable</code>, <code>Enumeration</code>। পুরোনো প্রোগ্রামে এখনো দেখবেন, তবে নিন <code>ArrayList</code>, <code>ArrayDeque</code>, <code>HashMap</code>, <code>Iterator</code>। একটা এখনো কাজের: <code>Properties</code>, সেটিংয়ের ম্যাপ, ফাইলে রাখা যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Before 1998 there were <code>Vector</code>, <code>Stack</code>, <code>Hashtable</code> and <code>Enumeration</code>. You still meet them in old programs, but take <code>ArrayList</code>, <code>ArrayDeque</code>, <code>HashMap</code> and <code>Iterator</code>. One is still useful: <code>Properties</code>, a map of settings that can be stored in a file.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s19-10"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/OldTimers.java">OldTimers.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Spring-এর <code>application.properties</code>, যেখানে <code>server.port=8080</code>-এর মতো লাইন, ঠিক এই ফরম্যাট।</p><p class="for-en">Spring's <code>application.properties</code> with lines like <code>server.port=8080</code> is exactly this format.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পুরোনোগুলো প্রতি ধাপে তালা দেয়, তাই ধীর।</p><p class="for-en">The old ones lock at every step and are slow for it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>legacy classes <span class="for-bn" lang="bn">পুরোনো ক্লাস</span></dt><dd class="for-en">Vector, Stack, Hashtable, Enumeration, Dictionary.</dd><dd class="for-bn" lang="bn">Vector, Stack, Hashtable, Enumeration, Dictionary।</dd></div><div><dt>Properties <span class="for-bn" lang="bn">প্রোপার্টিজ</span></dt><dd class="for-en">Settings as pairs of texts, storable in a file.</dd><dd class="for-bn" lang="bn">লেখার জোড়া হিসেবে সেটিং, ফাইলে রাখা যায়।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch18/">&larr; java.lang: the tools you always have</a><a class="btn" href="../ch20/">Next: More helpers: java.util &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

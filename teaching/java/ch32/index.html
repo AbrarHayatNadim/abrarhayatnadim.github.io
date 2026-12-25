@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 32: The Swing toolbox | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 32: The Swing toolbox, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 32</div>
+      <h1>The Swing toolbox</h1>
+      <div class="role for-bn" lang="bn">Swing-এর টুলের বাক্স</div>
+      <p class="for-bn" lang="bn">লেবেল, ঘর, বোতাম, ট্যাব, তালিকা, গাছ, টেবিল।</p><p class="for-en">Labels, fields, buttons, tabs, lists, trees and tables.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>4 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s32-1"><b>32.1</b> <span class="for-en">Labels with pictures, and text fields</span> <span class="for-bn t-bn" lang="bn">ছবিসহ লেবেল, আর লেখার ঘর</span></a></li><li><a href="#s32-2"><b>32.2</b> <span class="for-en">Four kinds of buttons</span> <span class="for-bn t-bn" lang="bn">চার রকমের বোতাম</span></a></li><li><a href="#s32-3"><b>32.3</b> <span class="for-en">Tabs, scrolling, lists, drop-downs</span> <span class="for-bn t-bn" lang="bn">ট্যাব, স্ক্রল, তালিকা, ড্রপ-ডাউন</span></a></li><li><a href="#s32-4"><b>32.4</b> <span class="for-en">Trees and tables</span> <span class="for-bn t-bn" lang="bn">গাছ আর টেবিল</span></a></li></ol></details>
+    <article class="topic" id="s32-1">
+      <h2><span class="num">32.1</span> <span class="for-en t-en">Labels with pictures, and text fields</span> <span class="for-bn t-bn" lang="bn">ছবিসহ লেবেল, আর লেখার ঘর</span></h2>
+      <div class="cv" data-kind="story" data-id="s32-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>JLabel</code> লেখা আর ছবি (<code>ImageIcon</code>) দেখাতে পারে। <code>JTextField</code> এক লাইন নেয়; Enter দিলে ActionEvent, আর <code>getText()</code> দিয়ে পড়া।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>JLabel</code> can show text and a picture (<code>ImageIcon</code>). A <code>JTextField</code> takes one line; Enter gives an ActionEvent, and <code>getText()</code> reads it.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.image.BufferedImage;
+import javax.swing.*;
+
+public class Greeting {
+    private static Icon heart() {
+        BufferedImage b = new BufferedImage(40, 40, BufferedImage.TYPE_INT_ARGB);
+        Graphics g = b.getGraphics();
+        g.setColor(new Color(192, 57, 43));
+        g.fillOval(2, 4, 20, 20);
+        g.fillOval(18, 4, 20, 20);
+        g.fillPolygon(new int[] {4, 20, 36}, new int[] {19, 38, 19}, 3);
+        return new ImageIcon(b);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            JFrame f = new JFrame("Greeting");
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            f.setLayout(new FlowLayout());
+            JTextField name = new JTextField(14);
+            JLabel answer = new JLabel("type a name", heart(), JLabel.CENTER);
+            name.addActionListener(e -&gt;             // Enter was pressed
+                answer.setText("Hello, " + name.getText() + "!"));
+            f.add(name);
+            f.add(answer);
+            f.setSize(340, 120);
+            f.setVisible(true);
+        });
+    }
+}</pre><figure class="shot"><img loading="lazy" width="340" height="120" src="../assets/shots/Greeting-1.png" alt="Waiting for a name."><figcaption class="for-bn" lang="bn">নামের অপেক্ষায়।</figcaption><figcaption class="for-en">Waiting for a name.</figcaption></figure><figure class="shot"><img loading="lazy" width="340" height="120" src="../assets/shots/Greeting-2.png" alt="After &quot;Rina&quot; and Enter."><figcaption class="for-bn" lang="bn">"Rina" আর Enter-এর পরে।</figcaption><figcaption class="for-en">After "Rina" and Enter.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Greeting.java">Greeting.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">JLabel-এর লেখা HTML-ও হতে পারে: <code>"&lt;html&gt;&lt;b&gt;bold&lt;/b&gt;"</code>।</p><p class="for-en">Text in a JLabel may even be HTML: <code>"&lt;html&gt;&lt;b&gt;bold&lt;/b&gt;"</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>getText()</code> সবসময় লেখা। হিসাবের জন্য <code>Integer.parseInt</code>, আর ভুলটা ধরুন।</p><p class="for-en"><code>getText()</code> is always text. For calculating use <code>Integer.parseInt</code> and catch the error.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JLabel, ImageIcon <span class="for-bn" lang="bn">ছবিসহ লেবেল</span></dt><dd class="for-en">Text with a picture.</dd><dd class="for-bn" lang="bn">ছবিসহ লেখা।</dd></div><div><dt>JTextField <span class="for-bn" lang="bn">লেখার ঘর</span></dt><dd class="for-en">One line of input.</dd><dd class="for-bn" lang="bn">এক লাইনের ইনপুট।</dd></div></dl>
+    </article>
+    <article class="topic" id="s32-2">
+      <h2><span class="num">32.2</span> <span class="for-en t-en">Four kinds of buttons</span> <span class="for-bn t-bn" lang="bn">চার রকমের বোতাম</span></h2>
+      <div class="cv" data-kind="story" data-id="s32-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>JButton</code> ক্লিক হয়। <code>JToggleButton</code> পরের ক্লিক পর্যন্ত চাপা থাকে। <code>JCheckBox</code> হলো টিক। <code>JRadioButton</code>-গুলো এক <code>ButtonGroup</code>-এর, শুধু একটা চালু থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>JButton</code> clicks. <code>JToggleButton</code> stays pressed until the next click. <code>JCheckBox</code> is a tick. <code>JRadioButton</code>s belong to a <code>ButtonGroup</code>, and only one of them is on.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import javax.swing.*;
+
+public class FourButtons {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            JFrame f = new JFrame("Four kinds of buttons");
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            f.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 8));
+            JTextArea log = new JTextArea(5, 28);
+
+            JButton b = new JButton("Ring");
+            b.addActionListener(e -&gt; log.append("ding!\n"));
+            JToggleButton t = new JToggleButton("Quiet");
+            t.addItemListener(e -&gt; log.append("quiet: " + t.isSelected() + "\n"));
+            JCheckBox c = new JCheckBox("Sugar");
+            c.addItemListener(e -&gt; log.append("sugar: " + c.isSelected() + "\n"));
+            f.add(b);
+            f.add(t);
+            f.add(c);
+
+            ButtonGroup g = new ButtonGroup();      // only one of them
+            for (String s : new String[] {"tea", "coffee", "milk"}) {
+                JRadioButton r = new JRadioButton(s);
+                r.addActionListener(e -&gt; log.append("drink: " + e.getActionCommand() + "\n"));
+                g.add(r);
+                f.add(r);
+            }
+            f.add(new JScrollPane(log));
+            f.setSize(350, 210);
+            f.setVisible(true);
+        });
+    }
+}</pre><figure class="shot"><img loading="lazy" width="350" height="210" src="../assets/shots/FourButtons-1.png" alt="Before."><figcaption class="for-bn" lang="bn">আগে।</figcaption><figcaption class="for-en">Before.</figcaption></figure><figure class="shot"><img loading="lazy" width="350" height="210" src="../assets/shots/FourButtons-2.png" alt="Each button was used once."><figcaption class="for-bn" lang="bn">প্রতিটা বোতাম একবার করে।</figcaption><figcaption class="for-en">Each button was used once.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/FourButtons.java">FourButtons.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লেখার প্রোগ্রামের "B" হলো টগল বোতাম: বোল্ড চালু কি না দেখায়।</p><p class="for-en">"B" for bold in a text program is a toggle button: it shows whether bold is on.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>ButtonGroup</code> দেখা যায় না, উইন্ডোতেও যোগ হয় না। বোতামগুলো একে একে যোগ করুন।</p><p class="for-en">A <code>ButtonGroup</code> is not visible and is not added to the window. Add each button.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JToggleButton <span class="for-bn" lang="bn">টগল বোতাম</span></dt><dd class="for-en">On until the next click.</dd><dd class="for-bn" lang="bn">পরের ক্লিক পর্যন্ত চালু।</dd></div><div><dt>JCheckBox, JRadioButton <span class="for-bn" lang="bn">টিক, একটাই</span></dt><dd class="for-en">Several possible; exactly one.</dd><dd class="for-bn" lang="bn">কয়েকটা চলে; ঠিক একটা।</dd></div><div><dt>ButtonGroup <span class="for-bn" lang="bn">বোতামের দল</span></dt><dd class="for-en">Sees to it that only one is on.</dd><dd class="for-bn" lang="bn">দেখে যেন একটাই চালু থাকে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s32-3">
+      <h2><span class="num">32.3</span> <span class="for-en t-en">Tabs, scrolling, lists, drop-downs</span> <span class="for-bn t-bn" lang="bn">ট্যাব, স্ক্রল, তালিকা, ড্রপ-ডাউন</span></h2>
+      <div class="cv" data-kind="story" data-id="s32-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>JTabbedPane</code> ফোল্ডারের মতো ট্যাব দিয়ে পাতা একটার পেছনে আরেকটা রাখে। <code>JScrollPane</code> যেকোনো কিছুকে স্ক্রল বার দেয়। <code>JList</code> অনেক লাইন দেখায়, <code>JComboBox</code> শুধু বাছাটা, ক্লিকে খোলে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>JTabbedPane</code> puts pages behind each other, with tabs as in a folder. <code>JScrollPane</code> gives anything scroll bars. <code>JList</code> shows many entries, <code>JComboBox</code> only the chosen one and opens when clicked.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import javax.swing.*;
+
+public class Tabs {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            JFrame f = new JFrame("Tabs, list and combo box");
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            JTabbedPane tabs = new JTabbedPane();
+
+            JList&lt;String&gt; fruit = new JList&lt;&gt;(new String[] {"mango", "lychee",
+                "guava", "banana", "papaya", "jackfruit", "pineapple"});
+            fruit.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+            JLabel chosen = new JLabel("nothing chosen");
+            fruit.addListSelectionListener(e -&gt;
+                chosen.setText("chosen: " + fruit.getSelectedValue()));
+            JPanel one = new JPanel(new BorderLayout());
+            one.add(new JScrollPane(fruit));
+            one.add(chosen, BorderLayout.SOUTH);
+
+            JPanel two = new JPanel();
+            JComboBox&lt;String&gt; city = new JComboBox&lt;&gt;(
+                new String[] {"Dhaka", "Khulna", "Sylhet", "Rajshahi"});
+            two.add(new JLabel("City:"));
+            two.add(city);
+
+            tabs.addTab("Fruit", one);
+            tabs.addTab("City", two);
+            f.add(tabs);
+            f.setSize(300, 150);
+            f.setVisible(true);
+        });
+    }
+}</pre><figure class="shot"><img loading="lazy" width="300" height="150" src="../assets/shots/Tabs-1.png" alt="First tab: a list with a scroll bar."><figcaption class="for-bn" lang="bn">প্রথম ট্যাব: স্ক্রল বারসহ তালিকা।</figcaption><figcaption class="for-en">First tab: a list with a scroll bar.</figcaption></figure><figure class="shot"><img loading="lazy" width="300" height="150" src="../assets/shots/Tabs-2.png" alt="Lychee was chosen."><figcaption class="for-bn" lang="bn">লিচু বাছা হলো।</figcaption><figcaption class="for-en">Lychee was chosen.</figcaption></figure><figure class="shot"><img loading="lazy" width="300" height="150" src="../assets/shots/Tabs-3.png" alt="Second tab: a combo box, opened."><figcaption class="for-bn" lang="bn">দ্বিতীয় ট্যাব: খোলা কম্বো বক্স।</figcaption><figcaption class="for-en">Second tab: a combo box, opened.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Tabs.java">Tabs.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রায় সব প্রোগ্রামের সেটিং উইন্ডো: ওপরে ট্যাব, ভেতরে তালিকা আর ড্রপ-ডাউন।</p><p class="for-en">The settings window of nearly every program: tabs above, and in them lists and drop-downs.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>JList</code>-এর নিজের স্ক্রল বার নেই। <code>JScrollPane</code>-এ রাখুন।</p><p class="for-en">A <code>JList</code> has no scroll bars of its own. Put it into a <code>JScrollPane</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JTabbedPane <span class="for-bn" lang="bn">ট্যাব</span></dt><dd class="for-en">Pages behind each other with tabs.</dd><dd class="for-bn" lang="bn">ট্যাবসহ একটার পেছনে আরেকটা পাতা।</dd></div><div><dt>JScrollPane <span class="for-bn" lang="bn">স্ক্রল করা জানালা</span></dt><dd class="for-en">Gives scroll bars to what is inside.</dd><dd class="for-bn" lang="bn">ভেতরের জিনিসকে স্ক্রল বার দেয়।</dd></div><div><dt>JList, JComboBox <span class="for-bn" lang="bn">তালিকা, ড্রপ-ডাউন</span></dt><dd class="for-en">Many visible; one visible that opens.</dd><dd class="for-bn" lang="bn">অনেক দেখা যায়; একটা, ক্লিকে খোলে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s32-4">
+      <h2><span class="num">32.4</span> <span class="for-en t-en">Trees and tables</span> <span class="for-bn t-bn" lang="bn">গাছ আর টেবিল</span></h2>
+      <div class="cv" data-kind="story" data-id="s32-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>JTree</code> দেখায় জিনিসের ভেতর জিনিস, যেমন ফোল্ডার। নোড দিয়ে গড়া। <code>JTable</code> সারি আর কলাম দেখায়; ব্যবহারকারী কলামের চওড়া বদলাতে পারে, ঘরও লিখতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>JTree</code> shows things that contain things, such as folders. It is built from nodes. <code>JTable</code> shows rows and columns; the user can change the width of the columns and even edit the cells.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import javax.swing.*;
+import javax.swing.tree.DefaultMutableTreeNode;
+
+public class TreeTable {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            JFrame f = new JFrame("Tree and table");
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            f.setLayout(new GridLayout(1, 2, 6, 0));
+
+            DefaultMutableTreeNode house = new DefaultMutableTreeNode("house");
+            DefaultMutableTreeNode kitchen = new DefaultMutableTreeNode("kitchen");
+            kitchen.add(new DefaultMutableTreeNode("pot"));
+            kitchen.add(new DefaultMutableTreeNode("stove"));
+            DefaultMutableTreeNode bedroom = new DefaultMutableTreeNode("bedroom");
+            bedroom.add(new DefaultMutableTreeNode("bed"));
+            house.add(kitchen);
+            house.add(bedroom);
+            JTree tree = new JTree(house);
+
+            Object[][] rows = {{"rice", 60, "kg"}, {"oil", 180, "liter"},
+                {"egg", 12, "piece"}, {"salt", 40, "kg"}};
+            JTable table = new JTable(rows, new String[] {"What", "Taka", "Per"});
+
+            f.add(new JScrollPane(tree));
+            f.add(new JScrollPane(table));
+            f.setSize(460, 200);
+            f.setVisible(true);
+        });
+    }
+}</pre><figure class="shot"><img loading="lazy" width="460" height="200" src="../assets/shots/TreeTable-1.png" alt="A tree on the left, a table on the right."><figcaption class="for-bn" lang="bn">বাঁয়ে গাছ, ডানে টেবিল।</figcaption><figcaption class="for-en">A tree on the left, a table on the right.</figcaption></figure><figure class="shot"><img loading="lazy" width="460" height="200" src="../assets/shots/TreeTable-2.png" alt="The kitchen has been opened."><figcaption class="for-bn" lang="bn">রান্নাঘর খোলা হলো।</figcaption><figcaption class="for-en">The kitchen has been opened.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/TreeTable.java">TreeTable.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">আসল তথ্যের জন্য নিজের <code>TableModel</code> লিখুন। তখন টেবিল সরাসরি অর্ডারের তালিকা থেকে পড়ে।</p><p class="for-en">For real data write your own <code>TableModel</code>. Then the table reads directly from your list of orders.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>JScrollPane</code> ছাড়া টেবিলে কলামের শিরোনাম থাকে না।</p><p class="for-en">Without a <code>JScrollPane</code> the table has no column titles.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JTree <span class="for-bn" lang="bn">গাছ</span></dt><dd class="for-en">Shows things inside things.</dd><dd class="for-bn" lang="bn">জিনিসের ভেতর জিনিস দেখায়।</dd></div><div><dt>node, root, leaf <span class="for-bn" lang="bn">নোড, মূল, পাতা</span></dt><dd class="for-en">A point of the tree, its beginning, its end.</dd><dd class="for-bn" lang="bn">গাছের একটা বিন্দু, শুরু, শেষ।</dd></div><div><dt>JTable, TableModel <span class="for-bn" lang="bn">টেবিল ও তার তথ্য</span></dt><dd class="for-en">Rows and columns, and where they come from.</dd><dd class="for-bn" lang="bn">সারি-কলাম, আর সেগুলো কোথা থেকে আসে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch31/">&larr; Swing: nicer windows</a><a class="btn" href="../ch33/">Next: Menus in Swing &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

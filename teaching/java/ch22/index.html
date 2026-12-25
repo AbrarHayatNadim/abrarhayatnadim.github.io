@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 22: The newer way with files: NIO | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 22: The newer way with files: NIO, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 22</div>
+      <h1>The newer way with files: NIO</h1>
+      <div class="role for-bn" lang="bn">ফাইলের নতুন উপায়: NIO</div>
+      <p class="for-bn" lang="bn">Path, এক লাইনে ফাইলের কাজ, বাফার আর চ্যানেল।</p><p class="for-en">Paths, one-line file work, buffers and channels.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>3 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s22-1"><b>22.1</b> <span class="for-en">Path and Files: file work in one line</span> <span class="for-bn t-bn" lang="bn">Path ও Files: এক লাইনে ফাইলের কাজ</span></a></li><li><a href="#s22-2"><b>22.2</b> <span class="for-en">A folder with everything below</span> <span class="for-bn t-bn" lang="bn">ফোল্ডার আর তার নিচের সব</span></a></li><li><a href="#s22-3"><b>22.3</b> <span class="for-en">Buffers and channels</span> <span class="for-bn t-bn" lang="bn">বাফার ও চ্যানেল</span></a></li></ol></details>
+    <article class="topic" id="s22-1">
+      <h2><span class="num">22.1</span> <span class="for-en t-en">Path and Files: file work in one line</span> <span class="for-bn t-bn" lang="bn">Path ও Files: এক লাইনে ফাইলের কাজ</span></h2>
+      <div class="cv" data-kind="story" data-id="s22-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Path</code> হলো নতুন ঠিকানা, আর কাজ করে <code>Files</code> ক্লাস: পুরো ফাইল লেখা, সব লাইন পড়া, কপি, সরানো, মোছা, মাপ দেখা। প্রতিটা এক লাইন। ভুল আসে পরিষ্কার এক্সেপশন হয়ে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Path</code> is the new address, and the class <code>Files</code> does the work: write a whole file, read all lines, copy, move, delete, ask for the size. Each is one line. Errors come as clear exceptions.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s22-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/NewFiles.java">NewFiles.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">নতুন প্রোগ্রামে <code>File</code>-এর বদলে এটা নিন। <code>Files.readString(path)</code> একাই পুরোনো দশ লাইনের কাজ করে।</p><p class="for-en">In new programs take this instead of <code>File</code>. <code>Files.readString(path)</code> alone replaces ten lines of old code.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>Files.readAllLines</code> পুরো ফাইল মেমরিতে তোলে। বিশাল ফাইলে <code>Files.lines</code> নিন।</p><p class="for-en"><code>Files.readAllLines</code> takes the whole file into memory. For huge files use <code>Files.lines</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Path <span class="for-bn" lang="bn">পাথ</span></dt><dd class="for-en">The address of a file, the modern way.</dd><dd class="for-bn" lang="bn">ফাইলের ঠিকানা, আধুনিক উপায়।</dd></div><div><dt>Files <span class="for-bn" lang="bn">ফাইলের কর্মী</span></dt><dd class="for-en">Static methods for all file work.</dd><dd class="for-bn" lang="bn">সব ফাইলের কাজের static মেথড।</dd></div></dl>
+    </article>
+    <article class="topic" id="s22-2">
+      <h2><span class="num">22.2</span> <span class="for-en t-en">A folder with everything below</span> <span class="for-bn t-bn" lang="bn">ফোল্ডার আর তার নিচের সব</span></h2>
+      <div class="cv" data-kind="story" data-id="s22-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Files.newDirectoryStream</code> ফোল্ডারের তালিকা দেয়, <code>Files.walk</code> নিচের সব ফোল্ডারেও যায়। <code>Files.readAttributes</code> মাপ, সময়, ধরন বলে। পাথ জোড়া ও গোছানো যায়: <code>resolve</code>, <code>normalize</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Files.newDirectoryStream</code> lists a folder, <code>Files.walk</code> goes through all folders below as well. <code>Files.readAttributes</code> tells size, times and kind. Paths can be joined and tidied: <code>resolve</code>, <code>normalize</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s22-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Walk.java">Walk.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ব্যাকআপ প্রোগ্রাম এভাবেই হাঁটে: গতকালের পর বদলানো প্রতিটা ফাইল কপি হয়।</p><p class="for-en">Backup programs walk like this: every file changed since yesterday is copied.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>Files.walk</code> ফোল্ডার খোলা রাখে। <code>try ( )</code>-এ রাখুন।</p><p class="for-en"><code>Files.walk</code> holds the folder open. Put it into <code>try ( )</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Files.walk() <span class="for-bn" lang="bn">সব ফোল্ডারে হাঁটা</span></dt><dd class="for-en">Visits a folder and everything below it.</dd><dd class="for-bn" lang="bn">ফোল্ডার আর নিচের সবকিছুতে যায়।</dd></div><div><dt>file attributes <span class="for-bn" lang="bn">ফাইলের তথ্য</span></dt><dd class="for-en">Size, times, kind.</dd><dd class="for-bn" lang="bn">মাপ, সময়, ধরন।</dd></div><div><dt>resolve(), normalize() <span class="for-bn" lang="bn">পাথ জোড়া, গোছানো</span></dt><dd class="for-en">Join paths, remove <code>..</code>.</dd><dd class="for-bn" lang="bn">পাথ জোড়ে, <code>..</code> সরায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s22-3">
+      <h2><span class="num">22.3</span> <span class="for-en t-en">Buffers and channels</span> <span class="for-bn t-bn" lang="bn">বাফার ও চ্যানেল</span></h2>
+      <div class="cv" data-kind="story" data-id="s22-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>চ্যানেল হলো ফাইল বা নেটওয়ার্কে যাওয়ার রাস্তা, বাফার হলো ঠেলাগাড়ি। গাড়ি ভরেন, <code>flip()</code> দিয়ে ঘোরান, খালি করেন। ম্যাপ করা বাফার আরও দ্রুত: ফাইল যেন মেমরির একটা টুকরো।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A channel is a road to a file or network, a buffer is the cart. You fill the cart, turn it round with <code>flip()</code>, and unload. A mapped buffer is even quicker: the file looks like a piece of memory.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s22-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Channels.java">Channels.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দশ হাজার খোলা সংযোগের সার্ভার চ্যানেল আর <code>Selector</code> ব্যবহার করে: এক থ্রেড সবাইকে দেখে।</p><p class="for-en">Servers with ten thousand open connections use channels with a <code>Selector</code>: one thread looks after them all.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>flip()</code> ভুলে যাওয়া: তখন তথ্যের পেছনের খালি অংশ পড়া হয়।</p><p class="for-en">Forgetting <code>flip()</code>: then you read the empty part behind the data.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>buffer: position, limit <span class="for-bn" lang="bn">বাফার: জায়গা, সীমা</span></dt><dd class="for-en">Where we are, and where the data ends.</dd><dd class="for-bn" lang="bn">এখন কোথায়, আর তথ্যের শেষ কোথায়।</dd></div><div><dt>channel <span class="for-bn" lang="bn">চ্যানেল</span></dt><dd class="for-en">An open way to a file or a network.</dd><dd class="for-bn" lang="bn">ফাইল বা নেটওয়ার্কের খোলা পথ।</dd></div><div><dt>selector <span class="for-bn" lang="bn">সিলেক্টর</span></dt><dd class="for-en">One thread watches many channels.</dd><dd class="for-bn" lang="bn">এক থ্রেড অনেক চ্যানেল দেখে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch21/">&larr; Files and streams: java.io</a><a class="btn" href="../ch23/">Next: Networking: computers talking &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

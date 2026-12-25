@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 20: More helpers: java.util | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 20: More helpers: java.util, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 20</div>
+      <h1>More helpers: java.util</h1>
+      <div class="role for-bn" lang="bn">আরও সাহায্যকারী: java.util</div>
+      <p class="for-bn" lang="bn">তারিখ, এলোমেলো সংখ্যা, ইনপুট পড়া, সুন্দর ছাপা, আর যে বাক্স খালি হতে পারে।</p><p class="for-en">Dates, random numbers, reading input, neat printing, and the box that may be empty.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>7 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s20-1"><b>20.1</b> <span class="for-en">Cutting words and rows of bits</span> <span class="for-bn t-bn" lang="bn">শব্দ কাটা আর বিটের সারি</span></a></li><li><a href="#s20-2"><b>20.2</b> <span class="for-en">A box that may be empty: Optional</span> <span class="for-bn t-bn" lang="bn">যে বাক্স খালি হতে পারে: Optional</span></a></li><li><a href="#s20-3"><b>20.3</b> <span class="for-en">Date, Calendar, Locale and money</span> <span class="for-bn t-bn" lang="bn">Date, Calendar, Locale ও টাকা</span></a></li><li><a href="#s20-4"><b>20.4</b> <span class="for-en">Dice and alarm clock: Random and Timer</span> <span class="for-bn t-bn" lang="bn">ছক্কা আর অ্যালার্ম: Random ও Timer</span></a></li><li><a href="#s20-5"><b>20.5</b> <span class="for-en">Neat forms: Formatter</span> <span class="for-bn t-bn" lang="bn">সুন্দর ফর্ম: Formatter</span></a></li><li><a href="#s20-6"><b>20.6</b> <span class="for-en">The patient reader: Scanner</span> <span class="for-bn t-bn" lang="bn">ধৈর্যশীল পাঠক: Scanner</span></a></li><li><a href="#s20-7"><b>20.7</b> <span class="for-en">One program, many languages: ResourceBundle</span> <span class="for-bn t-bn" lang="bn">এক প্রোগ্রাম, অনেক ভাষা: ResourceBundle</span></a></li></ol></details>
+    <article class="topic" id="s20-1">
+      <h2><span class="num">20.1</span> <span class="for-en t-en">Cutting words and rows of bits</span> <span class="for-bn t-bn" lang="bn">শব্দ কাটা আর বিটের সারি</span></h2>
+      <div class="cv" data-kind="story" data-id="s20-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>StringTokenizer</code> আপনার বলা চিহ্নে লেখা টুকরো করে। এটা পুরোনো উপায়; নতুনটা <code>split</code>। <code>BitSet</code> হলো হ্যাঁ-না সুইচের লম্বা সারি, জায়গা খুব কম নেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>StringTokenizer</code> cuts a text into pieces at signs you name. It is the old way; <code>split</code> is the newer one. A <code>BitSet</code> is a long row of yes-or-no switches that takes very little space.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s20-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Pieces2.java">Pieces2.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">BitSet-এ দশ লাখ "দেখেছি কি না" উত্তর ধরে প্রায় ১২৫ কেবিতে।</p><p class="for-en">One million "seen or not seen" answers fit into about 125 KB with a BitSet.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পাশাপাশি দুই চিহ্ন: StringTokenizer খালি টুকরো বাদ দেয়, <code>split</code> রাখে।</p><p class="for-en">Two separators in a row: a StringTokenizer skips the empty piece, <code>split</code> keeps it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>token <span class="for-bn" lang="bn">টোকেন</span></dt><dd class="for-en">One piece of a cut text.</dd><dd class="for-bn" lang="bn">কাটা লেখার একটা টুকরো।</dd></div><div><dt>BitSet <span class="for-bn" lang="bn">বিটসেট</span></dt><dd class="for-en">A row of bits that grows by itself.</dd><dd class="for-bn" lang="bn">নিজে বাড়া বিটের সারি।</dd></div></dl>
+    </article>
+    <article class="topic" id="s20-2">
+      <h2><span class="num">20.2</span> <span class="for-en t-en">A box that may be empty: Optional</span> <span class="for-bn t-bn" lang="bn">যে বাক্স খালি হতে পারে: Optional</span></h2>
+      <div class="cv" data-kind="story" data-id="s20-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>যে মেথড হয়তো কিছু পাবে না, সে <code>null</code> না দিয়ে দিক <code>Optional</code>: একটা বাক্স, গায়ে লেখা "খালি হতে পারে"। জিজ্ঞেস করুন <code>isPresent()</code>, বা সঙ্গে সঙ্গে বলুন না থাকলে কী হবে: <code>orElse("nobody")</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A method that perhaps finds nothing should not return <code>null</code>, but an <code>Optional</code>: a box that says on the outside "maybe empty". You ask <code>isPresent()</code>, or say at once what to do otherwise: <code>orElse("nobody")</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s20-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Maybe.java">Maybe.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Spring-এ <code>customers.findById(7)</code> দেয় Optional। "পাওয়া যায়নি" ভুলে যাওয়ার উপায় নেই।</p><p class="for-en"><code>customers.findById(7)</code> in Spring returns an Optional. You can't forget the case "not found".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">খালি বাক্সে <code>get()</code> দিলে <code>NoSuchElementException</code>।</p><p class="for-en"><code>get()</code> on an empty box throws <code>NoSuchElementException</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Optional <span class="for-bn" lang="bn">হয়তো আছে</span></dt><dd class="for-en">A box that holds a value or nothing.</dd><dd class="for-bn" lang="bn">যে বাক্সে মান আছে, বা নেই।</dd></div><div><dt>orElse() <span class="for-bn" lang="bn">নইলে এটা</span></dt><dd class="for-en">The value to take if the box is empty.</dd><dd class="for-bn" lang="bn">বাক্স খালি হলে যে মান নেবেন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s20-3">
+      <h2><span class="num">20.3</span> <span class="for-en t-en">Date, Calendar, Locale and money</span> <span class="for-bn t-bn" lang="bn">Date, Calendar, Locale ও টাকা</span></h2>
+      <div class="cv" data-kind="story" data-id="s20-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Date</code> একটা মুহূর্ত, <code>Calendar</code> সেটা বছর, মাস, দিনে ভাগ করে, হিসাবও পারে। <code>TimeZone</code> অন্য জায়গার সময় জানে। <code>Locale</code> বলে কোন দেশ আর ভাষার জন্য ছাপা হবে। নতুন প্রোগ্রামে <code>java.time</code> নিন (৩০.৫)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Date</code> is a moment, <code>Calendar</code> splits it into year, month and day and can calculate. <code>TimeZone</code> knows the time in other places. <code>Locale</code> says for which country and language something is printed. For new programs take <code>java.time</code> (30.5).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s20-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/OldDates.java">OldDates.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">একই সংখ্যা ইংরেজিতে 1,234.5, জার্মানে 1.234,5। ঠিক করে Locale।</p><p class="for-en">The same number is 1,234.5 in English and 1.234,5 in German. Locale decides.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>Calendar</code>-এ মাস গোনা ০ থেকে: ডিসেম্বর ১১।</p><p class="for-en">In <code>Calendar</code> months count from 0: December is 11.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Date, Calendar <span class="for-bn" lang="bn">তারিখ, ক্যালেন্ডার</span></dt><dd class="for-en">The old classes for time.</dd><dd class="for-bn" lang="bn">সময়ের পুরোনো ক্লাস।</dd></div><div><dt>TimeZone <span class="for-bn" lang="bn">সময় অঞ্চল</span></dt><dd class="for-en">The clock of a region.</dd><dd class="for-bn" lang="bn">কোনো অঞ্চলের ঘড়ি।</dd></div><div><dt>Locale <span class="for-bn" lang="bn">দেশ ও ভাষা</span></dt><dd class="for-en">How numbers, dates and texts look somewhere.</dd><dd class="for-bn" lang="bn">কোথায় সংখ্যা, তারিখ, লেখা কেমন দেখায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s20-4">
+      <h2><span class="num">20.4</span> <span class="for-en t-en">Dice and alarm clock: Random and Timer</span> <span class="for-bn t-bn" lang="bn">ছক্কা আর অ্যালার্ম: Random ও Timer</span></h2>
+      <div class="cv" data-kind="story" data-id="s20-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Random</code> ছক্কা মারে: <code>nextInt(6) + 1</code>। একই সিড দিলে একই সারি আবার আসে। <code>Timer</code> একটা <code>TimerTask</code> পরে করে, একবার বা বারবার।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Random</code> throws dice: <code>nextInt(6) + 1</code>. With the same seed the same row comes again. A <code>Timer</code> does a <code>TimerTask</code> later, once or again and again.</p></div>
+      </div>
+      <pre class="plain">import java.util.*;
+
+public class DiceTimer {
+    public static void main(String[] args) throws InterruptedException {
+        Random a = new Random(42), b = new Random(42);
+        boolean same = true;
+        for (int i = 0; i &lt; 5; i++) {
+            int x = a.nextInt(6) + 1, y = b.nextInt(6) + 1;
+            same = same &amp;&amp; x == y &amp;&amp; x &gt;= 1 &amp;&amp; x &lt;= 6;
+        }
+        System.out.println("same seed, same dice: " + same);
+
+        Timer t = new Timer();
+        t.schedule(new TimerTask() {
+            int n = 0;
+            @Override
+            public void run() {
+                System.out.println("ring " + ++n);
+                if (n == 3)
+                    cancel();               // this job is over
+            }
+        }, 50, 50);                         // first after 50 ms, then every 50
+        Thread.sleep(400);
+        t.cancel();                         // the clock, too
+        System.out.println("quiet");
+    }
+}</pre><pre class="plain res">same seed, same dice: true
+ring 1
+ring 2
+ring 3
+quiet
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/DiceTimer.java">DiceTimer.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পাসওয়ার্ড আর লটারির জন্য <code>SecureRandom</code> নিন। <code>Random</code> আগাম বলা যায়।</p><p class="for-en">For passwords and lottery numbers use <code>SecureRandom</code>. <code>Random</code> can be predicted.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>cancel()</code> না ডাকা পর্যন্ত Timer প্রোগ্রামকে চালু রাখে।</p><p class="for-en">A Timer keeps the program alive until you call <code>cancel()</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Random <span class="for-bn" lang="bn">র‍্যান্ডম</span></dt><dd class="for-en">Makes numbers that look like chance.</dd><dd class="for-bn" lang="bn">দেখতে এলোমেলো সংখ্যা বানায়।</dd></div><div><dt>Timer, TimerTask <span class="for-bn" lang="bn">টাইমার</span></dt><dd class="for-en">A clock and the job it does later.</dd><dd class="for-bn" lang="bn">ঘড়ি, আর পরে করার কাজ।</dd></div></dl>
+    </article>
+    <article class="topic" id="s20-5">
+      <h2><span class="num">20.5</span> <span class="for-en t-en">Neat forms: Formatter</span> <span class="for-bn t-bn" lang="bn">সুন্দর ফর্ম: Formatter</span></h2>
+      <div class="cv" data-kind="story" data-id="s20-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>String.format</code> আর <code>printf</code> একই চিহ্ন ব্যবহার করে। <code>%d</code> পূর্ণ সংখ্যা, <code>%.2f</code> দশমিকের পর দুই ঘর, <code>%s</code> লেখা, <code>%n</code> নতুন লাইন। <code>%</code> আর অক্ষরের মাঝে বসে ঘরের মাপ, বাঁয়ের জন্য <code>-</code>, শূন্যের জন্য <code>0</code>, হাজারের জন্য <code>,</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>String.format</code> and <code>printf</code> use the same signs. <code>%d</code> whole numbers, <code>%.2f</code> two digits after the point, <code>%s</code> text, <code>%n</code> new line. Between <code>%</code> and the letter you can put a width, <code>-</code> for left, <code>0</code> for zeros, <code>,</code> for thousands.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s20-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Forms.java">Forms.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ইনভয়েস নম্বর <code>String.format("INV-%05d", 42)</code> দেয় INV-00042।</p><p class="for-en">Invoice number <code>String.format("INV-%05d", 42)</code> gives INV-00042.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">double-এর সঙ্গে <code>%d</code> দিলে <code>IllegalFormatConversionException</code>।</p><p class="for-en"><code>%d</code> with a double throws <code>IllegalFormatConversionException</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>format specifier <span class="for-bn" lang="bn">ফর্মের চিহ্ন</span></dt><dd class="for-en"><code>%</code> + width + letter.</dd><dd class="for-bn" lang="bn"><code>%</code> + মাপ + অক্ষর।</dd></div><div><dt>Formatter <span class="for-bn" lang="bn">ফরম্যাটার</span></dt><dd class="for-en">The class behind printf and String.format.</dd><dd class="for-bn" lang="bn">printf আর String.format-এর পেছনের ক্লাস।</dd></div><div><dt>argument index <span class="for-bn" lang="bn">কোন নম্বর মান</span></dt><dd class="for-en"><code>%2$s</code>: take the second value.</dd><dd class="for-bn" lang="bn"><code>%2$s</code>: দ্বিতীয় মানটা নাও।</dd></div></dl>
+    </article>
+    <article class="topic" id="s20-6">
+      <h2><span class="num">20.6</span> <span class="for-en t-en">The patient reader: Scanner</span> <span class="for-bn t-bn" lang="bn">ধৈর্যশীল পাঠক: Scanner</span></h2>
+      <div class="cv" data-kind="story" data-id="s20-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Scanner</code> কিবোর্ড, ফাইল বা লেখা থেকে শব্দ, সংখ্যা, লাইন পড়ে। নেওয়ার আগে সবসময় জিজ্ঞেস করুন: <code>hasNextInt()</code>, তারপর <code>nextInt()</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>Scanner</code> reads words, numbers and lines from the keyboard, a file or a text. Always ask before you take: <code>hasNextInt()</code>, then <code>nextInt()</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s20-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Reading.java">Reading.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছোট টুল আর অনুশীলনে ভালো। খুব বড় ইনপুটে BufferedReader অনেক দ্রুত।</p><p class="for-en">Fine for small tools and exercises. For very big input a BufferedReader is much quicker.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>nextInt()</code>-এর পরে লাইনের শেষ চিহ্ন রয়ে যায়। পরের <code>nextLine()</code> দেয় খালি লাইন।</p><p class="for-en">After <code>nextInt()</code> the line end is still there. The next <code>nextLine()</code> gives an empty line.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Scanner <span class="for-bn" lang="bn">স্ক্যানার</span></dt><dd class="for-en">Reads words, numbers and lines.</dd><dd class="for-bn" lang="bn">শব্দ, সংখ্যা, লাইন পড়ে।</dd></div><div><dt>delimiter <span class="for-bn" lang="bn">আলাদা করার চিহ্ন</span></dt><dd class="for-en">What stands between the pieces.</dd><dd class="for-bn" lang="bn">টুকরোগুলোর মাঝে যা থাকে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s20-7">
+      <h2><span class="num">20.7</span> <span class="for-en t-en">One program, many languages: ResourceBundle</span> <span class="for-bn t-bn" lang="bn">এক প্রোগ্রাম, অনেক ভাষা: ResourceBundle</span></h2>
+      <div class="cv" data-kind="story" data-id="s20-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রোগ্রামের ভেতরে লেখা বসাবেন না। চাবি লিখুন, আর প্রতি ভাষার লেখা রাখুন আলাদা বান্ডলে। ব্যবহারকারীর <code>Locale</code> দেখে জাভা ঠিকটা নেয়। এখানকার আরও ছোট প্যাকেজ: <code>zip</code>, <code>logging</code>, <code>regex</code>, <code>function</code>, <code>stream</code>, <code>concurrent</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Don't write texts into the program. Write keys, and keep the texts in a bundle for each language. Java takes the one that fits the user's <code>Locale</code>. Other small packages here: <code>zip</code>, <code>logging</code>, <code>regex</code>, <code>function</code>, <code>stream</code>, <code>concurrent</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s20-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Languages.java">Languages.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">৪০ ভাষার অ্যাপে প্রোগ্রাম একটা, লেখার ছোট ফাইল ৪০টা। অনুবাদক কোড দেখেই না।</p><p class="for-en">An app in 40 languages has one program and 40 small text files. Translators never see the code.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">চাবি না থাকলে <code>MissingResourceException</code>।</p><p class="for-en">A missing key throws <code>MissingResourceException</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>ResourceBundle <span class="for-bn" lang="bn">ভাষার বান্ডল</span></dt><dd class="for-en">Texts for one language, found by keys.</dd><dd class="for-bn" lang="bn">এক ভাষার লেখা, চাবি দিয়ে খোঁজা হয়।</dd></div><div><dt>internationalization (i18n) <span class="for-bn" lang="bn">বহুভাষী করা</span></dt><dd class="for-en">Making a program ready for many languages.</dd><dd class="for-bn" lang="bn">প্রোগ্রামকে অনেক ভাষার জন্য তৈরি করা।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch19/">&larr; Collections: shelves for your objects</a><a class="btn" href="../ch21/">Next: Files and streams: java.io &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

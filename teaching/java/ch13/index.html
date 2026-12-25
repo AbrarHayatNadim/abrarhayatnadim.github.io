@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 13: Reading, writing, and some small words | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 13: Reading, writing, and some small words, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 13</div>
+      <h1>Reading, writing, and some small words</h1>
+      <div class="role for-bn" lang="bn">পড়া, লেখা, আর কিছু ছোট শব্দ</div>
+      <p class="for-bn" lang="bn">কিবোর্ড, পর্দা, ফাইলের সঙ্গে কথা, আর মাঝে মাঝে দেখা মেলে এমন কিওয়ার্ড।</p><p class="for-en">Talking to the keyboard, the screen and files, plus keywords you meet now and then.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>7 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s13-1"><b>13.1</b> <span class="for-en">Water pipes for data: streams</span> <span class="for-bn t-bn" lang="bn">তথ্যের পানির নল: স্ট্রিম</span></a></li><li><a href="#s13-2"><b>13.2</b> <span class="for-en">What did she type?</span> <span class="for-bn t-bn" lang="bn">তিনি কী লিখলেন?</span></a></li><li><a href="#s13-3"><b>13.3</b> <span class="for-en">Writing to the screen</span> <span class="for-bn t-bn" lang="bn">পর্দায় লেখা</span></a></li><li><a href="#s13-4"><b>13.4</b> <span class="for-en">Reading and writing files</span> <span class="for-bn t-bn" lang="bn">ফাইল পড়া আর লেখা</span></a></li><li><a href="#s13-5"><b>13.5</b> <span class="for-en">The door that closes itself</span> <span class="for-bn t-bn" lang="bn">যে দরজা নিজে বন্ধ হয়</span></a></li><li><a href="#s13-6"><b>13.6</b> <span class="for-en">instanceof, transient, volatile, native</span> <span class="for-bn t-bn" lang="bn">instanceof, transient, volatile, native</span></a></li><li><a href="#s13-7"><b>13.7</b> <span class="for-en">assert, static import, this()</span> <span class="for-bn t-bn" lang="bn">assert, static import, this()</span></a></li></ol></details>
+    <article class="topic" id="s13-1">
+      <h2><span class="num">13.1</span> <span class="for-en t-en">Water pipes for data: streams</span> <span class="for-bn t-bn" lang="bn">তথ্যের পানির নল: স্ট্রিম</span></h2>
+      <div class="cv" data-kind="story" data-id="s13-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভা ইনপুট আর আউটপুটকে নলের পানির মতো ভাবে: স্ট্রিম। অন্য প্রান্তে ফাইল, কিবোর্ড না নেটওয়ার্ক, তাতে কিছু যায় আসে না। কাঁচা বাইটের নল আছে (ছবি, শব্দ), অক্ষরের নলও আছে (যেকোনো ভাষার লেখা)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Java imagines input and output as water in a pipe: a stream. It doesn't matter whether a file, the keyboard or the network is at the other end. There are pipes for raw bytes (pictures, sound) and pipes for characters (text in any language).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s13-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Pipes.java">Pipes.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">শুরু থেকেই তিনটা নল খোলা: <code>System.in</code>, <code>System.out</code>, <code>System.err</code>, C-এর মতোই।</p><p class="for-en">Three pipes are open from the start: <code>System.in</code>, <code>System.out</code> and <code>System.err</code>, as in C.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বাইটের নলে বাংলা পড়া। সেখানে এক অক্ষর তিন বাইট। Reader নিন।</p><p class="for-en">Reading Bangla text through a byte pipe. One letter is three bytes there. Use a Reader.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>stream <span class="for-bn" lang="bn">স্ট্রিম</span></dt><dd class="for-en">Data flowing from a source or to a target.</dd><dd class="for-bn" lang="bn">উৎস থেকে আসা বা লক্ষ্যে যাওয়া তথ্যের ধারা।</dd></div><div><dt>byte stream <span class="for-bn" lang="bn">বাইট স্ট্রিম</span></dt><dd class="for-en">InputStream, OutputStream: raw data.</dd><dd class="for-bn" lang="bn">InputStream, OutputStream: কাঁচা তথ্য।</dd></div><div><dt>character stream <span class="for-bn" lang="bn">অক্ষরের স্ট্রিম</span></dt><dd class="for-en">Reader, Writer: text.</dd><dd class="for-bn" lang="bn">Reader, Writer: লেখা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s13-2">
+      <h2><span class="num">13.2</span> <span class="for-en t-en">What did she type?</span> <span class="for-bn t-bn" lang="bn">তিনি কী লিখলেন?</span></h2>
+      <div class="cv" data-kind="story" data-id="s13-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>System.in</code>-কে <code>BufferedReader</code>-এ মুড়লে <code>readLine()</code> দিয়ে পুরো লাইন পড়া যায়। ইনপুট শেষ হলে দেয় <code>null</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Wrap <code>System.in</code> into a <code>BufferedReader</code>, and you can read whole lines with <code>readLine()</code>. At the end of the input it gives <code>null</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s13-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/ShoppingList.java">ShoppingList.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">বড় ফাইলের প্রোগ্রাম ঠিক এভাবেই লাইন ধরে পড়ে, তাই ১০ জিবি ফাইলেও মেমরি প্রায় লাগে না।</p><p class="for-en">Programs that process big text files read exactly like this, line by line, so that a 10 GB file needs almost no memory.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>line == "stop"</code> ভুল। লেখা মেলান <code>equals</code> দিয়ে।</p><p class="for-en"><code>line == "stop"</code> is wrong. Texts are compared with <code>equals</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>BufferedReader <span class="for-bn" lang="bn">বাফারসহ পাঠক</span></dt><dd class="for-en">Reads text in big pieces and gives you lines.</dd><dd class="for-bn" lang="bn">বড় টুকরো পড়ে আপনাকে লাইন দেয়।</dd></div><div><dt>readLine() <span class="for-bn" lang="bn">লাইন পড়া</span></dt><dd class="for-en">One line without the line end, or null.</dd><dd class="for-bn" lang="bn">লাইনের শেষ চিহ্ন ছাড়া এক লাইন, বা null।</dd></div></dl>
+    </article>
+    <article class="topic" id="s13-3">
+      <h2><span class="num">13.3</span> <span class="for-en t-en">Writing to the screen</span> <span class="for-bn t-bn" lang="bn">পর্দায় লেখা</span></h2>
+      <div class="cv" data-kind="story" data-id="s13-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ছোট প্রোগ্রামে <code>print</code> আর <code>println</code> যথেষ্ট। <code>printf</code> ফাঁকা ঘরের ফর্ম ভরে, C-এর মতো। আসল প্রোগ্রামে লেখা যায় <code>PrintWriter</code> দিয়ে, যেটা সব ভাষার জন্য বানানো।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>print</code> and <code>println</code> are enough for small programs. <code>printf</code> fills a form with blanks, as in C. In real programs text goes through a <code>PrintWriter</code>, which is made for all languages.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s13-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Printing.java">Printing.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েব সার্ভার আপনাকে একটা <code>PrintWriter</code> দেয়; সেখানে যা ছাপেন, দর্শকের ব্রাউজারে আসে।</p><p class="for-en">Web servers hand you a <code>PrintWriter</code>; what you print there appears in the visitor's browser.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">PrintWriter আগে জমায়। <code>true</code> বা <code>flush()</code> না দিলে লেখা না-ও আসতে পারে।</p><p class="for-en">A PrintWriter collects first. Without <code>true</code> or <code>flush()</code> the text may never appear.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>PrintWriter <span class="for-bn" lang="bn">প্রিন্টরাইটার</span></dt><dd class="for-en">Prints text for people, in any language.</dd><dd class="for-bn" lang="bn">যেকোনো ভাষায় মানুষের জন্য লেখা ছাপে।</dd></div><div><dt>flush() <span class="for-bn" lang="bn">বের করে দেওয়া</span></dt><dd class="for-en">Empties the buffer now.</dd><dd class="for-bn" lang="bn">বাফার এখনই খালি করে।</dd></div><div><dt>printf() <span class="for-bn" lang="bn">প্রিন্টএফ</span></dt><dd class="for-en">Prints with a form: <code>%d</code>, <code>%s</code>, <code>%.2f</code>.</dd><dd class="for-bn" lang="bn">ফর্ম ধরে ছাপে: <code>%d</code>, <code>%s</code>, <code>%.2f</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s13-4">
+      <h2><span class="num">13.4</span> <span class="for-en t-en">Reading and writing files</span> <span class="for-bn t-bn" lang="bn">ফাইল পড়া আর লেখা</span></h2>
+      <div class="cv" data-kind="story" data-id="s13-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>খোলো, ব্যবহার করো, বন্ধ করো। <code>FileOutputStream</code> বাইট লেখে, <code>FileInputStream</code> পড়ে; শেষে <code>read()</code> দেয় -1। সবকিছুতেই ভুল হতে পারে, তাই জাভা <code>IOException</code>-এর ব্যবস্থা চায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Open, use, close. <code>FileOutputStream</code> writes bytes, <code>FileInputStream</code> reads them back; <code>read()</code> gives -1 at the end. All of it can go wrong, so Java demands that you deal with <code>IOException</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s13-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/FileDemo.java">FileDemo.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছবি কপি মানে এই লুপ: একটু পড়ো, একটু লেখো, -1 না আসা পর্যন্ত।</p><p class="for-en">Copying a photo is this loop: read a piece, write a piece, until -1.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>new FileOutputStream("diary.txt")</code> পুরোনো ফাইল সঙ্গে সঙ্গে খালি করে। শেষে যোগ করতে লিখুন <code>(name, true)</code>।</p><p class="for-en"><code>new FileOutputStream("diary.txt")</code> empties an old file at once. To add at the end write <code>(name, true)</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>FileInputStream, FileOutputStream <span class="for-bn" lang="bn">ফাইলের বাইট নল</span></dt><dd class="for-en">Read and write the bytes of a file.</dd><dd class="for-bn" lang="bn">ফাইলের বাইট পড়ে ও লেখে।</dd></div><div><dt>IOException <span class="for-bn" lang="bn">আই-ও ভুল</span></dt><dd class="for-en">Trouble with reading or writing.</dd><dd class="for-bn" lang="bn">পড়া বা লেখার বিপদ।</dd></div></dl>
+    </article>
+    <article class="topic" id="s13-5">
+      <h2><span class="num">13.5</span> <span class="for-en t-en">The door that closes itself</span> <span class="for-bn t-bn" lang="bn">যে দরজা নিজে বন্ধ হয়</span></h2>
+      <div class="cv" data-kind="story" data-id="s13-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>try (FileReader f = new FileReader(...)) { ... }</code> ফাইল নিজেই বন্ধ করে, যা-ই হোক। <code>finally</code> লাগে না, ভোলাও যায় না। <code>AutoCloseable</code> এমন সবকিছুতে চলে, একসঙ্গে কয়েকটাতেও।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>try (FileReader f = new FileReader(...)) { ... }</code> closes the file by itself, whatever happens. No <code>finally</code>, no forgetting. It works for everything that is <code>AutoCloseable</code>, and also for several things at once.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s13-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/SelfClosing.java">SelfClosing.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">আজ ডেটাবেসের সংযোগ এভাবেই খোলা হয়। আগে ভুলে যাওয়া সংযোগে অনেক সার্ভার বসে যেত।</p><p class="for-en">Database connections are opened like this today. Before, forgotten connections brought down many servers.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বন্ধ হয় উল্টো ক্রমে: শেষে যেটা খোলা, সেটা আগে।</p><p class="for-en">Things are closed in reverse order: the last opened is closed first.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>try-with-resources <span class="for-bn" lang="bn">নিজে বন্ধ হওয়া try</span></dt><dd class="for-en">Closes what was opened in the brackets.</dd><dd class="for-bn" lang="bn">বন্ধনীতে যা খোলা, তা নিজেই বন্ধ করে।</dd></div><div><dt>AutoCloseable <span class="for-bn" lang="bn">নিজে বন্ধ হওয়ার যোগ্য</span></dt><dd class="for-en">The interface with the method close().</dd><dd class="for-bn" lang="bn">close() মেথডসহ ইন্টারফেস।</dd></div></dl>
+    </article>
+    <article class="topic" id="s13-6">
+      <h2><span class="num">13.6</span> <span class="for-en t-en">instanceof, transient, volatile, native</span> <span class="for-bn t-bn" lang="bn">instanceof, transient, volatile, native</span></h2>
+      <div class="cv" data-kind="story" data-id="s13-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>x instanceof Cow</code> জিজ্ঞেস করে: এটা কি সত্যিই গরু? হলে কাস্ট নিরাপদ। <code>transient</code> বলে: অবজেক্ট জমা রাখার সময় এই ফিল্ড বাদ। <code>volatile</code> বলে: অন্য থ্রেড এটা বদলায়। <code>native</code> হলো C-তে লেখা মেথড। <code>strictfp</code> দশমিক হিসাব সবখানে এক করত; জাভা ১৭ থেকে সবসময়ই তাই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>x instanceof Cow</code> asks: is this really a cow? Then a cast is safe. <code>transient</code> says: don't store this field with the object. <code>volatile</code> says: other threads change this. <code>native</code> marks a method written in C. <code>strictfp</code> made decimals equal everywhere; since Java 17 that is always so.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s13-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Asking.java">Asking.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পাসওয়ার্ডের ফিল্ড <code>transient</code> হওয়া উচিত, যাতে কখনো ফাইলে না যায়।</p><p class="for-en">A password field should be <code>transient</code>, so that it never ends up in a file.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ভুল কাস্টে <code>ClassCastException</code>। আগে instanceof দিয়ে জিজ্ঞেস করুন।</p><p class="for-en">A wrong cast throws <code>ClassCastException</code>. Ask with instanceof first.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>instanceof <span class="for-bn" lang="bn">কোন ধরনের</span></dt><dd class="for-en">Is this object of that kind?</dd><dd class="for-bn" lang="bn">অবজেক্টটা কি ওই ধরনের?</dd></div><div><dt>transient <span class="for-bn" lang="bn">জমা নয়</span></dt><dd class="for-en">This field is not stored with the object.</dd><dd class="for-bn" lang="bn">এই ফিল্ড অবজেক্টের সঙ্গে জমা হয় না।</dd></div><div><dt>native <span class="for-bn" lang="bn">অন্য ভাষার</span></dt><dd class="for-en">A method written in C or C++.</dd><dd class="for-bn" lang="bn">C বা C++-এ লেখা মেথড।</dd></div><div><dt>strictfp <span class="for-bn" lang="bn">কড়া দশমিক</span></dt><dd class="for-en">The same decimal results on all machines.</dd><dd class="for-bn" lang="bn">সব যন্ত্রে দশমিকের একই ফল।</dd></div></dl>
+    </article>
+    <article class="topic" id="s13-7">
+      <h2><span class="num">13.7</span> <span class="for-en t-en">assert, static import, this()</span> <span class="for-bn t-bn" lang="bn">assert, static import, this()</span></h2>
+      <div class="cv" data-kind="story" data-id="s13-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>assert age &gt;= 0;</code> বানানোর সময়ের পরীক্ষা। শুধু <code>java -ea</code> দিয়ে চালালে কাজ করে। <code>import static</code> দিলে <code>Math.</code> ছাড়াই <code>sqrt(9)</code> লেখা যায়। আর কনস্ট্রাক্টরে <code>this(...)</code> একই ক্লাসের আরেক কনস্ট্রাক্টর ডাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>assert age &gt;= 0;</code> is a check while developing. It works only when you start with <code>java -ea</code>. <code>import static</code> lets you write <code>sqrt(9)</code> without <code>Math.</code>. And <code>this(...)</code> in a constructor calls another constructor of the same class.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s13-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Checks.java">Checks.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দলগুলো টেস্ট চালায় <code>-ea</code> দিয়ে, আসল প্রোগ্রাম ছাড়া। তাই গ্রাহকের কোনো খরচ নেই।</p><p class="for-en">Teams run their tests with <code>-ea</code> and the finished program without. So the checks cost nothing for customers.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">assert-এ আসল কাজ রাখবেন না: <code>assert save();</code>। <code>-ea</code> না থাকলে কিছুই জমা হয় না।</p><p class="for-en">Never put real work into an assert: <code>assert save();</code>. Without <code>-ea</code> nothing is saved.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>assert <span class="for-bn" lang="bn">নিশ্চিত করা</span></dt><dd class="for-en">A check for developers, on only with -ea.</dd><dd class="for-bn" lang="bn">ডেভেলপারের পরীক্ষা, শুধু -ea দিলে চলে।</dd></div><div><dt>static import <span class="for-bn" lang="bn">স্ট্যাটিক ইমপোর্ট</span></dt><dd class="for-en">Use static names without the class name.</dd><dd class="for-bn" lang="bn">ক্লাসের নাম ছাড়া static নাম ব্যবহার।</dd></div><div><dt>this(...) <span class="for-bn" lang="bn">নিজের কনস্ট্রাক্টর</span></dt><dd class="for-en">Calls another constructor of the same class.</dd><dd class="for-bn" lang="bn">একই ক্লাসের আরেক কনস্ট্রাক্টর ডাকে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch12/">&larr; Enums, boxed numbers and annotations</a><a class="btn" href="../ch14/">Next: Generics: a label on the box &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

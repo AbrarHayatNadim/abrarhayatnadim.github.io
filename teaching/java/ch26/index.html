@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chapter 26: AWT controls, layouts and menus | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Chapter 26: AWT controls, layouts and menus, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Chapter 26</div>
+      <h1>AWT controls, layouts and menus</h1>
+      <div class="role for-bn" lang="bn">AWT-র বোতাম, লেআউট ও মেনু</div>
+      <p class="for-bn" lang="bn">বোতাম, তালিকা, লেখার ঘর, আর কে ঠিক করে কোনটা কোথায়।</p><p class="for-en">Buttons, lists and text fields, and who decides where they stand.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>4 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s26-1"><b>26.1</b> <span class="for-en">Buttons, labels and check boxes</span> <span class="for-bn t-bn" lang="bn">বোতাম, লেবেল, চেক বক্স</span></a></li><li><a href="#s26-2"><b>26.2</b> <span class="for-en">Lists, scroll bars and text</span> <span class="for-bn t-bn" lang="bn">তালিকা, স্ক্রল বার, লেখা</span></a></li><li><a href="#s26-3"><b>26.3</b> <span class="for-en">Who puts the furniture: layout managers</span> <span class="for-bn t-bn" lang="bn">আসবাব কে সাজায়: লেআউট ম্যানেজার</span></a></li><li><a href="#s26-4"><b>26.4</b> <span class="for-en">Menus and dialogs</span> <span class="for-bn t-bn" lang="bn">মেনু আর ডায়ালগ</span></a></li></ol></details>
+    <article class="topic" id="s26-1">
+      <h2><span class="num">26.1</span> <span class="for-en t-en">Buttons, labels and check boxes</span> <span class="for-bn t-bn" lang="bn">বোতাম, লেবেল, চেক বক্স</span></h2>
+      <div class="cv" data-kind="story" data-id="s26-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Label</code> শুধু লেখা দেখায়। <code>Button</code> ক্লিকের খবর দেয়। <code>Checkbox</code>-এ টিক দেওয়া যায়। কয়েকটা চেক বক্স এক <code>CheckboxGroup</code>-এ থাকলে শুধু একটাই বাছা যায়, পুরোনো রেডিওর স্টেশনের বোতামের মতো।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>Label</code> only shows text. A <code>Button</code> reports a click. A <code>Checkbox</code> can be ticked. If several check boxes belong to a <code>CheckboxGroup</code>, only one of them can be chosen, like the station buttons on an old radio.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+import java.awt.event.*;
+
+public class TeaOrder extends Frame {
+    TeaOrder() {
+        super("Tea order");
+        setLayout(new GridLayout(4, 2, 8, 6));
+        Checkbox sugar = new Checkbox("sugar"), milk = new Checkbox("milk", true);
+        CheckboxGroup size = new CheckboxGroup();
+        Checkbox small = new Checkbox("small", size, true);
+        Checkbox large = new Checkbox("large", size, false);
+        Label answer = new Label("...");
+        Button order = new Button("Order");
+
+        order.addActionListener(e -&gt; answer.setText(
+            size.getSelectedCheckbox().getLabel() + " tea"
+            + (sugar.getState() ? " + sugar" : "")
+            + (milk.getState() ? " + milk" : "")));
+
+        add(new Label("With:"));
+        add(new Label("Size:"));
+        add(sugar);
+        add(small);
+        add(milk);
+        add(large);
+        add(answer);
+        add(order);
+        setSize(300, 170);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new TeaOrder();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="300" height="170" src="../assets/shots/TeaOrder-1.png" alt="The form at the start."><figcaption class="for-bn" lang="bn">শুরুতে ফর্ম।</figcaption><figcaption class="for-en">The form at the start.</figcaption></figure><figure class="shot"><img loading="lazy" width="300" height="170" src="../assets/shots/TeaOrder-2.png" alt="Sugar ticked, large chosen, Order pressed."><figcaption class="for-bn" lang="bn">চিনিতে টিক, বড় বাছা, Order চাপা।</figcaption><figcaption class="for-en">Sugar ticked, large chosen, Order pressed.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/TeaOrder.java">TeaOrder.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">"একাধিক চলে" হলে টিক (টপিং), "ঠিক একটা" হলে গোল (মাপ)। মানুষ সবখানে এটাই আশা করে।</p><p class="for-en">Ticks for "several are possible" (toppings), round ones for "exactly one" (size). People expect that everywhere.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অনুবাদ হবে এমন প্রোগ্রামে বোতামের লেখা মেলাবেন না। অবজেক্ট মেলান: <code>e.getSource() == yes</code>।</p><p class="for-en">Never compare a button by its text if the program will be translated. Compare the object: <code>e.getSource() == yes</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Label, Button <span class="for-bn" lang="bn">লেবেল, বোতাম</span></dt><dd class="for-en">A text; something to press.</dd><dd class="for-bn" lang="bn">লেখা; চাপার জিনিস।</dd></div><div><dt>Checkbox <span class="for-bn" lang="bn">চেক বক্স</span></dt><dd class="for-en">Can be ticked.</dd><dd class="for-bn" lang="bn">টিক দেওয়া যায়।</dd></div><div><dt>CheckboxGroup <span class="for-bn" lang="bn">এক দল</span></dt><dd class="for-en">Only one of the group is on.</dd><dd class="for-bn" lang="bn">দলের শুধু একটা চালু।</dd></div></dl>
+    </article>
+    <article class="topic" id="s26-2">
+      <h2><span class="num">26.2</span> <span class="for-en t-en">Lists, scroll bars and text</span> <span class="for-bn t-bn" lang="bn">তালিকা, স্ক্রল বার, লেখা</span></h2>
+      <div class="cv" data-kind="story" data-id="s26-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>Choice</code> চাপলে খোলা তালিকা। <code>List</code> একসঙ্গে কয়েক লাইন দেখায়। <code>Scrollbar</code> টেনে মান বাছার জন্য। <code>TextField</code> এক লাইন নেয়, <code>TextArea</code> অনেক।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>Choice</code> is a list that opens when you press it. <code>List</code> shows several lines at once. <code>Scrollbar</code> chooses a value by sliding. <code>TextField</code> takes one line, <code>TextArea</code> many.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+
+public class Controls extends Frame {
+    Controls() {
+        super("More controls");
+        setLayout(new BorderLayout(6, 6));
+        TextField name = new TextField("", 20);
+        java.awt.List fruit = new java.awt.List(4);
+        for (String s : new String[] {"mango", "lychee", "guava", "banana"})
+            fruit.add(s);
+        Scrollbar volume = new Scrollbar(Scrollbar.HORIZONTAL, 30, 10, 0, 110);
+        TextArea out = new TextArea("", 5, 24, TextArea.SCROLLBARS_VERTICAL_ONLY);
+
+        name.addTextListener(e -&gt; out.append("name " + name.getText() + "\n"));
+        fruit.addItemListener(e -&gt; out.append(fruit.getSelectedItem() + "\n"));
+        volume.addAdjustmentListener(e -&gt; out.append("volume " + e.getValue() + "\n"));
+
+        add(name, BorderLayout.NORTH);
+        add(fruit, BorderLayout.WEST);
+        add(out, BorderLayout.CENTER);
+        add(volume, BorderLayout.SOUTH);
+        setSize(340, 220);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new Controls();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="340" height="220" src="../assets/shots/Controls-1.png" alt="A text field above, a list on the left, a scroll bar below."><figcaption class="for-bn" lang="bn">ওপরে লেখার ঘর, বাঁয়ে তালিকা, নিচে স্ক্রল বার।</figcaption><figcaption class="for-en">A text field above, a list on the left, a scroll bar below.</figcaption></figure><figure class="shot"><img loading="lazy" width="340" height="220" src="../assets/shots/Controls-2.png" alt="Each action is reported in the text area."><figcaption class="for-bn" lang="bn">প্রতিটা কাজের খবর লেখার জায়গায়।</figcaption><figcaption class="for-en">Each action is reported in the text area.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Controls.java">Controls.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>setEchoChar('*')</code> লেখা ঢেকে দেয়: পাসওয়ার্ডের ঘর এটুকুই।</p><p class="for-en"><code>setEchoChar('*')</code> hides what is typed: that is all there is to a password field.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">যা বাছা যায়, তা লেখাবেন না। "Dahka" লিখে ফেলা সহজ।</p><p class="for-en">Don't let people type what they could choose. Typing "Dahka" is easily done.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>Choice, List <span class="for-bn" lang="bn">পছন্দ, তালিকা</span></dt><dd class="for-en">Choose from given answers.</dd><dd class="for-bn" lang="bn">দেওয়া উত্তর থেকে বাছা।</dd></div><div><dt>Scrollbar <span class="for-bn" lang="bn">স্ক্রল বার</span></dt><dd class="for-en">Choose a value by sliding.</dd><dd class="for-bn" lang="bn">টেনে মান বাছা।</dd></div><div><dt>TextField, TextArea <span class="for-bn" lang="bn">লেখার ঘর</span></dt><dd class="for-en">One line, or many lines.</dd><dd class="for-bn" lang="bn">এক লাইন, বা অনেক লাইন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s26-3">
+      <h2><span class="num">26.3</span> <span class="for-en t-en">Who puts the furniture: layout managers</span> <span class="for-bn t-bn" lang="bn">আসবাব কে সাজায়: লেআউট ম্যানেজার</span></h2>
+      <div class="cv" data-kind="story" data-id="s26-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>আপনি বলেন না "বোতাম ৪০, ৬০-এ"। একজন লেআউট ম্যানেজার বাছেন। <code>FlowLayout</code>: একের পর এক, লাইনের শব্দের মতো। <code>BorderLayout</code>: উত্তর, দক্ষিণ, পূর্ব, পশ্চিম, মাঝ। <code>GridLayout</code>: সমান ঘর। <code>CardLayout</code>: ওপরে এক তাস। <code>GridBagLayout</code>: নানা মাপের ঘরের ছক।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You don't say "button at 40, 60". You choose a layout manager. <code>FlowLayout</code>: one after the other, like words in a line. <code>BorderLayout</code>: north, south, east, west, centre. <code>GridLayout</code>: equal boxes. <code>CardLayout</code>: one card on top. <code>GridBagLayout</code>: a table with cells of different sizes.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+
+public class Layouts extends Frame {
+    private static Panel panel(LayoutManager m, Color c) {
+        Panel p = new Panel(m);
+        p.setBackground(c);
+        return p;
+    }
+
+    Layouts() {
+        super("Four layout managers");
+        setLayout(new GridLayout(2, 2, 10, 10));
+
+        Panel flow = panel(new FlowLayout(), new Color(255, 236, 179));
+        for (String s : "one two three four five".split(" "))
+            flow.add(new Button(s));
+
+        Panel border = panel(new BorderLayout(), new Color(200, 230, 201));
+        border.add(new Button("North"), BorderLayout.NORTH);
+        border.add(new Button("South"), BorderLayout.SOUTH);
+        border.add(new Button("West"), BorderLayout.WEST);
+        border.add(new Button("East"), BorderLayout.EAST);
+        border.add(new Button("Center"), BorderLayout.CENTER);
+
+        Panel grid = panel(new GridLayout(3, 3), new Color(187, 222, 251));
+        for (int i = 1; i &lt;= 9; i++)
+            grid.add(new Button("" + i));
+
+        Panel bag = panel(new GridBagLayout(), new Color(248, 187, 208));
+        GridBagConstraints g = new GridBagConstraints();
+        g.fill = GridBagConstraints.BOTH;
+        g.weightx = g.weighty = 1;
+        g.gridwidth = GridBagConstraints.REMAINDER;     // the whole row
+        bag.add(new Button("wide"), g);
+        g.gridwidth = 1;
+        bag.add(new Button("a"), g);
+        g.weightx = 3;
+        bag.add(new Button("three times b"), g);
+
+        add(flow);
+        add(border);
+        add(grid);
+        add(bag);
+        setSize(460, 330);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new Layouts();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="460" height="330" src="../assets/shots/Layouts-1.png" alt="Flow, Border, Grid and GridBag."><figcaption class="for-bn" lang="bn">Flow, Border, Grid আর GridBag।</figcaption><figcaption class="for-en">Flow, Border, Grid and GridBag.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Layouts.java">Layouts.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">তাই উইন্ডো বড় করলেও ঠিক দেখায়, জার্মান শব্দ দ্বিগুণ লম্বা হলেও।</p><p class="for-en">So the window still looks right when it is made bigger, or when a German word is twice as long.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">BorderLayout-এ দিক না বলে <code>add(x)</code> দিলে সবসময় মাঝে যায়, আগেরটা ঢেকে দেয়।</p><p class="for-en">In a BorderLayout, <code>add(x)</code> without a direction always goes to the centre and covers what was there.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>layout manager <span class="for-bn" lang="bn">লেআউট ম্যানেজার</span></dt><dd class="for-en">Decides place and size of the elements.</dd><dd class="for-bn" lang="bn">উপাদানের জায়গা আর মাপ ঠিক করে।</dd></div><div><dt>Panel <span class="for-bn" lang="bn">প্যানেল</span></dt><dd class="for-en">A box without border that holds elements.</dd><dd class="for-bn" lang="bn">কিনারা ছাড়া বাক্স, উপাদান ধরে।</dd></div><div><dt>Insets <span class="for-bn" lang="bn">ভেতরের ফাঁকা</span></dt><dd class="for-en">Free space along the edges.</dd><dd class="for-bn" lang="bn">কিনারার খালি জায়গা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s26-4">
+      <h2><span class="num">26.4</span> <span class="for-en t-en">Menus and dialogs</span> <span class="for-bn t-bn" lang="bn">মেনু আর ডায়ালগ</span></h2>
+      <div class="cv" data-kind="story" data-id="s26-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>MenuBar</code> ধরে <code>Menu</code>, মেনু ধরে <code>MenuItem</code>, প্রতিটা ActionEvent দেয়। <code>Dialog</code> হলো ছোট উইন্ডো, কিছু জিজ্ঞেস করে। modal হলে বন্ধ না হওয়া পর্যন্ত বাকি সব অপেক্ষা করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A <code>MenuBar</code> holds <code>Menu</code>s, a menu holds <code>MenuItem</code>s, and each reports an ActionEvent. A <code>Dialog</code> is a small window that asks something. If it is modal, everything else waits until it is closed.</p></div>
+      </div>
+      <pre class="plain">import java.awt.*;
+
+public class MenuDialog extends Frame {
+    MenuDialog() {
+        super("Menu and dialog");
+        MenuBar bar = new MenuBar();
+        Menu file = new Menu("File");
+        MenuItem fresh = new MenuItem("New", new MenuShortcut('N'));
+        MenuItem quit = new MenuItem("Quit...");
+        file.add(fresh);
+        file.add(quit);
+        file.addSeparator();
+        file.add(new CheckboxMenuItem("Big letters", true));
+        bar.add(file);
+        setMenuBar(bar);
+
+        quit.addActionListener(e -&gt; ask());
+        setSize(320, 200);
+        setVisible(true);
+    }
+
+    private void ask() {
+        Dialog d = new Dialog(this, "Question", true);      // true: modal
+        d.setLayout(new FlowLayout());
+        d.add(new Label("Really quit?"));
+        Button yes = new Button("Yes"), no = new Button("No");
+        yes.addActionListener(e -&gt; System.exit(0));
+        no.addActionListener(e -&gt; d.dispose());
+        d.add(yes);
+        d.add(no);
+        d.setSize(230, 90);
+        d.setLocationRelativeTo(this);
+        d.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new MenuDialog();
+    }
+}</pre><figure class="shot"><img loading="lazy" width="320" height="200" src="../assets/shots/MenuDialog-1.png" alt="A window with a menu bar."><figcaption class="for-bn" lang="bn">মেনু বারসহ উইন্ডো।</figcaption><figcaption class="for-en">A window with a menu bar.</figcaption></figure><figure class="shot"><img loading="lazy" width="320" height="200" src="../assets/shots/MenuDialog-2.png" alt="The menu is open."><figcaption class="for-bn" lang="bn">মেনু খোলা।</figcaption><figcaption class="for-en">The menu is open.</figcaption></figure><figure class="shot"><img loading="lazy" width="320" height="200" src="../assets/shots/MenuDialog-3.png" alt="Quit was chosen: the dialog asks."><figcaption class="for-bn" lang="bn">Quit বাছা হলো: ডায়ালগ জিজ্ঞেস করছে।</figcaption><figcaption class="for-en">Quit was chosen: the dialog asks.</figcaption></figure>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/MenuDialog.java">MenuDialog.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">"বদল জমা রাখবেন?" হলো modal ডায়ালগ। তাই কেউ ভুলে ফাইল বন্ধ করে না।</p><p class="for-en">"Do you want to save the changes?" is a modal dialog. So nobody closes a file by mistake.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বেশি modal প্রশ্ন করলে মানুষ না পড়েই "হ্যাঁ" চাপে।</p><p class="for-en">Too many modal questions, and people click "Yes" without reading.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>MenuBar, Menu, MenuItem <span class="for-bn" lang="bn">মেনুর তিন স্তর</span></dt><dd class="for-en">The bar, one menu, one line in it.</dd><dd class="for-bn" lang="bn">বার, এক মেনু, তার এক লাইন।</dd></div><div><dt>modal <span class="for-bn" lang="bn">মোডাল</span></dt><dd class="for-en">The rest waits until this window is closed.</dd><dd class="for-bn" lang="bn">এটা বন্ধ না হওয়া পর্যন্ত বাকিরা অপেক্ষায়।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch25/">&larr; AWT: windows, drawing and writing</a><a class="btn" href="../ch27/">Next: Pictures &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

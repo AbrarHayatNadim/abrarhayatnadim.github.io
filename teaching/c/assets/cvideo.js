@@ -126,8 +126,10 @@
   }
 
   var KW = /^(auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|int|long|register|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while)$/;
+  var JAVA = document.body.dataset.course === "java";
+  if (JAVA) KW = /^(abstract|assert|boolean|break|byte|case|catch|char|class|continue|default|do|double|else|enum|exports|extends|final|finally|float|for|if|implements|import|instanceof|int|interface|long|module|native|new|package|private|protected|provides|public|record|requires|return|short|static|super|switch|synchronized|this|throw|throws|transient|try|uses|var|void|volatile|while|true|false|null)$/;
   function paintCode(src) {
-    var out = "", m, re = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(^[ \t]*#[^\n]*?(?=\/\*|\/\/|$))|([A-Za-z_]\w*)|([\s\S])/gm;
+    var out = "", m, re = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(^[ \t]*[#@][^\n]*?(?=\/\*|\/\/|$))|([A-Za-z_]\w*)|([\s\S])/gm;
     while ((m = re.exec(src))) {
       if (m[1]) out += m[1].split("\n").map(function (x) { return '<i class="c">' + h(x) + "</i>"; }).join("\n"); else if (m[2]) out += '<i class="s">' + h(m[2]) + "</i>";
       else if (m[3]) out += '<i class="p">' + h(m[3]) + "</i>"; else if (m[4]) out += KW.test(m[4]) ? '<i class="k">' + m[4] + "</i>" : m[4]; else out += h(m[5]);
@@ -140,7 +142,7 @@
     var self = this; bar(box, 'Program, line by line · <span lang="bn">প্রোগ্রাম, লাইন ধরে</span>');
     var body = box.querySelector(".v-body"), L = paintCode(P.src);
     body.className = "v-body v-prog";
-    body.innerHTML = '<div class="code" tabindex="0" role="region" aria-label="C program">' + L.map(function (x, i) { return '<div data-n="' + (i + 1) + '"><b>' + (i + 1) + "</b><span>" + (x || " ") + "</span></div>"; }).join("") + '</div><div class="side"><div class="mem"></div>' + (P.in ? '<div class="scr in"><small>Typed in · <span lang="bn">যা টাইপ করা হলো</span></small><pre>' + h(P.in) + "</pre></div>" : "") + '<div class="scr"><small>Screen · <span lang="bn">পর্দা</span></small><pre class="o"></pre></div></div>';
+    body.innerHTML = '<div class="code" tabindex="0" role="region" aria-label="Program">' + L.map(function (x, i) { return '<div data-n="' + (i + 1) + '"><b>' + (i + 1) + "</b><span>" + (x || " ") + "</span></div>"; }).join("") + '</div><div class="side"><div class="mem"></div>' + (P.in ? '<div class="scr in"><small>Typed in · <span lang="bn">যা টাইপ করা হলো</span></small><pre>' + h(P.in) + "</pre></div>" : "") + '<div class="scr"><small>Screen · <span lang="bn">পর্দা</span></small><pre class="o"></pre></div></div>';
     var code = body.querySelector(".code"), mem = body.querySelector(".mem"), out = body.querySelector(".o"), rows = code.children;
     this.total = P.steps.length + 1;
     function vars(i) { var m = {}; if (i >= 0 && i < P.steps.length) P.steps[i].f.forEach(function (f, d) { f[1].forEach(function (v) { m[(f[0] === "heap" || f[0] === "global" ? f[0] : d + f[0]) + "/" + v[0]] = flat(v[1]); }); }); return m; }
@@ -149,8 +151,8 @@
       var s = P.steps[i], a = vars(i - 1), b = vars(i), en = [], bn = [], key;
       if (i) {
         var was = P.steps[i - 1].f.filter(function (f) { return f[0].slice(-2) === "()"; }), is = s.f.filter(function (f) { return f[0].slice(-2) === "()"; });
-        if (is.length > was.length) { en.push("We go into " + is[is.length - 1][0] + "."); bn.push(is[is.length - 1][0] + " ফাংশনে ঢুকলাম।"); }
-        if (is.length < was.length) { en.push("Back in " + is[is.length - 1][0] + "."); bn.push("ফিরে এলাম " + is[is.length - 1][0] + " ফাংশনে।"); }
+        if (is.length > was.length) { en.push("We go into " + is[is.length - 1][0] + "."); bn.push(is[is.length - 1][0] + (JAVA ? " মেথডে ঢুকলাম।" : " ফাংশনে ঢুকলাম।")); }
+        if (is.length < was.length) { en.push("Back in " + is[is.length - 1][0] + "."); bn.push("ফিরে এলাম " + is[is.length - 1][0] + (JAVA ? " মেথডে।" : " ফাংশনে।")); }
         for (key in b) if (b[key] !== a[key] && b[key] !== "?" && en.length < 3) { var n = key.split("/")[1]; if (b[key].length < 34) { en.push(n + " is now " + b[key] + "."); bn.push(n + " এখন " + b[key] + "।"); } else { en.push(n + " changed."); bn.push(n + " বদলেছে।"); } }
         if (s.o !== P.steps[i - 1].o) { en.push("Something appeared on the screen."); bn.push("পর্দায় লেখা এলো।"); }
       }
@@ -163,7 +165,7 @@
       if (!end) { var r = rows[s.l - 1]; r.classList.add("at"); if (r.offsetTop < code.scrollTop + 24 || r.offsetTop + r.offsetHeight > code.scrollTop + code.clientHeight - 24) code.scrollTop = r.offsetTop - code.clientHeight / 2; code.scrollLeft = 0; }
       mem.innerHTML = s.f.map(function (f, d) {
         var id = (f[0] === "heap" || f[0] === "global" ? f[0] : d + f[0]) + "/";
-        var nm = f[0] === "heap" ? 'Borrowed memory (heap) · <span lang="bn">ধার নেওয়া মেমরি</span>' : f[0] === "global" ? 'Shared by all (global) · <span lang="bn">সবার জন্য</span>' : f[0];
+        var nm = JAVA && f[0] === "heap" ? 'Objects in memory · <span lang="bn">মেমরিতে অবজেক্ট</span>' : JAVA && f[0] === "global" ? 'Static, one for all · <span lang="bn">সবার জন্য একটাই</span>' : f[0] === "heap" ? 'Borrowed memory (heap) · <span lang="bn">ধার নেওয়া মেমরি</span>' : f[0] === "global" ? 'Shared by all (global) · <span lang="bn">সবার জন্য</span>' : f[0];
         return '<div class="fr"><small>' + nm + "</small>" + (f[1].length ? f[1].map(function (v) {
           var ch = !end && i > 0 && a[id + v[0]] !== flat(v[1]) ? " new" : "", x = v[1];
           var val = Array.isArray(x) ? '<span class="arr">' + x.slice(1).map(function (y, n) { return '<span class="ce"><em>' + n + "</em>" + h(flat(y)) + "</span>"; }).join("") + "</span>" : '<span class="va' + (x === "?" ? " un" : /^→/.test(x) ? " pt" : "") + '">' + h(x) + "</span>";

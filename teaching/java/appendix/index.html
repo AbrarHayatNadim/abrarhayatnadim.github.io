@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Appendices: Handbook comments, JShell, and what came later | Abrar Hayat Nadim</title>
+  <meta name="description" content="Java Appendices: Handbook comments, JShell, and what came later, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic" data-course="java">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>Java</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">Java home</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">Java</a> / Appendices</div>
+      <h1>Handbook comments, JShell, and what came later</h1>
+      <div class="role for-bn" lang="bn">হাতবইয়ের মন্তব্য, JShell, আর পরে কী এলো</div>
+      <p class="for-bn" lang="bn">বইয়ের পরিশিষ্টের তিনটা ছোট টুল, আর জাভা ১১-র পরে কী এসেছে।</p><p class="for-en">Three small tools from the book's appendices, and a look at Java after version 11.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>4 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#sa"><b>A</b> <span class="for-en">Comments that become a handbook: javadoc</span> <span class="for-bn t-bn" lang="bn">যে মন্তব্য হাতবই হয়: javadoc</span></a></li><li><a href="#sb"><b>B</b> <span class="for-en">Chatting with Java: JShell</span> <span class="for-bn t-bn" lang="bn">জাভার সঙ্গে আলাপ: JShell</span></a></li><li><a href="#sc"><b>C</b> <span class="for-en">One file, one step</span> <span class="for-bn t-bn" lang="bn">এক ফাইল, এক ধাপ</span></a></li><li><a href="#sd"><b>D</b> <span class="for-en">After the book: Java 12 to 21</span> <span class="for-bn t-bn" lang="bn">বইয়ের পরে: জাভা ১২ থেকে ২১</span></a></li></ol></details>
+    <article class="topic" id="sa">
+      <h2><span class="num">A</span> <span class="for-en t-en">Comments that become a handbook: javadoc</span> <span class="for-bn t-bn" lang="bn">যে মন্তব্য হাতবই হয়: javadoc</span></h2>
+      <div class="cv" data-kind="story" data-id="sa"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>/**</code> দিয়ে শুরু মন্তব্য হাতবইয়ের জন্য। <code>javadoc</code> টুল এগুলো জড়ো করে ওয়েব পাতা বানায়। <code>@param</code>, <code>@return</code>, <code>@throws</code>, <code>@since</code>-এর মতো ট্যাগ সাজিয়ে দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A comment that begins with <code>/**</code> is for the handbook. The tool <code>javadoc</code> collects these comments and makes web pages out of them. Tags such as <code>@param</code>, <code>@return</code>, <code>@throws</code> and <code>@since</code> give it order.</p></div>
+      </div>
+      <p class="fn">Price.java</p><pre class="plain">/**
+ * Calculates prices of the tea stall.
+ *
+ * @author Tea Stall Team
+ * @version 1.0
+ * @see java.math.BigDecimal
+ */
+public class Price {
+    /** The price of one cup, in taka: {@value}. */
+    public static final int CUP = 12;
+
+    /** Nobody needs to build one. */
+    private Price() { }
+
+    /**
+     * Works out what the guest has to pay.
+     * With ten cups or more, one cup is {@code free}.
+     *
+     * @param cups how many cups, at least 0
+     * @return the sum in taka
+     * @throws IllegalArgumentException if cups is negative
+     * @since 1.0
+     */
+    public static int of(int cups) {
+        if (cups &lt; 0)
+            throw new IllegalArgumentException("cups " + cups);
+        return (cups &gt;= 10 ? cups - 1 : cups) * CUP;
+    }
+}</pre><pre class="plain res">$ javadoc -quiet -d handbook -author -version Price.java
+$ ls handbook | head -5
+Price.html
+allclasses-index.html
+allpackages-index.html
+constant-values.html
+copy.svg
+# the finished page for of(int), as plain text:
+ of 
+ public static int of (int cups) 
+ Works out what the guest has to pay.
+ With ten cups or more, one cup is free . 
+ Parameters: 
+ cups - how many cups, at least 0 
+ Returns: 
+ the sum in taka 
+ Throws: 
+ IllegalArgumentException - if cups is negative 
+ Since: 
+ 1.0 
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/handbook">handbook</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">জাভার পুরো সরকারি ডকুমেন্টেশন এভাবে বানানো। এডিটরে যে ধূসর বাক্স দেখেন, সেটাও javadoc।</p><p class="for-en">The whole official Java documentation is made like this. The gray box that your editor shows is javadoc, too.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">যা দেখাই যায় তা লিখবেন না ("দাম দেয়")। যা দেখা যায় না লিখুন: একক, সীমা, null।</p><p class="for-en">Don't write what everybody can see ("returns the price"). Write what one can't see: unit, limits, null.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>documentation comment <span class="for-bn" lang="bn">হাতবইয়ের মন্তব্য</span></dt><dd class="for-en"><code>/** ... */</code> above a class or method.</dd><dd class="for-bn" lang="bn">ক্লাস বা মেথডের ওপরে <code>/** ... */</code>।</dd></div><div><dt>@param, @return, @throws <span class="for-bn" lang="bn">ট্যাগ</span></dt><dd class="for-en">What goes in, what comes out, what may go wrong.</dd><dd class="for-bn" lang="bn">কী ঢোকে, কী বেরোয়, কী ভুল হতে পারে।</dd></div><div><dt>{@code}, {@link} <span class="for-bn" lang="bn">লেখার ভেতরের ট্যাগ</span></dt><dd class="for-en">Show as code; make a link.</dd><dd class="for-bn" lang="bn">কোড হিসেবে দেখাও; লিংক বানাও।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb">
+      <h2><span class="num">B</span> <span class="for-en t-en">Chatting with Java: JShell</span> <span class="for-bn t-bn" lang="bn">জাভার সঙ্গে আলাপ: JShell</span></h2>
+      <div class="cv" data-kind="story" data-id="sb"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>jshell</code> প্রতিটা লাইনের উত্তর সঙ্গে সঙ্গে দেয়। ক্লাস নেই, main নেই, ফাইল নেই। চেখে দেখার জন্য আদর্শ। ফলের নাম না দিলে নেয় <code>$1</code>, <code>$2</code>। কমান্ড শুরু স্ল্যাশ দিয়ে: <code>/list</code>, <code>/vars</code>, <code>/exit</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>jshell</code> answers each line at once. No class, no main, no file. Ideal for trying things out. Without a name for the result it takes <code>$1</code>, <code>$2</code>. Commands begin with a slash: <code>/list</code>, <code>/vars</code>, <code>/exit</code>.</p></div>
+      </div>
+      <p class="fn">chat.jsh</p><pre class="plain">3 * 60
+$1 + 20
+String s = "chini"
+s.substring(1, 3)
+int twice(int n) { return 2 * n; }
+twice(21)
+for (int i = 0; i &lt; 3; i++) System.out.print(i + " ")
+import java.time.LocalDate
+LocalDate.of(1971, 12, 16).getDayOfWeek()
+10 / 0
+/vars
+/exit</pre><pre class="plain res"># each line of chat.jsh is typed into jshell
+jshell&gt; 3 * 60
+$1 ==&gt; 180
+jshell&gt; $1 + 20
+$2 ==&gt; 200
+jshell&gt; String s = "chini"
+s ==&gt; "chini"
+jshell&gt; s.substring(1, 3)
+$4 ==&gt; "hi"
+jshell&gt; int twice(int n) { return 2 * n; }
+|  created method twice(int)
+jshell&gt; twice(21)
+$6 ==&gt; 42
+jshell&gt; for (int i = 0; i &lt; 3; i++) System.out.print(i + " ")
+0 1 2
+jshell&gt; import java.time.LocalDate
+jshell&gt; LocalDate.of(1971, 12, 16).getDayOfWeek()
+$9 ==&gt; THURSDAY
+jshell&gt; 10 / 0
+|  Exception java.lang.ArithmeticException: / by zero
+|        at (#10:1)
+jshell&gt; /vars
+|    int $1 = 180
+|    int $2 = 200
+|    String s = "chini"
+|    String $4 = "hi"
+|    int $6 = 42
+|    java.time.DayOfWeek $9 = THURSDAY
+|    int $10 = 0
+jshell&gt; /exit
+|  Goodbye
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/jshell">jshell</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">"<code>substring</code> যেন কীভাবে গোনে?" jshell-কে জিজ্ঞেস করুন। খোঁজার চেয়ে দ্রুত।</p><p class="for-en">"How did <code>substring</code> count again?" Ask jshell. It is quicker than looking it up.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বেরোলে সব শেষ। <code>/save work.jsh</code> রেখে দেয়।</p><p class="for-en">When you leave, everything is gone. <code>/save work.jsh</code> keeps it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>JShell, REPL <span class="for-bn" lang="bn">জেশেল</span></dt><dd class="for-en">Read a line, work it out, show it, again.</dd><dd class="for-bn" lang="bn">এক লাইন পড়ো, হিসাব করো, দেখাও, আবার।</dd></div><div><dt>snippet <span class="for-bn" lang="bn">টুকরো</span></dt><dd class="for-en">One line or piece you type in.</dd><dd class="for-bn" lang="bn">আপনার লেখা এক লাইন বা টুকরো।</dd></div></dl>
+    </article>
+    <article class="topic" id="sc">
+      <h2><span class="num">C</span> <span class="for-en t-en">One file, one step</span> <span class="for-bn t-bn" lang="bn">এক ফাইল, এক ধাপ</span></h2>
+      <div class="cv" data-kind="story" data-id="sc"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>জাভা ১১ থেকে <code>java Hello.java</code> মেমরিতে কম্পাইল করে সঙ্গে সঙ্গে চালায়। কোনো <code>.class</code> ফাইল থাকে না। লিনাক্স আর ম্যাকে প্রথম লাইনে <code>#!</code> দিলে ফাইলটাই কমান্ড হয়ে যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Since Java 11, <code>java Hello.java</code> compiles in memory and runs at once. No <code>.class</code> file is left. On Linux and Mac a file can even become a command, with <code>#!</code> in the first line.</p></div>
+      </div>
+      <p class="fn">Hello.java</p><pre class="plain">public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, " + (args.length &gt; 0 ? args[0] : "world"));
+    }
+}</pre><p class="fn">add</p><pre class="plain">#!/usr/bin/java --source 11
+public class Add {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (String s : args)
+            sum += Integer.parseInt(s);
+        System.out.println(sum);
+    }
+}</pre><pre class="plain res">$ java Hello.java Grandma
+Hello, Grandma
+$ ls
+Hello.java
+add
+$ chmod +x add
+$ ./add 3 4 5
+12
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java/code/onestep">onestep</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছোট স্ক্রিপ্ট আর শেখানোর জন্য দারুণ: নতুনদের এক ধাপ কম।</p><p class="for-en">Handy for small scripts and for teaching: one step less for beginners.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অনেক ফাইলের বড় প্রোগ্রামে এখনো ঠিকঠাক বিল্ড লাগে, Maven বা Gradle।</p><p class="for-en">Large programs with many files still need a proper build, with Maven or Gradle.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>source-file mode <span class="for-bn" lang="bn">এক ধাপে চালানো</span></dt><dd class="for-en"><code>java File.java</code>: compile and run together.</dd><dd class="for-bn" lang="bn"><code>java File.java</code>: একসঙ্গে কম্পাইল ও চালানো।</dd></div><div><dt>shebang #! <span class="for-bn" lang="bn">শিব্যাং</span></dt><dd class="for-en">The first line that turns a file into a command.</dd><dd class="for-bn" lang="bn">যে প্রথম লাইন ফাইলকে কমান্ড বানায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="sd">
+      <h2><span class="num">D</span> <span class="for-en t-en">After the book: Java 12 to 21</span> <span class="for-bn t-bn" lang="bn">বইয়ের পরে: জাভা ১২ থেকে ২১</span></h2>
+      <div class="cv" data-kind="story" data-id="sd"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>বই শেষ জাভা ১১-তে। পরে যা এসেছে তাতে প্রোগ্রাম ছোট হয়: উত্তর দেওয়া <code>switch</code> (১৪), <code>"""</code> দিয়ে লেখার ব্লক (১৫), সহজ তথ্যের <code>record</code> (১৬), নিজে কাস্ট করা <code>instanceof</code> (১৬), <code>sealed</code> পরিবার (১৭), আর ভার্চুয়াল থ্রেড (২১)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The book ends with Java 11. What came later makes programs shorter: <code>switch</code> that gives an answer (14), text blocks with <code>"""</code> (15), <code>record</code> for simple data (16), <code>instanceof</code> that casts by itself (16), <code>sealed</code> families (17) and virtual threads (21).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sd"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/java/code/Newer.java">Newer.java</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এক লাইনের <code>record</code> ৪০ লাইনের ক্লাসের কাজ করে: কনস্ট্রাক্টর, গেটার, equals, hashCode, toString নিজেই আসে।</p><p class="for-en">A <code>record</code> in one line replaces a class of 40: constructor, getters, equals, hashCode and toString come by themselves.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এগুলোর নতুন জাভা লাগে। জাভা ১১-তে এই প্রোগ্রাম কম্পাইল হয় না।</p><p class="for-en">These need a newer Java. On Java 11 this program does not compile.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>record <span class="for-bn" lang="bn">রেকর্ড</span></dt><dd class="for-en">A class only for data, in one line.</dd><dd class="for-bn" lang="bn">শুধু তথ্যের ক্লাস, এক লাইনে।</dd></div><div><dt>switch expression <span class="for-bn" lang="bn">উত্তর দেওয়া switch</span></dt><dd class="for-en">A switch that gives a value.</dd><dd class="for-bn" lang="bn">মান দেওয়া switch।</dd></div><div><dt>text block """ <span class="for-bn" lang="bn">লেখার ব্লক</span></dt><dd class="for-en">A text over several lines.</dd><dd class="for-bn" lang="bn">কয়েক লাইনের লেখা।</dd></div><div><dt>sealed <span class="for-bn" lang="bn">বাঁধা পরিবার</span></dt><dd class="for-en">Says exactly who may extend a class.</dd><dd class="for-bn" lang="bn">ঠিক কারা extend করতে পারে, বলে দেয়।</dd></div><div><dt>virtual thread <span class="for-bn" lang="bn">ভার্চুয়াল থ্রেড</span></dt><dd class="for-en">A very cheap thread; you can have a million.</dd><dd class="for-bn" lang="bn">খুব সস্তা থ্রেড; দশ লাখও চলে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch35/">&larr; Servlets: Java behind the web page</a><a class="btn" href="../terms/">Next: every word, A to Z &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/java">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>
