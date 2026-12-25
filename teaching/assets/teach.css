@@ -1,0 +1,60 @@
+/* Shared styles for ICT teaching chapters (works on top of ../../css/site.css) */
+.toc { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 0; padding:0; list-style:none; }
+.toc a { display:inline-block; padding:5px 11px; border:1px solid #d6dde6; border-radius:999px; font-size:.86rem; text-decoration:none; color:var(--ink,#16202e); background:#fff; }
+.toc a:hover { border-color:var(--accent,#1f5f8b); color:var(--accent,#1f5f8b); }
+.lesson h3 { margin-top:22px; }
+.lesson p, .lesson li { max-width:860px; }
+.keybox { background:#f3f7fb; border-left:4px solid var(--accent,#1f5f8b); padding:10px 14px; border-radius:0 8px 8px 0; margin:12px 0; max-width:860px; }
+.tip { background:#fff7ec; border-left:4px solid #f47230; padding:10px 14px; border-radius:0 8px 8px 0; margin:12px 0; max-width:860px; }
+.demo { background:#fff; border:1px solid #dde3ea; border-radius:12px; padding:16px 18px; margin:16px 0; box-shadow:0 1px 3px rgba(16,32,46,.05); }
+.demo h3 { margin:0 0 4px; }
+.demo .hint { color:#5d6b7a; font-size:.9rem; margin:0 0 10px; }
+.demo label { font-size:.9rem; color:#4a5668; margin-right:6px; }
+.demo input[type=text], .demo input[type=number], .demo select, .demo textarea { font:inherit; padding:6px 9px; border:1px solid #c9d3de; border-radius:7px; background:#fbfcfe; }
+.demo input[type=text], .demo textarea { min-width:220px; }
+.demo button { font:inherit; padding:6px 13px; border-radius:7px; border:1px solid var(--accent,#1f5f8b); background:var(--accent,#1f5f8b); color:#fff; cursor:pointer; margin:2px 4px 2px 0; }
+.demo button.ghost { background:#fff; color:var(--accent,#1f5f8b); }
+.demo button:disabled { opacity:.45; cursor:default; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:6px 0; }
+.out { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:#f6f8fb; border:1px solid #e3e8ef; border-radius:8px; padding:10px 12px; margin-top:10px; white-space:pre-wrap; overflow-x:auto; font-size:.92rem; line-height:1.5; }
+.big { font-size:1.35rem; font-weight:700; color:var(--accent,#1f5f8b); }
+table.tt { border-collapse:collapse; margin-top:8px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9rem; }
+table.tt th, table.tt td { border:1px solid #d9e0e8; padding:3px 10px; text-align:center; }
+table.tt th { background:#eef3f8; }
+table.tt td.one { background:#e7f4ec; font-weight:700; color:#1d6b3d; }
+.bits { display:flex; gap:4px; flex-wrap:wrap; margin:6px 0; }
+.bit { width:30px; height:34px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-family:ui-monospace,Menlo,monospace; font-weight:700; border:1px solid #c9d3de; background:#fff; cursor:pointer; user-select:none; }
+.bit.on { background:#1f5f8b; color:#fff; border-color:#1f5f8b; }
+.bit.sign { box-shadow:0 0 0 2px #f47230 inset; }
+.bit.carry { background:#fff1e6; border-color:#f47230; }
+.switch { display:inline-flex; align-items:center; gap:6px; margin-right:12px; cursor:pointer; user-select:none; }
+.switch .knob { width:38px; height:22px; border-radius:11px; background:#c9d3de; position:relative; transition:background .15s; }
+.switch .knob::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:left .15s; }
+.switch.on .knob { background:#2f6b4f; }
+.switch.on .knob::after { left:19px; }
+.lamp { display:inline-block; width:22px; height:22px; border-radius:50%; background:#d9dee5; border:2px solid #b7c0cb; vertical-align:middle; }
+.lamp.on { background:#ffd54a; border-color:#e0a800; box-shadow:0 0 12px #ffd54a; }
+.example { border:1px solid #e3e8ef; border-radius:10px; margin:12px 0; background:#fff; }
+.example > summary { cursor:pointer; padding:10px 14px; font-weight:600; list-style:none; }
+.example > summary::-webkit-details-marker { display:none; }
+.example > summary::before { content:"+ "; color:var(--accent,#1f5f8b); font-weight:800; }
+.example[open] > summary::before { content:"\2212  "; }
+.example .body { padding:0 16px 12px; }
+.example .steps { counter-reset:s; list-style:none; padding:0; }
+.example .steps li { counter-increment:s; margin:6px 0; padding-left:30px; position:relative; }
+.example .steps li::before { content:counter(s); position:absolute; left:0; top:1px; width:21px; height:21px; border-radius:50%; background:#e8f1f8; color:var(--accent,#1f5f8b); font-size:.78rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.mcq { border:1px solid #e3e8ef; border-radius:10px; padding:12px 14px; margin:10px 0; background:#fff; }
+.mcq .q { font-weight:600; margin-bottom:6px; }
+.mcq .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:6px; }
+.mcq .opts button { text-align:left; font:inherit; padding:7px 10px; border-radius:7px; border:1px solid #cfd8e2; background:#fbfcfe; cursor:pointer; }
+.mcq .opts button.right { background:#e7f4ec; border-color:#2f6b4f; }
+.mcq .opts button.wrong { background:#fdecea; border-color:#c0392b; }
+.mcq .why { display:none; margin-top:8px; font-size:.92rem; color:#4a5668; }
+.mcq.done .why { display:block; }
+.score { font-weight:700; color:var(--accent,#1f5f8b); }
+.faq dt { font-weight:700; margin-top:12px; }
+.faq dd { margin:4px 0 0; max-width:860px; color:#33404f; }
+code.k { background:#eef3f8; padding:1px 5px; border-radius:4px; }
+pre.code { background:#0f2233; color:#e6edf3; padding:12px 14px; border-radius:10px; overflow-x:auto; font-size:.88rem; line-height:1.5; }
+.stage { position:relative; background:#fbfcfe; border:1px solid #e3e8ef; border-radius:10px; padding:10px; overflow-x:auto; }
+.chapnav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:18px; }
