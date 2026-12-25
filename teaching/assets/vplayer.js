@@ -71,7 +71,7 @@
     }
     function tween(from, to, done) {
       cancelAnimationFrame(anim);
-      var ids = {}, k; for (k in from) ids[k] = 1; for (k in to) ids[k] = 1;
+      var ids = {}, k; for (k in to) ids[k] = 1; for (k in from) ids[k] = 1;
       var t0 = performance.now();
       (function frame(now) {
         var p = ease(Math.min(1, (now - t0) / MOVE)), m = {};
