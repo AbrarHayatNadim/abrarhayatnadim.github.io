@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSC ICT Chapter 6: Problem Solving through Programming | Abrar Hayat Nadim</title>
+  <meta name="description" content="SSC ICT Chapter 6 made easy: How computers understand instructions, and how to solve everyday problems in Python with variables, data types, input, operators, decisions (if, elif, match) and loops (for, while, break, continue).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../assets/teach.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../">Abrar Hayat Nadim<span>Teaching</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#notes">Lessons</a></li>
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#code">Code</a></li>
+        <li><a href="#practice">Questions</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="../">All chapters</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Teaching</a> / SSC ICT / Chapter 6</div>
+      <h1>Problem Solving through Programming</h1>
+      <div class="role">SSC ICT (Classes 9&ndash;10) &middot; Chapter 6 &middot; follows textbook pages 115&ndash;142</div>
+      <p class="tagline">How computers understand instructions, and how to solve everyday problems in Python with variables, data types, input, operators, decisions (if, elif, match) and loops (for, while, break, continue). Every topic starts with a short interactive video and an explanation in simple words,
+        followed by notes, solved examples, questions with answers and the questions students ask most.</p>
+      <ul class="toc">
+        <li><a href="#t-lang">Problem solving and programming languages</a></li><li><a href="#t-start">Starting with Python: print()</a></li><li><a href="#t-var">Variables and their names</a></li><li><a href="#t-types">Data types and type casting</a></li><li><a href="#t-input">Taking input</a></li><li><a href="#t-arith">Arithmetic operators</a></li><li><a href="#t-compare">Comparison operators</a></li><li><a href="#t-if">Decisions: if, else, elif and match</a></li><li><a href="#t-for">Repeating with a for loop</a></li><li><a href="#t-while">Repeating with a while loop</a></li><li><a href="#t-break">break and continue</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="block lesson" id="notes">
+    <div class="wrap">
+      <h2>Lessons: video, simple words and notes</h2>
+      <p class="note">Press play on a video, or step through it with the arrows. Each video stops with a question for you. Tick &ldquo;Read aloud&rdquo; to hear it.</p>
+
+      <h3 id="t-lang">1. Problem solving and programming languages</h3>
+      <div class="simple">A computer only understands 0 and 1, like a person who speaks only one language. A programming language is a language both we and a translator understand, and the translator turns it into 0s and 1s.</div>
+      <div data-video="lang"></div>
+      <ul><li><b>Problem solving</b> means understanding the problem, thinking of ways to solve it, choosing the best one and carrying it out. A program is a list of exact steps for the computer.</li>
+        <li><b>Machine code</b> (machine language) is made only of 0s and 1s; it is the only thing a processor understands directly.</li>
+        <li><b>Programming languages</b> such as C, C++, Java and Python let us write instructions in words and symbols. A <b>translator</b> converts them into machine code.</li>
+        <li><b>Compiler</b>: translates the <i>whole</i> program at once; if there is any error, nothing runs until it is fixed.</li>
+        <li><b>Interpreter</b>: translates and runs <i>one line at a time</i>, and stops at the first line with an error. Python uses an interpreter.</li>
+        <li>All languages share the same basic ideas; once you learn one, others are easier. Python is a good first language: its rules are simple, and it is used for web development, data science and automation.</li></ul>
+
+      <h3 id="t-start">2. Starting with Python: print()</h3>
+      <div class="simple">print() is how a program speaks: whatever you put inside the brackets appears on the screen.</div>
+      <div data-video="start"></div>
+      <ol><li>Download Python from <b>python.org/downloads</b> and install it (tick &ldquo;Add python.exe to PATH&rdquo;).</li>
+        <li>Install an easy editor, <b>Thonny</b> (thonny.org). Write code in the top part, press <b>Run</b> (the green button), and the output appears in the <b>Shell</b> at the bottom. Save the file with a name ending in <code>.py</code>.</li></ol>
+      <pre class="code">print("Hello, World!")
+print("আমি বাংলাদেশকে ভালোবাসি")</pre>
+      <p>Text (a <b>string</b>) goes inside quotes, single or double. Bangla works too.</p>
+
+      <h3 id="t-var">3. Variables and their names</h3>
+      <div class="simple">A variable is a labelled jar in the kitchen. The label is its name, and whatever is inside is its value. You can empty the jar and fill it with something new.</div>
+      <div data-video="var"></div>
+      <ul><li>A <b>variable</b> stores a value in memory under a name. <code>age = 15</code> puts 15 into the variable <i>age</i>. The <b>=</b> sign means <b>assign</b> (store), not &ldquo;equals&rdquo; as in maths.</li>
+        <li>Giving a new value replaces the old one: after <code>age = 15</code> then <code>age = 16</code>, age holds 16.</li></ul>
+      <table class="tt"><tr><th>Rule</th><th>Wrong</th><th>Right</th></tr>
+      <tr><td>One word: no spaces (use _ instead)</td><td>my variable</td><td>my_variable</td></tr>
+      <tr><td>Must start with a letter or _</td><td>9abc</td><td>abc9, _total</td></tr>
+      <tr><td>No symbols such as @ $ % ! .</td><td>$price, z!yan</td><td>price, zyan</td></tr>
+      <tr><td>Not a keyword (if, for, True&hellip;); also avoid built-in names such as print</td><td>for, print</td><td>for_count, my_print</td></tr>
+      <tr><td>Case-sensitive</td><td colspan="2"><code>Mark</code> and <code>mark</code> are two different variables</td></tr></table>
+      <p>Python 3.10 has 35 <b>keywords</b>, such as False, True, None, and, or, not, if, elif, else, for, while, break, continue, def, return and import.</p>
+
+      <h3 id="t-types">4. Data types and type casting</h3>
+      <div class="simple">Different jars for different things: one for whole eggs (int), one for milk measured in litres (float), one for words (str), and a switch that is only on or off (bool).</div>
+      <div data-video="types"></div>
+      <table class="tt"><tr><th>Type</th><th>Holds</th><th>Example</th></tr>
+      <tr><td>int</td><td>whole numbers</td><td><code>roll = 5</code></td></tr>
+      <tr><td>float</td><td>numbers with a decimal point</td><td><code>height = 1.52</code></td></tr>
+      <tr><td>str</td><td>text, inside quotes</td><td><code>name = 'Rina'</code></td></tr>
+      <tr><td>bool</td><td>True or False only</td><td><code>passed = True</code></td></tr></table>
+      <ul><li><code>type(x)</code> tells you the type of x: <code>type(73.07)</code> gives &lt;class 'float'&gt;.</li>
+        <li><b>Type casting</b> changes the type: <code>int(2.8)</code> &rarr; 2 (the decimal part is cut, not rounded); <code>float(3)</code> &rarr; 3.0; <code>str(45)</code> &rarr; '45'; <code>int("12")</code> &rarr; 12.</li></ul>
+
+      <h3 id="t-input">5. Taking input</h3>
+      <div class="simple">input() is how a program listens: it waits for you to type something and press Enter.</div>
+      <div data-video="input"></div>
+      <ul><li><code>name = input("Your name: ")</code> shows the message, waits, and stores what you type.</li>
+        <li>input() always gives a <b>string</b>, even if you type 25. To do arithmetic, convert it: <code>age = int(input("Age: "))</code> or <code>float(input(...))</code>.</li>
+        <li>print() can show several things separated by commas: <code>print("This is your number:", num)</code>. Text goes in quotes; variable names do not.</li></ul>
+
+      <h3 id="t-arith">6. Arithmetic operators</h3>
+      <div class="simple">Python is a calculator: + adds, - subtracts, * multiplies, / divides, and % tells you what is left over, like the eggs left after filling egg boxes.</div>
+      <div data-video="arith"></div>
+      <table class="tt"><tr><th>Operator</th><th>Meaning</th><th>Example (a = 17, b = 5)</th></tr>
+      <tr><td>+</td><td>add</td><td>a + b = 22</td></tr><tr><td>&minus;</td><td>subtract</td><td>a &minus; b = 12</td></tr>
+      <tr><td>*</td><td>multiply</td><td>a * b = 85</td></tr><tr><td>/</td><td>divide (always a float)</td><td>a / b = 3.4</td></tr>
+      <tr><td>%</td><td>remainder (modulus)</td><td>a % b = 2</td></tr>
+      <tr><td>//</td><td>whole-number division</td><td>a // b = 3</td></tr><tr><td>**</td><td>power</td><td>b ** 2 = 25</td></tr></table>
+
+      <h3 id="t-compare">7. Comparison operators</h3>
+      <div class="simple">Comparisons are yes/no questions: is my mark at least 33? Is this number equal to zero? The answer is True or False.</div>
+      <div data-video="compare"></div>
+      <table class="tt"><tr><th>Operator</th><th>Question</th><th>Example</th></tr>
+      <tr><td>==</td><td>equal?</td><td>5 == 5 is True</td></tr><tr><td>!=</td><td>not equal?</td><td>5 != 3 is True</td></tr>
+      <tr><td>&lt;</td><td>less than?</td><td>3 &lt; 5 is True</td></tr><tr><td>&lt;=</td><td>less than or equal?</td><td>5 &lt;= 5 is True</td></tr>
+      <tr><td>&gt;</td><td>greater than?</td><td>3 &gt; 5 is False</td></tr><tr><td>&gt;=</td><td>greater than or equal?</td><td>72 &gt;= 33 is True</td></tr></table>
+      <p>Join questions with <b>and</b> (both true), <b>or</b> (at least one true) and <b>not</b>. Remember: <code>=</code> stores a value, <code>==</code> compares.</p>
+
+      <h3 id="t-if">8. Decisions: if, else, elif and match</h3>
+      <div class="simple">if is a fork in the road: if it is raining, take an umbrella; else, take a cap. elif adds more roads; match picks a road by name.</div>
+      <div data-video="ifelse"></div>
+      <pre class="code">mark = int(input("Enter your mark: "))
+if mark >= 33:
+    print("You have passed")
+else:
+    print("You have failed")</pre>
+      <ul><li>The condition ends with a <b>colon</b>. The lines that belong to it are <b>indented</b> (4 spaces); indentation is how Python knows where the block ends.</li>
+        <li><b>elif</b> (else if) checks more conditions in order, for example grades A+, A, A&minus;&hellip;; the first true one runs and the rest are skipped.</li>
+        <li><b>match &hellip; case</b> (Python 3.10+) chooses a block by value; <code>case _:</code> is the default when nothing else matches.</li></ul>
+
+      <h3 id="t-for">9. Repeating with a for loop</h3>
+      <div class="simple">A for loop is a teacher calling the roll: 'roll 1, roll 2, roll 3…' The same action is done once for each number in the list.</div>
+      <div data-video="forloop"></div>
+      <pre class="code">for i in range(1, 6):
+    print(i, "ICT")</pre>
+      <ul><li>Use <b>for</b> when you know how many times to repeat.</li>
+        <li><code>range(start, stop, step)</code> gives numbers from start up to <b>but not including</b> stop: range(1, 6) is 1, 2, 3, 4, 5. range(1, 21, 2) is 1, 3, 5 &hellip; 19. range(5, 0, &minus;1) counts down 5, 4, 3, 2, 1.</li>
+        <li><code>print(x, end=" ")</code> keeps printing on the same line.</li>
+        <li>A loop inside a loop is a <b>nested loop</b>: the inner loop finishes completely for every turn of the outer loop (useful for patterns and tables).</li></ul>
+
+      <h3 id="t-while">10. Repeating with a while loop</h3>
+      <div class="simple">A while loop is 'keep stirring while the milk is not boiling': it repeats as long as the condition stays true, and stops the moment it becomes false.</div>
+      <div data-video="whileloop"></div>
+      <pre class="code">total = 0
+count = 1
+while count <= 100:
+    total = total + count
+    count = count + 1
+print("The sum is", total)   # 5050</pre>
+      <ul><li>The condition is checked before every turn. Something inside the loop must change it (here, count grows), or the loop never ends: an <b>infinite loop</b>.</li>
+        <li>Use while when you do not know in advance how many turns are needed.</li></ul>
+
+      <h3 id="t-break">11. break and continue</h3>
+      <div class="simple">continue is skipping one song on a playlist and going to the next. break is switching the music off altogether.</div>
+      <div data-video="breakcont"></div>
+      <ul><li><b>continue</b> skips the rest of this turn and jumps to the next turn of the loop.</li>
+        <li><b>break</b> leaves the loop at once, like pressing the brakes; the program continues after the loop.</li></ul>
+      <pre class="code">for num in range(1, 11):
+    if num == 4:
+        continue        # 4 is skipped
+    print(num, end=" ")
+# 1 2 3 5 6 7 8 9 10
+
+for i in range(0, 10):
+    if i == 5:
+        break           # stop at 5
+    print(i, end=" ")
+# 0 1 2 3 4</pre>
+    </div>
+  </section>
+
+  <section class="block" id="demos">
+    <div class="wrap">
+      <h2>Try it yourself</h2>
+      <div class="demo">
+        <h3>Run Python here</h3>
+        <p class="note">Choose a program or write your own, then press Run. The first run downloads Python into your browser (about 10 MB, once). If a program asks for input, a box will pop up.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><select id="pySel" style="font:600 15px Inter,sans-serif;padding:7px;border-radius:8px;max-width:100%"></select>
+          <button class="btn" id="pyRun">Run</button><button class="btn ghost" id="pyReset">Reset code</button></div>
+        <textarea id="pyCode" spellcheck="false" style="width:100%;min-height:220px;box-sizing:border-box;font:15px/1.5 Consolas,Menlo,monospace;padding:12px;border-radius:8px;border:1.5px solid #c9d3df;background:#0f1b2a;color:#e8f1f8;tab-size:4"></textarea>
+        <div class="out" id="pyOut" style="white-space:pre-wrap;font-family:Consolas,Menlo,monospace;min-height:60px">Output appears here.</div>
+      </div>
+      <div class="demo">
+        <h3>range() explorer</h3>
+        <p class="note">Change start, stop and step to see which numbers a for loop will use.</p>
+        <label>start <input type="number" id="rgA" value="1" style="width:70px"></label>
+        <label style="margin-left:10px">stop <input type="number" id="rgB" value="11" style="width:70px"></label>
+        <label style="margin-left:10px">step <input type="number" id="rgC" value="2" style="width:70px"></label>
+        <div class="out" id="rgOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="examples">
+    <div class="wrap">
+      <h2>Solved examples</h2>
+      <p class="note">Think about the answer first, then click to see it worked out.</p>
+      <details class="example"><summary>1. What is the difference between a compiler and an interpreter?</summary><div class="body"><ol class="steps">
+        <li>A compiler translates the whole program into machine code at once; if there is any error, it does not run.</li>
+        <li>An interpreter translates and runs one line at a time and stops at the first error. Python uses an interpreter.</li>
+      </ol></div></details>
+      <details class="example"><summary>2. Which of these variable names are valid? (i) National_ID (ii) 9abc (iii) $price (iv) print (v) _total</summary><div class="body"><ol class="steps">
+        <li>Valid: National_ID and _total.</li>
+        <li>9abc starts with a digit; $price has a symbol. print is the name of Python's built-in function: Python allows it, but using it as a variable breaks print(), so avoid it.</li>
+      </ol></div></details>
+      <details class="example"><summary>3. What does this print? <code>y = int(2.8)</code> then <code>print(y)</code></summary><div class="body"><ol class="steps">
+        <li>int() cuts off the decimal part; it does not round.</li>
+        <li>Output: <b>2</b></li>
+      </ol></div></details>
+      <details class="example"><summary>4. a = 5, b = 2. What do a % b, a / b and a // b give?</summary><div class="body"><ol class="steps">
+        <li>a % b = 1 (5 divided by 2 leaves 1).</li>
+        <li>a / b = 2.5.</li>
+        <li>a // b = 2 (whole-number part).</li>
+      </ol></div></details>
+      <details class="example"><summary>5. Write a program that reads two numbers and prints their sum.</summary><div class="body"><ol class="steps">
+        <li><code>num1 = int(input("First number: "))</code></li>
+        <li><code>num2 = int(input("Second number: "))</code></li>
+        <li><code>print("Sum:", num1 + num2)</code></li>
+        <li>With 50 and 100 it prints Sum: 150.</li>
+      </ol></div></details>
+      <details class="example"><summary>6. Write a program to tell whether a number is even or odd.</summary><div class="body"><ol class="steps">
+        <li><code>num = int(input("Enter a number: "))</code></li>
+        <li><code>if num % 2 == 0:</code> print even, <code>else:</code> print odd.</li>
+        <li>With 67 it prints: 67 is odd.</li>
+      </ol></div></details>
+      <details class="example"><summary>7. Is 1900 a leap year? Is 2024? Explain with the rule.</summary><div class="body"><ol class="steps">
+        <li>Rule: divisible by 400, or divisible by 4 but not by 100.</li>
+        <li>1900 is divisible by 100 but not by 400, so it is <b>not</b> a leap year.</li>
+        <li>2024 is divisible by 4 and not by 100, so it <b>is</b> a leap year.</li>
+      </ol></div></details>
+      <details class="example"><summary>8. How many times does <code>for i in range(1, 6): print('ICT')</code> print ICT?</summary><div class="body"><ol class="steps">
+        <li>range(1, 6) gives 1, 2, 3, 4, 5: five numbers (6 is not included).</li>
+        <li>So ICT is printed <b>5 times</b>.</li>
+      </ol></div></details>
+      <details class="example"><summary>9. Write a program using a while loop to print &ldquo;NCTB&rdquo; three times.</summary><div class="body"><ol class="steps">
+        <li><code>count = 1</code></li>
+        <li><code>while count <= 3:</code></li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;<code>print("NCTB")</code></li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;<code>count = count + 1</code></li>
+      </ol></div></details>
+      <details class="example"><summary>10. Write a program to find the sum of all whole numbers from 1 to 50.</summary><div class="body"><ol class="steps">
+        <li><code>total = 0</code></li>
+        <li><code>for i in range(1, 51):</code> &nbsp; <code>total = total + i</code></li>
+        <li><code>print(total)</code></li>
+        <li>Output: 1275 (check: 50 &times; 51 &divide; 2 = 1275).</li>
+      </ol></div></details>
+    </div>
+  </section>
+
+  <section class="block" id="code">
+    <div class="wrap">
+      <h2>Code</h2>
+      <p>All 19 programs used on this page are on GitHub, each tested with Python 3. A few of the most important:</p>
+      <h3>Pass or fail</h3>
+      <pre class="code">mark = int(input("Enter your mark: "))
+if mark >= 33:
+    print("You have passed")
+else:
+    print("You have failed")</pre>
+      <h3>Leap year</h3>
+      <pre class="code">year = int(input("Enter a year: "))
+if year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):
+    print(year, "is a leap year")
+else:
+    print(year, "is not a leap year")</pre>
+      <h3>Multiplication table</h3>
+      <pre class="code">num = int(input("Enter a number: "))
+for i in range(1, 11):
+    print(num, "x", i, "=", num * i)</pre>
+      <p><a class="btn ghost" href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/ssc/ch6/code">All programs on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="practice">
+    <div class="wrap">
+      <h2>Questions and answers</h2>
+      <div data-quiz>
+        <h3>Multiple choice <span class="score"></span></h3>
+        <p class="note">Click an answer for instant feedback. <button class="btn ghost" data-reset style="padding:4px 10px">Start again</button></p>
+        <div class="mcq" data-answer="a"><div class="q">1. The role of a translator is&hellip; (i) converting all instructions into machine code at once (ii) converting instructions one by one (iii) converting machine code into Python</div><div class="opts">
+          <button data-k="a">a. i and ii</button><button data-k="b">b. ii and iii</button><button data-k="c">c. i and iii</button><button data-k="d">d. i, ii and iii</button></div>
+          <div class="why">Compilers do (i), interpreters do (ii).</div></div>
+        <div class="mcq" data-answer="b"><div class="q">2. Which function displays text on the monitor in Python?</div><div class="opts">
+          <button data-k="a">a. printf()</button><button data-k="b">b. print()</button><button data-k="c">c. print</button><button data-k="d">d. println()</button></div>
+          <div class="why">print() with brackets.</div></div>
+        <div class="mcq" data-answer="d"><div class="q">3. Which is a valid Python variable name?</div><div class="opts">
+          <button data-k="a">a. 9abc</button><button data-k="b">b. $variable</button><button data-k="c">c. print</button><button data-k="d">d. National_ID</button></div>
+          <div class="why">9abc starts with a digit, $variable has a symbol, and print is the built-in function's name, which you should never reuse.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">4. If y = int(2.8), what does print(y) show?</div><div class="opts">
+          <button data-k="a">a. 2.8</button><button data-k="b">b. 2</button><button data-k="c">c. 28</button><button data-k="d">d. 3</button></div>
+          <div class="why">int() cuts off the decimal part.</div></div>
+        <div class="mcq" data-answer="a"><div class="q">5. a = 5, b = 2, y = a % b. What does print(y) show?</div><div class="opts">
+          <button data-k="a">a. 1</button><button data-k="b">b. 2</button><button data-k="c">c. 3</button><button data-k="d">d. 2.5</button></div>
+          <div class="why">% gives the remainder.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">6. How many times will this print ICT? <code>for i in range(1, 6): print('ICT')</code></div><div class="opts">
+          <button data-k="a">a. 1</button><button data-k="b">b. 5</button><button data-k="c">c. 6</button><button data-k="d">d. 3</button></div>
+          <div class="why">1 to 5: five times.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">7. Which translator converts one line at a time?</div><div class="opts">
+          <button data-k="a">a. Compiler</button><button data-k="b">b. Interpreter</button><button data-k="c">c. Assembler</button><button data-k="d">d. Editor</button></div>
+          <div class="why">Python uses an interpreter.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">8. What is the data type of 73.07?</div><div class="opts">
+          <button data-k="a">a. int</button><button data-k="b">b. float</button><button data-k="c">c. str</button><button data-k="d">d. bool</button></div>
+          <div class="why">A number with a decimal point.</div></div>
+        <div class="mcq" data-answer="c"><div class="q">9. input() always returns a value of type&hellip;</div><div class="opts">
+          <button data-k="a">a. int</button><button data-k="b">b. float</button><button data-k="c">c. str</button><button data-k="d">d. bool</button></div>
+          <div class="why">Convert with int() or float() for arithmetic.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">10. Which operator checks whether two values are equal?</div><div class="opts">
+          <button data-k="a">a. =</button><button data-k="b">b. ==</button><button data-k="c">c. !=</button><button data-k="d">d. :=</button></div>
+          <div class="why">= stores a value; == compares.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">11. What ends an if condition line in Python?</div><div class="opts">
+          <button data-k="a">a. a semicolon</button><button data-k="b">b. a colon</button><button data-k="c">c. a comma</button><button data-k="d">d. a full stop</button></div>
+          <div class="why">if mark >= 33:</div></div>
+        <div class="mcq" data-answer="a"><div class="q">12. range(2, 11, 3) gives&hellip;</div><div class="opts">
+          <button data-k="a">a. 2, 5, 8</button><button data-k="b">b. 2, 5, 8, 11</button><button data-k="c">c. 3, 6, 9</button><button data-k="d">d. 2, 3, 4</button></div>
+          <div class="why">Start 2, add 3, stop before 11.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">13. Which statement skips the rest of the current turn of a loop?</div><div class="opts">
+          <button data-k="a">a. break</button><button data-k="b">b. continue</button><button data-k="c">c. pass</button><button data-k="d">d. stop</button></div>
+          <div class="why">break would leave the loop.</div></div>
+        <div class="mcq" data-answer="a"><div class="q">14. What is printed? <code>for i in range(10):</code> / <code>if i == 3: break</code> / <code>print(i, end=' ')</code></div><div class="opts">
+          <button data-k="a">a. 0 1 2</button><button data-k="b">b. 0 1 2 3</button><button data-k="c">c. 1 2 3</button><button data-k="d">d. 3</button></div>
+          <div class="why">The loop stops before printing 3.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">15. Python treats Mark and mark as&hellip;</div><div class="opts">
+          <button data-k="a">a. the same variable</button><button data-k="b">b. two different variables</button><button data-k="c">c. an error</button><button data-k="d">d. keywords</button></div>
+          <div class="why">Python is case-sensitive.</div></div>
+      </div>
+
+      <h3 style="margin-top:26px">Short questions</h3>
+      <details class="example"><summary>1. What are a compiler and an interpreter?</summary><div class="body"><p>Both are translators that turn a program into machine code. A compiler translates the whole program at once; an interpreter translates and runs it line by line.</p></div></details>
+      <details class="example"><summary>2. What is machine code?</summary><div class="body"><p>Instructions made of 0s and 1s that a processor understands directly.</p></div></details>
+      <details class="example"><summary>3. Write a Python program using a while loop to display NCTB three times.</summary><div class="body"><p>count = 1; while count <= 3: print("NCTB"); count = count + 1 (with the last two lines indented inside the loop).</p></div></details>
+      <details class="example"><summary>4. Write a program to calculate the sum of all positive numbers from 1 to 50.</summary><div class="body"><p>total = 0; for i in range(1, 51): total = total + i; print(total). It prints 1275.</p></div></details>
+      <details class="example"><summary>5. What is type casting? Give an example.</summary><div class="body"><p>Changing a value from one data type to another, for example int("25") turns the text '25' into the number 25.</p></div></details>
+
+      <h3 style="margin-top:26px">Creative questions</h3>
+      <p class="note">Board format: (a) knowledge, (b) understanding, (c) application, (d) higher-order thinking. Try first, then open the solution.</p>
+      <div class="keybox"><b>Question 1.</b> Mr. Rahman wants a program for his class: it reads a student's marks and prints the letter grade (A+ for 80 or more, A for 70&ndash;79, A&minus; for 60&ndash;69, B for 50&ndash;59, C for 40&ndash;49, D for 33&ndash;39, otherwise F).<br>(a) What is a variable? (b) Why must we write int(input()) for the marks? (c) Write the program. (d) Mr. Rahman says if &hellip; elif is better than many separate if statements here. Explain why.</div>
+      <details class="example"><summary>Solution to question 1</summary><div class="body"><ol class="steps">
+        <li>(a) A named place in memory that stores a value, which can be changed.</li>
+        <li>(b) input() gives text (a string); int() converts it to a number so we can compare it with 80, 70 and so on.</li>
+        <li>(c) mark = int(input("Marks: ")); if mark >= 80: grade = "A+"; elif mark >= 70: grade = "A"; elif mark >= 60: grade = "A-"; elif mark >= 50: grade = "B"; elif mark >= 40: grade = "C"; elif mark >= 33: grade = "D"; else: grade = "F"; print("Grade:", grade). (See 09_grade.py.)</li>
+        <li>(d) With elif, the checks stop at the first true condition, so a mark of 85 gets only A+. With separate ifs, 85 would also satisfy &ge;70, &ge;60&hellip; and the grade would be overwritten (ending as D) unless every condition had both upper and lower limits. elif is shorter, faster and less error-prone.</li>
+      </ol></div></details>
+      <div class="keybox"><b>Question 2.</b> Nadia wants to print the multiplication table of any number, then the sum of 1 to 100, and finally the numbers 1 to 10 without 4.<br>(a) What is a loop? (b) What is the difference between break and continue? (c) Write the program for the multiplication table. (d) Which loop, for or while, suits each of Nadia's three tasks? Justify.</div>
+      <details class="example"><summary>Solution to question 2</summary><div class="body"><ol class="steps">
+        <li>(a) A statement that repeats a block of code several times.</li>
+        <li>(b) break leaves the loop completely; continue skips only the current turn and goes on with the next.</li>
+        <li>(c) num = int(input("Enter a number: ")); for i in range(1, 11): print(num, "x", i, "=", num * i).</li>
+        <li>(d) Table: for, because exactly 10 lines are needed. Sum 1&ndash;100: either works; for i in range(1, 101) is shortest, while is fine with a counter. Skipping 4: for with continue when num == 4, because the range is known. While loops are best when the number of turns is not known in advance, such as repeating until the user types 0.</li>
+      </ol></div></details>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Questions students often ask</h2>
+      <dl class="faq">
+        <dt>Why does Python care about spaces at the start of a line?</dt>
+        <dd>Indentation shows which lines belong inside an if or a loop. Use 4 spaces (Thonny does it for you after a colon). Mixing tabs and spaces causes errors.</dd>
+        <dt>I typed 5 + 3 at input() and got 53. Why?</dt>
+        <dd>input() gives text. Text + text joins the pieces. Convert first: int(input(...)).</dd>
+        <dt>What is the difference between = and ==?</dt>
+        <dd>= stores a value in a variable (age = 15). == asks whether two values are equal (age == 15) and gives True or False.</dd>
+        <dt>Why does range(1, 10) stop at 9?</dt>
+        <dd>The stop number is never included. To include 10, write range(1, 11).</dd>
+        <dt>My program never stops. What happened?</dt>
+        <dd>Probably an infinite while loop: the condition never becomes false because the counter is not changing. Press Stop (or Ctrl + C) and add the line that updates the counter.</dd>
+        <dt>What does SyntaxError mean?</dt>
+        <dd>Python could not understand a line: a missing colon, bracket or quote, or a misspelt keyword. The message shows the line number; check just before that point.</dd>
+        <dt>Do I need to install anything to practise?</dt>
+        <dd>Use the Run box on this page, or install Python and Thonny on a computer. On a phone, apps such as Pydroid 3 work too.</dd>
+        <dt>Is Python used in real jobs?</dt>
+        <dd>Yes: websites, data analysis, artificial intelligence, automation and science all use Python widely.</dd>
+      </dl>
+      <div class="chapnav">
+        <a class="btn ghost" href="../">&larr; All chapters</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/ssc/ch6">Chapter files on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim &middot; Topics follow the NCTB SSC ICT textbook (Classes 9&ndash;10); all explanations, videos, examples and questions are original.</span>
+      <span><a href="../">Teaching</a> &middot; <a href="../../academic/">Academic profile</a></span>
+    </div>
+  </footer>
+  <script src="../assets/teach.js"></script>
+  <script src="videos.js"></script>
+  <script src="../assets/vplayer.js"></script>
+  <script src="pyexamples.js"></script>
+  <script src="demos.js"></script>
+</body>
+</html>
