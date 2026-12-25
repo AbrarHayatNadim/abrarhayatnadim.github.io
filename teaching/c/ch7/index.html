@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Chapter 7: Talking to the world: input and output | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Chapter 7: Talking to the world: input and output, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Chapter 7</div>
+      <h1>Talking to the world: input and output</h1>
+      <div class="role for-bn" lang="bn">বাইরের সঙ্গে কথা: ইনপুট ও আউটপুট</div>
+      <p class="for-bn" lang="bn">মানুষের লেখা পড়া, সুন্দর করে ছাপা, ফাইল ব্যবহার, আর লাইব্রেরির তৈরি সাহায্যকারীরা।</p><p class="for-en">Reading what people type, printing neatly, using files, and the ready-made helpers of the library.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>11 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s7-1"><b>7.1</b> <span class="for-en">Pipes in and out</span> <span class="for-bn t-bn" lang="bn">ঢোকা ও বেরোনোর নল</span></a></li><li><a href="#s7-2"><b>7.2</b> <span class="for-en">Neat printing with printf</span> <span class="for-bn t-bn" lang="bn">printf দিয়ে সুন্দর ছাপা</span></a></li><li><a href="#s7-3"><b>7.3</b> <span class="for-en">Functions with any number of arguments</span> <span class="for-bn t-bn" lang="bn">যত খুশি আর্গুমেন্ট</span></a></li><li><a href="#s7-4"><b>7.4</b> <span class="for-en">Reading with scanf</span> <span class="for-bn t-bn" lang="bn">scanf দিয়ে পড়া</span></a></li><li><a href="#s7-5"><b>7.5</b> <span class="for-en">Files</span> <span class="for-bn t-bn" lang="bn">ফাইল</span></a></li><li><a href="#s7-6"><b>7.6</b> <span class="for-en">When something goes wrong</span> <span class="for-bn t-bn" lang="bn">কিছু ভুল হলে</span></a></li><li><a href="#s7-7"><b>7.7</b> <span class="for-en">A whole line at a time</span> <span class="for-bn t-bn" lang="bn">একবারে পুরো লাইন</span></a></li><li><a href="#s7-8-1"><b>7.8.1</b> <span class="for-en">Helpers for text and characters</span> <span class="for-bn t-bn" lang="bn">লেখা ও অক্ষরের সাহায্যকারী</span></a></li><li><a href="#s7-8-4"><b>7.8.4</b> <span class="for-en">Asking the system to run a command</span> <span class="for-bn t-bn" lang="bn">সিস্টেমকে দিয়ে কাজ করানো</span></a></li><li><a href="#s7-8-5"><b>7.8.5</b> <span class="for-en">Borrowing memory</span> <span class="for-bn t-bn" lang="bn">মেমরি ধার নেওয়া</span></a></li><li><a href="#s7-8-6"><b>7.8.6</b> <span class="for-en">Maths and random numbers</span> <span class="for-bn t-bn" lang="bn">অঙ্ক ও এলোমেলো সংখ্যা</span></a></li></ol></details>
+    <article class="topic" id="s7-1">
+      <h2><span class="num">7.1</span> <span class="for-en t-en">Pipes in and out</span> <span class="for-bn t-bn" lang="bn">ঢোকা ও বেরোনোর নল</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতিটা প্রোগ্রাম জন্মায় একটা ঢোকার আর একটা বেরোনোর পথ নিয়ে: স্ট্যান্ডার্ড ইনপুট আর আউটপুট। সাধারণত কিবোর্ড আর পর্দা। কিন্তু ফাইলের সঙ্গেও জোড়া যায় (<code>&lt;</code> আর <code>&gt;</code>), আরেক প্রোগ্রামের সঙ্গেও (<code>|</code>), প্রোগ্রাম টেরও পায় না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Every program is born with an entrance and an exit: standard input and standard output. Normally they are the keyboard and the screen. But you can connect them to files (<code>&lt;</code> and <code>&gt;</code>) or to another program (<code>|</code>), and the program itself doesn't notice.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_lower.c">ch7_lower.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>sort &lt; names.txt | uniq &gt; clean.txt</code> দুটো ছোট প্রোগ্রাম জুড়ে নতুন টুল বানায়, কোনো কোড না লিখেই।</p><p class="for-en"><code>sort &lt; names.txt | uniq &gt; clean.txt</code> joins two small programs into a new tool, without writing any code.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পাইপে চলবে এমন প্রোগ্রামে "Enter a number:" লেখা। কথাটা গিয়ে পড়ে আউটপুট ফাইলে।</p><p class="for-en">Writing "Enter a number:" in a program meant for pipes. That sentence lands in the output file.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>standard input <span class="for-bn" lang="bn">স্ট্যান্ডার্ড ইনপুট</span></dt><dd class="for-en">Where a program reads from, normally the keyboard.</dd><dd class="for-bn" lang="bn">যেখান থেকে প্রোগ্রাম পড়ে, সাধারণত কিবোর্ড।</dd></div><div><dt>standard output <span class="for-bn" lang="bn">স্ট্যান্ডার্ড আউটপুট</span></dt><dd class="for-en">Where it writes to, normally the screen.</dd><dd class="for-bn" lang="bn">যেখানে লেখে, সাধারণত পর্দা।</dd></div><div><dt>redirection (&lt; &gt;) <span class="for-bn" lang="bn">দিক বদলানো</span></dt><dd class="for-en">Connecting input or output to a file.</dd><dd class="for-bn" lang="bn">ইনপুট বা আউটপুট ফাইলে জোড়া।</dd></div><div><dt>pipe (|) <span class="for-bn" lang="bn">পাইপ</span></dt><dd class="for-en">The output of one program becomes the input of the next.</dd><dd class="for-bn" lang="bn">এক প্রোগ্রামের আউটপুট পরেরটার ইনপুট।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-2">
+      <h2><span class="num">7.2</span> <span class="for-en t-en">Neat printing with printf</span> <span class="for-bn t-bn" lang="bn">printf দিয়ে সুন্দর ছাপা</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>printf</code>-এর লেখাটা একটা ফর্ম, মাঝে মাঝে ফাঁকা ঘর। <code>%d</code> পূর্ণ সংখ্যার ঘর, <code>%f</code> দশমিকের, <code>%s</code> লেখার, <code>%c</code> এক অক্ষরের। ঘরের মাপ আর দশমিকের পর কয় ঘর, তা-ও বলা যায়: <code>%6.2f</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The text in <code>printf</code> is a form with blanks. <code>%d</code> is a blank for a whole number, <code>%f</code> for a decimal, <code>%s</code> for text, <code>%c</code> for one character. You can also give a width and the number of digits: <code>%6.2f</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_receipt.c">ch7_receipt.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">রসিদ, লগ, টেবিল এভাবেই ছাপে। <code>%02d:%02d</code> দিলে ৯ আর ৫ হয় 09:05।</p><p class="for-en">Receipts, logs and tables are printed like this. <code>%02d:%02d</code> turns 9 and 5 into 09:05.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ভুল ঘর: <code>printf("%d", 2.5)</code>। উল্টোপাল্টা ছাপে। কম্পাইলারের <code>-Wall</code> এটা ধরে।</p><p class="for-en">The wrong blank: <code>printf("%d", 2.5)</code>. It prints nonsense. The compiler option <code>-Wall</code> finds this.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>format string <span class="for-bn" lang="bn">ফরম্যাট স্ট্রিং</span></dt><dd class="for-en">The text with blanks, given to <code>printf</code> or <code>scanf</code>.</dd><dd class="for-bn" lang="bn">ফাঁকা ঘরসহ লেখা, <code>printf</code> বা <code>scanf</code>-এ দেওয়া হয়।</dd></div><div><dt>conversion specification <span class="for-bn" lang="bn">ফাঁকা ঘরের চিহ্ন</span></dt><dd class="for-en">One blank, such as <code>%d</code> or <code>%-8s</code>.</dd><dd class="for-bn" lang="bn">একটা ফাঁকা ঘর, যেমন <code>%d</code> বা <code>%-8s</code>।</dd></div><div><dt>field width <span class="for-bn" lang="bn">ঘরের মাপ</span></dt><dd class="for-en">The least number of places to use: <code>%6d</code>.</dd><dd class="for-bn" lang="bn">কমপক্ষে কয় ঘর নেবে: <code>%6d</code>।</dd></div><div><dt>precision <span class="for-bn" lang="bn">নিখুঁততা</span></dt><dd class="for-en">Digits after the point: <code>%.2f</code>.</dd><dd class="for-bn" lang="bn">দশমিকের পর কয় ঘর: <code>%.2f</code>।</dd></div><div><dt>sprintf <span class="for-bn" lang="bn">এসপ্রিন্টএফ</span></dt><dd class="for-en">Prints into a string instead of the screen.</dd><dd class="for-bn" lang="bn">পর্দার বদলে স্ট্রিংয়ে ছাপে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-3">
+      <h2><span class="num">7.3</span> <span class="for-en t-en">Functions with any number of arguments</span> <span class="for-bn t-bn" lang="bn">যত খুশি আর্গুমেন্ট</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>printf</code> আজ দুটো জিনিস নেয়, কাল সাতটা। এমন ফাংশন আপনিও লিখতে পারেন। তিনটা ফোঁটা <code>...</code> মানে "আরও আসতে পারে", আর <code>va_arg</code> সারি থেকে পরেরটা নেয়। কয়টা আছে, তা ফাংশনকে জানাতে হয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>printf</code> takes two things today and seven tomorrow. You can write such functions too. Three dots <code>...</code> mean "more may follow", and <code>va_arg</code> takes the next one out of the queue. The function must be told how many there are.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_varargs.c">ch7_varargs.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লগ লেখার ফাংশন এটা ব্যবহার করে: <code>log_error("disk %s is %d%% full", name, p)</code> ঠিক printf-এর মতো চলে।</p><p class="for-en">Logging functions use this: <code>log_error("disk %s is %d%% full", name, p)</code> works just like printf.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">যত দেওয়া হয়েছে তার চেয়ে একটা বেশি চাওয়া। সারি যে খালি, <code>va_arg</code> তা জানে না।</p><p class="for-en">Asking for one more than was given. <code>va_arg</code> cannot tell that the queue is empty.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>... (ellipsis) <span class="for-bn" lang="bn">তিন ফোঁটা</span></dt><dd class="for-en">"More arguments may follow."</dd><dd class="for-bn" lang="bn">"আরও আর্গুমেন্ট আসতে পারে।"</dd></div><div><dt>va_list, va_start, va_arg, va_end <span class="for-bn" lang="bn">ভিএ পরিবার</span></dt><dd class="for-en">Tools to open the queue, take the next, and close it.</dd><dd class="for-bn" lang="bn">সারি খোলা, পরেরটা নেওয়া, আর বন্ধ করার টুল।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-4">
+      <h2><span class="num">7.4</span> <span class="for-en t-en">Reading with scanf</span> <span class="for-bn t-bn" lang="bn">scanf দিয়ে পড়া</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>scanf</code> হলো উল্টো <code>printf</code>: লেখা পড়ে আপনার ভ্যারিয়েবল ভরে। তার দরকার ঠিকানা, তাই <code>&amp;n</code> লিখুন। কয়টা ঘর ভরতে পারল, সেটা ফেরত দেয়। সেটা সবসময় দেখা উচিত।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>scanf</code> is <code>printf</code> backwards: it reads text and fills your variables. It needs addresses, so write <code>&amp;n</code>. It returns how many blanks it could fill, and you should always check that.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_scan.c">ch7_scan.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>sscanf</code> স্ট্রিং থেকে পড়ে। "25/12/2026"-এর মতো তারিখ এক লাইনে ভাঙে: <code>sscanf(s, "%d/%d/%d", &amp;d, &amp;m, &amp;y)</code>।</p><p class="for-en"><code>sscanf</code> reads from a string. It takes a date like "25/12/2026" apart in one line: <code>sscanf(s, "%d/%d/%d", &amp;d, &amp;m, &amp;y)</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>&amp;</code> ভুলে যাওয়া, বা সীমা ছাড়া <code>%s</code> দিয়ে লেখা পড়া। ১০ ঘরের অ্যারের জন্য লিখুন <code>%9s</code>।</p><p class="for-en">Forgetting the <code>&amp;</code>, or reading text with <code>%s</code> without a limit. Write <code>%9s</code> for an array of 10.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>scanf <span class="for-bn" lang="bn">স্ক্যানএফ</span></dt><dd class="for-en">Reads typed text into variables.</dd><dd class="for-bn" lang="bn">টাইপ করা লেখা ভ্যারিয়েবলে নেয়।</dd></div><div><dt>sscanf <span class="for-bn" lang="bn">এসস্ক্যানএফ</span></dt><dd class="for-en">The same, but reads from a string.</dd><dd class="for-bn" lang="bn">একই কাজ, তবে স্ট্রিং থেকে।</dd></div><div><dt>assignment suppression (%*d) <span class="for-bn" lang="bn">বাদ দিয়ে পড়া</span></dt><dd class="for-en">Read it but throw it away.</dd><dd class="for-bn" lang="bn">পড়ে, কিন্তু রাখে না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-5">
+      <h2><span class="num">7.5</span> <span class="for-en t-en">Files</span> <span class="for-bn t-bn" lang="bn">ফাইল</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাইল ব্যবহার করতে খুলতে হয়, পড়তে বা লিখতে হয়, তারপর বন্ধ করতে হয়। <code>fopen</code> দেয় <code>FILE *</code>, যেন একটা হাতল। খুলতে না পারলে দেয় <code>NULL</code>। <code>"r"</code> পড়ার জন্য, <code>"w"</code> নতুন করে লেখার জন্য, <code>"a"</code> শেষে যোগ করার জন্য।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>To use a file you open it, read or write, and close it. <code>fopen</code> gives you a <code>FILE *</code>, a kind of handle. If the file can't be opened you get <code>NULL</code>. <code>"r"</code> is for reading, <code>"w"</code> for writing from scratch, <code>"a"</code> for adding at the end.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_file.c">ch7_file.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রতিটা সেভ বোতামের শেষে এই ধাপ: খোলা, লেখা, বন্ধ। সাবধানি প্রোগ্রাম আগে নতুন ফাইলে লেখে, শেষে নাম বদলায়, যাতে কারেন্ট গেলেও পুরোনোটা নষ্ট না হয়।</p><p class="for-en">Every save button ends in these steps: open, write, close. Careful programs write a new file first and rename it at the end, so a power cut can't destroy the old one.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পুরোনো ফাইল <code>"w"</code> দিয়ে খোলা। ভেতরের সব সঙ্গে সঙ্গে মুছে যায়।</p><p class="for-en">Opening an old file with <code>"w"</code>. Everything in it is erased at once.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>fopen, fclose <span class="for-bn" lang="bn">খোলা ও বন্ধ</span></dt><dd class="for-en">Open a file, close it.</dd><dd class="for-bn" lang="bn">ফাইল খোলে, বন্ধ করে।</dd></div><div><dt>FILE * (file pointer) <span class="for-bn" lang="bn">ফাইল পয়েন্টার</span></dt><dd class="for-en">The handle for an open file.</dd><dd class="for-bn" lang="bn">খোলা ফাইলের হাতল।</dd></div><div><dt>mode ("r", "w", "a") <span class="for-bn" lang="bn">মোড</span></dt><dd class="for-en">Read, write new, or add at the end.</dd><dd class="for-bn" lang="bn">পড়া, নতুন করে লেখা, বা শেষে যোগ।</dd></div><div><dt>getc, putc, fprintf, fscanf <span class="for-bn" lang="bn">ফাইলের পড়া-লেখা</span></dt><dd class="for-en">Like getchar, putchar, printf and scanf, but for a file.</dd><dd class="for-bn" lang="bn">getchar, putchar, printf, scanf-এর মতোই, তবে ফাইলের জন্য।</dd></div><div><dt>buffer <span class="for-bn" lang="bn">বাফার</span></dt><dd class="for-en">A waiting place that collects small pieces before writing.</dd><dd class="for-bn" lang="bn">অপেক্ষার জায়গা, যেখানে ছোট ছোট অংশ জমে, পরে লেখা হয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-6">
+      <h2><span class="num">7.6</span> <span class="for-en t-en">When something goes wrong</span> <span class="for-bn t-bn" lang="bn">কিছু ভুল হলে</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ভুলের খবরের আলাদা পথ আছে: <code>stderr</code>। তাই সাধারণ আউটপুট ফাইলে গেলেও অভিযোগ পর্দায় আসে। <code>exit(1)</code> প্রোগ্রাম শেষ করে, আর জানায় যে কাজ হয়নি। <code>exit(0)</code> মানে সব ঠিক।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Errors have their own exit: <code>stderr</code>. So a complaint still reaches the screen when normal output goes to a file. <code>exit(1)</code> ends the program and tells the system that it failed. <code>exit(0)</code> means all went well.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_error.c">ch7_error.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">স্বয়ংক্রিয় পাইপলাইন শুধু এই সংখ্যাতেই ভরসা করে। টেস্ট প্রোগ্রাম ০ ছাড়া অন্য কিছু দিলে নতুন সংস্করণ ছাড়া হয় না।</p><p class="for-en">Automatic pipelines trust this number alone. If a test program ends with anything but 0, the new version is not released.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সাধারণ <code>printf</code> দিয়ে ভুলের কথা ছাপা। সেটা আউটপুট ফাইলে লুকিয়ে যায়, কেউ দেখে না।</p><p class="for-en">Printing the error with plain <code>printf</code>. It hides inside the output file and nobody sees it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>stderr <span class="for-bn" lang="bn">এসটিডি-এরর</span></dt><dd class="for-en">The separate exit for error messages.</dd><dd class="for-bn" lang="bn">ভুলের বার্তার আলাদা পথ।</dd></div><div><dt>exit <span class="for-bn" lang="bn">এক্সিট</span></dt><dd class="for-en">Ends the program and gives a number to the system.</dd><dd class="for-bn" lang="bn">প্রোগ্রাম শেষ করে, সিস্টেমকে একটা সংখ্যা দেয়।</dd></div><div><dt>exit status <span class="for-bn" lang="bn">শেষের সংখ্যা</span></dt><dd class="for-en">0 means success, anything else means a problem.</dd><dd class="for-bn" lang="bn">০ মানে সফল, অন্য কিছু মানে সমস্যা।</dd></div><div><dt>ferror, feof <span class="for-bn" lang="bn">ভুল ও শেষ পরীক্ষা</span></dt><dd class="for-en">Did reading fail, or was it simply the end?</dd><dd class="for-bn" lang="bn">পড়ায় ভুল হলো, নাকি শুধু শেষ?</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-7">
+      <h2><span class="num">7.7</span> <span class="for-en t-en">A whole line at a time</span> <span class="for-bn t-bn" lang="bn">একবারে পুরো লাইন</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>fgets</code> এক লাইন পড়ে, কিন্তু আপনার জায়গার চেয়ে বেশি কখনো না। <code>fputs</code> একটা স্ট্রিং লেখে। মানুষের টাইপ করা লেখা পড়ার নিরাপদ উপায় এটাই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>fgets</code> reads one line, but never more than the space you have. <code>fputs</code> writes a string. This is the safe way to read text typed by people.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_lines.c">ch7_lines.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পুরোনো <code>gets</code> ফাংশনে কোনো সীমা ছিল না। ১৯৮৮ সালে মরিস ওয়ার্ম ঠিক এই ফাঁক ব্যবহার করেছিল। C11-এ <code>gets</code> বাদ দেওয়া হয়েছে।</p><p class="for-en">The old function <code>gets</code> had no limit. In 1988 the Morris worm used exactly that hole. C11 removed <code>gets</code> from the language.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>fgets</code> লাইনের শেষের <code>\n</code> রেখে দেয়, এটা ভুলে যাওয়া।</p><p class="for-en">Forgetting that <code>fgets</code> keeps the <code>\n</code> at the end of the line.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>fgets <span class="for-bn" lang="bn">এফগেটস</span></dt><dd class="for-en">Reads one line safely, with a limit.</dd><dd class="for-bn" lang="bn">সীমা মেনে নিরাপদে এক লাইন পড়ে।</dd></div><div><dt>fputs, puts <span class="for-bn" lang="bn">এফপুটস, পুটস</span></dt><dd class="for-en">Writes a string. <code>puts</code> adds a new line.</dd><dd class="for-bn" lang="bn">স্ট্রিং লেখে। <code>puts</code> শেষে নতুন লাইন দেয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-8-1">
+      <h2><span class="num">7.8.1</span> <span class="for-en t-en">Helpers for text and characters</span> <span class="for-bn t-bn" lang="bn">লেখা ও অক্ষরের সাহায্যকারী</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-8-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সব নিজে লিখতে হয় না। <code>&lt;string.h&gt;</code> লেখা জোড়ে, মেলায়, খোঁজে। <code>&lt;ctype.h&gt;</code> "এটা কি অক্ষর?"-এর মতো প্রশ্নের উত্তর দেয়, ছোট হাতের অক্ষর বড় করে। <code>ungetc</code> আগেভাগে পড়ে ফেলা একটা অক্ষর ফেরত রাখে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You don't have to write everything yourself. <code>&lt;string.h&gt;</code> joins, compares and searches text. <code>&lt;ctype.h&gt;</code> answers questions like "is this a letter?" and changes small letters to capitals. <code>ungetc</code> puts back one character that you read too early.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-8-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_text.c">ch7_text.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পাসওয়ার্ড পরীক্ষা ("একটা সংখ্যা, একটা বড় হাতের অক্ষর") মানে <code>isdigit</code> আর <code>isupper</code> দিয়ে একটা লুপ।</p><p class="for-en">Checking a password ("one digit, one capital letter") is a loop with <code>isdigit</code> and <code>isupper</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>strcat</code> জায়গা আছে কি না না দেখেই শেষে জোড়ে। অ্যারে যথেষ্ট বড় রাখুন।</p><p class="for-en"><code>strcat</code> adds at the end without asking if there is room. Make the array big enough.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>strcat, strchr, strstr <span class="for-bn" lang="bn">জোড়া, অক্ষর খোঁজা, লেখা খোঁজা</span></dt><dd class="for-en">Join texts, find a letter, find a text.</dd><dd class="for-bn" lang="bn">লেখা জোড়ে, অক্ষর খোঁজে, লেখা খোঁজে।</dd></div><div><dt>isalpha, isdigit, isspace <span class="for-bn" lang="bn">অক্ষর, সংখ্যা, ফাঁকা?</span></dt><dd class="for-en">Yes-or-no questions about one character.</dd><dd class="for-bn" lang="bn">এক অক্ষর নিয়ে হ্যাঁ-না প্রশ্ন।</dd></div><div><dt>toupper, tolower <span class="for-bn" lang="bn">বড় ও ছোট হাতের</span></dt><dd class="for-en">Change the case of a letter.</dd><dd class="for-bn" lang="bn">অক্ষরকে বড় বা ছোট হাতের করে।</dd></div><div><dt>ungetc <span class="for-bn" lang="bn">আনগেটসি</span></dt><dd class="for-en">Puts one character back into the input.</dd><dd class="for-bn" lang="bn">একটা অক্ষর ইনপুটে ফেরত রাখে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-8-4">
+      <h2><span class="num">7.8.4</span> <span class="for-en t-en">Asking the system to run a command</span> <span class="for-bn t-bn" lang="bn">সিস্টেমকে দিয়ে কাজ করানো</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-8-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>system("date")</code> একটা লাইন অপারেটিং সিস্টেমের হাতে দেয়, যেন আপনি টার্মিনালে লিখলেন। কাজটা শেষ হলে আপনার প্রোগ্রাম আবার চলে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>system("date")</code> hands a line to the operating system, as if you had typed it in the terminal. When that command is done, your program goes on.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-8-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_system.c">ch7_system.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছোট টুল এটা দিয়ে অন্য প্রোগ্রাম চালায়। ওয়েব সার্ভারে এটা বিপজ্জনক: দর্শকের লেখা কমান্ডে ঢুকে পড়লে সে যা খুশি চালাতে পারে।</p><p class="for-en">Small tools use it to call other programs. In web servers it is dangerous: if a visitor's text gets into the command, the visitor can run anything.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">অন্যের লেখা দিয়ে কমান্ড বানানো। কখনো নয়।</p><p class="for-en">Building the command from text that somebody else typed. Never do that.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>system <span class="for-bn" lang="bn">সিস্টেম</span></dt><dd class="for-en">Runs a command of the operating system.</dd><dd class="for-bn" lang="bn">অপারেটিং সিস্টেমের কমান্ড চালায়।</dd></div><div><dt>command injection <span class="for-bn" lang="bn">কমান্ড ঢুকিয়ে দেওয়া</span></dt><dd class="for-en">An attack: someone's text becomes part of a command.</dd><dd class="for-bn" lang="bn">এক ধরনের আক্রমণ: কারও লেখা কমান্ডের অংশ হয়ে যায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-8-5">
+      <h2><span class="num">7.8.5</span> <span class="for-en t-en">Borrowing memory</span> <span class="for-bn t-bn" lang="bn">মেমরি ধার নেওয়া</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-8-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কখনো প্রোগ্রাম চলার সময়ই জানা যায় কতটা জায়গা লাগবে। <code>malloc</code> যতটা চান ততটা মেমরি ধার দেয়। কাজ শেষে <code>free</code> দিয়ে ফেরত দিন। একবার নিলে একবারই ফেরত।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Sometimes you learn only while running how much room you need. <code>malloc</code> borrows memory of the size you ask for. When you are done, give it back with <code>free</code>. Borrow once, give back once.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-8-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_malloc.c">ch7_malloc.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ধার নিয়ে ফেরত না দিলে প্রোগ্রাম ধীরে ধীরে বড় হয়, একসময় মেমরি কমে যায়। এর নাম মেমরি লিক, "রিস্টার্ট দিলে ঠিক হয়" কথাটার এক বড় কারণ।</p><p class="for-en">If a program borrows and never returns, it grows slowly until the computer is short of memory. This is a memory leak, a common reason why "restarting helps".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>free</code>-র পরেও মেমরি ব্যবহার। জায়গাটা তখন অন্যের হয়ে যেতে পারে।</p><p class="for-en">Using memory after <code>free</code>. The place may already belong to someone else.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>malloc, calloc <span class="for-bn" lang="bn">ধার নেওয়া</span></dt><dd class="for-en">Borrow memory. <code>calloc</code> also fills it with zeros.</dd><dd class="for-bn" lang="bn">মেমরি ধার নেয়। <code>calloc</code> শূন্য দিয়ে ভরেও দেয়।</dd></div><div><dt>realloc <span class="for-bn" lang="bn">রিঅ্যালক</span></dt><dd class="for-en">Makes borrowed memory bigger or smaller.</dd><dd class="for-bn" lang="bn">ধার করা মেমরি বড় বা ছোট করে।</dd></div><div><dt>free <span class="for-bn" lang="bn">ফ্রি</span></dt><dd class="for-en">Gives borrowed memory back.</dd><dd class="for-bn" lang="bn">ধার করা মেমরি ফেরত দেয়।</dd></div><div><dt>heap <span class="for-bn" lang="bn">হিপ</span></dt><dd class="for-en">The store from which memory is borrowed.</dd><dd class="for-bn" lang="bn">যে ভান্ডার থেকে মেমরি ধার আসে।</dd></div><div><dt>memory leak <span class="for-bn" lang="bn">মেমরি লিক</span></dt><dd class="for-en">Borrowed memory that is never given back.</dd><dd class="for-bn" lang="bn">ধার করা মেমরি, যা আর ফেরত দেওয়া হয়নি।</dd></div><div><dt>dangling pointer <span class="for-bn" lang="bn">ঝুলন্ত পয়েন্টার</span></dt><dd class="for-en">A pointer to memory that was already given back.</dd><dd class="for-bn" lang="bn">ফেরত দেওয়া মেমরিকে দেখানো পয়েন্টার।</dd></div></dl>
+    </article>
+    <article class="topic" id="s7-8-6">
+      <h2><span class="num">7.8.6</span> <span class="for-en t-en">Maths and random numbers</span> <span class="for-bn t-bn" lang="bn">অঙ্ক ও এলোমেলো সংখ্যা</span></h2>
+      <div class="cv" data-kind="story" data-id="s7-8-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>&lt;math.h&gt;</code>-এ আছে <code>sqrt</code>, <code>pow</code>, <code>sin</code> আরও অনেক কিছু। <code>rand()</code> দেয় এলোমেলো দেখতে সংখ্যা। আসলে হিসাব করে বানানো, তাই একই শুরু (<code>srand</code>) দিলে সবসময় একই সারি আসে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>&lt;math.h&gt;</code> has <code>sqrt</code>, <code>pow</code>, <code>sin</code> and more. <code>rand()</code> gives numbers that look random. They come from a calculation, so the same start (<code>srand</code>) always gives the same row.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s7-8-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch7_dice.c">ch7_dice.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মাইনক্রাফটের মতো গেম এটাই করে: একই সিড দিলে একই দুনিয়া। পাসওয়ার্ডের জন্য কখনো <code>rand</code> নয়। অপারেটিং সিস্টেমের কাছে আসল এলোমেলো সংখ্যা চান।</p><p class="for-en">Games like Minecraft use this: the same seed builds the same world again. For passwords never use <code>rand</code>. Ask the operating system for real random numbers.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">লিনাক্সে <code>sqrt</code> থাকলে কম্পাইলের সময় <code>-lm</code> ভুলে যাওয়া। তখন লিংকার খুঁজে পায় না।</p><p class="for-en">Forgetting <code>-lm</code> when you compile a program with <code>sqrt</code> on Linux. The linker can't find it then.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>math.h <span class="for-bn" lang="bn">ম্যাথ</span></dt><dd class="for-en"><code>sqrt</code>, <code>pow</code>, <code>fabs</code>, <code>sin</code>, <code>log</code> and others.</dd><dd class="for-bn" lang="bn"><code>sqrt</code>, <code>pow</code>, <code>fabs</code>, <code>sin</code>, <code>log</code> ইত্যাদি।</dd></div><div><dt>rand, srand <span class="for-bn" lang="bn">র‍্যান্ড</span></dt><dd class="for-en">Numbers that look random, and the start for them.</dd><dd class="for-bn" lang="bn">এলোমেলো দেখতে সংখ্যা, আর তার শুরু।</dd></div><div><dt>seed <span class="for-bn" lang="bn">সিড</span></dt><dd class="for-en">The start value. Same seed, same row.</dd><dd class="for-bn" lang="bn">শুরুর মান। একই সিড, একই সারি।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch6/">&larr; Structures</a><a class="btn" href="../ch8/">Next: Talking to the operating system &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

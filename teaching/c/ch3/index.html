@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Chapter 3: Deciding and repeating | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Chapter 3: Deciding and repeating, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Chapter 3</div>
+      <h1>Deciding and repeating</h1>
+      <div class="role for-bn" lang="bn">সিদ্ধান্ত নেওয়া ও বারবার করা</div>
+      <p class="for-bn" lang="bn">প্রোগ্রাম কীভাবে পথ বাছে, আবার ঘুরে আসে, আর থামে।</p><p class="for-en">How a program chooses a path, goes round again, and stops.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>8 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s3-1"><b>3.1</b> <span class="for-en">Statements and blocks</span> <span class="for-bn t-bn" lang="bn">স্টেটমেন্ট ও ব্লক</span></a></li><li><a href="#s3-2"><b>3.2</b> <span class="for-en">if and else</span> <span class="for-bn t-bn" lang="bn">যদি, নইলে</span></a></li><li><a href="#s3-3"><b>3.3</b> <span class="for-en">A ladder of questions</span> <span class="for-bn t-bn" lang="bn">প্রশ্নের সিঁড়ি</span></a></li><li><a href="#s3-4"><b>3.4</b> <span class="for-en">switch: choosing by number</span> <span class="for-bn t-bn" lang="bn">switch দিয়ে বাছাই</span></a></li><li><a href="#s3-5"><b>3.5</b> <span class="for-en">while and for</span> <span class="for-bn t-bn" lang="bn">while ও for</span></a></li><li><a href="#s3-6"><b>3.6</b> <span class="for-en">do-while: work first, ask later</span> <span class="for-bn t-bn" lang="bn">আগে কাজ, পরে প্রশ্ন</span></a></li><li><a href="#s3-7"><b>3.7</b> <span class="for-en">break and continue</span> <span class="for-bn t-bn" lang="bn">break ও continue</span></a></li><li><a href="#s3-8"><b>3.8</b> <span class="for-en">goto and labels</span> <span class="for-bn t-bn" lang="bn">goto ও লেবেল</span></a></li></ol></details>
+    <article class="topic" id="s3-1">
+      <h2><span class="num">3.1</span> <span class="for-en t-en">Statements and blocks</span> <span class="for-bn t-bn" lang="bn">স্টেটমেন্ট ও ব্লক</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>স্টেটমেন্ট হলো <code>;</code> দিয়ে শেষ একটা নির্দেশ। কোঁকড়া বন্ধনী <code>{ }</code> কয়েকটা স্টেটমেন্টকে এক আঁটিতে বাঁধে, নাম ব্লক। সি যেখানে একটা স্টেটমেন্ট চায়, সেখানে একটা ব্লকও দেওয়া যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A statement is one instruction ending with <code>;</code>. Curly brackets <code>{ }</code> tie several statements into one bundle, called a block. Anywhere C expects one statement, you can give it a block.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch3_block.c">ch3_block.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">২০১৪ সালে অ্যাপলের এক বড় নিরাপত্তা ত্রুটি "goto fail" এসেছিল বন্ধনী ছাড়া এক <code>if</code>-এর নিচে একটা বাড়তি লাইন থেকে।</p><p class="for-en">A serious Apple security bug in 2014, called "goto fail", came from one extra line under an <code>if</code> that had no brackets.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বন্ধনী ছাড়া শুধু ভেতরে সরিয়ে লেখা। সি ফাঁকা জায়গা দেখে না। ব্লক হয় শুধু <code>{ }</code> দিয়ে।</p><p class="for-en">Indenting without brackets. C does not look at spaces. Only <code>{ }</code> makes a block.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>block (compound statement) <span class="for-bn" lang="bn">ব্লক</span></dt><dd class="for-en">Statements tied together with <code>{ }</code>.</dd><dd class="for-bn" lang="bn"><code>{ }</code> দিয়ে বাঁধা কয়েকটা স্টেটমেন্ট।</dd></div><div><dt>expression statement <span class="for-bn" lang="bn">এক্সপ্রেশন স্টেটমেন্ট</span></dt><dd class="for-en">An expression with <code>;</code> after it, like <code>n++;</code>.</dd><dd class="for-bn" lang="bn">শেষে <code>;</code> দেওয়া এক্সপ্রেশন, যেমন <code>n++;</code>।</dd></div><div><dt>null statement <span class="for-bn" lang="bn">খালি স্টেটমেন্ট</span></dt><dd class="for-en">A lonely <code>;</code> that does nothing.</dd><dd class="for-bn" lang="bn">একলা <code>;</code>, যেটা কিছু করে না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-2">
+      <h2><span class="num">3.2</span> <span class="for-en t-en">if and else</span> <span class="for-bn t-bn" lang="bn">যদি, নইলে</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>if</code> একটা প্রশ্ন করে। উত্তর হ্যাঁ হলে পরের কাজটা হয়। <code>else</code> বলে, না হলে কী করবে। দুই পথের মধ্যে সবসময় একটাই নেওয়া হয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>if</code> asks a question. If the answer is yes, the next statement is done. <code>else</code> says what to do otherwise. Only one of the two paths is ever taken.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch3_if.c">ch3_if.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">"ব্যালান্স যথেষ্ট নেই" বার্তার পেছনে আছে <code>if</code>: <code>if (amount &gt; balance) refuse(); else pay();</code></p><p class="for-en">Every "Your balance is too low" message is an <code>if</code>: <code>if (amount &gt; balance) refuse(); else pay();</code></p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">দুটো <code>if</code>, একটা <code>else</code>। <code>else</code> যায় সবচেয়ে কাছের <code>if</code>-এর সঙ্গে। কী চান তা বন্ধনী দিয়ে দেখান।</p><p class="for-en">Two <code>if</code>s and one <code>else</code>. The <code>else</code> belongs to the nearest <code>if</code>. Use brackets to show what you mean.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>if <span class="for-bn" lang="bn">ইফ</span></dt><dd class="for-en">Do something only when the condition is true.</dd><dd class="for-bn" lang="bn">শর্ত সত্য হলে তবেই কাজ করো।</dd></div><div><dt>else <span class="for-bn" lang="bn">এলস</span></dt><dd class="for-en">What to do when it is false.</dd><dd class="for-bn" lang="bn">মিথ্যা হলে কী করবে।</dd></div><div><dt>dangling else <span class="for-bn" lang="bn">ঝুলন্ত else</span></dt><dd class="for-en">The puzzle of which <code>if</code> an <code>else</code> belongs to.</dd><dd class="for-bn" lang="bn"><code>else</code> কোন <code>if</code>-এর, এই গোলমাল।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-3">
+      <h2><span class="num">3.3</span> <span class="for-en t-en">A ladder of questions</span> <span class="for-bn t-bn" lang="bn">প্রশ্নের সিঁড়ি</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>else if</code> দিয়ে একটার পর একটা প্রশ্ন করা যায়। সি সিঁড়ি ধরে নামে আর প্রথম হ্যাঁ-তেই থামে। বাকিগুলো বাদ। শেষে একটা <code>else</code> বাকি সবকিছু ধরে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>With <code>else if</code> you can ask one question after another. C goes down the ladder and stops at the first yes. The rest is skipped. A last <code>else</code> catches everything that is left.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch3_search.c">ch3_search.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">বাইনারি সার্চ তিন ধাপের সিঁড়ি: ছোট, বড়, নাকি পেয়ে গেছি। দশ লাখ নামের মধ্যে একটা খুঁজতে লাগে প্রায় ২০টা প্রশ্ন।</p><p class="for-en">Binary search is a ladder with three steps: too small, too big, or found. It finds one name among a million in about 20 questions.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ক্রমে ভুল। "৮০-র বেশি?"-র আগে "৩৩-এর বেশি?" জিজ্ঞেস করলে কেউ কখনো A+ পাবে না।</p><p class="for-en">Wrong order. If you ask "more than 33?" before "more than 80?", nobody ever gets an A+.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>else-if <span class="for-bn" lang="bn">এলস-ইফ</span></dt><dd class="for-en">One more question when the last one was false.</dd><dd class="for-bn" lang="bn">আগেরটা মিথ্যা হলে আরেকটা প্রশ্ন।</dd></div><div><dt>binary search <span class="for-bn" lang="bn">বাইনারি সার্চ</span></dt><dd class="for-en">Finding something in a sorted list by halving it again and again.</dd><dd class="for-bn" lang="bn">সাজানো তালিকা বারবার অর্ধেক করে খোঁজা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-4">
+      <h2><span class="num">3.4</span> <span class="for-en t-en">switch: choosing by number</span> <span class="for-bn t-bn" lang="bn">switch দিয়ে বাছাই</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>switch</code> একটা মান দেখে সোজা মিলে যাওয়া <code>case</code>-এ চলে যায়। <code>break</code> মানে "শেষ, বেরোও"। কোনোটা না মিললে <code>default</code>। একটা জিনিসকে নির্দিষ্ট কয়েকটা মানের সঙ্গে মেলাতে লম্বা সিঁড়ির চেয়ে এটা গোছানো।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>switch</code> looks at one value and jumps to the matching <code>case</code>. <code>break</code> means "done, leave". If no case matches, <code>default</code> is used. It is tidier than a long ladder when you compare one thing with fixed values.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch3_switch.c">ch3_switch.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফোনের মেনুতে "বাংলার জন্য ১, ইংরেজির জন্য ২", এটা চাপা বোতামের ওপর <code>switch</code>।</p><p class="for-en">"Press 1 for Bangla, 2 for English" in a phone menu is a <code>switch</code> on the key you pressed.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>break</code> ভুলে যাওয়া। তখন সি পরের case-ও চালিয়ে যায়। একে বলে ফল থ্রু।</p><p class="for-en">Forgetting <code>break</code>. C then runs on into the next case. This is called fall through.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>switch <span class="for-bn" lang="bn">সুইচ</span></dt><dd class="for-en">Jumps to the case that matches a value.</dd><dd class="for-bn" lang="bn">মান যেটার সঙ্গে মেলে, সেই case-এ যায়।</dd></div><div><dt>case <span class="for-bn" lang="bn">কেস</span></dt><dd class="for-en">One possible value inside a <code>switch</code>.</dd><dd class="for-bn" lang="bn"><code>switch</code>-এর একটা সম্ভাব্য মান।</dd></div><div><dt>default <span class="for-bn" lang="bn">ডিফল্ট</span></dt><dd class="for-en">Used when no case matches.</dd><dd class="for-bn" lang="bn">কোনো case না মিললে এটা।</dd></div><div><dt>fall through <span class="for-bn" lang="bn">ফল থ্রু</span></dt><dd class="for-en">Running on into the next case because there is no <code>break</code>.</dd><dd class="for-bn" lang="bn"><code>break</code> না থাকায় পরের case-এ গড়িয়ে যাওয়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-5">
+      <h2><span class="num">3.5</span> <span class="for-en t-en">while and for</span> <span class="for-bn t-bn" lang="bn">while ও for</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>while</code> আগে জিজ্ঞেস করে, তারপর কাজ করে, উত্তর না হওয়া পর্যন্ত বারবার। <code>for</code> একই লুপ, শুধু শুরু আর বদলটা প্রথম লাইনেই লেখা। গুনতে <code>for</code>, কোনো কিছুর অপেক্ষায় থাকলে <code>while</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>while</code> asks first and then works, again and again, until the answer is no. <code>for</code> is the same loop with its start and its change written on the first line. Use <code>for</code> when you count, <code>while</code> when you wait for something to happen.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch3_loops.c">ch3_loops.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েব সার্ভার একটা <code>while</code> লুপ, যা শেষ হয় না: দর্শকের অপেক্ষা, উত্তর, আবার অপেক্ষা।</p><p class="for-en">A web server is a <code>while</code> loop that never ends: wait for a visitor, answer, wait again.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">লুপের ভেতরে কিছুই না বদলানো। তখন উত্তর চিরকাল হ্যাঁ: অন্তহীন লুপ।</p><p class="for-en">Nothing changes inside the loop. Then the answer stays yes for ever: an endless loop.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>while <span class="for-bn" lang="bn">হোয়াইল</span></dt><dd class="for-en">Ask, work, ask again.</dd><dd class="for-bn" lang="bn">প্রশ্ন, কাজ, আবার প্রশ্ন।</dd></div><div><dt>infinite loop <span class="for-bn" lang="bn">অন্তহীন লুপ</span></dt><dd class="for-en">A loop that never ends, sometimes on purpose: <code>for (;;)</code>.</dd><dd class="for-bn" lang="bn">যে লুপ শেষ হয় না, কখনো ইচ্ছে করেই: <code>for (;;)</code>।</dd></div><div><dt>iteration <span class="for-bn" lang="bn">এক পাক</span></dt><dd class="for-en">One round of a loop.</dd><dd class="for-bn" lang="bn">লুপের একবার ঘোরা।</dd></div><div><dt>comma operator <span class="for-bn" lang="bn">কমা অপারেটর</span></dt><dd class="for-en">Does two things where C expects one, as in <code>i++, j--</code>.</dd><dd class="for-bn" lang="bn">এক জায়গায় দুটো কাজ, যেমন <code>i++, j--</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-6">
+      <h2><span class="num">3.6</span> <span class="for-en t-en">do-while: work first, ask later</span> <span class="for-bn t-bn" lang="bn">আগে কাজ, পরে প্রশ্ন</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>do ... while</code> আগে একবার কাজ করে, তারপর জিজ্ঞেস করে আবার করবে কি না। তাই অন্তত একবার চলবেই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>do ... while</code> does the work once and only then asks whether to go on. So it always runs at least one time.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch3_dowhile.c">ch3_dowhile.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মেনু অন্তত একবার দেখাতেই হয়: <code>do { show_menu(); read_choice(); } while (choice != QUIT);</code></p><p class="for-en">A menu is shown at least once: <code>do { show_menu(); read_choice(); } while (choice != QUIT);</code></p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">do-while-এর শেষে <code>while (...)</code>-এর পর <code>;</code> ভুলে যাওয়া। এখানে এটা লাগে।</p><p class="for-en">Forgetting the <code>;</code> after <code>while (...)</code> at the end of a do-while. Here it is needed.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>do-while <span class="for-bn" lang="bn">ডু-হোয়াইল</span></dt><dd class="for-en">A loop that works first and asks at the end.</dd><dd class="for-bn" lang="bn">যে লুপ আগে কাজ করে, শেষে প্রশ্ন করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-7">
+      <h2><span class="num">3.7</span> <span class="for-en t-en">break and continue</span> <span class="for-bn t-bn" lang="bn">break ও continue</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>break</code> সঙ্গে সঙ্গে লুপ থেকে বের করে দেয়। <code>continue</code> এই পাকের বাকিটা বাদ দিয়ে পরের পাকে যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>break</code> jumps out of the loop at once. <code>continue</code> skips the rest of this round and goes on with the next one.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch3_break.c">ch3_break.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অর্ডারের ফাইল পড়া: খালি লাইন হলে <code>continue</code>, "END" লাইন এলে <code>break</code>।</p><p class="for-en">Reading a file of orders: an empty line means <code>continue</code>, the line "END" means <code>break</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>break</code> দিয়ে দুটো লুপ থেকে বেরোনোর আশা। বেরোয় শুধু সবচেয়ে ভেতরেরটা থেকে।</p><p class="for-en">Expecting <code>break</code> to leave two loops. It leaves only the innermost one.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>break <span class="for-bn" lang="bn">ব্রেক</span></dt><dd class="for-en">Leave the loop or <code>switch</code> now.</dd><dd class="for-bn" lang="bn">এখনই লুপ বা <code>switch</code> ছাড়ো।</dd></div><div><dt>continue <span class="for-bn" lang="bn">কন্টিনিউ</span></dt><dd class="for-en">Skip to the next round.</dd><dd class="for-bn" lang="bn">পরের পাকে চলে যাও।</dd></div></dl>
+    </article>
+    <article class="topic" id="s3-8">
+      <h2><span class="num">3.8</span> <span class="for-en t-en">goto and labels</span> <span class="for-bn t-bn" lang="bn">goto ও লেবেল</span></h2>
+      <div class="cv" data-kind="story" data-id="s3-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>goto</code> একই ফাংশনের নাম দেওয়া একটা জায়গায় সোজা লাফ দেয়। এতে প্রোগ্রাম বোঝা কঠিন হয়, তাই খুব কম ব্যবহার করুন। সবচেয়ে কাজে লাগে একসঙ্গে কয়েকটা লুপ ছাড়তে, বা কিছু ভুল হলে গুছিয়ে বেরোনোর এক জায়গায় যেতে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>goto</code> jumps straight to a named place in the same function. It can make a program hard to follow, so use it rarely. Its best use is leaving several loops at once, or going to one clean-up place when something fails.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s3-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch3_goto.c">ch3_goto.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লিনাক্স কার্নেলে <code>goto out;</code> অনেক আছে, এক কারণে: সব ভুলের পথ শেষ হয় একই পরিষ্কারের লাইনে।</p><p class="for-en">Linux kernel code uses <code>goto out;</code> a lot, for one reason: every error path ends at the same clean-up lines.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>goto</code> দিয়ে এদিক-ওদিক লাফানো। লুপ দিয়ে একই কথা অনেক পরিষ্কার বলা যায়।</p><p class="for-en">Using <code>goto</code> to jump back and forth. A loop says the same thing much more clearly.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>goto <span class="for-bn" lang="bn">গোটু</span></dt><dd class="for-en">Jump to a label in the same function.</dd><dd class="for-bn" lang="bn">একই ফাংশনের এক লেবেলে লাফ।</dd></div><div><dt>label <span class="for-bn" lang="bn">লেবেল</span></dt><dd class="for-en">A name with a colon that marks a place, like <code>found:</code>.</dd><dd class="for-bn" lang="bn">কোলনসহ নাম, যা একটা জায়গা চিহ্নিত করে, যেমন <code>found:</code>।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch2/">&larr; Kinds of values and what you can do with them</a><a class="btn" href="../ch4/">Next: Functions and bigger programs &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

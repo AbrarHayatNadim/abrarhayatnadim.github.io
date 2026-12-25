@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Chapter 5: Pointers and arrays | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Chapter 5: Pointers and arrays, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Chapter 5</div>
+      <h1>Pointers and arrays</h1>
+      <div class="role for-bn" lang="bn">পয়েন্টার ও অ্যারে</div>
+      <p class="for-bn" lang="bn">যে অধ্যায়কে সবাই ভয় পায়। পয়েন্টার আসলে শুধু একটা ঠিকানা, বাড়ির নম্বরের মতো।</p><p class="for-en">The chapter people fear most. A pointer is only an address, like the number on a house.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>12 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s5-1"><b>5.1</b> <span class="for-en">Pointers and addresses</span> <span class="for-bn t-bn" lang="bn">পয়েন্টার ও ঠিকানা</span></a></li><li><a href="#s5-2"><b>5.2</b> <span class="for-en">Letting a function change your variables</span> <span class="for-bn t-bn" lang="bn">ফাংশনকে বদলাতে দেওয়া</span></a></li><li><a href="#s5-3"><b>5.3</b> <span class="for-en">Pointers and arrays</span> <span class="for-bn t-bn" lang="bn">পয়েন্টার ও অ্যারে</span></a></li><li><a href="#s5-4"><b>5.4</b> <span class="for-en">Adding to addresses</span> <span class="for-bn t-bn" lang="bn">ঠিকানার হিসাব</span></a></li><li><a href="#s5-5"><b>5.5</b> <span class="for-en">Pointers to text</span> <span class="for-bn t-bn" lang="bn">লেখার পয়েন্টার</span></a></li><li><a href="#s5-6"><b>5.6</b> <span class="for-en">Rows of pointers</span> <span class="for-bn t-bn" lang="bn">পয়েন্টারের সারি</span></a></li><li><a href="#s5-7"><b>5.7</b> <span class="for-en">Tables: arrays of arrays</span> <span class="for-bn t-bn" lang="bn">ছক: অ্যারের অ্যারে</span></a></li><li><a href="#s5-8"><b>5.8</b> <span class="for-en">Lists of names, ready to use</span> <span class="for-bn t-bn" lang="bn">নামের তালিকা, আগে থেকে ভরা</span></a></li><li><a href="#s5-9"><b>5.9</b> <span class="for-en">Pointers or a table?</span> <span class="for-bn t-bn" lang="bn">পয়েন্টার, নাকি ছক?</span></a></li><li><a href="#s5-10"><b>5.10</b> <span class="for-en">Words after the command</span> <span class="for-bn t-bn" lang="bn">কমান্ডের পরের শব্দ</span></a></li><li><a href="#s5-11"><b>5.11</b> <span class="for-en">Pointers to functions</span> <span class="for-bn t-bn" lang="bn">ফাংশনের পয়েন্টার</span></a></li><li><a href="#s5-12"><b>5.12</b> <span class="for-en">Reading hard declarations</span> <span class="for-bn t-bn" lang="bn">কঠিন ঘোষণা পড়া</span></a></li></ol></details>
+    <article class="topic" id="s5-1">
+      <h2><span class="num">5.1</span> <span class="for-en t-en">Pointers and addresses</span> <span class="for-bn t-bn" lang="bn">পয়েন্টার ও ঠিকানা</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>মেমরি হলো লম্বা এক রাস্তা, দুপাশে বাড়ি, প্রতিটার নম্বর আছে। <code>&amp;x</code> মানে "x-এর ঠিকানা"। পয়েন্টার হলো সেই ঠিকানা লেখা চিরকুট। <code>*p</code> মানে "ওই ঠিকানায় গিয়ে ভেতরে দেখো"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Memory is a long street of houses, and each house has a number. <code>&amp;x</code> means "the address of x". A pointer is a slip of paper with such an address on it. <code>*p</code> means "go to that address and look inside".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_address.c">ch5_address.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">১০ এমবির ছবি এক ফাংশন থেকে আরেক ফাংশনে কপি করা হয় না। দেওয়া হয় ঠিকানা, ৬৪-বিট যন্ত্রে যেটা মাত্র ৮ বাইট।</p><p class="for-en">A 10 MB photo is never copied from function to function. The program passes its address, which takes 8 bytes on a 64-bit machine.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">কোথাও দেখানোর আগেই পয়েন্টার ব্যবহার। <code>int *p; *p = 5;</code> লিখলে এলোমেলো কোনো বাড়িতে লেখা হয়।</p><p class="for-en">Using a pointer before it points anywhere. <code>int *p; *p = 5;</code> writes to a random house.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>pointer <span class="for-bn" lang="bn">পয়েন্টার</span></dt><dd class="for-en">A variable that holds an address.</dd><dd class="for-bn" lang="bn">যে ভ্যারিয়েবলে ঠিকানা থাকে।</dd></div><div><dt>address <span class="for-bn" lang="bn">ঠিকানা</span></dt><dd class="for-en">The number of a place in memory.</dd><dd class="for-bn" lang="bn">মেমরির একটা জায়গার নম্বর।</dd></div><div><dt>&amp; (address of) <span class="for-bn" lang="bn">ঠিকানা নেওয়া</span></dt><dd class="for-en">Gives the address of a variable.</dd><dd class="for-bn" lang="bn">ভ্যারিয়েবলের ঠিকানা দেয়।</dd></div><div><dt>* (dereference) <span class="for-bn" lang="bn">ঠিকানায় যাওয়া</span></dt><dd class="for-en">Goes to the address and uses what is there.</dd><dd class="for-bn" lang="bn">ঠিকানায় গিয়ে সেখানকার জিনিস ব্যবহার করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-2">
+      <h2><span class="num">5.2</span> <span class="for-en t-en">Letting a function change your variables</span> <span class="for-bn t-bn" lang="bn">ফাংশনকে বদলাতে দেওয়া</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাংশন পায় কপি, তাই আপনার দুটো ভ্যারিয়েবল অদলবদল করতে পারে না। তার বদলে ঠিকানা দিন। তখন সে আপনার বাড়িতে গিয়ে নিজেই জিনিস সরাতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A function gets copies, so it can't swap two of your variables. Give it their addresses instead. Then it can go to your houses and move the things itself.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_swap.c">ch5_swap.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এ জন্যই <code>scanf("%d", &amp;age)</code>-তে <code>&amp;</code> লাগে: scanf-কে আপনার ভ্যারিয়েবলে সংখ্যা রাখতে হয়, তাই ঠিকানা চাই।</p><p class="for-en">That is why <code>scanf("%d", &amp;age)</code> has the <code>&amp;</code>: scanf must put the number into your variable, so it needs the address.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">তৃতীয় জায়গা ছাড়া অদলবদল। <code>*a = *b; *b = *a;</code> লিখলে দুটোই এক হয়ে যায়।</p><p class="for-en">Swapping without a third place. <code>*a = *b; *b = *a;</code> leaves two copies of the same value.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>pointer argument <span class="for-bn" lang="bn">পয়েন্টার আর্গুমেন্ট</span></dt><dd class="for-en">Passing an address, so that the function can change the original.</dd><dd class="for-bn" lang="bn">ঠিকানা দেওয়া, যাতে ফাংশন আসলটা বদলাতে পারে।</dd></div><div><dt>output parameter <span class="for-bn" lang="bn">ফল রাখার প্যারামিটার</span></dt><dd class="for-en">An address where the function puts an extra answer.</dd><dd class="for-bn" lang="bn">যে ঠিকানায় ফাংশন বাড়তি উত্তর রাখে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-3">
+      <h2><span class="num">5.3</span> <span class="for-en t-en">Pointers and arrays</span> <span class="for-bn t-bn" lang="bn">পয়েন্টার ও অ্যারে</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>অ্যারের নাম তার প্রথম ঘরের ঠিকানার মতো কাজ করে। <code>a[2]</code> আর <code>*(a + 2)</code> একই কথা: প্রথম ঘর থেকে শুরু, দুই ঘর এগোও, ভেতরে দেখো।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The name of an array acts like the address of its first box. <code>a[2]</code> and <code>*(a + 2)</code> are the same thing: start at the first box, go two boxes on, look inside.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_walk.c">ch5_walk.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অ্যারে কেন ০ থেকে শুরু, এখানেই তার উত্তর। ইনডেক্স মানে প্রথম ঘর থেকে দূরত্ব, আর প্রথম ঘর শূন্য পা দূরে।</p><p class="for-en">This explains why arrays start at 0. The index is the distance from the first box, and the first box is zero steps away.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ফাংশনে দিলে অ্যারে তার দৈর্ঘ্য ভুলে যায়। সঙ্গে দৈর্ঘ্যও দিন।</p><p class="for-en">An array passed to a function has forgotten its length. Always pass the length too.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>array name as pointer <span class="for-bn" lang="bn">অ্যারের নাম পয়েন্টার হিসেবে</span></dt><dd class="for-en">In most places the name means the address of box 0.</dd><dd class="for-bn" lang="bn">বেশিরভাগ জায়গায় নাম মানে ০ নম্বর ঘরের ঠিকানা।</dd></div><div><dt>a[i] == *(a+i) <span class="for-bn" lang="bn">একই কথা</span></dt><dd class="for-en">Two ways to write the same box.</dd><dd class="for-bn" lang="bn">একই ঘর লেখার দুই উপায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-4">
+      <h2><span class="num">5.4</span> <span class="for-en t-en">Adding to addresses</span> <span class="for-bn t-bn" lang="bn">ঠিকানার হিসাব</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>পয়েন্টারে ১ যোগ করলে সে এক বাইট নয়, পুরো একটা জিনিস এগোয়। <code>int</code>-এর বেলায় সাধারণত ৪ বাইট। এক পয়েন্টার থেকে আরেকটা বিয়োগ করলে পাওয়া যায় মাঝে কয়টা জিনিস। <code>NULL</code> মানে "কোথাও দেখায় না"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>When you add 1 to a pointer it moves one whole item, not one byte. For <code>int</code> that is usually 4 bytes. Take one pointer from another and you get how many items lie between them. <code>NULL</code> means "points nowhere".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_alloc.c">ch5_alloc.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মেমরি ম্যানেজার হতে পারে শুধু একটা বড় অ্যারে আর প্রথম খালি জায়গার একটা পয়েন্টার। অনেক গেমে এটাই চলে, কারণ খুব দ্রুত।</p><p class="for-en">A memory manager can be as simple as one big array and one pointer to the first free place. Many games use exactly this, because it is very fast.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>NULL</code> ধরে এগোনো। প্রোগ্রাম সঙ্গে সঙ্গে ভেঙে পড়ে। আগে দেখুন: <code>if (p != NULL)</code>।</p><p class="for-en">Following <code>NULL</code>. The program stops at once with a crash. Check first: <code>if (p != NULL)</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>pointer arithmetic <span class="for-bn" lang="bn">পয়েন্টারের হিসাব</span></dt><dd class="for-en">Moving a pointer by whole items.</dd><dd class="for-bn" lang="bn">পয়েন্টারকে জিনিস ধরে সরানো।</dd></div><div><dt>NULL <span class="for-bn" lang="bn">নাল</span></dt><dd class="for-en">A pointer to nowhere.</dd><dd class="for-bn" lang="bn">যে পয়েন্টার কোথাও দেখায় না।</dd></div><div><dt>pointer subtraction <span class="for-bn" lang="bn">পয়েন্টার বিয়োগ</span></dt><dd class="for-en">Gives the number of items between two pointers.</dd><dd class="for-bn" lang="bn">দুই পয়েন্টারের মাঝে কয়টা জিনিস, তা দেয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-5">
+      <h2><span class="num">5.5</span> <span class="for-en t-en">Pointers to text</span> <span class="for-bn t-bn" lang="bn">লেখার পয়েন্টার</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>স্ট্রিং চেনা হয় প্রথম অক্ষরের ঠিকানা দিয়ে। <code>char a[] = "tea"</code> আপনার নিজের কপি, বদলানো যায়। <code>char *p = "tea"</code> শুধু স্থির লেখাকে দেখায়, বদলানো যাবে না। <code>strcpy</code>, <code>strcmp</code>-এর মতো ফাংশন <code>\0</code> পর্যন্ত অক্ষর ধরে হাঁটে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A string is handled by the address of its first letter. <code>char a[] = "tea"</code> makes your own copy, which you may change. <code>char *p = "tea"</code> only points at fixed text, which you must not change. Functions such as <code>strcpy</code> and <code>strcmp</code> walk along the letters until <code>\0</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_strings.c">ch5_strings.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দুই নাম <code>==</code> দিয়ে মেলালে ঠিকানা মেলে, অক্ষর নয়। অনেক লগইনের ভুল এভাবেই হয়েছে। <code>strcmp</code> ব্যবহার করুন।</p><p class="for-en">Comparing two names with <code>==</code> compares addresses, not letters. Many login bugs began like that. Use <code>strcmp</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>p = q</code> লিখে লেখা কপি হলো ভাবা। কপি হয়েছে শুধু ঠিকানা।</p><p class="for-en">Writing <code>p = q</code> and thinking the text was copied. Only the address was copied.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>string literal <span class="for-bn" lang="bn">স্ট্রিং লিটারাল</span></dt><dd class="for-en">Text written in the program. It must not be changed.</dd><dd class="for-bn" lang="bn">প্রোগ্রামে লেখা কথা। বদলানো যায় না।</dd></div><div><dt>strcpy <span class="for-bn" lang="bn">স্ট্রিং কপি</span></dt><dd class="for-en">Copies text, letter by letter.</dd><dd class="for-bn" lang="bn">অক্ষর ধরে ধরে লেখা কপি করে।</dd></div><div><dt>strcmp <span class="for-bn" lang="bn">স্ট্রিং তুলনা</span></dt><dd class="for-en">Compares text: 0 means equal.</dd><dd class="for-bn" lang="bn">লেখা মেলায়: ০ মানে সমান।</dd></div><div><dt>strlen <span class="for-bn" lang="bn">স্ট্রিংয়ের দৈর্ঘ্য</span></dt><dd class="for-en">Counts the letters, without <code>\0</code>.</dd><dd class="for-bn" lang="bn">অক্ষর গোনে, <code>\0</code> বাদে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-6">
+      <h2><span class="num">5.6</span> <span class="for-en t-en">Rows of pointers</span> <span class="for-bn t-bn" lang="bn">পয়েন্টারের সারি</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>পয়েন্টারও অ্যারেতে রাখা যায়। নাম সাজাতে নামগুলো সরাতে হয় না, শুধু চিরকুটগুলো নতুন করে সাজান। পয়েন্টারের পয়েন্টার (<code>char **</code>) হলো এমন চিরকুট, যেটা বলে আরেকটা চিরকুট কোথায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You can keep pointers in an array. To sort names, don't move the names: only rearrange the slips that point at them. A pointer to a pointer (<code>char **</code>) is a slip that tells where another slip is.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_sortnames.c">ch5_sortnames.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেটাবেসও তা-ই করে। ইনডেক্স হলো সাজানো পয়েন্টারের তালিকা, বড় সারিগুলো নিজের জায়গাতেই থাকে।</p><p class="for-en">Databases do the same. An index is a sorted list of pointers, while the big rows stay where they are.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পয়েন্টারগুলো <code>&lt;</code> দিয়ে সাজানো। তাতে ঠিকানার তুলনা হয়। লেখা মেলান <code>strcmp</code> দিয়ে।</p><p class="for-en">Sorting the pointers with <code>&lt;</code>. That compares addresses. Compare the text with <code>strcmp</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>array of pointers <span class="for-bn" lang="bn">পয়েন্টারের অ্যারে</span></dt><dd class="for-en">A row of addresses, often of strings.</dd><dd class="for-bn" lang="bn">ঠিকানার সারি, বেশিরভাগ সময় স্ট্রিংয়ের।</dd></div><div><dt>pointer to pointer <span class="for-bn" lang="bn">পয়েন্টারের পয়েন্টার</span></dt><dd class="for-en">The address of a place that itself holds an address.</dd><dd class="for-bn" lang="bn">এমন জায়গার ঠিকানা, যেখানে নিজেই একটা ঠিকানা আছে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-7">
+      <h2><span class="num">5.7</span> <span class="for-en t-en">Tables: arrays of arrays</span> <span class="for-bn t-bn" lang="bn">ছক: অ্যারের অ্যারে</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>দ্বিমাত্রিক অ্যারে হলো সারি আর কলামের ছক, স্কুলের রুটিনের মতো। <code>t[1][2]</code> মানে সারি ১, কলাম ২, দুটোই গোনা শুরু ০ থেকে। মেমরিতে সারিগুলো একটার পর একটা থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A two-dimensional array is a table with rows and columns, like a school timetable. <code>t[1][2]</code> means row 1, column 2, and both are counted from 0. In memory the rows lie one after the other.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_table.c">ch5_table.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দাবার বোর্ড, স্প্রেডশিট, সাদাকালো ছবি, সবই দ্বিমাত্রিক অ্যারে।</p><p class="for-en">A chess board, a spreadsheet and a grey photo are all two-dimensional arrays.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>t[1, 2]</code> লেখা। সি এটাকে পড়ে <code>t[2]</code>। লিখুন <code>t[1][2]</code>।</p><p class="for-en">Writing <code>t[1, 2]</code>. C reads that as <code>t[2]</code>. Use <code>t[1][2]</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>multi-dimensional array <span class="for-bn" lang="bn">বহুমাত্রিক অ্যারে</span></dt><dd class="for-en">An array whose items are arrays: rows and columns.</dd><dd class="for-bn" lang="bn">যে অ্যারের প্রতিটা ঘর নিজেই অ্যারে: সারি ও কলাম।</dd></div><div><dt>row-major order <span class="for-bn" lang="bn">সারি ধরে সাজানো</span></dt><dd class="for-en">In memory row 0 comes first, then row 1, and so on.</dd><dd class="for-bn" lang="bn">মেমরিতে আগে সারি ০, তারপর সারি ১, এভাবে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-8">
+      <h2><span class="num">5.8</span> <span class="for-en t-en">Lists of names, ready to use</span> <span class="for-bn t-bn" lang="bn">নামের তালিকা, আগে থেকে ভরা</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>পয়েন্টারের অ্যারে শুরুতেই লেখা দিয়ে ভরা যায়। তখন একটা সংখ্যা দিলেই নাম মেলে: <code>month[1]</code> দেয় "January"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You can fill an array of pointers with texts right at the start. Then a number quickly gives a name: <code>month[1]</code> gives "January".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_dayname.c">ch5_dayname.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ভুলের বার্তাও এভাবে চলে। প্রোগ্রাম রাখে ২ সংখ্যাটা, তালিকা সেটাকে বানায় "No such file or directory"।</p><p class="for-en">Error messages work like this. The program keeps number 2, and a table turns it into "No such file or directory".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">তালিকায় কমা ভুলে যাওয়া। <code>"Sat" "Sun"</code> জুড়ে এক লেখা হয়ে যায়, "SatSun"।</p><p class="for-en">Forgetting a comma in the list. <code>"Sat" "Sun"</code> is joined into one text, "SatSun".</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>initialized pointer array <span class="for-bn" lang="bn">ভরা পয়েন্টারের অ্যারে</span></dt><dd class="for-en">A table of texts given in the declaration.</dd><dd class="for-bn" lang="bn">ঘোষণার সময়ই লেখা দিয়ে ভরা তালিকা।</dd></div><div><dt>lookup table <span class="for-bn" lang="bn">খোঁজার ছক</span></dt><dd class="for-en">Getting an answer by its number instead of calculating.</dd><dd class="for-bn" lang="bn">হিসাব না করে নম্বর দিয়ে উত্তর নেওয়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-9">
+      <h2><span class="num">5.9</span> <span class="for-en t-en">Pointers or a table?</span> <span class="for-bn t-bn" lang="bn">পয়েন্টার, নাকি ছক?</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>char a[3][10]</code> বানায় দশ অক্ষরের তিনটা বাক্স, ভরুক বা না ভরুক। <code>char *p[3]</code> বানায় তিনটা পয়েন্টার, প্রতিটা লেখা যত লম্বা তত। প্রথমটা সহজ, দ্বিতীয়টা জায়গা বাঁচায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>char a[3][10]</code> makes three boxes of ten letters each, full or not. <code>char *p[3]</code> makes three pointers, and each text can have its own length. The first is simple, the second saves space.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_compare.c">ch5_compare.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">কয়েকটা খুব লম্বা নাম থাকলে নির্দিষ্ট মাপের ছকে অনেক জায়গা নষ্ট হয়। তাই লেখার তালিকা সাধারণত পয়েন্টারের অ্যারে।</p><p class="for-en">A phone book with a few very long names would waste a lot of space as a fixed table. That is why text lists are usually arrays of pointers.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>char *p[]</code> দিয়ে লেখা বদলাতে যাওয়া। এটা স্থির লেখাকে দেখায়। <code>char a[][10]</code> হলে বদলানো যায়।</p><p class="for-en">Trying to change text through <code>char *p[]</code>. It points at fixed text. With <code>char a[][10]</code> you may change it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>ragged array <span class="for-bn" lang="bn">অসমান সারি</span></dt><dd class="for-en">Rows of different lengths, made with pointers.</dd><dd class="for-bn" lang="bn">পয়েন্টার দিয়ে বানানো নানা দৈর্ঘ্যের সারি।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-10">
+      <h2><span class="num">5.10</span> <span class="for-en t-en">Words after the command</span> <span class="for-bn t-bn" lang="bn">কমান্ডের পরের শব্দ</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-10"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>আপনি <code>greet Rina Karim</code> লিখলে প্রোগ্রাম শব্দগুলো পায়। <code>argc</code> বলে কয়টা, <code>argv</code> হলো তালিকা। <code>argv[0]</code> প্রোগ্রামের নিজের নাম।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>When you type <code>greet Rina Karim</code>, the program receives those words. <code>argc</code> says how many there are, and <code>argv</code> is the list. <code>argv[0]</code> is the program's own name.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-10"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_args.c">ch5_args.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>git commit -m "fix"</code> আর <code>gcc -Wall hello.c</code>, দুটোই অপশন পড়ে <code>argv</code> থেকে।</p><p class="for-en"><code>git commit -m "fix"</code> and <code>gcc -Wall hello.c</code> both read their options from <code>argv</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>argc</code> না দেখে <code>argv[1]</code> ব্যবহার। আর কিছু না লিখলে সেটা <code>NULL</code>।</p><p class="for-en">Using <code>argv[1]</code> without checking <code>argc</code>. If the user typed nothing more, it is <code>NULL</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>command-line argument <span class="for-bn" lang="bn">কমান্ড লাইন আর্গুমেন্ট</span></dt><dd class="for-en">A word typed after the program's name.</dd><dd class="for-bn" lang="bn">প্রোগ্রামের নামের পরে লেখা শব্দ।</dd></div><div><dt>argc, argv <span class="for-bn" lang="bn">আর্গসি, আর্গভি</span></dt><dd class="for-en">How many words, and the words themselves.</dd><dd class="for-bn" lang="bn">কয়টা শব্দ, আর শব্দগুলো।</dd></div><div><dt>flag (option) <span class="for-bn" lang="bn">ফ্ল্যাগ</span></dt><dd class="for-en">A word like <code>-n</code> that changes how a program works.</dd><dd class="for-bn" lang="bn"><code>-n</code>-এর মতো শব্দ, যা প্রোগ্রামের কাজ বদলায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-11">
+      <h2><span class="num">5.11</span> <span class="for-en t-en">Pointers to functions</span> <span class="for-bn t-bn" lang="bn">ফাংশনের পয়েন্টার</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-11"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাংশনেরও ঠিকানা আছে। এক ফাংশনকে আরেক ফাংশনের হাতে দেওয়া যায়, যেন বললেন "এগুলো সাজাও, আর নিয়ম হলো এইটা"। তখন একই সাজানো দাম, নাম, তারিখ, সবকিছুতে চলে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A function has an address too. You can hand a function to another function, like telling a helper "sort these, and use this rule". The same sorting then works for prices, names or dates.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-11"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_callback.c">ch5_callback.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লাইব্রেরির <code>qsort</code> আপনার তুলনার ফাংশন নেয়। বোতাম চাপাও তেমনি: "চাপলে এই ফাংশন ডাকো"। একে বলে কলব্যাক।</p><p class="for-en">The library's <code>qsort</code> takes your compare function. Button clicks work alike: "when pressed, call this function". That is a callback.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বন্ধনী জরুরি। <code>int (*f)(int)</code> ফাংশনের পয়েন্টার। <code>int *f(int)</code> এমন ফাংশন, যা পয়েন্টার ফেরত দেয়।</p><p class="for-en">Brackets matter. <code>int (*f)(int)</code> is a pointer to a function. <code>int *f(int)</code> is a function that returns a pointer.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>pointer to function <span class="for-bn" lang="bn">ফাংশনের পয়েন্টার</span></dt><dd class="for-en">The address of a function, so it can be called or passed on.</dd><dd class="for-bn" lang="bn">ফাংশনের ঠিকানা, যাতে ডাকা বা অন্যকে দেওয়া যায়।</dd></div><div><dt>callback <span class="for-bn" lang="bn">কলব্যাক</span></dt><dd class="for-en">A function you hand over, to be called later.</dd><dd class="for-bn" lang="bn">পরে ডাকার জন্য হাতে দেওয়া ফাংশন।</dd></div><div><dt>qsort <span class="for-bn" lang="bn">কিউসর্ট</span></dt><dd class="for-en">The library's sorting function.</dd><dd class="for-bn" lang="bn">লাইব্রেরির সাজানোর ফাংশন।</dd></div><div><dt>void * <span class="for-bn" lang="bn">ভয়েড পয়েন্টার</span></dt><dd class="for-en">A pointer to "something", type not said.</dd><dd class="for-bn" lang="bn">"কিছু একটা"-র পয়েন্টার, ধরন বলা নেই।</dd></div></dl>
+    </article>
+    <article class="topic" id="s5-12">
+      <h2><span class="num">5.12</span> <span class="for-en t-en">Reading hard declarations</span> <span class="for-bn t-bn" lang="bn">কঠিন ঘোষণা পড়া</span></h2>
+      <div class="cv" data-kind="story" data-id="s5-12"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>নাম থেকে শুরু করে বাইরের দিকে যান। আগে ডানে দেখুন: <code>[ ]</code> মানে অ্যারে, <code>( )</code> মানে ফাংশন। তারপর বাঁয়ে: <code>*</code> মানে পয়েন্টার। বন্ধনী ক্রম বদলায়। তাই <code>int *a[3]</code> মানে "a হলো ৩টা int-পয়েন্টারের অ্যারে"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Start at the name and go outwards. Look right first: <code>[ ]</code> means array, <code>( )</code> means function. Then look left: <code>*</code> means pointer. Brackets change the order. So <code>int *a[3]</code> is "a is an array of 3 pointers to int".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s5-12"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch5_declare.c">ch5_declare.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>cdecl</code> নামের প্রোগ্রাম এটা করে দেয়: ঘোষণা লিখলে সাধারণ ইংরেজিতে বলে দেয়। অভিজ্ঞরাও ব্যবহার করেন।</p><p class="for-en">The program <code>cdecl</code> does this for you: type in a declaration and it answers in plain English. Even experienced programmers use it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>int *a[3]</code> (তিনটা পয়েন্টার) আর <code>int (*a)[3]</code> (তিন ঘরের সারির একটা পয়েন্টার) গুলিয়ে ফেলা।</p><p class="for-en">Mixing up <code>int *a[3]</code> (three pointers) and <code>int (*a)[3]</code> (one pointer to a row of three).</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>declarator <span class="for-bn" lang="bn">ডিক্লারেটর</span></dt><dd class="for-en">The part of a declaration around the name, with <code>*</code>, <code>[ ]</code> and <code>( )</code>.</dd><dd class="for-bn" lang="bn">ঘোষণায় নামের চারপাশের অংশ, <code>*</code>, <code>[ ]</code>, <code>( )</code> সহ।</dd></div><div><dt>right-left rule <span class="for-bn" lang="bn">ডান-বাঁ নিয়ম</span></dt><dd class="for-en">Read from the name: right first, then left.</dd><dd class="for-bn" lang="bn">নাম থেকে পড়ুন: আগে ডানে, পরে বাঁয়ে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch4/">&larr; Functions and bigger programs</a><a class="btn" href="../ch6/">Next: Structures &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Appendices: Rule book, toolbox and history | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Appendices: Rule book, toolbox and history, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Appendices</div>
+      <h1>Rule book, toolbox and history</h1>
+      <div class="role for-bn" lang="bn">নিয়মের বই, টুলের বাক্স ও ইতিহাস</div>
+      <p class="for-bn" lang="bn">পরিশিষ্ট A হলো খুঁটিনাটি নিয়ম, B লাইব্রেরি, C কী কী বদলেছে। অক্ষর পরীক্ষা (B2) আছে পাঠ ৭.৮.১-এ, অঙ্ক (B4) ৭.৮.৬-এ, আর যত খুশি আর্গুমেন্ট (B7) ৭.৩-এ।</p><p class="for-en">Appendix A is the exact rules, B is the library, C is what changed over time. Character tests (B2) are in lesson 7.8.1, maths (B4) in 7.8.6 and changing arguments (B7) in 7.3.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>19 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#sa2"><b>A2</b> <span class="for-en">The compiler reads in pieces: tokens</span> <span class="for-bn t-bn" lang="bn">কম্পাইলার টুকরো করে পড়ে: টোকেন</span></a></li><li><a href="#sa4"><b>A4</b> <span class="for-en">What a name carries: const and volatile</span> <span class="for-bn t-bn" lang="bn">নামের সঙ্গে কী থাকে: const ও volatile</span></a></li><li><a href="#sa5"><b>A5</b> <span class="for-en">Places and values: lvalue</span> <span class="for-bn t-bn" lang="bn">জায়গা ও মান: lvalue</span></a></li><li><a href="#sa6"><b>A6</b> <span class="for-en">Mixing kinds: which one wins</span> <span class="for-bn t-bn" lang="bn">ধরন মেশালে কে জেতে</span></a></li><li><a href="#sa7"><b>A7</b> <span class="for-en">Three kinds of "it depends"</span> <span class="for-bn t-bn" lang="bn">তিন রকমের "নির্ভর করে"</span></a></li><li><a href="#sa8"><b>A8</b> <span class="for-en">Types that are not finished yet</span> <span class="for-bn t-bn" lang="bn">এখনো পুরো না হওয়া ধরন</span></a></li><li><a href="#sa9"><b>A9</b> <span class="for-en">All statements on one page</span> <span class="for-bn t-bn" lang="bn">সব স্টেটমেন্ট এক পাতায়</span></a></li><li><a href="#sa11"><b>A11</b> <span class="for-en">Who knows whom: linkage</span> <span class="for-bn t-bn" lang="bn">কে কাকে চেনে: লিংকেজ</span></a></li><li><a href="#sa12"><b>A12</b> <span class="for-en">More tricks before compiling</span> <span class="for-bn t-bn" lang="bn">কম্পাইলের আগের আরও কৌশল</span></a></li><li><a href="#sa13"><b>A13</b> <span class="for-en">The grammar of C</span> <span class="for-bn t-bn" lang="bn">সি-র ব্যাকরণ</span></a></li><li><a href="#sb1"><b>B1</b> <span class="for-en">More for files: stdio.h</span> <span class="for-bn t-bn" lang="bn">ফাইলের আরও কাজ: stdio.h</span></a></li><li><a href="#sb3"><b>B3</b> <span class="for-en">Moving blocks of memory: string.h</span> <span class="for-bn t-bn" lang="bn">মেমরির ব্লক সরানো: string.h</span></a></li><li><a href="#sb5"><b>B5</b> <span class="for-en">Useful things: stdlib.h</span> <span class="for-bn t-bn" lang="bn">দরকারি জিনিস: stdlib.h</span></a></li><li><a href="#sb6"><b>B6</b> <span class="for-en">assert: a guard inside your code</span> <span class="for-bn t-bn" lang="bn">assert: কোডের ভেতরের পাহারাদার</span></a></li><li><a href="#sb8"><b>B8</b> <span class="for-en">The emergency exit: setjmp and longjmp</span> <span class="for-bn t-bn" lang="bn">জরুরি দরজা: setjmp ও longjmp</span></a></li><li><a href="#sb9"><b>B9</b> <span class="for-en">Signals: a tap on the shoulder</span> <span class="for-bn t-bn" lang="bn">সিগন্যাল: কাঁধে টোকা</span></a></li><li><a href="#sb10"><b>B10</b> <span class="for-en">Dates and time</span> <span class="for-bn t-bn" lang="bn">তারিখ ও সময়</span></a></li><li><a href="#sb11"><b>B11</b> <span class="for-en">How big can it get: limits.h</span> <span class="for-bn t-bn" lang="bn">কত বড় হতে পারে: limits.h</span></a></li><li><a href="#sc"><b>C</b> <span class="for-en">How C grew up</span> <span class="for-bn t-bn" lang="bn">সি কীভাবে বড় হলো</span></a></li></ol></details>
+    <article class="topic" id="sa2">
+      <h2><span class="num">A2</span> <span class="for-en t-en">The compiler reads in pieces: tokens</span> <span class="for-bn t-bn" lang="bn">কম্পাইলার টুকরো করে পড়ে: টোকেন</span></h2>
+      <div class="cv" data-kind="story" data-id="sa2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কিছু বোঝার আগে কম্পাইলার প্রোগ্রামকে টোকেনে ভাগ করে, যেমন আপনি বাক্যকে শব্দে ভাগ করেন। ফাঁকা জায়গা আর মন্তব্য শুধু আলাদা করে। সে সবসময় সবচেয়ে লম্বা অর্থপূর্ণ টুকরোটা নেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Before it understands anything, the compiler cuts your program into tokens, as you cut a sentence into words. Spaces and comments only separate them. It always takes the longest piece that makes sense.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_tokens.c">chA_tokens.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">কোড এডিটরের রং আসে এই ধাপ থেকে: কিওয়ার্ড এক রঙে, লেখা আরেক রঙে, সংখ্যা তৃতীয় রঙে।</p><p class="for-en">The colours in a code editor come from this step: keywords in one colour, texts in another, numbers in a third.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">কিওয়ার্ডকে নাম বানানো। <code>int for = 3;</code> ভুল, কারণ <code>for</code> ভাষার নিজের শব্দ।</p><p class="for-en">Using a keyword as a name. <code>int for = 3;</code> is an error, because <code>for</code> belongs to the language.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>token <span class="for-bn" lang="bn">টোকেন</span></dt><dd class="for-en">The smallest piece with a meaning.</dd><dd class="for-bn" lang="bn">অর্থ আছে এমন সবচেয়ে ছোট টুকরো।</dd></div><div><dt>keyword <span class="for-bn" lang="bn">কিওয়ার্ড</span></dt><dd class="for-en">A word that belongs to the language, such as <code>if</code>.</dd><dd class="for-bn" lang="bn">ভাষার নিজের শব্দ, যেমন <code>if</code>।</dd></div><div><dt>identifier <span class="for-bn" lang="bn">আইডেন্টিফায়ার</span></dt><dd class="for-en">A name you choose for a variable, function or type.</dd><dd class="for-bn" lang="bn">ভ্যারিয়েবল, ফাংশন বা ধরনের জন্য আপনার দেওয়া নাম।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa4">
+      <h2><span class="num">A4</span> <span class="for-en t-en">What a name carries: const and volatile</span> <span class="for-bn t-bn" lang="bn">নামের সঙ্গে কী থাকে: const ও volatile</span></h2>
+      <div class="cv" data-kind="story" data-id="sa4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতিটা ভ্যারিয়েবলের আছে ধরন, আয়ু, আর কোথায় চেনা যায় তার সীমা। আরও দুটো শব্দ যোগ করা যায়। <code>const</code> মানে "কথা দিলাম, বদলাব না"। <code>volatile</code> মানে "এটা নিজে নিজেই বদলাতে পারে, তাই প্রতিবার আবার দেখো"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Every variable has a type, a lifetime and a place where it is known. Two extra words can be added. <code>const</code> means "I promise not to change this". <code>volatile</code> means "this may change by itself, so look again every time".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_const.c">chA_const.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">আরডুইনোতে বোতামের পিন পড়া হয় <code>volatile</code> ঠিকানা দিয়ে, কারণ সেটা বদলায় আঙুল, প্রোগ্রাম নয়।</p><p class="for-en">In an Arduino the pin of a button is read through a <code>volatile</code> address, because a finger changes it and not the program.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>const char *p</code> আর <code>char *const p</code> আলাদা। প্রথমটায় লেখা স্থির, দ্বিতীয়টায় পয়েন্টার।</p><p class="for-en"><code>const char *p</code> and <code>char *const p</code> are different. In the first the text is fixed, in the second the pointer.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>const <span class="for-bn" lang="bn">কনস্ট</span></dt><dd class="for-en">"I won't change this." The compiler watches over it.</dd><dd class="for-bn" lang="bn">"এটা বদলাব না।" কম্পাইলার পাহারা দেয়।</dd></div><div><dt>volatile <span class="for-bn" lang="bn">ভোলাটাইল</span></dt><dd class="for-en">"This may change from outside. Read it again each time."</dd><dd class="for-bn" lang="bn">"বাইরে থেকে বদলাতে পারে। প্রতিবার আবার পড়ো।"</dd></div><div><dt>type qualifier <span class="for-bn" lang="bn">ধরনের বিশেষণ</span></dt><dd class="for-en">The common name for <code>const</code> and <code>volatile</code>.</dd><dd class="for-bn" lang="bn"><code>const</code> আর <code>volatile</code>-এর সাধারণ নাম।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa5">
+      <h2><span class="num">A5</span> <span class="for-en t-en">Places and values: lvalue</span> <span class="for-bn t-bn" lang="bn">জায়গা ও মান: lvalue</span></h2>
+      <div class="cv" data-kind="story" data-id="sa5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কিছু এক্সপ্রেশন একটা জায়গার নাম, যেমন <code>x</code> বা <code>a[2]</code>। সেখানে কিছু রাখা যায়। অন্যগুলো শুধু মান, যেমন <code>5</code> বা <code>x + 1</code>। <code>=</code>-এর বাঁয়ে শুধু জায়গা বসতে পারে, যার নাম lvalue।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Some expressions name a place, like <code>x</code> or <code>a[2]</code>. You can put something in it. Others are only values, like <code>5</code> or <code>x + 1</code>. Only a place, called an lvalue, may stand on the left of <code>=</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_lvalue.c">chA_lvalue.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">"lvalue required as left operand of assignment" কম্পাইলারের পরিচিত বার্তা। মানে: বাঁ পাশে কোনো জায়গা নেই।</p><p class="for-en">"lvalue required as left operand of assignment" is a common compiler message. It means: there is no place on the left.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>x + 1 = 5;</code> লেখা। যোগফল কোনো জায়গা নয়, তাই সেখানে কিছু রাখা যায় না।</p><p class="for-en">Writing <code>x + 1 = 5;</code>. A sum is not a place, so nothing can be stored there.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>lvalue <span class="for-bn" lang="bn">এলভ্যালু</span></dt><dd class="for-en">An expression that names a place in memory.</dd><dd class="for-bn" lang="bn">যে এক্সপ্রেশন মেমরির একটা জায়গার নাম।</dd></div><div><dt>object <span class="for-bn" lang="bn">অবজেক্ট</span></dt><dd class="for-en">In C: a named or borrowed place in memory.</dd><dd class="for-bn" lang="bn">সি-তে: মেমরির নাম দেওয়া বা ধার করা একটা জায়গা।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa6">
+      <h2><span class="num">A6</span> <span class="for-en t-en">Mixing kinds: which one wins</span> <span class="for-bn t-bn" lang="bn">ধরন মেশালে কে জেতে</span></h2>
+      <div class="cv" data-kind="story" data-id="sa6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>দুই ধরন মিললে সি আগে ছোটটাকে বড়টার মতো বানায়, তারপর হিসাব করে। <code>int</code> আর <code>double</code> মিলে <code>double</code>। চমকটা <code>unsigned</code>-এ: পাশে ঋণাত্মক সংখ্যা থাকলে সেটা বিশাল হয়ে যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>When two different kinds meet, C first turns the smaller one into the bigger one, and then calculates. <code>int</code> with <code>double</code> becomes <code>double</code>. The surprise is <code>unsigned</code>: a negative number beside it turns into a huge one.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_convert.c">chA_convert.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>i = -1</code> হলে <code>if (i &lt; strlen(s))</code> মিথ্যা, কারণ strlen দেয় unsigned ধরন। কম্পাইলার <code>-Wextra</code> দিলে সতর্ক করে।</p><p class="for-en"><code>if (i &lt; strlen(s))</code> with <code>i = -1</code> is false, because strlen gives an unsigned type. Compilers warn about it with <code>-Wextra</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ছোট ধরনে বড় মান রাখা। <code>char c = 300;</code> শুধু যেটুকু ধরে, সেটুকু রাখে।</p><p class="for-en">Putting a big value into a small type. <code>char c = 300;</code> keeps only the part that fits.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>usual arithmetic conversions <span class="for-bn" lang="bn">সাধারণ রূপান্তর</span></dt><dd class="for-en">The rules for making two kinds equal before calculating.</dd><dd class="for-bn" lang="bn">হিসাবের আগে দুই ধরনকে এক করার নিয়ম।</dd></div><div><dt>integral promotion <span class="for-bn" lang="bn">ছোট থেকে int</span></dt><dd class="for-en"><code>char</code> and <code>short</code> become <code>int</code> before calculating.</dd><dd class="for-bn" lang="bn">হিসাবের আগে <code>char</code> আর <code>short</code> হয়ে যায় <code>int</code>।</dd></div><div><dt>signed, unsigned <span class="for-bn" lang="bn">চিহ্নসহ, চিহ্ন ছাড়া</span></dt><dd class="for-en">With or without negative numbers.</dd><dd class="for-bn" lang="bn">ঋণাত্মক সংখ্যা থাকবে কি না।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa7">
+      <h2><span class="num">A7</span> <span class="for-en t-en">Three kinds of "it depends"</span> <span class="for-bn t-bn" lang="bn">তিন রকমের "নির্ভর করে"</span></h2>
+      <div class="cv" data-kind="story" data-id="sa7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সি কিছু ব্যাপার খোলা রাখে। <code>int</code>-এর মাপ যন্ত্র ঠিক করে, তবে সেটা লেখা থাকে। কোন আর্গুমেন্ট আগে হিসাব হবে তা খোলা, কেউ কথা দেয় না। আর কিছু জিনিস নিষেধ, যেমন অ্যারের বাইরে পড়া: তখন যা খুশি হতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>C leaves some things open. The size of <code>int</code> is chosen by the machine, but it is written down. Which argument is worked out first is open and nobody promises it. And some things, such as reading outside an array, are forbidden: then anything at all may happen.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_depends.c">chA_depends.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">খবরে আসা অনেক নিরাপত্তার ফাঁক এই তৃতীয় ধরনের। টেস্টের সময় <code>-fsanitize=undefined,address</code> এগুলো ধরে।</p><p class="for-en">Many security holes in the news are the third kind. Tools such as <code>-fsanitize=undefined,address</code> find them while testing.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">"আমার কম্পিউটারে তো চলে" কথাটা তৃতীয় ধরনের বেলায় কিছুই প্রমাণ করে না।</p><p class="for-en">"It works on my computer" proves nothing for the third kind.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>implementation-defined <span class="for-bn" lang="bn">যন্ত্র ঠিক করে</span></dt><dd class="for-en">Differs, but must be written in the compiler's manual.</dd><dd class="for-bn" lang="bn">আলাদা হয়, তবে কম্পাইলারের বইয়ে লেখা থাকতে হয়।</dd></div><div><dt>unspecified <span class="for-bn" lang="bn">খোলা</span></dt><dd class="for-en">One of several ways, nobody says which.</dd><dd class="for-bn" lang="bn">কয়েক উপায়ের একটা, কোনটা কেউ বলে না।</dd></div><div><dt>undefined behaviour <span class="for-bn" lang="bn">অনির্ধারিত আচরণ</span></dt><dd class="for-en">Against the rules. Anything may happen.</dd><dd class="for-bn" lang="bn">নিয়মের বাইরে। যা খুশি হতে পারে।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa8">
+      <h2><span class="num">A8</span> <span class="for-en t-en">Types that are not finished yet</span> <span class="for-bn t-bn" lang="bn">এখনো পুরো না হওয়া ধরন</span></h2>
+      <div class="cv" data-kind="story" data-id="sa8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কম্পাইলারকে বলা যায় "box নামে একটা struct আছে", বিস্তারিত পরে, বা কখনোই নয়। ততক্ষণ শুধু তার পয়েন্টার রাখা যায়। লাইব্রেরি এভাবেই ভেতরের জিনিস ব্যবহারকারীর কাছ থেকে লুকায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You may tell the compiler "there is a struct called box" and give the details later, or never. Until then you can only have pointers to it. This is how a library hides its inside from its users.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_opaque.c">chA_opaque.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">SQLite ডেটাবেস আপনাকে দেয় শুধু <code>sqlite3 *</code>। ভেতরটা প্রতি সংস্করণে বদলাতে পারে, আপনার প্রোগ্রাম তবু চলে।</p><p class="for-en">The database SQLite gives you only an <code>sqlite3 *</code>. What is inside may change with every version, and your program still works.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পুরো না হওয়া ধরনের <code>sizeof</code> চাওয়া। কম্পাইলার তখনো জানে না।</p><p class="for-en">Asking for <code>sizeof</code> of an unfinished type. The compiler doesn't know it yet.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>incomplete type <span class="for-bn" lang="bn">অসম্পূর্ণ ধরন</span></dt><dd class="for-en">A type whose details are not known yet.</dd><dd class="for-bn" lang="bn">যে ধরনের বিস্তারিত এখনো জানা নেই।</dd></div><div><dt>opaque pointer <span class="for-bn" lang="bn">আড়াল করা পয়েন্টার</span></dt><dd class="for-en">A pointer to something whose inside is hidden.</dd><dd class="for-bn" lang="bn">যার ভেতরটা লুকানো, তার পয়েন্টার।</dd></div><div><dt>abstract declarator <span class="for-bn" lang="bn">নাম ছাড়া ঘোষণা</span></dt><dd class="for-en">A type without a name, as in <code>sizeof(int *)</code>.</dd><dd class="for-bn" lang="bn">নাম ছাড়া ধরন, যেমন <code>sizeof(int *)</code>-এ।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa9">
+      <h2><span class="num">A9</span> <span class="for-en t-en">All statements on one page</span> <span class="for-bn t-bn" lang="bn">সব স্টেটমেন্ট এক পাতায়</span></h2>
+      <div class="cv" data-kind="story" data-id="sa9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সি-তে স্টেটমেন্টের পরিবার মাত্র ছয়টা: লেবেল, এক্সপ্রেশন, ব্লক, বাছাই, লুপ, লাফ। এই ছয়টা জানলে যেকোনো সি প্রোগ্রাম পড়া যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>C has only six families of statements: labels, expressions, blocks, choices, loops and jumps. If you know these six, you can read any C program.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_statements.c">chA_statements.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">জাভা, জাভাস্ক্রিপ্ট, সি-শার্প, পিএইচপি একই পরিবার নিয়েছে, প্রায় একই শব্দে।</p><p class="for-en">Java, JavaScript, C# and PHP took over the same families, nearly with the same words.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">একলা <code>;</code>-ও একটা স্টেটমেন্ট, খালিটা। <code>while (...)</code>-এর পরে বসলে লুপ কিছুই করে না।</p><p class="for-en">A lonely <code>;</code> is a statement too, the empty one. After <code>while (...)</code> it makes a loop that does nothing.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>statement <span class="for-bn" lang="bn">স্টেটমেন্ট</span></dt><dd class="for-en">One complete instruction.</dd><dd class="for-bn" lang="bn">একটা পূর্ণ নির্দেশ।</dd></div><div><dt>compound statement (block) <span class="for-bn" lang="bn">ব্লক</span></dt><dd class="for-en">Several statements between <code>{</code> and <code>}</code>.</dd><dd class="for-bn" lang="bn"><code>{</code> আর <code>}</code>-এর মাঝে কয়েকটা স্টেটমেন্ট।</dd></div><div><dt>null statement <span class="for-bn" lang="bn">খালি স্টেটমেন্ট</span></dt><dd class="for-en">A lonely <code>;</code> that does nothing.</dd><dd class="for-bn" lang="bn">একলা <code>;</code>, যা কিছু করে না।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa11">
+      <h2><span class="num">A11</span> <span class="for-en t-en">Who knows whom: linkage</span> <span class="for-bn t-bn" lang="bn">কে কাকে চেনে: লিংকেজ</span></h2>
+      <div class="cv" data-kind="story" data-id="sa11"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>স্কোপ বলে ফাইলের কোথায় নামটা চেনা। লিংকেজ বলে অন্য ফাইলও ওই নামে একই জিনিস বোঝে কি না। সাধারণ ফাংশন সবাই চেনে। <code>static</code> দিলে সেটা নিজের ফাইলের ভেতরেই থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Scope says where in a file a name is known. Linkage says whether other files mean the same thing by it. An ordinary function is known everywhere. With <code>static</code> it stays inside its own file.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa11"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_linkage.c">chA_linkage.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দুই লাইব্রেরিতেই <code>check</code> নামে সাহায্যকারী থাকতে পারে। <code>static</code> দিলে ঝগড়া হয় না। না দিলে লিংকার বলে "multiple definition"।</p><p class="for-en">Two libraries may both have a helper called <code>check</code>. With <code>static</code> they don't disturb each other. Without it the linker says "multiple definition".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">হেডারে ভ্যারিয়েবল বানানো। যে ফাইলই নেয়, সে নিজের কপি পায়। হেডারে শুধু <code>extern int n;</code> রাখুন।</p><p class="for-en">Defining a variable in a header. Every file that includes it gets its own copy. Put only <code>extern int n;</code> in the header.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>external linkage <span class="for-bn" lang="bn">বাইরের লিংকেজ</span></dt><dd class="for-en">The name means the same thing in all files.</dd><dd class="for-bn" lang="bn">সব ফাইলে নামটা একই জিনিস বোঝায়।</dd></div><div><dt>internal linkage <span class="for-bn" lang="bn">ভেতরের লিংকেজ</span></dt><dd class="for-en">The name belongs to one file only (<code>static</code>).</dd><dd class="for-bn" lang="bn">নামটা শুধু এক ফাইলের (<code>static</code>)।</dd></div><div><dt>translation unit <span class="for-bn" lang="bn">ট্রান্সলেশন ইউনিট</span></dt><dd class="for-en">One source file together with all its headers.</dd><dd class="for-bn" lang="bn">একটা সোর্স ফাইল, সব হেডারসহ।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa12">
+      <h2><span class="num">A12</span> <span class="for-en t-en">More tricks before compiling</span> <span class="for-bn t-bn" lang="bn">কম্পাইলের আগের আরও কৌশল</span></h2>
+      <div class="cv" data-kind="story" data-id="sa12"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রিপ্রসেসর নামকে লেখা বানাতে পারে (<code>#x</code>), দুই নাম জুড়তে পারে (<code>a ## b</code>), আর ফাইল ও লাইন বলতে পারে (<code>__FILE__</code>, <code>__LINE__</code>)। <code>#error</code> আপনার বার্তা দেখিয়ে বানানো থামায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The preprocessor can turn a name into a text (<code>#x</code>), glue two names together (<code>a ## b</code>), and tell you the file and line (<code>__FILE__</code>, <code>__LINE__</code>). <code>#error</code> stops the building with your message.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa12"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_prepro.c">chA_prepro.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">"main.c:42: count = 7"-এর মতো ডিবাগ বার্তা ঠিক এগুলো দিয়েই লেখা: <code>__FILE__</code>, <code>__LINE__</code> আর <code>#x</code>।</p><p class="for-en">Debug messages like "main.c:42: count = 7" are written with exactly these: <code>__FILE__</code>, <code>__LINE__</code> and <code>#x</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">চালাক ম্যাক্রো পড়া কঠিন। ফাংশনে হলে ফাংশনই লিখুন।</p><p class="for-en">Clever macros are hard to read. If a function can do it, write a function.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt># (stringize) <span class="for-bn" lang="bn">লেখা বানানো</span></dt><dd class="for-en">Turns a macro argument into a text.</dd><dd class="for-bn" lang="bn">ম্যাক্রোর আর্গুমেন্টকে লেখা বানায়।</dd></div><div><dt>## (paste) <span class="for-bn" lang="bn">জোড়া লাগানো</span></dt><dd class="for-en">Joins two tokens into one.</dd><dd class="for-bn" lang="bn">দুই টোকেনকে এক করে।</dd></div><div><dt>__FILE__, __LINE__, __DATE__ <span class="for-bn" lang="bn">আগে থেকে থাকা নাম</span></dt><dd class="for-en">Names that the compiler fills in itself.</dd><dd class="for-bn" lang="bn">যে নামগুলো কম্পাইলার নিজেই ভরে।</dd></div><div><dt>#error, #pragma <span class="for-bn" lang="bn">থামানো ও বিশেষ নির্দেশ</span></dt><dd class="for-en">Stop with a message. Special orders to one compiler.</dd><dd class="for-bn" lang="bn">বার্তা দিয়ে থামানো। নির্দিষ্ট কম্পাইলারকে বিশেষ নির্দেশ।</dd></div></dl>
+    </article>
+    <article class="topic" id="sa13">
+      <h2><span class="num">A13</span> <span class="for-en t-en">The grammar of C</span> <span class="for-bn t-bn" lang="bn">সি-র ব্যাকরণ</span></h2>
+      <div class="cv" data-kind="story" data-id="sa13"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ব্যাকরণ হলো রেসিপির তালিকা। "যোগ মানে যোগ + গুণ, অথবা শুধু গুণ।" বড় জিনিস ছোট জিনিস দিয়ে বানানো, একদম টোকেন পর্যন্ত। এভাবেই কম্পাইলার জানে <code>2 + 3 * 4</code> মানে ১৪।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The grammar is a list of recipes. "A sum is a sum + a product, or just a product." Big things are made of smaller ones, down to the tokens. This is how the compiler knows that <code>2 + 3 * 4</code> means 14.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sa13"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_grammar.c">chA_grammar.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">yacc আর bison-এর মতো টুল ব্যাকরণ পড়ে কম্পাইলারের পড়ার অংশটা বানিয়ে দেয়।</p><p class="for-en">Tools such as yacc and bison read a grammar and write the reading part of a compiler from it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ব্যাকরণ ঠিক হয়েও প্রোগ্রাম অর্থহীন হতে পারে, যেমন "টেবিল ভাত খায়" বাক্যটা।</p><p class="for-en">A program can be correct in its grammar and still be nonsense, like the sentence "The table eats rice".</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>grammar (syntax) <span class="for-bn" lang="bn">ব্যাকরণ</span></dt><dd class="for-en">The rules that say which programs are well formed.</dd><dd class="for-bn" lang="bn">কোন প্রোগ্রাম ঠিকমতো গড়া, তার নিয়ম।</dd></div><div><dt>syntax tree <span class="for-bn" lang="bn">বাক্যের গাছ</span></dt><dd class="for-en">A program drawn as big parts made of smaller ones.</dd><dd class="for-bn" lang="bn">বড় অংশ ছোট অংশ দিয়ে গড়া, এভাবে আঁকা প্রোগ্রাম।</dd></div><div><dt>parser <span class="for-bn" lang="bn">পার্সার</span></dt><dd class="for-en">The part of a compiler that reads by the grammar.</dd><dd class="for-bn" lang="bn">কম্পাইলারের যে অংশ ব্যাকরণ ধরে পড়ে।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb1">
+      <h2><span class="num">B1</span> <span class="for-en t-en">More for files: stdio.h</span> <span class="for-bn t-bn" lang="bn">ফাইলের আরও কাজ: stdio.h</span></h2>
+      <div class="cv" data-kind="story" data-id="sb1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>লেখা পড়া আর লেখা ছাড়াও ফাইলের নাম বদলানো, মোছা, কোনো জায়গায় লাফ (<code>fseek</code>), আর কাঁচা তথ্যের পুরো ব্লক একবারে নেওয়া (<code>fread</code>, <code>fwrite</code>) যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Besides reading and writing text you can rename and remove files, jump to a place (<code>fseek</code>), and move whole blocks of raw data at once (<code>fread</code>, <code>fwrite</code>).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sb1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_blocks.c">chA_blocks.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছবি বা শেখানো এআই মডেল পড়া হয় <code>fread</code> দিয়ে, কারণ সেটা কাঁচা সংখ্যা, লেখা নয়।</p><p class="for-en">A picture or a trained AI model is read with <code>fread</code>, because it is raw numbers and not text.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">উইন্ডোজে কাঁচা ফাইল <code>"rb"</code> আর <code>"wb"</code> দিয়ে খুলুন। নইলে পথে কিছু বাইট বদলে যায়।</p><p class="for-en">On Windows open raw files with <code>"rb"</code> and <code>"wb"</code>. Otherwise some bytes are changed on the way.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>fread, fwrite <span class="for-bn" lang="bn">ব্লক পড়া-লেখা</span></dt><dd class="for-en">Move many raw items in one call.</dd><dd class="for-bn" lang="bn">এক ডাকে অনেক কাঁচা জিনিস নেয় বা রাখে।</dd></div><div><dt>fseek, ftell, rewind <span class="for-bn" lang="bn">জায়গা বদলানো</span></dt><dd class="for-en">Jump, ask where you are, go back to the start.</dd><dd class="for-bn" lang="bn">লাফ দেওয়া, কোথায় আছি জানা, শুরুতে ফেরা।</dd></div><div><dt>remove, rename, tmpfile <span class="for-bn" lang="bn">ফাইলের কাজ</span></dt><dd class="for-en">Delete, give a new name, make a file that vanishes by itself.</dd><dd class="for-bn" lang="bn">মোছা, নতুন নাম, নিজে থেকেই মুছে যায় এমন ফাইল।</dd></div><div><dt>binary file <span class="for-bn" lang="bn">কাঁচা ফাইল</span></dt><dd class="for-en">A file with raw bytes, not meant to be read as text.</dd><dd class="for-bn" lang="bn">কাঁচা বাইটের ফাইল, লেখা হিসেবে পড়ার জন্য নয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb3">
+      <h2><span class="num">B3</span> <span class="for-en t-en">Moving blocks of memory: string.h</span> <span class="for-bn t-bn" lang="bn">মেমরির ব্লক সরানো: string.h</span></h2>
+      <div class="cv" data-kind="story" data-id="sb3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>strcpy</code> থামে <code>\0</code>-এ। <code>mem...</code> ফাংশনগুলো অক্ষর বোঝে না: ঠিক যত বাইট বলবেন তত কপি করে, মেলায় বা ভরে। দুই জায়গা একটার ওপর আরেকটা পড়লে <code>memmove</code> নিন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>strcpy</code> stops at <code>\0</code>. The <code>mem...</code> functions don't care about letters: they copy, compare or fill exactly as many bytes as you say. If the two places overlap, use <code>memmove</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sb3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_mem.c">chA_mem.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছবি পুরো কালো করা এক লাইন: <code>memset(pixels, 0, size)</code>।</p><p class="for-en">Clearing a picture to black is one line: <code>memset(pixels, 0, size)</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>memset(a, 1, sizeof a)</code> প্রতি <code>int</code>-এ ১ রাখে না। প্রতি বাইটে ১ রাখে, তাতে হয় 16843009।</p><p class="for-en"><code>memset(a, 1, sizeof a)</code> doesn't put 1 in every <code>int</code>. It fills every byte with 1, which gives 16843009.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>memcpy, memmove <span class="for-bn" lang="bn">ব্লক কপি</span></dt><dd class="for-en">Copy bytes. <code>memmove</code> is safe when the places overlap.</dd><dd class="for-bn" lang="bn">বাইট কপি করে। জায়গা মিশে গেলে <code>memmove</code> নিরাপদ।</dd></div><div><dt>memset, memcmp <span class="for-bn" lang="bn">ভরা, মেলানো</span></dt><dd class="for-en">Fill bytes, compare bytes.</dd><dd class="for-bn" lang="bn">বাইট ভরে, বাইট মেলায়।</dd></div><div><dt>strncpy, strncmp <span class="for-bn" lang="bn">সীমা দিয়ে</span></dt><dd class="for-en">Like strcpy and strcmp, but for at most n letters.</dd><dd class="for-bn" lang="bn">strcpy, strcmp-এর মতো, তবে সর্বোচ্চ n অক্ষর।</dd></div><div><dt>strtok <span class="for-bn" lang="bn">টুকরো করা</span></dt><dd class="for-en">Cuts a text into words at given signs.</dd><dd class="for-bn" lang="bn">নির্দিষ্ট চিহ্নে লেখা কেটে শব্দ বানায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb5">
+      <h2><span class="num">B5</span> <span class="for-en t-en">Useful things: stdlib.h</span> <span class="for-bn t-bn" lang="bn">দরকারি জিনিস: stdlib.h</span></h2>
+      <div class="cv" data-kind="story" data-id="sb5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>লেখা থেকে সংখ্যা (<code>strtol</code>, <code>strtod</code>), সাজানো (<code>qsort</code>), সাজানো জিনিসে দ্রুত খোঁজা (<code>bsearch</code>), শেষে করার কাজ রেখে দেওয়া (<code>atexit</code>), আর সেটিং পড়া (<code>getenv</code>)।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Turn text into numbers (<code>strtol</code>, <code>strtod</code>), sort (<code>qsort</code>), search quickly in sorted things (<code>bsearch</code>), leave something to be done at the end (<code>atexit</code>), and read settings (<code>getenv</code>).</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sb5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_stdlib.c">chA_stdlib.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">সার্ভার পাসওয়ার্ড আর ঠিকানা নেয় <code>getenv("DATABASE_URL")</code> দিয়ে, যাতে সেগুলো কোডে লেখা না থাকে।</p><p class="for-en">Servers get passwords and addresses from the environment with <code>getenv("DATABASE_URL")</code>, so that they don't stand in the code.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>atoi("abc")</code> দেয় ০, ঠিক <code>atoi("0")</code>-র মতো। <code>strtol</code> কোথায় থেমেছে তা-ও বলে, তাই ভুল ধরা যায়।</p><p class="for-en"><code>atoi("abc")</code> gives 0, exactly like <code>atoi("0")</code>. <code>strtol</code> also tells you where it stopped, so you can see the mistake.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>strtol, strtod, atoi <span class="for-bn" lang="bn">লেখা থেকে সংখ্যা</span></dt><dd class="for-en">Turn text into a number. The first two also report where they stopped.</dd><dd class="for-bn" lang="bn">লেখাকে সংখ্যা বানায়। প্রথম দুটো কোথায় থেমেছে তা-ও বলে।</dd></div><div><dt>bsearch <span class="for-bn" lang="bn">দ্রুত খোঁজা</span></dt><dd class="for-en">Halves a sorted list again and again.</dd><dd class="for-bn" lang="bn">সাজানো তালিকা বারবার অর্ধেক করে খোঁজে।</dd></div><div><dt>getenv <span class="for-bn" lang="bn">গেটএনভ</span></dt><dd class="for-en">Reads a setting from outside the program.</dd><dd class="for-bn" lang="bn">প্রোগ্রামের বাইরে রাখা সেটিং পড়ে।</dd></div><div><dt>atexit, abort <span class="for-bn" lang="bn">শেষের কাজ, হঠাৎ শেষ</span></dt><dd class="for-en">Something to do at the end. Stop at once.</dd><dd class="for-bn" lang="bn">শেষে করার কাজ। সঙ্গে সঙ্গে থামা।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb6">
+      <h2><span class="num">B6</span> <span class="for-en t-en">assert: a guard inside your code</span> <span class="for-bn t-bn" lang="bn">assert: কোডের ভেতরের পাহারাদার</span></h2>
+      <div class="cv" data-kind="story" data-id="sb6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>assert(x &gt; 0)</code> বলে "এখানে x অবশ্যই ০-র বেশি"। সত্য হলে কিছুই হয় না। না হলে প্রোগ্রাম সঙ্গে সঙ্গে থামে, ফাইল আর লাইন ছাপে। এতে নিজের ভুল তাড়াতাড়ি ধরা পড়ে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>assert(x &gt; 0)</code> says "here x must be bigger than 0". If that is true, nothing happens. If not, the program stops at once and prints the file and the line. It finds your own mistakes early.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sb6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_assert.c">chA_assert.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">শেষ সংস্করণ প্রায়ই <code>-DNDEBUG</code> দিয়ে বানানো হয়। তখন সব assert উধাও, সময়ও লাগে না।</p><p class="for-en">The release version is often built with <code>-DNDEBUG</code>. Then all asserts vanish and cost no time.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">মানুষ কী টাইপ করল তা assert দিয়ে দেখা। সেটা আপনার ভুল নয়, <code>if</code> দিয়ে ভদ্রভাবে উত্তর দিন।</p><p class="for-en">Using assert to check what users type. That is not your mistake, so answer them politely with <code>if</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>assert <span class="for-bn" lang="bn">অ্যাসার্ট</span></dt><dd class="for-en">Stops the program if something that must be true is false.</dd><dd class="for-bn" lang="bn">যা সত্য হতেই হবে তা মিথ্যা হলে প্রোগ্রাম থামায়।</dd></div><div><dt>NDEBUG <span class="for-bn" lang="bn">এনডিবাগ</span></dt><dd class="for-en">Switches all asserts off.</dd><dd class="for-bn" lang="bn">সব assert বন্ধ করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb8">
+      <h2><span class="num">B8</span> <span class="for-en t-en">The emergency exit: setjmp and longjmp</span> <span class="for-bn t-bn" lang="bn">জরুরি দরজা: setjmp ও longjmp</span></h2>
+      <div class="cv" data-kind="story" data-id="sb8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সাধারণত ফাংশন একটা একটা করে ফেরে। <code>setjmp</code> একটা জায়গায় চিহ্ন দেয়, আর <code>longjmp</code> অনেক ভেতর থেকে সোজা সেখানে লাফ দেয়, মাঝের সব ফাংশন পেরিয়ে। শুধু জরুরি সময়ের জন্য।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Normally functions go back one by one. <code>setjmp</code> marks a place, and <code>longjmp</code> jumps straight back to it from deep inside, past all functions between. It is for emergencies only.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sb8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_jump.c">chA_jump.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছবির লাইব্রেরি libpng নষ্ট ফাইলের জন্য এটা ব্যবহার করেছে: ভেতরে কিছু ভাঙা, তাই লাফিয়ে বেরিয়ে খবর দাও। পরের ভাষাগুলোতে এ জন্যই এসেছে <code>try</code> আর <code>catch</code>।</p><p class="for-en">The image library libpng used this for damaged files: deep inside something is broken, so jump out and report it. Later languages made <code>try</code> and <code>catch</code> for the same need.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">শেষ হয়ে যাওয়া ফাংশনে লাফ দেওয়া। এটা নিষেধ।</p><p class="for-en">Jumping back into a function that has already ended. That is forbidden.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>setjmp, longjmp <span class="for-bn" lang="bn">চিহ্ন ও লাফ</span></dt><dd class="for-en">Mark a place, jump back to it from deep inside.</dd><dd class="for-bn" lang="bn">জায়গায় চিহ্ন দেয়, ভেতর থেকে সেখানে লাফ দেয়।</dd></div><div><dt>jmp_buf <span class="for-bn" lang="bn">জাম্প বাফার</span></dt><dd class="for-en">The variable that remembers the marked place.</dd><dd class="for-bn" lang="bn">চিহ্ন দেওয়া জায়গা মনে রাখার ভ্যারিয়েবল।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb9">
+      <h2><span class="num">B9</span> <span class="for-en t-en">Signals: a tap on the shoulder</span> <span class="for-bn t-bn" lang="bn">সিগন্যাল: কাঁধে টোকা</span></h2>
+      <div class="cv" data-kind="story" data-id="sb9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সিস্টেম প্রোগ্রামকে থামিয়ে ডাকতে পারে: কেউ Ctrl+C চেপেছে, বা টাইমার শেষ। এটাই সিগন্যাল। কোন ফাংশন উত্তর দেবে তা বলে দেওয়া যায়। সেখানে খুব অল্প করুন: টুকে রাখুন, তারপর এগোন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The system can interrupt a program: someone pressed Ctrl+C, or a timer ran out. That is a signal. You can say which function should answer it. Do very little there: note it down and go on.</p></div>
+      </div>
+      <pre class="plain">#include &lt;stdio.h&gt;
+#include &lt;signal.h&gt;
+
+volatile sig_atomic_t asked_to_stop = 0;
+
+void on_ctrl_c(int number)
+{
+    (void) number;
+    asked_to_stop = 1;              /* only a note */
+}
+
+int main(void)
+{
+    int dish;
+
+    signal(SIGINT, on_ctrl_c);      /* who answers Ctrl+C */
+    for (dish = 1; dish &lt;= 5 &amp;&amp; !asked_to_stop; dish++) {
+        if (dish == 3)
+            raise(SIGINT);          /* as if you pressed Ctrl+C */
+        printf("dish %d finished\n", dish);
+    }
+    printf("stopping tidily\n");
+    return 0;
+}</pre><pre class="plain res">dish 1 finished
+dish 2 finished
+dish 3 finished
+stopping tidily
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_signal.c">chA_signal.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">সার্ভার বন্ধের আগে প্রোগ্রাম পায় SIGTERM। ভালো প্রোগ্রাম তখন হাতের কাজ শেষ করে গুছিয়ে থামে।</p><p class="for-en">When a server is shut down it first gets SIGTERM. Good programs then finish the open work and stop cleanly.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সিগন্যালের ফাংশনে <code>printf</code> ডাকা। হয়তো সেটাই মাঝপথে থেমে আছে। শুধু একটা ফ্ল্যাগ বসান।</p><p class="for-en">Calling <code>printf</code> in the signal function. It may just have been interrupted itself. Only set a flag there.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>signal <span class="for-bn" lang="bn">সিগন্যাল</span></dt><dd class="for-en">A short interruption from the system.</dd><dd class="for-bn" lang="bn">সিস্টেমের ছোট একটা ডাক, মাঝপথে।</dd></div><div><dt>signal handler <span class="for-bn" lang="bn">সিগন্যালের ফাংশন</span></dt><dd class="for-en">Your function that answers a signal.</dd><dd class="for-bn" lang="bn">সিগন্যালের উত্তর দেওয়া আপনার ফাংশন।</dd></div><div><dt>SIGINT, SIGTERM, SIGSEGV <span class="for-bn" lang="bn">সিগন্যালের নাম</span></dt><dd class="for-en">Ctrl+C, "please stop", and "wrong memory address".</dd><dd class="for-bn" lang="bn">Ctrl+C, "থামো", আর "ভুল মেমরি ঠিকানা"।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb10">
+      <h2><span class="num">B10</span> <span class="for-en t-en">Dates and time</span> <span class="for-bn t-bn" lang="bn">তারিখ ও সময়</span></h2>
+      <div class="cv" data-kind="story" data-id="sb10"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>time()</code> দেয় একটা বড় সংখ্যা, বেশিরভাগ সিস্টেমে ১৯৭০ সালের ১ জানুয়ারি থেকে কত সেকেন্ড। <code>localtime</code> সেটা দিন, মাস, ঘণ্টায় ভাগ করে, আর <code>strftime</code> সুন্দর করে ছাপে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>time()</code> gives one big number, on most systems the seconds since 1 January 1970. <code>localtime</code> splits it into day, month and hour, and <code>strftime</code> prints it nicely.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sb10"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_time.c">chA_time.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পুরোনো সিস্টেমে এই সংখ্যা ৩২ বিটে থাকে। ২০৩৮ সালের জানুয়ারিতে উপচে পড়বে, তাই তার আগে ৬৪ বিটে যেতে হবে।</p><p class="for-en">Old systems keep this number in 32 bits. It overflows in January 2038, so they must change to 64 bits before that.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>struct tm</code>-এ জানুয়ারি হলো মাস ০, আর বছর গোনা হয় ১৯০০ থেকে। ২০২৬ লেখা হয় ১২৬।</p><p class="for-en">In <code>struct tm</code> January is month 0, and the year counts from 1900. 2026 is written as 126.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>time_t, time() <span class="for-bn" lang="bn">সময়ের সংখ্যা</span></dt><dd class="for-en">The moment as one number.</dd><dd class="for-bn" lang="bn">মুহূর্তটা এক সংখ্যায়।</dd></div><div><dt>struct tm <span class="for-bn" lang="bn">সময়ের কার্ড</span></dt><dd class="for-en">The moment split into day, month, year, hour...</dd><dd class="for-bn" lang="bn">মুহূর্তটা দিন, মাস, বছর, ঘণ্টায় ভাগ করা।</dd></div><div><dt>strftime, mktime, clock <span class="for-bn" lang="bn">সময়ের টুল</span></dt><dd class="for-en">Print a date, turn it back into a number, measure working time.</dd><dd class="for-bn" lang="bn">তারিখ ছাপা, আবার সংখ্যা বানানো, কাজের সময় মাপা।</dd></div></dl>
+    </article>
+    <article class="topic" id="sb11">
+      <h2><span class="num">B11</span> <span class="for-en t-en">How big can it get: limits.h</span> <span class="for-bn t-bn" lang="bn">কত বড় হতে পারে: limits.h</span></h2>
+      <div class="cv" data-kind="story" data-id="sb11"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতিটা ধরনের সবচেয়ে বড় আর ছোট মান আছে। পূর্ণ সংখ্যারটা বলে <code>&lt;limits.h&gt;</code>, দশমিকেরটা <code>&lt;float.h&gt;</code>। মুখস্থ নয়, নাম (<code>INT_MAX</code>) ব্যবহার করুন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Each type has a biggest and a smallest value. <code>&lt;limits.h&gt;</code> tells you the ones for whole numbers, <code>&lt;float.h&gt;</code> those for decimals. Use the names (<code>INT_MAX</code>), not your memory.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sb11"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_limits.c">chA_limits.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">২০১৪ সালে "Gangnam Style" ভিডিওর গোনা ২,১৪৭,৪৮৩,৬৪৭-এর কাছে পৌঁছায়, এটাই ৩২ বিটের সবচেয়ে বড় সংখ্যা। ইউটিউব ৬৪ বিটে চলে যায়।</p><p class="for-en">In 2014 the counter of the video "Gangnam Style" came close to 2,147,483,647, the biggest 32-bit number. YouTube moved to 64 bits.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>INT_MAX + 1</code> নিষেধ, শুধু "বড় সংখ্যা" নয়। যোগের আগেই দেখুন।</p><p class="for-en"><code>INT_MAX + 1</code> is forbidden, not simply "a big number". Test before you add.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>INT_MAX, INT_MIN, CHAR_BIT <span class="for-bn" lang="bn">পূর্ণ সংখ্যার সীমা</span></dt><dd class="for-en">Biggest int, smallest int, bits in a char.</dd><dd class="for-bn" lang="bn">সবচেয়ে বড় int, ছোট int, char-এ কয় বিট।</dd></div><div><dt>DBL_MAX, DBL_EPSILON <span class="for-bn" lang="bn">দশমিকের সীমা</span></dt><dd class="for-en">Biggest double, and how fine it is.</dd><dd class="for-bn" lang="bn">সবচেয়ে বড় double, আর কতটা সূক্ষ্ম।</dd></div><div><dt>overflow <span class="for-bn" lang="bn">উপচে পড়া</span></dt><dd class="for-en">A result too big for its type.</dd><dd class="for-bn" lang="bn">ধরনের চেয়ে বড় ফল।</dd></div></dl>
+    </article>
+    <article class="topic" id="sc">
+      <h2><span class="num">C</span> <span class="for-en t-en">How C grew up</span> <span class="for-bn t-bn" lang="bn">সি কীভাবে বড় হলো</span></h2>
+      <div class="cv" data-kind="story" data-id="sc"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সি বানানো হয় ১৯৭০-এর দশকের শুরুতে। প্রথম বই আসে ১৯৭৮ সালে। ১৯৮৯ সালে নিয়মগুলো আনুষ্ঠানিক মান হয়, বইয়ের দ্বিতীয় সংস্করণ সেটাই বোঝায়। সবচেয়ে বড় লাভ: ফাংশন এখন বলে সে কোন ধরনের আর্গুমেন্ট চায়, আর কম্পাইলার মিলিয়ে দেখে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>C was made in the early 1970s. The first book came in 1978. In 1989 the rules became an official standard, and the second edition of the book describes that version. The biggest gain: a function now says what kinds of arguments it wants, and the compiler checks them.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="sc"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/chA_history.c">chA_history.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পরে এসেছে C99 (<code>//</code> মন্তব্য, <code>long long</code>, যেকোনো জায়গায় ভ্যারিয়েবল), C11 (থ্রেড, <code>gets</code> বাদ) আর C23। এই কোর্সের বেশিরভাগ প্রোগ্রাম পুরোনো C89-তেও চলবে।</p><p class="for-en">Later came C99 (<code>//</code> comments, <code>long long</code>, variables anywhere), C11 (threads, no more <code>gets</code>) and C23. Most programs in this course would also compile as old C89.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পুরোনো বইয়ে <code>main()</code> ধরন ছাড়া, আর্গুমেন্টও ধরন ছাড়া দেখা যায়। আজ লিখুন <code>int main(void)</code>।</p><p class="for-en">Old books show <code>main()</code> without a type and arguments without kinds. Today write <code>int main(void)</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>ANSI C, C89 <span class="for-bn" lang="bn">আনসি সি</span></dt><dd class="for-en">The first official standard of C.</dd><dd class="for-bn" lang="bn">সি-র প্রথম আনুষ্ঠানিক মান।</dd></div><div><dt>C99, C11, C23 <span class="for-bn" lang="bn">পরের মানগুলো</span></dt><dd class="for-en">Later versions of the rules.</dd><dd class="for-bn" lang="bn">নিয়মের পরের সংস্করণগুলো।</dd></div><div><dt>function prototype <span class="for-bn" lang="bn">ফাংশনের পরিচয়</span></dt><dd class="for-en">A declaration that also says the kinds of the arguments.</dd><dd class="for-bn" lang="bn">যে ঘোষণায় আর্গুমেন্টের ধরনও বলা থাকে।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch8/">&larr; Talking to the operating system</a><a class="btn" href="../terms/">Next: every word, A to Z &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Chapter 6: Structures | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Chapter 6: Structures, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Chapter 6</div>
+      <h1>Structures</h1>
+      <div class="role for-bn" lang="bn">স্ট্রাকচার</div>
+      <p class="for-bn" lang="bn">যেগুলো একসঙ্গে থাকার কথা, সেগুলো এক আঁটিতে বাঁধা, আর আঁটি জুড়ে তালিকা ও গাছ বানানো।</p><p class="for-en">Putting things that belong together into one bundle, and joining bundles into lists and trees.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>9 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s6-1"><b>6.1</b> <span class="for-en">One bundle with a name</span> <span class="for-bn t-bn" lang="bn">এক আঁটিতে সব তথ্য</span></a></li><li><a href="#s6-2"><b>6.2</b> <span class="for-en">Structures and functions</span> <span class="for-bn t-bn" lang="bn">স্ট্রাকচার ও ফাংশন</span></a></li><li><a href="#s6-3"><b>6.3</b> <span class="for-en">A list of structures</span> <span class="for-bn t-bn" lang="bn">স্ট্রাকচারের তালিকা</span></a></li><li><a href="#s6-4"><b>6.4</b> <span class="for-en">Walking along with a pointer</span> <span class="for-bn t-bn" lang="bn">পয়েন্টার দিয়ে কার্ড দেখা</span></a></li><li><a href="#s6-5"><b>6.5</b> <span class="for-en">Things that point to their own kind: a tree</span> <span class="for-bn t-bn" lang="bn">নিজের মতো আরেকজনকে দেখানো: গাছ</span></a></li><li><a href="#s6-6"><b>6.6</b> <span class="for-en">Finding by a code number: a hash table</span> <span class="for-bn t-bn" lang="bn">কোড নম্বর দিয়ে খোঁজা: হ্যাশ টেবিল</span></a></li><li><a href="#s6-7"><b>6.7</b> <span class="for-en">typedef: a nickname for a type</span> <span class="for-bn t-bn" lang="bn">typedef: ধরনের ডাকনাম</span></a></li><li><a href="#s6-8"><b>6.8</b> <span class="for-en">Unions: one box, many uses</span> <span class="for-bn t-bn" lang="bn">ইউনিয়ন: এক বাক্স, নানা কাজ</span></a></li><li><a href="#s6-9"><b>6.9</b> <span class="for-en">Bit-fields: tiny drawers</span> <span class="for-bn t-bn" lang="bn">বিট-ফিল্ড: খুব ছোট খোপ</span></a></li></ol></details>
+    <article class="topic" id="s6-1">
+      <h2><span class="num">6.1</span> <span class="for-en t-en">One bundle with a name</span> <span class="for-bn t-bn" lang="bn">এক আঁটিতে সব তথ্য</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>স্ট্রাকচার নানা ধরনের মানকে এক জিনিসে বাঁধে, পরিচয়পত্রের মতো: নাম, বয়স, উচ্চতা। প্রতিটা অংশের নাম মেম্বার, ডট দিয়ে পৌঁছানো যায়: <code>girl.age</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A structure ties different kinds of values into one thing, like an identity card: name, age, height. Each part is called a member, and a dot reaches it: <code>girl.age</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_person.c">ch6_person.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফোনের একটা কন্ট্যাক্ট আসলে স্ট্রাকচার: নাম, নম্বর, ছবি, জন্মদিন, সব একসঙ্গে চলে।</p><p class="for-en">A contact in your phone is a structure: name, number, picture, birthday, all moving together.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">স্ট্রাকচারের শেষ বন্ধনীর পর <code>;</code> ভুলে যাওয়া। তখন ভুলের বার্তা অন্য লাইন দেখায়।</p><p class="for-en">Forgetting the <code>;</code> after the closing bracket of the structure. The error message then points to the wrong line.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>structure (struct) <span class="for-bn" lang="bn">স্ট্রাকচার</span></dt><dd class="for-en">Several values of different kinds under one name.</dd><dd class="for-bn" lang="bn">নানা ধরনের কয়েকটা মান, এক নামে।</dd></div><div><dt>member <span class="for-bn" lang="bn">মেম্বার</span></dt><dd class="for-en">One part of a structure.</dd><dd class="for-bn" lang="bn">স্ট্রাকচারের একটা অংশ।</dd></div><div><dt>. (dot) <span class="for-bn" lang="bn">ডট</span></dt><dd class="for-en">Takes a member: <code>girl.age</code>.</dd><dd class="for-bn" lang="bn">মেম্বার নেয়: <code>girl.age</code>।</dd></div><div><dt>structure tag <span class="for-bn" lang="bn">স্ট্রাকচারের নাম</span></dt><dd class="for-en">The name after <code>struct</code>, such as <code>person</code>.</dd><dd class="for-bn" lang="bn"><code>struct</code>-এর পরের নাম, যেমন <code>person</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-2">
+      <h2><span class="num">6.2</span> <span class="for-en t-en">Structures and functions</span> <span class="for-bn t-bn" lang="bn">স্ট্রাকচার ও ফাংশন</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাংশনে স্ট্রাকচার দেওয়া যায়, ফেরতও নেওয়া যায়। বরাবরের মতো ফাংশন পায় কপি। বড় হলে বা বদলাতে চাইলে ঠিকানা দিন, আর তীর চিহ্ন লিখুন: <code>p-&gt;x</code> মানে "p যাকে দেখায় তার x"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You can give a structure to a function and get one back. The function gets a copy, as always. If the structure is big, or should be changed, give its address, and use the arrow: <code>p-&gt;x</code> means "the x of the thing p points at".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_point.c">ch6_point.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">উইন্ডো, ফাইল, নেটওয়ার্ক, সব সি লাইব্রেরি চলে <code>thing-&gt;member</code> দিয়ে। লিনাক্সের ভেতরেও সবখানে এই তীর।</p><p class="for-en">Every C library for windows, files or networks works with <code>thing-&gt;member</code>. You will see the arrow all over the Linux kernel.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>*p.x</code> লেখা। ডট আগে হয়, তাই ভুল। লিখুন <code>(*p).x</code>, আরও ভালো <code>p-&gt;x</code>।</p><p class="for-en">Writing <code>*p.x</code>. The dot goes first, so it is wrong. Write <code>(*p).x</code> or better <code>p-&gt;x</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>-&gt; (arrow) <span class="for-bn" lang="bn">তীর</span></dt><dd class="for-en">Takes a member through a pointer: <code>p-&gt;x</code>.</dd><dd class="for-bn" lang="bn">পয়েন্টার দিয়ে মেম্বার নেয়: <code>p-&gt;x</code>।</dd></div><div><dt>structure assignment <span class="for-bn" lang="bn">স্ট্রাকচার কপি</span></dt><dd class="for-en"><code>a = b</code> copies all members at once.</dd><dd class="for-bn" lang="bn"><code>a = b</code> লিখলে সব মেম্বার একসঙ্গে কপি হয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-3">
+      <h2><span class="num">6.3</span> <span class="for-en t-en">A list of structures</span> <span class="for-bn t-bn" lang="bn">স্ট্রাকচারের তালিকা</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>একটা স্ট্রাকচার মানে একটা কার্ড। স্ট্রাকচারের অ্যারে মানে পুরো কার্ডের বাক্স: প্রতিটা ছাত্র, রোল আর নম্বরসহ। <code>list[2].mark</code> মানে তৃতীয় কার্ডের নম্বর।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>One structure is one card. An array of structures is the whole card box: every student, each with a roll number and a mark. <code>list[2].mark</code> is the mark on the third card.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_class.c">ch6_class.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডেটাবেসের টেবিল সি প্রোগ্রামে পড়লে সাধারণত এটাই হয়: প্রতি সারির জন্য একটা স্ট্রাকচার।</p><p class="for-en">A table in a database, when read into a C program, usually becomes exactly this: one structure for each row.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>roll[]</code> আর <code>mark[]</code> আলাদা অ্যারে রেখে শুধু একটা সাজানো। তখন সবার নম্বর অন্যের হয়ে যায়।</p><p class="for-en">Keeping two separate arrays, <code>roll[]</code> and <code>mark[]</code>, and sorting only one. Now everybody has somebody else's mark.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>array of structures <span class="for-bn" lang="bn">স্ট্রাকচারের অ্যারে</span></dt><dd class="for-en">A row of cards, all of the same kind.</dd><dd class="for-bn" lang="bn">একই রকম কার্ডের সারি।</dd></div><div><dt>record <span class="for-bn" lang="bn">রেকর্ড</span></dt><dd class="for-en">One card: everything about one thing.</dd><dd class="for-bn" lang="bn">একটা কার্ড: এক জিনিসের সব তথ্য।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-4">
+      <h2><span class="num">6.4</span> <span class="for-en t-en">Walking along with a pointer</span> <span class="for-bn t-bn" lang="bn">পয়েন্টার দিয়ে কার্ড দেখা</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>list[i]</code>-এর বদলে এখনকার কার্ডের একটা পয়েন্টার রাখা যায়। <code>p++</code> মানে পরের পুরো কার্ড, যত বড়ই হোক। স্ট্রাকচারের মাপ আন্দাজ করবেন না: ভেতরে ফাঁকা থাকতে পারে, <code>sizeof</code> দিয়ে জানুন।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Instead of <code>list[i]</code> you can keep a pointer to the current card. <code>p++</code> goes to the next whole card, however big it is. Never guess a structure's size: the computer may leave gaps inside, so ask <code>sizeof</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_walk.c">ch6_walk.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>char</code>-এর পরে <code>int</code> থাকলে প্রায়ই লাগে ৮ বাইট, ৫ নয়। কারণ ৪ দিয়ে ভাগ যায় এমন জায়গা থেকে যন্ত্র <code>int</code> দ্রুত পড়ে। এর নাম অ্যালাইনমেন্ট।</p><p class="for-en">A <code>char</code> followed by an <code>int</code> often takes 8 bytes, not 5, because the machine reads an <code>int</code> faster at places that divide by 4. This is alignment.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পয়েন্টার নিয়ে অ্যারের শুরুর আগে যাওয়া। সি-তে এমন পয়েন্টার বানানোও নিষেধ।</p><p class="for-en">Going below the start of an array with a pointer. Even making such a pointer is not allowed in C.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>padding <span class="for-bn" lang="bn">ফাঁকা জায়গা</span></dt><dd class="for-en">Unused bytes inside a structure.</dd><dd class="for-bn" lang="bn">স্ট্রাকচারের ভেতরের অব্যবহৃত বাইট।</dd></div><div><dt>alignment <span class="for-bn" lang="bn">অ্যালাইনমেন্ট</span></dt><dd class="for-en">Placing values at addresses the machine likes.</dd><dd class="for-bn" lang="bn">যন্ত্রের সুবিধামতো ঠিকানায় মান রাখা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-5">
+      <h2><span class="num">6.5</span> <span class="for-en t-en">Things that point to their own kind: a tree</span> <span class="for-bn t-bn" lang="bn">নিজের মতো আরেকজনকে দেখানো: গাছ</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>স্ট্রাকচারের ভেতরে একই ধরনের আরেকটা স্ট্রাকচারের পয়েন্টার থাকতে পারে। প্রতিটা শব্দের "বাঁয়ে ছোট শব্দ, ডানে বড় শব্দ" রাখলে হয় গাছ। খোঁজা দ্রুত হয়, কারণ প্রতি ধাপে এক পাশ বাদ পড়ে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A structure can hold pointers to other structures of the same kind. A word with "smaller words to the left, bigger to the right" gives a tree. Finding a word is quick, because each step throws away one side.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_tree.c">ch6_tree.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ডিস্কের ফোল্ডার, ওয়েব পাতার অংশ, ডেটাবেসের ইনডেক্স, সবই এমন নোডের গাছ।</p><p class="for-en">Folders on your disk, the parts of a web page and database indexes are all trees made of such nodes.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">নোডের ভেতরে পুরো নোড রাখা: <code>struct node left;</code>। এটা কখনো শেষ হতো না। চাই পয়েন্টার: <code>struct node *left;</code>।</p><p class="for-en">Putting a whole node inside itself: <code>struct node left;</code>. It would never end. It must be a pointer: <code>struct node *left;</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>self-referential structure <span class="for-bn" lang="bn">নিজেকে দেখানো স্ট্রাকচার</span></dt><dd class="for-en">A structure with pointers to its own kind.</dd><dd class="for-bn" lang="bn">যার ভেতরে একই ধরনের স্ট্রাকচারের পয়েন্টার থাকে।</dd></div><div><dt>node <span class="for-bn" lang="bn">নোড</span></dt><dd class="for-en">One element of a tree or a list.</dd><dd class="for-bn" lang="bn">গাছ বা তালিকার একটা অংশ।</dd></div><div><dt>binary tree <span class="for-bn" lang="bn">বাইনারি গাছ</span></dt><dd class="for-en">Each node has at most two branches: left and right.</dd><dd class="for-bn" lang="bn">প্রতি নোডে সর্বোচ্চ দুটো ডাল: বাঁ ও ডান।</dd></div><div><dt>malloc <span class="for-bn" lang="bn">ম্যালক</span></dt><dd class="for-en">Borrows memory while the program runs.</dd><dd class="for-bn" lang="bn">প্রোগ্রাম চলার সময় মেমরি ধার নেয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-6">
+      <h2><span class="num">6.6</span> <span class="for-en t-en">Finding by a code number: a hash table</span> <span class="for-bn t-bn" lang="bn">কোড নম্বর দিয়ে খোঁজা: হ্যাশ টেবিল</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>হ্যাশ টেবিল ছোট একটা হিসাবে শব্দকে ড্রয়ারের নম্বর বানায়। তখন সোজা সেই ড্রয়ারে যাওয়া যায়। দুটো শব্দ এক ড্রয়ারে পড়লে তারা শিকলে ঝোলে, নাম লিংকড লিস্ট।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A hash table turns a word into a drawer number with a small calculation. You go straight to that drawer. If two words land in the same drawer, they hang together in a chain called a linked list.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_hash.c">ch6_hash.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">পাইথনের <code>dict</code> আর জাভাস্ক্রিপ্টের <code>Map</code> হ্যাশ টেবিল দিয়ে চলে। তাই লাখো নামের মধ্যে একটা খুঁজতে চোখের পলক লাগে।</p><p class="for-en">Python's <code>dict</code> and JavaScript's <code>Map</code> use hash tables. That is why looking up one name among millions feels instant.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">দুই শব্দ এক ড্রয়ারে থাকতে পারে, এটা ভুলে যাওয়া। "পেয়েছি" বলার আগে শব্দটা মিলিয়ে নিন।</p><p class="for-en">Forgetting that two words can share a drawer. Always compare the word itself before you say "found".</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>hash function <span class="for-bn" lang="bn">হ্যাশ ফাংশন</span></dt><dd class="for-en">Turns a word into a number. The same word always gives the same number.</dd><dd class="for-bn" lang="bn">শব্দকে সংখ্যা বানায়। একই শব্দে সবসময় একই সংখ্যা।</dd></div><div><dt>hash table <span class="for-bn" lang="bn">হ্যাশ টেবিল</span></dt><dd class="for-en">Drawers chosen by that number.</dd><dd class="for-bn" lang="bn">ওই সংখ্যা দিয়ে বাছা ড্রয়ার।</dd></div><div><dt>linked list <span class="for-bn" lang="bn">লিংকড লিস্ট</span></dt><dd class="for-en">A chain: each item points to the next one.</dd><dd class="for-bn" lang="bn">শিকল: প্রতিটা পরেরটাকে দেখায়।</dd></div><div><dt>collision <span class="for-bn" lang="bn">সংঘর্ষ</span></dt><dd class="for-en">Two words that get the same drawer.</dd><dd class="for-bn" lang="bn">দুই শব্দের একই ড্রয়ার পাওয়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-7">
+      <h2><span class="num">6.7</span> <span class="for-en t-en">typedef: a nickname for a type</span> <span class="for-bn t-bn" lang="bn">typedef: ধরনের ডাকনাম</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>typedef</code> কোনো ধরনকে আরেকটা নাম দেয়। নতুন ধরন হয় না, শুধু ছোট বা পরিষ্কার শব্দ: <code>typedef struct point Point;</code> লিখলে এরপর শুধু <code>Point</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>typedef</code> gives a type another name. It makes no new type, only a shorter or clearer word: <code>typedef struct point Point;</code> and from then on just <code>Point</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_typedef.c">ch6_typedef.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>size_t</code>, <code>FILE</code>, <code>uint32_t</code> এমনই নাম। <code>size_t</code>-এর পেছনে একেক যন্ত্রে ঠিক ধরনটা থাকে, আপনার কোড বদলাতে হয় না।</p><p class="for-en"><code>size_t</code>, <code>FILE</code> and <code>uint32_t</code> are such names. Behind <code>size_t</code> stands the right type for each machine, and your code needn't change.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ক্রম গুলিয়ে ফেলা। নতুন নাম আসে শেষে: <code>typedef int Taka;</code>।</p><p class="for-en">Mixing up the order. The new name comes last: <code>typedef int Taka;</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>typedef <span class="for-bn" lang="bn">টাইপডেফ</span></dt><dd class="for-en">Gives an existing type another name.</dd><dd class="for-bn" lang="bn">আগে থেকে থাকা ধরনের আরেকটা নাম দেয়।</dd></div><div><dt>size_t <span class="for-bn" lang="bn">সাইজ টি</span></dt><dd class="for-en">The type used for sizes and counts.</dd><dd class="for-bn" lang="bn">মাপ ও গোনার জন্য ব্যবহৃত ধরন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-8">
+      <h2><span class="num">6.8</span> <span class="for-en t-en">Unions: one box, many uses</span> <span class="for-bn t-bn" lang="bn">ইউনিয়ন: এক বাক্স, নানা কাজ</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ইউনিয়ন হলো একটা বাক্স, যাতে <code>int</code> বা <code>double</code> বা লেখা রাখা যায়, তবে একবারে শুধু একটা। এখন ভেতরে কী আছে, তা নিজেকেই মনে রাখতে হয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A union is one box that can hold an <code>int</code> or a <code>double</code> or a text, but only one of them at a time. You must remember yourself what is inside now.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_union.c">ch6_union.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">স্প্রেডশিটের ঘরে সংখ্যাও থাকে, লেখাও থাকে। ভেতরে: মানের জন্য ইউনিয়ন, আর কোন ধরন তার একটা ছোট নোট।</p><p class="for-en">A spreadsheet cell can hold a number or a text. Inside: a union for the value and a small note that says which kind it is.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>int</code> রেখে <code>double</code> পড়া। আসে উল্টোপাল্টা, সি সতর্কও করে না।</p><p class="for-en">Putting in an <code>int</code> and reading a <code>double</code>. You get nonsense, and C does not warn you.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>union <span class="for-bn" lang="bn">ইউনিয়ন</span></dt><dd class="for-en">One place that can hold different kinds, one at a time.</dd><dd class="for-bn" lang="bn">এক জায়গা, নানা ধরন রাখা যায়, একবারে একটা।</dd></div><div><dt>tagged union <span class="for-bn" lang="bn">নোটসহ ইউনিয়ন</span></dt><dd class="for-en">A union together with a note about its present kind.</dd><dd class="for-bn" lang="bn">ইউনিয়ন আর এখন কোন ধরন তার নোট, একসঙ্গে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s6-9">
+      <h2><span class="num">6.9</span> <span class="for-en t-en">Bit-fields: tiny drawers</span> <span class="for-bn t-bn" lang="bn">বিট-ফিল্ড: খুব ছোট খোপ</span></h2>
+      <div class="cv" data-kind="story" data-id="s6-9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কিছু উত্তর শুধু হ্যাঁ বা না। বিট-ফিল্ড একটা মেম্বারকে মাত্র কয়েক বিট দেয়: <code>unsigned paid : 1;</code>। অনেক ছোট উত্তর তখন এক সংখ্যাতেই ধরে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Some answers need only yes or no. A bit-field gives a member just a few bits: <code>unsigned paid : 1;</code>. Many small answers then fit into one number.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s6-9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch6_bitfield.c">ch6_bitfield.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফ্যান বা ওয়াশিং মেশিনের ছোট কম্পিউটার এভাবেই সুইচ পড়ে: হার্ডওয়্যারের এক বাইটে আটটা উত্তর।</p><p class="for-en">Tiny computers in fans and washing machines read their switches this way: one byte from the hardware, eight answers.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">৩ বিটে ৯ রাখা। তিন বিটে ধরে শুধু ০ থেকে ৭।</p><p class="for-en">Storing 9 in 3 bits. Three bits hold only 0 to 7.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>bit-field <span class="for-bn" lang="bn">বিট-ফিল্ড</span></dt><dd class="for-en">A member that is only a few bits wide.</dd><dd class="for-bn" lang="bn">মাত্র কয়েক বিটের মেম্বার।</dd></div><div><dt>flag <span class="for-bn" lang="bn">ফ্ল্যাগ</span></dt><dd class="for-en">A yes-or-no value kept in one bit.</dd><dd class="for-bn" lang="bn">এক বিটে রাখা হ্যাঁ-না মান।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch5/">&larr; Pointers and arrays</a><a class="btn" href="../ch7/">Next: Talking to the world: input and output &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

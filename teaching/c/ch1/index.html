@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Chapter 1: A first walk through C | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Chapter 1: A first walk through C, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Chapter 1</div>
+      <h1>A first walk through C</h1>
+      <div class="role for-bn" lang="bn">সি-র সঙ্গে প্রথম পরিচয়</div>
+      <p class="for-bn" lang="bn">পুরো ভাষাটা এক চক্কর ঘুরে দেখা। প্রতিটা বড় ধারণার সঙ্গে একবার হালকা পরিচয়। পরের অধ্যায়ে ধীরে ধীরে সব আবার আসবে।</p><p class="for-en">A quick tour of the whole language. We meet every main idea once, lightly. Later chapters come back to each one slowly.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>11 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s1-1"><b>1.1</b> <span class="for-en">Your first program</span> <span class="for-bn t-bn" lang="bn">প্রথম প্রোগ্রাম</span></a></li><li><a href="#s1-2"><b>1.2</b> <span class="for-en">Variables and arithmetic</span> <span class="for-bn t-bn" lang="bn">ভ্যারিয়েবল ও হিসাব</span></a></li><li><a href="#s1-3"><b>1.3</b> <span class="for-en">The for loop</span> <span class="for-bn t-bn" lang="bn">for লুপ</span></a></li><li><a href="#s1-4"><b>1.4</b> <span class="for-en">Names for fixed numbers</span> <span class="for-bn t-bn" lang="bn">স্থির সংখ্যার নাম</span></a></li><li><a href="#s1-5"><b>1.5</b> <span class="for-en">Reading and writing characters</span> <span class="for-bn t-bn" lang="bn">অক্ষর পড়া ও লেখা</span></a></li><li><a href="#s1-5-4"><b>1.5.4</b> <span class="for-en">Counting letters, lines and words</span> <span class="for-bn t-bn" lang="bn">অক্ষর, লাইন ও শব্দ গোনা</span></a></li><li><a href="#s1-6"><b>1.6</b> <span class="for-en">Arrays</span> <span class="for-bn t-bn" lang="bn">অ্যারে</span></a></li><li><a href="#s1-7"><b>1.7</b> <span class="for-en">Functions</span> <span class="for-bn t-bn" lang="bn">ফাংশন</span></a></li><li><a href="#s1-8"><b>1.8</b> <span class="for-en">Call by value</span> <span class="for-bn t-bn" lang="bn">কপি দেওয়া</span></a></li><li><a href="#s1-9"><b>1.9</b> <span class="for-en">Text as an array</span> <span class="for-bn t-bn" lang="bn">অক্ষরের অ্যারে</span></a></li><li><a href="#s1-10"><b>1.10</b> <span class="for-en">Shared variables and scope</span> <span class="for-bn t-bn" lang="bn">সবার ভ্যারিয়েবল ও স্কোপ</span></a></li></ol></details>
+    <article class="topic" id="s1-1">
+      <h2><span class="num">1.1</span> <span class="for-en t-en">Your first program</span> <span class="for-bn t-bn" lang="bn">প্রথম প্রোগ্রাম</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রোগ্রাম হলো কম্পিউটারের জন্য লেখা রেসিপি। সি-তে রেসিপি সবসময় <code>main</code> নামের জায়গা থেকে শুরু হয়। আপনি লেখেন সাধারণ লেখায়, কম্পাইলার সেটাকে যন্ত্রের ভাষায় বদলে দেয়। <code>printf</code> মানে "পর্দায় দেখাও", আর <code>\n</code> মানে "নতুন লাইনে যাও"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A program is a recipe for the computer. In C the recipe always starts at a place called <code>main</code>. You write it as text, then a tool called a compiler turns it into something the machine can follow. <code>printf</code> means "show this on the screen", and <code>\n</code> means "go to a new line".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_hello.c">ch1_hello.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লিনাক্সের কেন্দ্র, পাইথনের মূল ইন্টারপ্রেটার, গিট, এসকিউলাইট, সব সি-তে লেখা। সবগুলো একইভাবে তৈরি: লেখা ফাইল কম্পাইলারে যায়, চলার মতো প্রোগ্রাম বের হয়।</p><p class="for-en">The Linux kernel, the main Python interpreter, Git and SQLite are all written in C. Each is built the same way: text files go into a compiler, and a program that can run comes out.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">লাইনের শেষে সেমিকোলন <code>;</code> ভুলে যাওয়া। এটা সি-র দাঁড়ি।</p><p class="for-en">Forgetting the semicolon <code>;</code> at the end of a statement. It is the full stop of C.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>program <span class="for-bn" lang="bn">প্রোগ্রাম</span></dt><dd class="for-en">A list of steps for the computer to follow.</dd><dd class="for-bn" lang="bn">কম্পিউটারের জন্য লেখা কাজের তালিকা।</dd></div><div><dt>compiler <span class="for-bn" lang="bn">কম্পাইলার</span></dt><dd class="for-en">The tool that turns C text into a program that can run.</dd><dd class="for-bn" lang="bn">যে টুল সি-র লেখাকে চলার মতো প্রোগ্রাম বানায়।</dd></div><div><dt>main <span class="for-bn" lang="bn">মেইন</span></dt><dd class="for-en">The function where every C program starts.</dd><dd class="for-bn" lang="bn">যে ফাংশন থেকে প্রতিটা সি প্রোগ্রাম শুরু হয়।</dd></div><div><dt>statement <span class="for-bn" lang="bn">স্টেটমেন্ট</span></dt><dd class="for-en">One complete instruction, ended with a semicolon.</dd><dd class="for-bn" lang="bn">একটা পুরো নির্দেশ, শেষে সেমিকোলন।</dd></div><div><dt>string constant <span class="for-bn" lang="bn">স্ট্রিং ধ্রুবক</span></dt><dd class="for-en">Text written between double quotes.</dd><dd class="for-bn" lang="bn">ডাবল কোটেশনের মধ্যে লেখা কথা।</dd></div><div><dt>escape sequence <span class="for-bn" lang="bn">এস্কেপ সিকোয়েন্স</span></dt><dd class="for-en">A backslash code for something hard to type, like <code>\n</code> for a new line.</dd><dd class="for-bn" lang="bn">যা টাইপ করা কঠিন, তার জন্য ব্যাকস্ল্যাশ সংকেত, যেমন নতুন লাইনের জন্য <code>\n</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-2">
+      <h2><span class="num">1.2</span> <span class="for-en t-en">Variables and arithmetic</span> <span class="for-bn t-bn" lang="bn">ভ্যারিয়েবল ও হিসাব</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ভ্যারিয়েবল হলো রান্নাঘরের নাম লেখা কৌটা। আগে বলতে হয় কৌটায় কী ধরনের জিনিস থাকবে, তারপর ভেতরে মান রাখা যায়। মান বের করে হিসাব করা যায়, আবার নতুন মানও রাখা যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A variable is a named tin in the kitchen. You choose the name, say what kind of thing goes in, and then put a value inside. You can take the value out, calculate with it, and put a new one in.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_bill.c">ch1_bill.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">কোল্ড স্টোরেজ ট্রাকের থার্মোমিটার শেষ মাপটা একটা ভ্যারিয়েবলে রাখে, একক বদলায়, আর কয়েক সেকেন্ড পরপর সীমার সঙ্গে মিলিয়ে দেখে।</p><p class="for-en">A thermometer in a cold-storage truck keeps the last reading in a variable, changes it to another unit, and compares it with a limit every few seconds.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">দুটো পূর্ণ সংখ্যা ভাগ করলে ভগ্নাংশ বাদ যায়: <code>7 / 2</code> হয় ৩। ৩.৫ পেতে লিখুন <code>7 / 2.0</code>।</p><p class="for-en">Dividing two whole numbers drops the fraction: <code>7 / 2</code> is 3. Write <code>7 / 2.0</code> to get 3.5.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>variable <span class="for-bn" lang="bn">ভ্যারিয়েবল</span></dt><dd class="for-en">A named place that holds a value which can change.</dd><dd class="for-bn" lang="bn">নাম দেওয়া জায়গা, যেখানে মান থাকে আর বদলানো যায়।</dd></div><div><dt>declaration <span class="for-bn" lang="bn">ডিক্লারেশন</span></dt><dd class="for-en">The line that gives a variable its type and name before use.</dd><dd class="for-bn" lang="bn">ব্যবহারের আগে ভ্যারিয়েবলের ধরন ও নাম জানানোর লাইন।</dd></div><div><dt>assignment <span class="for-bn" lang="bn">অ্যাসাইনমেন্ট</span></dt><dd class="for-en">Putting a value into a variable with <code>=</code>.</dd><dd class="for-bn" lang="bn"><code>=</code> দিয়ে ভ্যারিয়েবলে মান রাখা।</dd></div><div><dt>int <span class="for-bn" lang="bn">ইন্ট</span></dt><dd class="for-en">A whole number, without a fraction.</dd><dd class="for-bn" lang="bn">পূর্ণ সংখ্যা, ভগ্নাংশ ছাড়া।</dd></div><div><dt>float <span class="for-bn" lang="bn">ফ্লোট</span></dt><dd class="for-en">A number that can have a fraction, like 2.5.</dd><dd class="for-bn" lang="bn">দশমিকসহ সংখ্যা, যেমন ২.৫।</dd></div><div><dt>comment <span class="for-bn" lang="bn">কমেন্ট</span></dt><dd class="for-en">A note for people between <code>/*</code> and <code>*/</code>. The compiler skips it.</dd><dd class="for-bn" lang="bn">মানুষের জন্য লেখা নোট, <code>/*</code> আর <code>*/</code>-এর মধ্যে। কম্পাইলার পড়ে না।</dd></div><div><dt>integer division <span class="for-bn" lang="bn">পূর্ণ ভাগ</span></dt><dd class="for-en">Dividing whole numbers and dropping the fraction.</dd><dd class="for-bn" lang="bn">পূর্ণ সংখ্যা ভাগ করে ভগ্নাংশ বাদ দেওয়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-3">
+      <h2><span class="num">1.3</span> <span class="for-en t-en">The for loop</span> <span class="for-bn t-bn" lang="bn">for লুপ</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>লুপ একই কাজ বারবার করে দেয়। <code>for</code> এক লাইনে তিনটা কথা বলে: কোথা থেকে শুরু, কতক্ষণ চলবে, প্রতিবার কী বদলাবে। কতবার করতে হবে জানা থাকলে এটাই সবচেয়ে সুবিধার।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A loop repeats work for you. <code>for</code> puts three things on one line: where to start, how long to go on, and what to change each time. It is perfect when you know how many times to repeat.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_table.c">ch1_table.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ছবির ফিল্টার <code>for</code> দিয়ে প্রতিটা পিক্সেলে যায়। এক কোটি বিশ লাখ পিক্সেল মানে একই কয়েকটা লাইন তত বার চলে।</p><p class="for-en">A photo filter goes over every pixel with <code>for</code>. Twelve million pixels means the same few lines run twelve million times.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এক ধাপ বেশি চলা। ০ থেকে শুরু করে <code>i &lt;= 5</code> লিখলে পাঁচবার নয়, ছয়বার চলে।</p><p class="for-en">Going one step too far. <code>i &lt;= 5</code> starting from 0 runs six times, not five.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>loop <span class="for-bn" lang="bn">লুপ</span></dt><dd class="for-en">Lines that run again and again while a condition is true.</dd><dd class="for-bn" lang="bn">শর্ত সত্য থাকা পর্যন্ত যে লাইনগুলো বারবার চলে।</dd></div><div><dt>for <span class="for-bn" lang="bn">ফর</span></dt><dd class="for-en">A loop with start, test and change on one line.</dd><dd class="for-bn" lang="bn">শুরু, পরীক্ষা আর বদল এক লাইনে লেখা লুপ।</dd></div><div><dt>condition <span class="for-bn" lang="bn">শর্ত</span></dt><dd class="for-en">A question whose answer is true or false.</dd><dd class="for-bn" lang="bn">যে প্রশ্নের উত্তর সত্য বা মিথ্যা।</dd></div><div><dt>loop body <span class="for-bn" lang="bn">লুপের ভেতরের অংশ</span></dt><dd class="for-en">The lines that are repeated.</dd><dd class="for-bn" lang="bn">যে লাইনগুলো বারবার চলে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-4">
+      <h2><span class="num">1.4</span> <span class="for-en t-en">Names for fixed numbers</span> <span class="for-bn t-bn" lang="bn">স্থির সংখ্যার নাম</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কিছু সংখ্যা প্রোগ্রাম চলার সময় বদলায় না, যেমন বাস ভাড়া বা সপ্তাহের ৭ দিন। <code>#define</code> দিয়ে তার একটা নাম দিন। তখন পড়তে সুবিধা, আর সংখ্যা বদলাতে হলে শুধু এক জায়গায় বদলালেই চলে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Some numbers never change while the program runs, like the bus fare or 7 days in a week. Give such a number a name with <code>#define</code>. Then the program is easy to read, and to change the number you edit one line only.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_fare.c">ch1_fare.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">আসল সি ফাইলের ওপরে <code>MAX_USERS</code>, <code>BUFFER_SIZE</code>-এর মতো নাম থাকে, যাতে হাজার লাইনের মধ্যে ৪০৯৬ খুঁজতে না হয়।</p><p class="for-en">Settings such as <code>MAX_USERS</code> or <code>BUFFER_SIZE</code> sit at the top of real C files, so that nobody has to hunt for a bare 4096 in a thousand lines.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">লাইনে <code>=</code> বা <code>;</code> দেওয়া। লিখুন <code>#define FARE 15</code>, <code>#define FARE = 15;</code> নয়।</p><p class="for-en">Putting <code>=</code> or <code>;</code> in the line. Write <code>#define FARE 15</code>, not <code>#define FARE = 15;</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>symbolic constant <span class="for-bn" lang="bn">প্রতীকী ধ্রুবক</span></dt><dd class="for-en">A name that stands for a fixed value.</dd><dd class="for-bn" lang="bn">স্থির মানের বদলে লেখা নাম।</dd></div><div><dt>#define <span class="for-bn" lang="bn">ডিফাইন</span></dt><dd class="for-en">The line that gives such a name. The name is replaced before compiling.</dd><dd class="for-bn" lang="bn">যে লাইনে নামটা দেওয়া হয়। কম্পাইলের আগেই নামের জায়গায় মান বসে।</dd></div><div><dt>magic number <span class="for-bn" lang="bn">জাদু সংখ্যা</span></dt><dd class="for-en">A bare number in code that nobody can explain.</dd><dd class="for-bn" lang="bn">কোডের মধ্যে লেখা সংখ্যা, যার মানে কেউ জানে না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-5">
+      <h2><span class="num">1.5</span> <span class="for-en t-en">Reading and writing characters</span> <span class="for-bn t-bn" lang="bn">অক্ষর পড়া ও লেখা</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সি-র কাছে আপনার টাইপ করা সবকিছু হলো একটার পর একটা অক্ষরের লাইন। <code>getchar</code> পরের অক্ষরটা নেয়, <code>putchar</code> একটা অক্ষর দেখায়। আর কিছু না থাকলে <code>getchar</code> একটা বিশেষ সংকেত দেয়, নাম EOF, মানে "ফাইল শেষ"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>To C, everything you type is a line of single characters, one behind the other. <code>getchar</code> takes the next one and <code>putchar</code> shows one. When nothing is left, <code>getchar</code> gives a special signal called EOF, "end of file".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_copy.c">ch1_copy.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>cat</code> আর <code>grep</code>-এর মতো টুল এভাবেই কাজ করে: একটু একটু করে শেষ পর্যন্ত পড়ে। তাই মেমরির চেয়ে বড় ফাইলও সামলাতে পারে।</p><p class="for-en">Tools like <code>cat</code> and <code>grep</code> work this way: they read a stream to its end, piece by piece. That is why they can handle a file bigger than the computer's memory.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>getchar</code>-এর ফল <code>char</code>-এ রাখা। <code>int</code> ব্যবহার করুন, কারণ EOF কোনো অক্ষর নয়, <code>char</code>-এ নাও আঁটতে পারে।</p><p class="for-en">Keeping the result of <code>getchar</code> in a <code>char</code>. Use <code>int</code>, because EOF is not a character and may not fit.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>getchar <span class="for-bn" lang="bn">গেটক্যার</span></dt><dd class="for-en">Takes the next typed character, or EOF.</dd><dd class="for-bn" lang="bn">টাইপ করা পরের অক্ষরটা নেয়, না থাকলে EOF।</dd></div><div><dt>putchar <span class="for-bn" lang="bn">পুটক্যার</span></dt><dd class="for-en">Shows one character.</dd><dd class="for-bn" lang="bn">একটা অক্ষর দেখায়।</dd></div><div><dt>EOF <span class="for-bn" lang="bn">ইওএফ</span></dt><dd class="for-en">The signal "no more input".</dd><dd class="for-bn" lang="bn">"আর কিছু নেই", এই সংকেত।</dd></div><div><dt>text stream <span class="for-bn" lang="bn">টেক্সট স্ট্রিম</span></dt><dd class="for-en">Characters coming one after another, in lines.</dd><dd class="for-bn" lang="bn">একটার পর একটা আসা অক্ষরের ধারা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-5-4">
+      <h2><span class="num">1.5.4</span> <span class="for-en t-en">Counting letters, lines and words</span> <span class="for-bn t-bn" lang="bn">অক্ষর, লাইন ও শব্দ গোনা</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-5-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>একটা একটা করে অক্ষর পড়তে পারলে গোনা সহজ। প্রতি অক্ষরে ১ যোগ। <code>\n</code> দেখলে লাইনে ১ যোগ। শব্দ গুনতে একটা কথা মনে রাখতে হয়: "আমি এখন শব্দের ভেতরে, না বাইরে?"</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Once you can read one character at a time, counting is easy. Add 1 for each character. Add 1 to the lines when you see <code>\n</code>. For words you must remember one thing: "Am I inside a word or outside?"</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-5-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_wordcount.c">ch1_wordcount.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এডিটরের শব্দ গণনা আর ইউনিক্সের <code>wc</code>, দুটোই এই ভেতরে-বাইরে মনে রাখে। প্রোগ্রামাররা একে বলে স্টেট।</p><p class="for-en">The word count in an editor, and the Unix tool <code>wc</code>, both keep this inside-or-outside note. Programmers call it a state.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">শব্দের বদলে ফাঁকা গোনা। পাশাপাশি দুটো ফাঁকা থাকলে একটা শব্দ বেশি গোনা হবে।</p><p class="for-en">Counting spaces instead of words. Two spaces together would give one word too many.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>counter <span class="for-bn" lang="bn">গণক</span></dt><dd class="for-en">A variable that grows by one each time.</dd><dd class="for-bn" lang="bn">যে ভ্যারিয়েবল প্রতিবার এক করে বাড়ে।</dd></div><div><dt>state <span class="for-bn" lang="bn">স্টেট</span></dt><dd class="for-en">A small note of what is going on right now.</dd><dd class="for-bn" lang="bn">এখন কী অবস্থা, তার ছোট নোট।</dd></div><div><dt>++ <span class="for-bn" lang="bn">এক বাড়ানো</span></dt><dd class="for-en">Adds one to a variable: <code>n++</code>.</dd><dd class="for-bn" lang="bn">ভ্যারিয়েবলে এক যোগ করে: <code>n++</code>।</dd></div><div><dt>character constant <span class="for-bn" lang="bn">অক্ষর ধ্রুবক</span></dt><dd class="for-en">One character in single quotes, like <code>'A'</code>. It is really a small number.</dd><dd class="for-bn" lang="bn">একক কোটেশনে এক অক্ষর, যেমন <code>'A'</code>। আসলে এটা একটা ছোট সংখ্যা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-6">
+      <h2><span class="num">1.6</span> <span class="for-en t-en">Arrays</span> <span class="for-bn t-bn" lang="bn">অ্যারে</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>অ্যারে হলো এক নামের একসারি ঘর। প্রতিটা ঘরের নম্বর আছে, শুরু ০ থেকে। তাই <code>days[0]</code> মানে প্রথম ঘর। লুপ দিয়ে সব ঘরে যাওয়া যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>An array is a row of boxes with one name. Each box has a number, starting from 0. So <code>days[0]</code> is the first box. With a loop you can visit them all.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_milk.c">ch1_milk.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">শব্দ আসলে সংখ্যার লম্বা অ্যারে, সাধারণত প্রতি সেকেন্ডে ৪৪,১০০ বা ৪৮,০০০টা। ভলিউম বাড়ানো মানে প্রতিটাকে গুণ করা।</p><p class="for-en">Sound is a long array of numbers, usually 44,100 or 48,000 for every second. A volume button multiplies each of them.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">যে ঘর নেই সেখানে যাওয়া। ৩ ঘরের অ্যারেতে আছে ০, ১, ২। ৩ নম্বরে গেলে সি থামাবে না, কিন্তু উল্টোপাল্টা হবে।</p><p class="for-en">Using a box that does not exist. An array of 3 has boxes 0, 1 and 2. C will not stop you from touching box 3, and strange things happen.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>array <span class="for-bn" lang="bn">অ্যারে</span></dt><dd class="for-en">Many values of one type, side by side, under one name.</dd><dd class="for-bn" lang="bn">এক ধরনের অনেক মান, পাশাপাশি, এক নামে।</dd></div><div><dt>index <span class="for-bn" lang="bn">ইনডেক্স</span></dt><dd class="for-en">The number of a box, starting from 0.</dd><dd class="for-bn" lang="bn">ঘরের নম্বর, শুরু ০ থেকে।</dd></div><div><dt>element <span class="for-bn" lang="bn">উপাদান</span></dt><dd class="for-en">One box of an array.</dd><dd class="for-bn" lang="bn">অ্যারের একটা ঘর।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-7">
+      <h2><span class="num">1.7</span> <span class="for-en t-en">Functions</span> <span class="for-bn t-bn" lang="bn">ফাংশন</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাংশন হলো এক কাজের সাহায্যকারী। আপনি কিছু দেন, সে কাজ করে, উত্তর ফেরত দেয়। ভেতরে কীভাবে করে, তা না জানলেও চলে। একবার লিখলে যতবার খুশি ডাকা যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A function is a helper with one job. You give it something, it works, and it hands back an answer. You do not need to know how it works inside. Once written, you can call it as many times as you like.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_square.c">ch1_square.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দোকানের অ্যাপে দশ জায়গায় ভ্যাট যোগ হলেও ফাংশন একটাই, <code>add_tax</code>। নিয়ম বদলালে একটা ফাংশন ঠিক করলেই দশ জায়গা ঠিক।</p><p class="for-en">When a shop app adds tax in ten places, there is one function <code>add_tax</code>. When the tax rule changes, one function is corrected and all ten places are right.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>return</code> ভুলে যাওয়া। ফাংশন কাজ করে, কিন্তু ঠিক উত্তর ফেরত আসে না।</p><p class="for-en">Forgetting <code>return</code>. The function does the work, but no proper answer comes back.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>function <span class="for-bn" lang="bn">ফাংশন</span></dt><dd class="for-en">A named piece of work that you can call.</dd><dd class="for-bn" lang="bn">নাম দেওয়া একটা কাজ, যেটা ডাকা যায়।</dd></div><div><dt>argument <span class="for-bn" lang="bn">আর্গুমেন্ট</span></dt><dd class="for-en">The value you give when you call.</dd><dd class="for-bn" lang="bn">ডাকার সময় যে মান দেন।</dd></div><div><dt>parameter <span class="for-bn" lang="bn">প্যারামিটার</span></dt><dd class="for-en">The name the function uses for that value.</dd><dd class="for-bn" lang="bn">ফাংশনের ভেতরে সেই মানের নাম।</dd></div><div><dt>return value <span class="for-bn" lang="bn">ফেরত মান</span></dt><dd class="for-en">The answer that comes back.</dd><dd class="for-bn" lang="bn">যে উত্তর ফেরত আসে।</dd></div><div><dt>prototype <span class="for-bn" lang="bn">প্রোটোটাইপ</span></dt><dd class="for-en">A one-line notice at the top: name, what goes in, what comes back.</dd><dd class="for-bn" lang="bn">ওপরে এক লাইনের নোটিশ: নাম, কী ঢুকবে, কী ফিরবে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-8">
+      <h2><span class="num">1.8</span> <span class="for-en t-en">Call by value</span> <span class="for-bn t-bn" lang="bn">কপি দেওয়া</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাংশনে ভ্যারিয়েবল দিলে সে পায় একটা ফটোকপি। কপিতে সে দাগ দিক বা ছিঁড়ে ফেলুক, আপনার আসলটা যেমন ছিল তেমনই থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>When you pass a variable to a function, the function gets a copy. It can write on the copy or tear it up, and your own variable stays as it was.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_copyvalue.c">ch1_copyvalue.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এতে প্রোগ্রাম নিরাপদ থাকে: ব্যালান্স দেখানোর ফাংশন ভুল করে ব্যালান্স বদলাতে পারে না। বদলানোর দরকার হলে ঠিকানা দিতে হয় (অধ্যায় ৫)।</p><p class="for-en">This makes programs safer: a function that prints a bank balance cannot change the balance by accident. When a function must change your value, you give it the address (chapter 5).</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>add_ten(x)</code> লিখলেই <code>x</code> বদলাবে ভাবা। বদলায় না। লিখুন <code>x = add_ten(x);</code>।</p><p class="for-en">Expecting <code>add_ten(x)</code> to change <code>x</code>. It does not. Write <code>x = add_ten(x);</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>call by value <span class="for-bn" lang="bn">কল বাই ভ্যালু</span></dt><dd class="for-en">The function receives a copy of the value.</dd><dd class="for-bn" lang="bn">ফাংশন মানের একটা কপি পায়।</dd></div><div><dt>local variable <span class="for-bn" lang="bn">লোকাল ভ্যারিয়েবল</span></dt><dd class="for-en">A variable that lives inside one function only.</dd><dd class="for-bn" lang="bn">যে ভ্যারিয়েবল শুধু এক ফাংশনের ভেতরে থাকে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-9">
+      <h2><span class="num">1.9</span> <span class="for-en t-en">Text as an array</span> <span class="for-bn t-bn" lang="bn">অক্ষরের অ্যারে</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>লেখার জন্য সি-তে আলাদা কোনো ধরন নেই। একটা শব্দ হলো অক্ষরের অ্যারে, শেষে লুকানো একটা শূন্য, <code>\0</code>। শূন্যটা বলে "শব্দ এখানেই শেষ"। তাই "cha" রাখতে তিন নয়, চারটা ঘর লাগে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>C has no special type for text. A word is an array of characters with a hidden zero, <code>\0</code>, at the end. The zero says "the word stops here". So "cha" needs four boxes, not three.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_length.c">ch1_length.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অনেক বিখ্যাত নিরাপত্তা ত্রুটি এসেছে ছোট অ্যারেতে লম্বা লেখা কপি করা থেকে। বাড়তি অক্ষর উপচে অন্য তথ্যের ওপর পড়ে। এর নাম বাফার ওভারফ্লো।</p><p class="for-en">Many famous security holes came from copying long text into a short array. The extra letters spill over into other data. This is called a buffer overflow.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>\0</code>-এর জন্য বাড়তি ঘর না রাখা। <code>char w[3] = "cha";</code> লিখলে শেষ চিহ্নের জায়গা থাকে না।</p><p class="for-en">Forgetting the extra box for <code>\0</code>. <code>char w[3] = "cha";</code> has no room for the end mark.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>string <span class="for-bn" lang="bn">স্ট্রিং</span></dt><dd class="for-en">Text: an array of characters ending with <code>\0</code>.</dd><dd class="for-bn" lang="bn">লেখা: অক্ষরের অ্যারে, শেষে <code>\0</code>।</dd></div><div><dt>\0 (null character) <span class="for-bn" lang="bn">নাল অক্ষর</span></dt><dd class="for-en">The hidden zero that marks the end of a string.</dd><dd class="for-bn" lang="bn">স্ট্রিংয়ের শেষ বোঝানো লুকানো শূন্য।</dd></div><div><dt>buffer overflow <span class="for-bn" lang="bn">বাফার ওভারফ্লো</span></dt><dd class="for-en">Writing past the end of an array.</dd><dd class="for-bn" lang="bn">অ্যারের সীমা পেরিয়ে লেখা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s1-10">
+      <h2><span class="num">1.10</span> <span class="for-en t-en">Shared variables and scope</span> <span class="for-bn t-bn" lang="bn">সবার ভ্যারিয়েবল ও স্কোপ</span></h2>
+      <div class="cv" data-kind="story" data-id="s1-10"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাংশনের ভেতরে বানানো ভ্যারিয়েবল নিজের: অন্যরা দেখে না, ফাংশন শেষ হলে সেটাও শেষ। সব ফাংশনের বাইরে বানানো ভ্যারিয়েবল সবার। সবাই পড়তে ও বদলাতে পারে, প্রোগ্রাম শেষ হওয়া পর্যন্ত থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A variable made inside a function is private: other functions can't see it, and it is gone when the function ends. A variable made outside all functions is shared. Everyone can read it and change it, and it stays until the program ends.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s1-10"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch1_shared.c">ch1_shared.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">সবার ভ্যারিয়েবল সহজ মনে হয়, কিন্তু বড় প্রোগ্রামে কে বদলাল তা বোঝা কঠিন। তাই এগুলো কম ব্যবহার করা হয়, বেশিরভাগ সেটিংয়ের জন্য।</p><p class="for-en">Shared variables look easy, but in a big program it becomes hard to know who changed one. So programmers use few of them, mostly for things like settings.</p></div>
+      
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>external (global) variable <span class="for-bn" lang="bn">এক্সটার্নাল (গ্লোবাল) ভ্যারিয়েবল</span></dt><dd class="for-en">Made outside all functions. All of them can use it.</dd><dd class="for-bn" lang="bn">সব ফাংশনের বাইরে বানানো। সবাই ব্যবহার করতে পারে।</dd></div><div><dt>automatic variable <span class="for-bn" lang="bn">অটোমেটিক ভ্যারিয়েবল</span></dt><dd class="for-en">Made when a function starts, gone when it ends.</dd><dd class="for-bn" lang="bn">ফাংশন শুরু হলে তৈরি, শেষ হলে নেই।</dd></div><div><dt>scope <span class="for-bn" lang="bn">স্কোপ</span></dt><dd class="for-en">The part of the program where a name can be used.</dd><dd class="for-bn" lang="bn">প্রোগ্রামের যতটুকু জায়গায় একটা নাম চেনা যায়।</dd></div><div><dt>extern <span class="for-bn" lang="bn">এক্সটার্ন</span></dt><dd class="for-en">"This variable is made somewhere else."</dd><dd class="for-bn" lang="bn">"এই ভ্যারিয়েবল অন্য কোথাও বানানো আছে।"</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../">&larr; C home</a><a class="btn" href="../ch2/">Next: Kinds of values and what you can do with them &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

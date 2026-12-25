@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Chapter 8: Talking to the operating system | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Chapter 8: Talking to the operating system, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Chapter 8</div>
+      <h1>Talking to the operating system</h1>
+      <div class="role for-bn" lang="bn">অপারেটিং সিস্টেমের সঙ্গে সরাসরি কথা</div>
+      <p class="for-bn" lang="bn">ইউনিক্স ও লিনাক্সে printf আর fopen-এর নিচে কী আছে: খোলা ফাইলের নম্বর, আর সিস্টেমকে সরাসরি ডাক।</p><p class="for-en">What lies under printf and fopen on Unix and Linux: numbers for open files, and direct calls to the system.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>7 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s8-1"><b>8.1</b> <span class="for-en">File descriptors: a number for each file</span> <span class="for-bn t-bn" lang="bn">প্রতিটা ফাইলের একটা নম্বর</span></a></li><li><a href="#s8-2"><b>8.2</b> <span class="for-en">read and write: raw bytes</span> <span class="for-bn t-bn" lang="bn">read ও write: কাঁচা বাইট</span></a></li><li><a href="#s8-3"><b>8.3</b> <span class="for-en">open, creat, close, unlink</span> <span class="for-bn t-bn" lang="bn">খোলা, বানানো, বন্ধ, মোছা</span></a></li><li><a href="#s8-4"><b>8.4</b> <span class="for-en">Jumping inside a file: lseek</span> <span class="for-bn t-bn" lang="bn">ফাইলের ভেতরে লাফ: lseek</span></a></li><li><a href="#s8-5"><b>8.5</b> <span class="for-en">How getchar saves work: a buffer</span> <span class="for-bn t-bn" lang="bn">getchar কীভাবে খাটুনি বাঁচায়: বাফার</span></a></li><li><a href="#s8-6"><b>8.6</b> <span class="for-en">Listing a folder</span> <span class="for-bn t-bn" lang="bn">ফোল্ডারের তালিকা</span></a></li><li><a href="#s8-7"><b>8.7</b> <span class="for-en">How malloc works inside</span> <span class="for-bn t-bn" lang="bn">malloc ভেতরে কীভাবে চলে</span></a></li></ol></details>
+    <article class="topic" id="s8-1">
+      <h2><span class="num">8.1</span> <span class="for-en t-en">File descriptors: a number for each file</span> <span class="for-bn t-bn" lang="bn">প্রতিটা ফাইলের একটা নম্বর</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>সিস্টেমের কাছে প্রতিটা খোলা ফাইল একটা ছোট নম্বর, জিনিস জমা রাখার টোকেনের মতো। শুরুতেই তিনটা দেওয়া থাকে: ০ ইনপুট, ১ আউটপুট, ২ ভুলের বার্তা। এরপর যে ফাইল খুলবেন, সেটা পায় ৩।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>For the system every open file is a small number, like a cloakroom ticket. Three are given out at the start: 0 for input, 1 for output, 2 for errors. The next file you open gets 3.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch8_descriptor.c">ch8_descriptor.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েব সার্ভার প্রতিটা দর্শকের জন্য এমন একটা নম্বর রাখে। "too many open files" মানে নম্বর ফুরিয়ে গেছে।</p><p class="for-en">A web server holds one such number for every visitor. The message "too many open files" means that the numbers have run out.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>FILE *</code> আর নম্বর গুলিয়ে ফেলা। <code>fopen</code> দেয় <code>FILE *</code>, <code>open</code> দেয় নম্বর। দুটোর ফাংশন আলাদা।</p><p class="for-en">Mixing up <code>FILE *</code> and the number. <code>fopen</code> gives a <code>FILE *</code>, <code>open</code> gives a number. They use different functions.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>file descriptor <span class="for-bn" lang="bn">ফাইল ডেসক্রিপ্টর</span></dt><dd class="for-en">The small number of an open file.</dd><dd class="for-bn" lang="bn">খোলা ফাইলের ছোট নম্বর।</dd></div><div><dt>system call <span class="for-bn" lang="bn">সিস্টেম কল</span></dt><dd class="for-en">Asking the operating system itself to do something.</dd><dd class="for-bn" lang="bn">সরাসরি অপারেটিং সিস্টেমকে কিছু করতে বলা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-2">
+      <h2><span class="num">8.2</span> <span class="for-en t-en">read and write: raw bytes</span> <span class="for-bn t-bn" lang="bn">read ও write: কাঁচা বাইট</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>read</code> ফাইল থেকে এক বালতি বাইট তোলে, <code>write</code> ঢেলে দেয়। দুটোই জানায় আসলে কয় বাইট গেল। ফাইল শেষ হলে <code>read</code> দেয় ০। বালতি বড় হলে যাওয়া-আসা কম, তাই দ্রুত।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>read</code> takes a bucket of bytes from a file, <code>write</code> pours one out. Both tell you how many bytes really moved. <code>read</code> gives 0 when the file is finished. Bigger buckets mean fewer walks, so it is faster.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch8_readwrite.c">ch8_readwrite.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এক বাইট করে সিনেমা কপি করলে শত কোটি সিস্টেম কল লাগত। ৬৪ কেবির বালতিতে লাগে তার প্রায় ৬৫ হাজার ভাগের এক ভাগ।</p><p class="for-en">Copying a film one byte at a time would need billions of system calls. With a 64 KB bucket it takes about 65,000 times fewer.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>read</code> সবসময় বালতি ভরে আনে ভাবা। কম আনতে পারে। যে সংখ্যা ফেরত দেয়, সেটাই ব্যবহার করুন।</p><p class="for-en">Thinking <code>read</code> always fills the bucket. It may bring less. Use the number that it returns.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>read, write <span class="for-bn" lang="bn">রিড, রাইট</span></dt><dd class="for-en">Move raw bytes in or out.</dd><dd class="for-bn" lang="bn">কাঁচা বাইট আনা বা পাঠানো।</dd></div><div><dt>unbuffered input/output <span class="for-bn" lang="bn">বাফার ছাড়া</span></dt><dd class="for-en">Every call goes straight to the system.</dd><dd class="for-bn" lang="bn">প্রতিটা ডাক সরাসরি সিস্টেমে যায়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-3">
+      <h2><span class="num">8.3</span> <span class="for-en t-en">open, creat, close, unlink</span> <span class="for-bn t-bn" lang="bn">খোলা, বানানো, বন্ধ, মোছা</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>open</code> থাকা ফাইল খোলে, <code>creat</code> নতুন বানায়, <code>close</code> নম্বর ফেরত দেয়, আর <code>unlink</code> ডিস্ক থেকে ফাইলের নাম মুছে দেয়। অনুমতি দিয়ে বলা যায় কে পড়তে বা লিখতে পারবে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>open</code> opens a file that exists, <code>creat</code> makes a new one, <code>close</code> gives the number back, and <code>unlink</code> removes the file's name from the disk. With permissions you say who may read or write it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch8_open.c">ch8_open.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অনুমতি <code>0644</code> মানে: মালিক পড়তে ও লিখতে পারে, অন্যরা শুধু পড়তে। দেখতে <code>rw-r--r--</code>।</p><p class="for-en">The permission <code>0644</code> means: the owner may read and write, everyone else may only read. You see it as <code>rw-r--r--</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">-1 পরীক্ষা না করা। ডাক ব্যর্থ হলে ফেরে -1, কারণ জানায় <code>perror</code>।</p><p class="for-en">Not checking for -1. If a call fails, it returns -1, and <code>perror</code> tells you why.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>open, creat, close <span class="for-bn" lang="bn">খোলা, বানানো, বন্ধ</span></dt><dd class="for-en">Calls that work with file numbers.</dd><dd class="for-bn" lang="bn">ফাইলের নম্বর নিয়ে কাজ করা ডাক।</dd></div><div><dt>unlink <span class="for-bn" lang="bn">আনলিংক</span></dt><dd class="for-en">Removes a file's name from the disk.</dd><dd class="for-bn" lang="bn">ডিস্ক থেকে ফাইলের নাম মোছে।</dd></div><div><dt>permissions (0644) <span class="for-bn" lang="bn">অনুমতি</span></dt><dd class="for-en">Who may read, write or run a file.</dd><dd class="for-bn" lang="bn">কে পড়তে, লিখতে বা চালাতে পারে।</dd></div><div><dt>errno, perror <span class="for-bn" lang="bn">ভুলের কারণ</span></dt><dd class="for-en">The number of the last error, and the words for it.</dd><dd class="for-bn" lang="bn">শেষ ভুলের নম্বর, আর তার ব্যাখ্যা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-4">
+      <h2><span class="num">8.4</span> <span class="for-en t-en">Jumping inside a file: lseek</span> <span class="for-bn t-bn" lang="bn">ফাইলের ভেতরে লাফ: lseek</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাইলের কোথায় আছেন, সিস্টেম মনে রাখে, বুকমার্কের মতো। <code>lseek</code> বুকমার্ক সরায়: শুরু থেকে, এখান থেকে, বা শেষ থেকে। তখন আগের সব না পড়েই মাঝের একটা অংশ পড়া যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The system remembers where you are in a file, like a bookmark. <code>lseek</code> moves the bookmark: from the start, from here, or from the end. Then you can read one piece in the middle without reading everything before it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch8_seek.c">ch8_seek.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ভিডিওর স্লাইডার টানলে প্লেয়ার ফাইলের সেই জায়গায় লাফ দেয়। আগের সবটা পড়ে না।</p><p class="for-en">When you drag the slider in a video, the player jumps to that place in the file. It doesn't read everything before it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">পাইপ বা কিবোর্ডে লাফ দিতে যাওয়া। এটা শুধু আসল ফাইলে চলে।</p><p class="for-en">Trying to jump in a pipe or a keyboard. That works only for real files.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>lseek <span class="for-bn" lang="bn">এলসিক</span></dt><dd class="for-en">Moves the place where the next read or write happens.</dd><dd class="for-bn" lang="bn">পরের পড়া বা লেখার জায়গা সরায়।</dd></div><div><dt>offset <span class="for-bn" lang="bn">দূরত্ব</span></dt><dd class="for-en">How many bytes from the start, from here or from the end.</dd><dd class="for-bn" lang="bn">শুরু, এখান বা শেষ থেকে কত বাইট।</dd></div><div><dt>random access <span class="for-bn" lang="bn">যেকোনো জায়গায় যাওয়া</span></dt><dd class="for-en">Reading any part directly, in any order.</dd><dd class="for-bn" lang="bn">যেকোনো অংশ সরাসরি পড়া, যেকোনো ক্রমে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-5">
+      <h2><span class="num">8.5</span> <span class="for-en t-en">How getchar saves work: a buffer</span> <span class="for-bn t-bn" lang="bn">getchar কীভাবে খাটুনি বাঁচায়: বাফার</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতি অক্ষরের জন্য সিস্টেমে যাওয়া ধীর। তাই লাইব্রেরি একবারে পুরো বালতি আনে, আর সেখান থেকে একটা একটা অক্ষর দেয়। বালতি খালি হলে তবেই আবার যায়। <code>getchar</code> আর <code>FILE</code>-এর জাদু এটুকুই।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Going to the system for every letter is slow. So the library fetches a whole bucket at once and gives you letters from it. Only when the bucket is empty does it go again. That is all the magic behind <code>getchar</code> and <code>FILE</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch8_buffer.c">ch8_buffer.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এ জন্যই ভেঙে পড়ার ঠিক আগের ছাপা লেখা হারাতে পারে: সেটা তখনো বালতিতে ছিল। <code>fflush(stdout)</code> সঙ্গে সঙ্গে ঢেলে দেয়।</p><p class="for-en">This is why text printed just before a crash can be missing: it was still in the bucket. <code>fflush(stdout)</code> pours it out at once.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">একই ইনপুটে <code>read</code> আর <code>getchar</code> মেশানো। <code>read</code> যা খুঁজছে, তা আগেই বালতিতে থাকতে পারে।</p><p class="for-en">Mixing <code>read</code> and <code>getchar</code> on the same input. The bucket may already hold what <code>read</code> is looking for.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>buffered input <span class="for-bn" lang="bn">বাফার করা ইনপুট</span></dt><dd class="for-en">Reading a big piece at once and handing it out in small ones.</dd><dd class="for-bn" lang="bn">একবারে বড় টুকরো পড়ে ছোট ছোট করে দেওয়া।</dd></div><div><dt>fflush <span class="for-bn" lang="bn">এফফ্লাশ</span></dt><dd class="for-en">Empties the output buffer now.</dd><dd class="for-bn" lang="bn">আউটপুটের বাফার এখনই খালি করে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-6">
+      <h2><span class="num">8.6</span> <span class="for-en t-en">Listing a folder</span> <span class="for-bn t-bn" lang="bn">ফোল্ডারের তালিকা</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ইউনিক্সে ফোল্ডার হলো বিশেষ একটা ফাইল: নামের তালিকা। <code>opendir</code> খোলে, <code>readdir</code> পরের নাম দেয়, <code>closedir</code> বন্ধ করে। <code>stat</code> জানায় ফাইলের কথা: মাপ, তারিখ, আর সেটা নিজেই ফোল্ডার কি না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>On Unix a folder is a special file: a list of names. <code>opendir</code> opens it, <code>readdir</code> gives the next name, <code>closedir</code> closes it. <code>stat</code> tells you about a file: its size, its dates, and whether it is a folder itself.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch8_list.c">ch8_list.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>ls -l</code> কমান্ড, ছবির গ্যালারি, ভাইরাস স্ক্যানার, সবার শুরু এই লুপ দিয়ে।</p><p class="for-en">The command <code>ls -l</code>, a photo gallery and a virus scanner all start with this loop.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>.</code> আর <code>..</code> নামের পেছনে যাওয়া। এ দুটো এই ফোল্ডার আর তার ওপরেরটা, প্রোগ্রাম চিরকাল ঘুরতে থাকবে।</p><p class="for-en">Following the names <code>.</code> and <code>..</code>. They are this folder and its parent, so your program would go round for ever.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>directory <span class="for-bn" lang="bn">ডিরেক্টরি (ফোল্ডার)</span></dt><dd class="for-en">A special file that lists names.</dd><dd class="for-bn" lang="bn">নামের তালিকা রাখা বিশেষ ফাইল।</dd></div><div><dt>stat <span class="for-bn" lang="bn">স্ট্যাট</span></dt><dd class="for-en">Asks for facts about a file: size, dates, kind.</dd><dd class="for-bn" lang="bn">ফাইলের তথ্য চায়: মাপ, তারিখ, ধরন।</dd></div><div><dt>inode <span class="for-bn" lang="bn">আইনোড</span></dt><dd class="for-en">The system's record card for a file, without its name.</dd><dd class="for-bn" lang="bn">ফাইলের তথ্যের কার্ড, নাম ছাড়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s8-7">
+      <h2><span class="num">8.7</span> <span class="for-en t-en">How malloc works inside</span> <span class="for-bn t-bn" lang="bn">malloc ভেতরে কীভাবে চলে</span></h2>
+      <div class="cv" data-kind="story" data-id="s8-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>মেমরি ম্যানেজার খালি টুকরোর একটা তালিকা রাখে, প্রতিটার সামনে ছোট লেবেল: কত বড়, পরেরটা কোথায়। চাইলে যথেষ্ট বড় একটা টুকরো খুঁজে দরকারমতো কেটে দেয়। ফেরত দিলে টুকরো তালিকায় ফেরে, পাশেরগুলো জোড়া লাগে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A memory manager keeps a list of free pieces, each with a small label in front: how big, and where is the next one. When you ask, it looks for a piece that is big enough and cuts off what you need. When you free, the piece goes back, and neighbours are joined.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s8-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch8_allocator.c">ch8_allocator.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ব্রাউজার এমন বিশেষ ম্যানেজার ব্যবহার করে (jemalloc, PartitionAlloc), কারণ তারা খুব ঘন ঘন মেমরি চায়।</p><p class="for-en">Browsers use specialised managers like this (jemalloc, PartitionAlloc), because they ask for memory very, very often.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">নিজের টুকরোর বাইরে লেখা। পরেরটার লেবেল নষ্ট হয়, আর প্রোগ্রাম ভাঙে অনেক পরে, অন্য কোথাও।</p><p class="for-en">Writing past the end of your piece. You destroy the label of the next one, and the crash comes much later, somewhere else.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>free list <span class="for-bn" lang="bn">খালি টুকরোর তালিকা</span></dt><dd class="for-en">The chain of pieces that nobody uses now.</dd><dd class="for-bn" lang="bn">এখন কেউ ব্যবহার করছে না এমন টুকরোর শিকল।</dd></div><div><dt>header (of a block) <span class="for-bn" lang="bn">টুকরোর লেবেল</span></dt><dd class="for-en">The hidden note with size and next piece.</dd><dd class="for-bn" lang="bn">মাপ আর পরের টুকরোর লুকানো নোট।</dd></div><div><dt>first fit <span class="for-bn" lang="bn">প্রথম যেটা ধরে</span></dt><dd class="for-en">Taking the first piece that is big enough.</dd><dd class="for-bn" lang="bn">যথেষ্ট বড় প্রথম টুকরোটাই নেওয়া।</dd></div><div><dt>fragmentation <span class="for-bn" lang="bn">টুকরো টুকরো হওয়া</span></dt><dd class="for-en">Much free memory, but only in small pieces.</dd><dd class="for-bn" lang="bn">খালি মেমরি অনেক, কিন্তু সব ছোট ছোট টুকরো।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch7/">&larr; Talking to the world: input and output</a><a class="btn" href="../appendix/">Next: Rule book, toolbox and history &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

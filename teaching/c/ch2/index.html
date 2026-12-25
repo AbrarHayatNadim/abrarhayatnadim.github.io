@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Chapter 2: Kinds of values and what you can do with them | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Chapter 2: Kinds of values and what you can do with them, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Chapter 2</div>
+      <h1>Kinds of values and what you can do with them</h1>
+      <div class="role for-bn" lang="bn">মানের ধরন আর তাদের কাজ</div>
+      <p class="for-bn" lang="bn">কী কী কৌটা আছে, কত বড়, আর হিসাব, তুলনা ও জোড়া দেওয়ার সব চিহ্ন।</p><p class="for-en">Which tins exist, how big they are, and every sign you can use to calculate, compare and combine.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>12 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s2-1"><b>2.1</b> <span class="for-en">Choosing names</span> <span class="for-bn t-bn" lang="bn">নাম রাখা</span></a></li><li><a href="#s2-2"><b>2.2</b> <span class="for-en">Types and sizes</span> <span class="for-bn t-bn" lang="bn">ধরন ও মাপ</span></a></li><li><a href="#s2-3"><b>2.3</b> <span class="for-en">Constants</span> <span class="for-bn t-bn" lang="bn">ধ্রুবক</span></a></li><li><a href="#s2-4"><b>2.4</b> <span class="for-en">Declarations and const</span> <span class="for-bn t-bn" lang="bn">ঘোষণা ও const</span></a></li><li><a href="#s2-5"><b>2.5</b> <span class="for-en">Arithmetic signs</span> <span class="for-bn t-bn" lang="bn">হিসাবের চিহ্ন</span></a></li><li><a href="#s2-6"><b>2.6</b> <span class="for-en">Comparing and combining</span> <span class="for-bn t-bn" lang="bn">তুলনা ও শর্ত জোড়া</span></a></li><li><a href="#s2-7"><b>2.7</b> <span class="for-en">Changing the type</span> <span class="for-bn t-bn" lang="bn">ধরন বদলানো</span></a></li><li><a href="#s2-8"><b>2.8</b> <span class="for-en">++ and --</span> <span class="for-bn t-bn" lang="bn">এক বাড়ানো, এক কমানো</span></a></li><li><a href="#s2-9"><b>2.9</b> <span class="for-en">Working with single bits</span> <span class="for-bn t-bn" lang="bn">এক এক বিট নিয়ে কাজ</span></a></li><li><a href="#s2-10"><b>2.10</b> <span class="for-en">Short ways to assign</span> <span class="for-bn t-bn" lang="bn">ছোট করে মান বদলানো</span></a></li><li><a href="#s2-11"><b>2.11</b> <span class="for-en">The ? : choice</span> <span class="for-bn t-bn" lang="bn">? : দিয়ে বাছাই</span></a></li><li><a href="#s2-12"><b>2.12</b> <span class="for-en">Who goes first</span> <span class="for-bn t-bn" lang="bn">কে আগে</span></a></li></ol></details>
+    <article class="topic" id="s2-1">
+      <h2><span class="num">2.1</span> <span class="for-en t-en">Choosing names</span> <span class="for-bn t-bn" lang="bn">নাম রাখা</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ভ্যারিয়েবলের নাম আপনি রাখেন। অক্ষর, সংখ্যা আর <code>_</code> চলে, তবে শুরুতে সংখ্যা চলে না। বড় হাতের আর ছোট হাতের অক্ষর আলাদা: <code>Rice</code> আর <code>rice</code> দুটো আলাদা কৌটা। <code>int</code>, <code>if</code>-এর মতো সি-র নিজের শব্দ নেওয়া যাবে না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You choose the names of your variables. Use letters, digits and <code>_</code>, but do not start with a digit. Capital and small letters are different: <code>Rice</code> and <code>rice</code> are two tins. Words that C uses itself, like <code>int</code> and <code>if</code>, are taken.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_names.c">ch2_names.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">দলের সবাই একটা নিয়ম মানে, যেমন ভ্যারিয়েবলে ছোট হাতের আর <code>#define</code>-এ বড় হাতের অক্ষর, যাতে একে অন্যের কোড পড়তে পারে।</p><p class="for-en">Teams agree on a style, such as small letters for variables and CAPITALS for <code>#define</code> names, so that anyone can read anyone's code.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>a1</code>, <code>x2</code>, <code>tmp3</code>-এর মতো নাম। চলে ঠিকই, কিন্তু এক মাস পরে আপনি নিজেই বুঝবেন না ভেতরে কী।</p><p class="for-en">Names like <code>a1</code>, <code>x2</code>, <code>tmp3</code>. They work, but next month even you will not know what they hold.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>identifier <span class="for-bn" lang="bn">আইডেন্টিফায়ার</span></dt><dd class="for-en">A name you give to something in a program.</dd><dd class="for-bn" lang="bn">প্রোগ্রামে কোনো কিছুকে দেওয়া নাম।</dd></div><div><dt>keyword <span class="for-bn" lang="bn">কিওয়ার্ড</span></dt><dd class="for-en">A word that belongs to C, like <code>if</code>, <code>int</code>, <code>return</code>.</dd><dd class="for-bn" lang="bn">সি-র নিজের শব্দ, যেমন <code>if</code>, <code>int</code>, <code>return</code>।</dd></div><div><dt>case sensitive <span class="for-bn" lang="bn">বড়-ছোট হাতের পার্থক্য</span></dt><dd class="for-en"><code>Rice</code> and <code>rice</code> are different names.</dd><dd class="for-bn" lang="bn"><code>Rice</code> আর <code>rice</code> আলাদা নাম।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-2">
+      <h2><span class="num">2.2</span> <span class="for-en t-en">Types and sizes</span> <span class="for-bn t-bn" lang="bn">ধরন ও মাপ</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রতিটা কৌটার একটা মাপ আছে। <code>char</code> খুব ছোট, এক অক্ষর ধরে। <code>int</code> ধরে সাধারণ পূর্ণ সংখ্যা। <code>long long</code> ধরে অনেক বড় সংখ্যা। <code>float</code> আর <code>double</code> ধরে দশমিকসহ সংখ্যা, <code>double</code> বেশি নিখুঁত। <code>unsigned</code> মানে "কখনো ঋণাত্মক নয়"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Every tin has a size. <code>char</code> is tiny and holds one letter. <code>int</code> holds an ordinary whole number. <code>long long</code> holds very big ones. <code>float</code> and <code>double</code> hold numbers with a decimal point, and <code>double</code> is more exact. <code>unsigned</code> means "never negative".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_sizes.c">ch2_sizes.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">২০১৪ সালে ইউটিউবের এক বিখ্যাত ভিডিওর ভিউ ৩২-বিট সংখ্যার সীমার কাছে পৌঁছায়: ২,১৪৭,৪৮৩,৬৪৭। ইউটিউব তখন ৬৪-বিটের গণক নেয়।</p><p class="for-en">In 2014 the view counter of a famous YouTube video came close to the limit of a 32-bit number, 2,147,483,647. YouTube moved to a 64-bit counter.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সব কম্পিউটারে মাপ এক ভাবা। <code>long</code> বেশিরভাগ লিনাক্সে ৮ বাইট, উইন্ডোজে ৪। <code>sizeof</code> দিয়ে দেখে নিন।</p><p class="for-en">Thinking the sizes are the same on every computer. <code>long</code> is 8 bytes on most Linux machines but 4 on Windows. Check with <code>sizeof</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>type <span class="for-bn" lang="bn">ধরন (টাইপ)</span></dt><dd class="for-en">What kind of value a variable holds.</dd><dd class="for-bn" lang="bn">ভ্যারিয়েবলে কী ধরনের মান থাকে।</dd></div><div><dt>char <span class="for-bn" lang="bn">ক্যার</span></dt><dd class="for-en">One byte. Holds one character.</dd><dd class="for-bn" lang="bn">এক বাইট। এক অক্ষর ধরে।</dd></div><div><dt>double <span class="for-bn" lang="bn">ডাবল</span></dt><dd class="for-en">A decimal number with about 15 exact digits.</dd><dd class="for-bn" lang="bn">দশমিক সংখ্যা, প্রায় ১৫ ঘর পর্যন্ত নিখুঁত।</dd></div><div><dt>short, long <span class="for-bn" lang="bn">শর্ট, লং</span></dt><dd class="for-en">Smaller or bigger whole numbers.</dd><dd class="for-bn" lang="bn">ছোট বা বড় মাপের পূর্ণ সংখ্যা।</dd></div><div><dt>signed, unsigned <span class="for-bn" lang="bn">সাইন্ড, আনসাইন্ড</span></dt><dd class="for-en">With minus values, or only zero and above.</dd><dd class="for-bn" lang="bn">ঋণাত্মকসহ, অথবা শুধু শূন্য ও তার বেশি।</dd></div><div><dt>byte <span class="for-bn" lang="bn">বাইট</span></dt><dd class="for-en">Eight bits. The unit in which sizes are measured.</dd><dd class="for-bn" lang="bn">আট বিট। মাপের একক।</dd></div><div><dt>sizeof <span class="for-bn" lang="bn">সাইজঅফ</span></dt><dd class="for-en">Tells how many bytes something takes.</dd><dd class="for-bn" lang="bn">কোনো কিছু কত বাইট জায়গা নেয়, তা বলে।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-3">
+      <h2><span class="num">2.3</span> <span class="for-en t-en">Constants</span> <span class="for-bn t-bn" lang="bn">ধ্রুবক</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ধ্রুবক হলো প্রোগ্রামে সরাসরি লেখা মান: <code>25</code>, <code>3.5</code>, <code>'A'</code>, <code>"tea"</code>। একক কোটেশন মানে এক অক্ষর। ডাবল কোটেশন মানে লেখা, শেষে লুকানো <code>\0</code>। <code>enum</code> এক তালিকা সংখ্যাকে নাম দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A constant is a value written straight into the program: <code>25</code>, <code>3.5</code>, <code>'A'</code>, <code>"tea"</code>. Single quotes mean one character. Double quotes mean text, with the hidden <code>\0</code> at the end. <code>enum</code> gives names to a list of numbers.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_constants.c">ch2_constants.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অনলাইন অর্ডার যায় NEW, PAID, SENT, DONE ধাপে। প্রোগ্রামের ভেতরে এটা একটা <code>enum</code>: ০, ১, ২, ৩, কিন্তু মানুষের পড়ার মতো নামসহ।</p><p class="for-en">An online order moves through NEW, PAID, SENT and DONE. Inside the program these are an <code>enum</code>: 0, 1, 2, 3 with names people can read.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>'x'</code> আর <code>"x"</code> গুলিয়ে ফেলা। প্রথমটা এক অক্ষর। দ্বিতীয়টা দুই বাইটের লেখা: <code>x</code> আর <code>\0</code>।</p><p class="for-en">Mixing up <code>'x'</code> and <code>"x"</code>. The first is one character. The second is text of two bytes: <code>x</code> and <code>\0</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>constant <span class="for-bn" lang="bn">ধ্রুবক</span></dt><dd class="for-en">A value written directly in the code.</dd><dd class="for-bn" lang="bn">কোডে সরাসরি লেখা মান।</dd></div><div><dt>octal, hexadecimal <span class="for-bn" lang="bn">অক্টাল, হেক্সাডেসিমেল</span></dt><dd class="for-en">Numbers in base 8 (<code>031</code>) and base 16 (<code>0x19</code>).</dd><dd class="for-bn" lang="bn">৮-ভিত্তিক (<code>031</code>) আর ১৬-ভিত্তিক (<code>0x19</code>) সংখ্যা।</dd></div><div><dt>enumeration (enum) <span class="for-bn" lang="bn">ইনাম</span></dt><dd class="for-en">Names for a list of whole numbers, starting from 0.</dd><dd class="for-bn" lang="bn">পূর্ণ সংখ্যার তালিকার নাম, শুরু ০ থেকে।</dd></div><div><dt>ASCII <span class="for-bn" lang="bn">অ্যাসকি</span></dt><dd class="for-en">The table that gives each letter a number. <code>'A'</code> is 65.</dd><dd class="for-bn" lang="bn">যে তালিকায় প্রতিটা অক্ষরের নম্বর আছে। <code>'A'</code> হলো ৬৫।</dd></div><div><dt>suffix <span class="for-bn" lang="bn">সাফিক্স</span></dt><dd class="for-en">A letter after a number: <code>5L</code> is long, <code>2.5f</code> is float.</dd><dd class="for-bn" lang="bn">সংখ্যার পরের অক্ষর: <code>5L</code> মানে long, <code>2.5f</code> মানে float।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-4">
+      <h2><span class="num">2.4</span> <span class="for-en t-en">Declarations and const</span> <span class="for-bn t-bn" lang="bn">ঘোষণা ও const</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ব্যবহারের আগে ভ্যারিয়েবলের ঘোষণা দিতে হয়: আগে ধরন, পরে নাম। সঙ্গে প্রথম মানও দেওয়া যায়। সামনে <code>const</code> লিখলে মানটা তালাবন্ধ। কেউ বদলাতে গেলে কম্পাইলার আপত্তি করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Before you use a variable, announce it: type first, then name. You may give the first value at the same time. Write <code>const</code> in front, and the value is locked. The compiler will complain if anyone tries to change it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_const.c">ch2_const.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">যে ফাংশন শুধু পড়ে, সে <code>const char *</code> লিখে সেটা জানায়। তখন যে ডাকে সে জানে তার তথ্য নিরাপদ।</p><p class="for-en">A function that only reads your text says so with <code>const char *</code>. Then callers know their data is safe.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">মান দেওয়ার আগেই ভ্যারিয়েবল ব্যবহার। ফাংশনের ভেতরে শুরুতে থাকে আবর্জনা, আমাদের রেকর্ডিংয়ে যেটা <code>?</code>।</p><p class="for-en">Using a variable before giving it a value. Inside a function it starts with rubbish, shown as <code>?</code> in our recordings.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>initialization <span class="for-bn" lang="bn">প্রথম মান দেওয়া</span></dt><dd class="for-en">Giving a value in the same line as the declaration.</dd><dd class="for-bn" lang="bn">ঘোষণার লাইনেই মান দেওয়া।</dd></div><div><dt>const <span class="for-bn" lang="bn">কনস্ট</span></dt><dd class="for-en">"This value will not be changed here."</dd><dd class="for-bn" lang="bn">"এই মান এখানে বদলানো হবে না।"</dd></div><div><dt>garbage value <span class="for-bn" lang="bn">আবর্জনা মান</span></dt><dd class="for-en">The leftover rubbish in a variable that was never set.</dd><dd class="for-bn" lang="bn">মান না দেওয়া ভ্যারিয়েবলে পড়ে থাকা আবর্জনা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-5">
+      <h2><span class="num">2.5</span> <span class="for-en t-en">Arithmetic signs</span> <span class="for-bn t-bn" lang="bn">হিসাবের চিহ্ন</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> তো চেনেন। নতুনটা হলো <code>%</code>: ভাগ করার পর যা বাকি থাকে। স্কুলের মতোই গুণ-ভাগ আগে, যোগ-বিয়োগ পরে, আর বন্ধনী সবার আগে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You know <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code>. The new one is <code>%</code>: it gives what is left over after dividing. Multiplying and dividing happen before adding, as in school, and brackets come first.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-5"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_share.c">ch2_share.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>%</code> জিনিস ঘোরায়: <code>(hour + 5) % 24</code> কখনো ২৩ পেরোয় না, আর <code>ticket % 3</code> গ্রাহকদের তিন কাউন্টারে ভাগ করে।</p><p class="for-en"><code>%</code> keeps things going round: <code>(hour + 5) % 24</code> never goes past 23, and <code>ticket % 3</code> shares customers among three counters.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">দশমিক সংখ্যায় <code>%</code> ব্যবহার। এটা শুধু পূর্ণ সংখ্যায় চলে। দশমিকের জন্য <code>fmod</code>।</p><p class="for-en">Using <code>%</code> with decimals. It works only for whole numbers. For decimals use <code>fmod</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>operator <span class="for-bn" lang="bn">অপারেটর</span></dt><dd class="for-en">A sign that does something with values, like <code>+</code>.</dd><dd class="for-bn" lang="bn">যে চিহ্ন মান নিয়ে কাজ করে, যেমন <code>+</code>।</dd></div><div><dt>operand <span class="for-bn" lang="bn">অপারেন্ড</span></dt><dd class="for-en">A value the sign works on.</dd><dd class="for-bn" lang="bn">যে মানের ওপর চিহ্ন কাজ করে।</dd></div><div><dt>modulus (%) <span class="for-bn" lang="bn">মডুলাস</span></dt><dd class="for-en">The remainder after division.</dd><dd class="for-bn" lang="bn">ভাগশেষ।</dd></div><div><dt>expression <span class="for-bn" lang="bn">এক্সপ্রেশন</span></dt><dd class="for-en">A piece of code that gives a value, like <code>a + 2</code>.</dd><dd class="for-bn" lang="bn">যে টুকরো থেকে একটা মান পাওয়া যায়, যেমন <code>a + 2</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-6">
+      <h2><span class="num">2.6</span> <span class="for-en t-en">Comparing and combining</span> <span class="for-bn t-bn" lang="bn">তুলনা ও শর্ত জোড়া</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>==</code> জিজ্ঞেস করে "সমান কি?", <code>!=</code> "আলাদা কি?", আর <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> ছোট-বড় মেলায়। উত্তর সত্য হলে ১, মিথ্যা হলে ০। <code>&amp;&amp;</code> মানে দুটোই, <code>||</code> মানে অন্তত একটা, <code>!</code> মানে না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>==</code> asks "are they equal?", <code>!=</code> "are they different?", and <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> compare sizes. The answer is 1 for true and 0 for false. <code>&amp;&amp;</code> means both, <code>||</code> means at least one, <code>!</code> means not.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_gate.c">ch2_gate.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এটিএম দেখে <code>card_ok &amp;&amp; pin_ok</code>। কার্ড খারাপ হলে সি পিন আর দেখেই না। একে বলে শর্ট সার্কিট।</p><p class="for-en">A cash machine checks <code>card_ok &amp;&amp; pin_ok</code>. If the card is bad, C does not even look at the PIN. This is called short circuit.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>if (x == 5)</code>-এর বদলে <code>if (x = 5)</code> লেখা। একটা <code>=</code> মানে x-এ ৫ রাখা, তখন শর্ত সবসময় সত্য।</p><p class="for-en">Writing <code>if (x = 5)</code> instead of <code>if (x == 5)</code>. One <code>=</code> puts 5 into x, and the test is always true.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>relational operator <span class="for-bn" lang="bn">তুলনার চিহ্ন</span></dt><dd class="for-en"><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>: compares two values.</dd><dd class="for-bn" lang="bn"><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>: দুটো মান তুলনা করে।</dd></div><div><dt>== and != <span class="for-bn" lang="bn">সমান ও অসমান</span></dt><dd class="for-en">Equal, and not equal.</dd><dd class="for-bn" lang="bn">সমান কি না, অসমান কি না।</dd></div><div><dt>&amp;&amp; (and), || (or), ! (not) <span class="for-bn" lang="bn">এবং, অথবা, না</span></dt><dd class="for-en">Join or flip true and false.</dd><dd class="for-bn" lang="bn">সত্য-মিথ্যা জোড়া দেয় বা উল্টে দেয়।</dd></div><div><dt>true and false <span class="for-bn" lang="bn">সত্য ও মিথ্যা</span></dt><dd class="for-en">In C, 0 is false and everything else is true.</dd><dd class="for-bn" lang="bn">সি-তে ০ মিথ্যা, বাকি সব সত্য।</dd></div><div><dt>short circuit <span class="for-bn" lang="bn">শর্ট সার্কিট</span></dt><dd class="for-en">Stopping as soon as the answer is known.</dd><dd class="for-bn" lang="bn">উত্তর জানা হয়ে গেলে বাকিটা না দেখা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-7">
+      <h2><span class="num">2.7</span> <span class="for-en t-en">Changing the type</span> <span class="for-bn t-bn" lang="bn">ধরন বদলানো</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ছোট ধরন আর বড় ধরন একসঙ্গে এলে সি চুপচাপ ছোটটাকে বড় করে নেয়: <code>int</code> আর <code>double</code> মিলে <code>double</code>। উল্টো দিকে গেলে কিছু হারায়: ৩.৯-কে <code>int</code>-এ রাখলে হয় ৩। নিজে বদলাতে চাইলে লিখুন <code>(double) x</code>।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>When a small kind meets a bigger kind, C quietly makes the small one bigger: <code>int</code> with <code>double</code> becomes <code>double</code>. Going down loses something: 3.9 put into an <code>int</code> becomes 3. You can ask for a change yourself with a cast: <code>(double) x</code>.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_convert.c">ch2_convert.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">১৯৯৬ সালে আরিয়ান ৫ রকেট নষ্ট হয়, কারণ একটা বড় দশমিক সংখ্যাকে ১৬-বিটের পূর্ণ সংখ্যায় ঠেসে ঢোকানো হয়েছিল, আঁটেনি।</p><p class="for-en">The Ariane 5 rocket was lost in 1996 after a large decimal number was squeezed into a 16-bit whole number and did not fit.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>(double)(1 / 2)</code> হয় ০, কারণ আগে পূর্ণ সংখ্যার ভাগ হয়। লিখুন <code>(double) 1 / 2</code>।</p><p class="for-en"><code>(double)(1 / 2)</code> is 0, because the division happens first, with whole numbers. Write <code>(double) 1 / 2</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>type conversion <span class="for-bn" lang="bn">ধরন বদল</span></dt><dd class="for-en">Turning a value of one type into another.</dd><dd class="for-bn" lang="bn">এক ধরনের মানকে আরেক ধরনে নেওয়া।</dd></div><div><dt>cast <span class="for-bn" lang="bn">কাস্ট</span></dt><dd class="for-en">A conversion you ask for: <code>(double) x</code>.</dd><dd class="for-bn" lang="bn">নিজে চেয়ে নেওয়া বদল: <code>(double) x</code>।</dd></div><div><dt>promotion <span class="for-bn" lang="bn">প্রমোশন</span></dt><dd class="for-en">Small kinds like <code>char</code> become <code>int</code> in calculations.</dd><dd class="for-bn" lang="bn">হিসাবের সময় <code>char</code>-এর মতো ছোট ধরন <code>int</code> হয়ে যায়।</dd></div><div><dt>truncation <span class="for-bn" lang="bn">ছেঁটে ফেলা</span></dt><dd class="for-en">Cutting off the fraction without rounding.</dd><dd class="for-bn" lang="bn">রাউন্ড না করে ভগ্নাংশ বাদ দেওয়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-8">
+      <h2><span class="num">2.8</span> <span class="for-en t-en">++ and --</span> <span class="for-bn t-bn" lang="bn">এক বাড়ানো, এক কমানো</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>n++</code> এক যোগ করে, <code>n--</code> এক কমায়। চিহ্ন কোথায় বসল তা জরুরি: <code>n++</code> আগে পুরোনো মান ব্যবহার করে, পরে যোগ করে। <code>++n</code> আগে যোগ করে, পরে নতুন মান ব্যবহার করে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>n++</code> adds one and <code>n--</code> takes one away. The place of the sign matters: <code>n++</code> uses the old value first and then adds. <code>++n</code> adds first and then uses the new value.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_plusplus.c">ch2_plusplus.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">সি-তে লেখা কপি করা অনেক সময় এক লাইনে হয়: <code>while ((*to++ = *from++) != '\0')</code>। <code>++</code> প্রতিবার দুটো পয়েন্টারকে এক অক্ষর এগিয়ে দেয়।</p><p class="for-en">Copying text in C is often one short line: <code>while ((*to++ = *from++) != '\0')</code>. The <code>++</code> moves both pointers one letter on each round.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এক লাইনে একই ভ্যারিয়েবলে দুবার ব্যবহার, যেমন <code>i = i++ + 1</code>। সি-র নিয়মে এর কোনো নির্দিষ্ট উত্তর নেই।</p><p class="for-en">Using it twice on one variable in one line, like <code>i = i++ + 1</code>. The C rules give no answer to that.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>increment <span class="for-bn" lang="bn">ইনক্রিমেন্ট</span></dt><dd class="for-en">Adding one: <code>++</code>.</dd><dd class="for-bn" lang="bn">এক বাড়ানো: <code>++</code>।</dd></div><div><dt>decrement <span class="for-bn" lang="bn">ডিক্রিমেন্ট</span></dt><dd class="for-en">Taking one away: <code>--</code>.</dd><dd class="for-bn" lang="bn">এক কমানো: <code>--</code>।</dd></div><div><dt>prefix, postfix <span class="for-bn" lang="bn">প্রিফিক্স, পোস্টফিক্স</span></dt><dd class="for-en">Sign before the name (change first) or after it (use first).</dd><dd class="for-bn" lang="bn">চিহ্ন নামের আগে (আগে বদল) বা পরে (আগে ব্যবহার)।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-9">
+      <h2><span class="num">2.9</span> <span class="for-en t-en">Working with single bits</span> <span class="for-bn t-bn" lang="bn">এক এক বিট নিয়ে কাজ</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>যন্ত্রের ভেতরে সংখ্যা মানে একসারি ছোট সুইচ, চালু (১) বা বন্ধ (০)। <code>&amp;</code> দুটোই চালু থাকলে চালু রাখে। <code>|</code> যেকোনো একটা চালু থাকলেই চালু। <code>^</code> দুটো আলাদা হলে চালু। <code>~</code> সব উল্টে দেয়। <code>&lt;&lt;</code> আর <code>&gt;&gt;</code> পুরো সারি বাঁয়ে বা ডানে সরায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Inside the machine a number is a row of tiny switches, each on (1) or off (0). <code>&amp;</code> keeps a switch only if both are on. <code>|</code> turns it on if either is on. <code>^</code> is on when they differ. <code>~</code> flips all. <code>&lt;&lt;</code> and <code>&gt;&gt;</code> slide the row left or right.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_bits.c">ch2_bits.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লিনাক্সে ফাইলের অনুমতি আসলে বিট: পড়া ৪, লেখা ২, চালানো ১। <code>4 | 2</code> হয় ৬, মানে "পড়া ও লেখা"।</p><p class="for-en">File permissions in Linux are bits: read 4, write 2, run 1. <code>4 | 2</code> gives 6, "read and write".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>&amp;</code> আর <code>&amp;&amp;</code> গুলিয়ে ফেলা। প্রথমটা প্রতিটা বিটে কাজ করে, দ্বিতীয়টা একটা হ্যাঁ-না প্রশ্ন।</p><p class="for-en">Mixing up <code>&amp;</code> and <code>&amp;&amp;</code>. The first works on every bit, the second asks one yes-or-no question.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>bit <span class="for-bn" lang="bn">বিট</span></dt><dd class="for-en">One switch: 0 or 1.</dd><dd class="for-bn" lang="bn">একটা সুইচ: ০ বা ১।</dd></div><div><dt>&amp; | ^ ~ <span class="for-bn" lang="bn">বিটের চিহ্ন</span></dt><dd class="for-en">And, or, different, flip, done on every bit.</dd><dd class="for-bn" lang="bn">প্রতিটা বিটে: এবং, অথবা, আলাদা, উল্টো।</dd></div><div><dt>&lt;&lt; and &gt;&gt; <span class="for-bn" lang="bn">বাঁয়ে ও ডানে সরানো</span></dt><dd class="for-en">Slide the bits. One step left doubles the number.</dd><dd class="for-bn" lang="bn">বিট সরায়। এক ধাপ বাঁয়ে মানে দ্বিগুণ।</dd></div><div><dt>mask <span class="for-bn" lang="bn">মাস্ক</span></dt><dd class="for-en">A number used to pick out certain bits.</dd><dd class="for-bn" lang="bn">নির্দিষ্ট বিট বাছার জন্য ব্যবহৃত সংখ্যা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-10">
+      <h2><span class="num">2.10</span> <span class="for-en t-en">Short ways to assign</span> <span class="for-bn t-bn" lang="bn">ছোট করে মান বদলানো</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-10"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>total = total + 5</code> এত বেশি লাগে যে সি-তে ছোট রূপ আছে: <code>total += 5</code>। একইভাবে <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code> আর বিটের চিহ্নও চলে। পড়ুন "total ৫ বাড়াও"।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>total = total + 5</code> is so common that C has a short form: <code>total += 5</code>. The same works with <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code> and the bit signs. Read it as "increase total by 5".</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-10"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_assign.c">ch2_assign.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">লম্বা নামে ভুলও কমে: <code>order.items[i].price *= 0.9</code> লিখলে জায়গাটা একবারই লিখতে হয়, দ্বিতীয়বার ভুল লেখার ভয় নেই।</p><p class="for-en">In long names it also prevents mistakes: <code>order.items[i].price *= 0.9</code> names the place once, so it cannot be mistyped the second time.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>x *= y + 1</code> মানে <code>x = x * (y + 1)</code>, <code>x * y + 1</code> নয়।</p><p class="for-en"><code>x *= y + 1</code> means <code>x = x * (y + 1)</code>, not <code>x * y + 1</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>compound assignment <span class="for-bn" lang="bn">যৌগিক অ্যাসাইনমেন্ট</span></dt><dd class="for-en"><code>+=</code>, <code>-=</code>, <code>*=</code> and friends: change a variable in place.</dd><dd class="for-bn" lang="bn"><code>+=</code>, <code>-=</code>, <code>*=</code> ইত্যাদি: ভ্যারিয়েবলকে জায়গাতেই বদলানো।</dd></div><div><dt>bit count <span class="for-bn" lang="bn">বিট গোনা</span></dt><dd class="for-en">Counting how many switches are on, one shift at a time.</dd><dd class="for-bn" lang="bn">এক ঘর করে সরিয়ে কয়টা সুইচ চালু তা গোনা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-11">
+      <h2><span class="num">2.11</span> <span class="for-en t-en">The ? : choice</span> <span class="for-bn t-bn" lang="bn">? : দিয়ে বাছাই</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-11"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>a &gt; b ? a : b</code> হলো এক প্রশ্ন, দুই উত্তর। প্রশ্ন সত্য হলে প্রথমটা, না হলে দ্বিতীয়টা। এটা এমন এক ছোট <code>if</code>, যেটা মান দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>a &gt; b ? a : b</code> is a question with two answers. If the question is true you get the first, otherwise the second. It is a small <code>if</code> that gives a value.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-11"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_choice.c">ch2_choice.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ভালো বার্তা লিখতে লাগে: <code>n == 1 ? "message" : "messages"</code> লিখলে "1 message" কিন্তু "2 messages" ছাপে।</p><p class="for-en">Good messages use it: <code>n == 1 ? "message" : "messages"</code> prints "1 message" but "2 messages".</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">একটা <code>?:</code>-এর ভেতরে আরেকটা। চলে, কিন্তু পড়া কঠিন। তখন <code>if</code> লিখুন।</p><p class="for-en">Putting one <code>?:</code> inside another. It works, but few people can read it. Use <code>if</code> then.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>conditional expression (?:) <span class="for-bn" lang="bn">শর্তযুক্ত এক্সপ্রেশন</span></dt><dd class="for-en">Question ? value if true : value if false.</dd><dd class="for-bn" lang="bn">প্রশ্ন ? সত্য হলে এই মান : মিথ্যা হলে ওই মান।</dd></div><div><dt>ternary operator <span class="for-bn" lang="bn">টার্নারি অপারেটর</span></dt><dd class="for-en">Another name for <code>?:</code>, because it has three parts.</dd><dd class="for-bn" lang="bn"><code>?:</code>-এর আরেক নাম, কারণ এর তিনটা অংশ।</dd></div></dl>
+    </article>
+    <article class="topic" id="s2-12">
+      <h2><span class="num">2.12</span> <span class="for-en t-en">Who goes first</span> <span class="for-bn t-bn" lang="bn">কে আগে</span></h2>
+      <div class="cv" data-kind="story" data-id="s2-12"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>এক লাইনে অনেক চিহ্ন থাকলে সি একটা ক্রম মানে: বন্ধনী, তারপর <code>* / %</code>, তারপর <code>+ -</code>, তারপর তুলনা, তারপর <code>&amp;&amp;</code>, তারপর <code>||</code>, সবশেষে <code>=</code>। সন্দেহ থাকলে বন্ধনী দিন। যে পড়বে সে খুশি হবে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>When many signs meet in one line, C follows an order: brackets, then <code>* / %</code>, then <code>+ -</code>, then comparing, then <code>&amp;&amp;</code>, then <code>||</code>, and last <code>=</code>. If you are not sure, use brackets. Readers will thank you.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s2-12"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch2_order.c">ch2_order.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">কম্পাইলার <code>if (flags &amp; 1 == 0)</code>-এর মতো লাইনে সতর্ক করে। এখানে <code>==</code> আগে হয়, যা প্রায় কখনোই চাওয়া হয় না।</p><p class="for-en">Compilers warn about risky lines such as <code>if (flags &amp; 1 == 0)</code>. There <code>==</code> goes first, which is almost never what you want.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn"><code>+</code>-এর দুই পাশ নির্দিষ্ট ক্রমে হয় ভাবা। <code>f() + g()</code>-তে যেকোনোটা আগে চলতে পারে।</p><p class="for-en">Thinking C works out the two sides of <code>+</code> in a fixed order. In <code>f() + g()</code>, either one may run first.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>precedence <span class="for-bn" lang="bn">অগ্রাধিকার</span></dt><dd class="for-en">Which sign is worked out first.</dd><dd class="for-bn" lang="bn">কোন চিহ্নের কাজ আগে হবে।</dd></div><div><dt>associativity <span class="for-bn" lang="bn">অ্যাসোসিয়েটিভিটি</span></dt><dd class="for-en">For equal signs: left to right, or right to left.</dd><dd class="for-bn" lang="bn">সমান মর্যাদার চিহ্নে: বাঁ থেকে ডানে, নাকি ডান থেকে বাঁয়ে।</dd></div><div><dt>side effect <span class="for-bn" lang="bn">পার্শ্বপ্রভাব</span></dt><dd class="for-en">A change that happens while a value is worked out, like in <code>n++</code>.</dd><dd class="for-bn" lang="bn">মান বের করার সময় ঘটে যাওয়া বদল, যেমন <code>n++</code>।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch1/">&larr; A first walk through C</a><a class="btn" href="../ch3/">Next: Deciding and repeating &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>

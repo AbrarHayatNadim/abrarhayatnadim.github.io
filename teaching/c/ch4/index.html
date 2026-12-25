@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Chapter 4: Functions and bigger programs | Abrar Hayat Nadim</title>
+  <meta name="description" content="C Chapter 4: Functions and bigger programs, explained in simple English and Bangla with animated stories and recorded program runs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../assets/c.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../../../">Abrar Hayat Nadim<span>C language</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../">C home</a></li>
+        <li><a href="../ch1/">1</a></li>
+        <li><a href="../ch2/">2</a></li>
+        <li><a href="../ch3/">3</a></li>
+        <li><a href="../ch4/">4</a></li>
+        <li><a href="../ch5/">5</a></li>
+        <li><a href="../ch6/">6</a></li>
+        <li><a href="../ch7/">7</a></li>
+        <li><a href="../ch8/">8</a></li>
+        <li><a href="../appendix/">Appendix</a></li>
+        <li><a href="../terms/">Terms</a></li>
+        <li><a href="../../../teaching/">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../../../teaching/">Teaching</a> / <a href="../">C language</a> / Chapter 4</div>
+      <h1>Functions and bigger programs</h1>
+      <div class="role for-bn" lang="bn">ফাংশন ও বড় প্রোগ্রাম</div>
+      <p class="for-bn" lang="bn">বড় কাজকে ছোট সাহায্যকারীতে ভাগ করা, ফাইলের মধ্যে ভাগাভাগি, আর কম্পাইলের আগে প্রিপ্রসেসরের কাজ।</p><p class="for-en">Cutting a big job into small helpers, sharing between files, and what the preprocessor does before compiling.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="both" aria-pressed="true">Both · <span lang="bn">দুটোই</span></button>
+        <button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <details class="toc" open><summary>11 lessons · <span lang="bn">পাঠ</span></summary><ol><li><a href="#s4-1"><b>4.1</b> <span class="for-en">Why we cut work into functions</span> <span class="for-bn t-bn" lang="bn">কাজ ভাগ করা কেন</span></a></li><li><a href="#s4-2"><b>4.2</b> <span class="for-en">Functions that return other types</span> <span class="for-bn t-bn" lang="bn">অন্য ধরনের ফেরত মান</span></a></li><li><a href="#s4-3"><b>4.3</b> <span class="for-en">Sharing through external variables: a stack</span> <span class="for-bn t-bn" lang="bn">সবার ভ্যারিয়েবল দিয়ে স্ট্যাক</span></a></li><li><a href="#s4-4"><b>4.4</b> <span class="for-en">Where a name is known</span> <span class="for-bn t-bn" lang="bn">নাম কতদূর চেনা যায়</span></a></li><li><a href="#s4-5"><b>4.5</b> <span class="for-en">Header files</span> <span class="for-bn t-bn" lang="bn">হেডার ফাইল</span></a></li><li><a href="#s4-6"><b>4.6</b> <span class="for-en">static: private and remembering</span> <span class="for-bn t-bn" lang="bn">static: নিজের, আর মনে রাখে</span></a></li><li><a href="#s4-7"><b>4.7</b> <span class="for-en">register</span> <span class="for-bn t-bn" lang="bn">register</span></a></li><li><a href="#s4-8"><b>4.8</b> <span class="for-en">Blocks inside blocks</span> <span class="for-bn t-bn" lang="bn">ব্লকের ভেতরে ব্লক</span></a></li><li><a href="#s4-9"><b>4.9</b> <span class="for-en">First values</span> <span class="for-bn t-bn" lang="bn">প্রথম মান</span></a></li><li><a href="#s4-10"><b>4.10</b> <span class="for-en">Recursion</span> <span class="for-bn t-bn" lang="bn">রিকার্শন</span></a></li><li><a href="#s4-11"><b>4.11</b> <span class="for-en">The preprocessor</span> <span class="for-bn t-bn" lang="bn">প্রিপ্রসেসর</span></a></li></ol></details>
+    <article class="topic" id="s4-1">
+      <h2><span class="num">4.1</span> <span class="for-en t-en">Why we cut work into functions</span> <span class="for-bn t-bn" lang="bn">কাজ ভাগ করা কেন</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-1"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>বড় কাজ সহজ হয় নাম দেওয়া ছোট ছোট কাজে ভাগ করলে। প্রতিটা ফাংশন এক কাজ করে, আলাদা পরীক্ষা করা যায়, আবার ব্যবহারও করা যায়। তখন <code>main</code> পড়তে ছোট গল্পের মতো লাগে: লাইন নাও, শব্দ খোঁজো, দেখাও।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A big job is easier as small jobs with names. Each function does one thing, can be tested alone, and can be used again. <code>main</code> then reads like a short story: get a line, look for the word, show it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-1"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_find.c">ch4_find.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">চ্যাটে খোঁজাও এই উদাহরণের মতো: এক ফাংশন পরের মেসেজ দেয়, আরেকটা দেখে আপনার শব্দ তাতে আছে কি না।</p><p class="for-en">Searching inside a chat works like this example: one function gives the next message, another checks whether your word is in it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">৩০০ লাইনের এক বিশাল ফাংশন। এক ছোট বাক্যে তার কাজ বলতে না পারলে ভাগ করুন।</p><p class="for-en">One giant function of 300 lines. If you can't say its job in one short sentence, cut it.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>function definition <span class="for-bn" lang="bn">ফাংশনের সংজ্ঞা</span></dt><dd class="for-en">The function with its body: what it really does.</dd><dd class="for-bn" lang="bn">ফাংশনের পুরো অংশ: আসলে কী করে।</dd></div><div><dt>call <span class="for-bn" lang="bn">কল</span></dt><dd class="for-en">Asking a function to do its job.</dd><dd class="for-bn" lang="bn">ফাংশনকে কাজটা করতে বলা।</dd></div><div><dt>void <span class="for-bn" lang="bn">ভয়েড</span></dt><dd class="for-en">"Nothing": no value comes back, or no arguments go in.</dd><dd class="for-bn" lang="bn">"কিছু না": কিছু ফেরত আসে না, বা কিছু ঢোকে না।</dd></div><div><dt>source file <span class="for-bn" lang="bn">সোর্স ফাইল</span></dt><dd class="for-en">A text file with C code, ending in <code>.c</code>.</dd><dd class="for-bn" lang="bn">সি কোডের ফাইল, শেষে <code>.c</code>।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-2">
+      <h2><span class="num">4.2</span> <span class="for-en t-en">Functions that return other types</span> <span class="for-bn t-bn" lang="bn">অন্য ধরনের ফেরত মান</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-2"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাংশন যেকোনো ধরনের মান ফেরত দিতে পারে: <code>int</code>, <code>double</code>, অক্ষর। নামের আগে ধরন লিখুন, আর ওপরে ঘোষণা দিন, যাতে যে ডাকে সে জানে কী ফিরবে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A function can give back any kind of value: an <code>int</code>, a <code>double</code>, a character. Say the type before its name, and announce it at the top so that everyone who calls it knows what comes back.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-2"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_number.c">ch4_number.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ওয়েব ফর্ম সবকিছু লেখা হিসেবে পাঠায়। হিসাবের আগে <code>atof</code> বা <code>strtod</code>-এর মতো ফাংশন "49.50" লেখাকে ৪৯.৫ সংখ্যা বানায়।</p><p class="for-en">Web forms send everything as text. A function like <code>atof</code> or <code>strtod</code> turns the text "49.50" into the number 49.5 before any calculation.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ঘোষণা না দিয়ে ফাংশন ডাকা। পুরোনো সি ধরে নিত <code>int</code> ফেরে, তখন উত্তর হতো ভুল। এখনকার কম্পাইলার আটকে দেয়।</p><p class="for-en">Calling a function without announcing it. Old C guessed that it returns <code>int</code>, and the answer was nonsense. Modern compilers refuse.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>return type <span class="for-bn" lang="bn">ফেরত মানের ধরন</span></dt><dd class="for-en">The type written before the function's name.</dd><dd class="for-bn" lang="bn">ফাংশনের নামের আগে লেখা ধরন।</dd></div><div><dt>atof, atoi <span class="for-bn" lang="bn">এটুএফ, এটুআই</span></dt><dd class="for-en">Library functions that turn text into a number.</dd><dd class="for-bn" lang="bn">লেখা থেকে সংখ্যা বানানোর লাইব্রেরি ফাংশন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-3">
+      <h2><span class="num">4.3</span> <span class="for-en t-en">Sharing through external variables: a stack</span> <span class="for-bn t-bn" lang="bn">সবার ভ্যারিয়েবল দিয়ে স্ট্যাক</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-3"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কখনো কয়েকটা ফাংশনকে একই তথ্যে কাজ করতে হয়। তখন তথ্য থাকে তাদের বাইরে। ভালো উদাহরণ স্ট্যাক: একটা গাদা, যার ওপরে রাখা যায় (<code>push</code>) আর ওপর থেকে নেওয়া যায় (<code>pop</code>)। যে শেষে ঢোকে, সে আগে বেরোয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Sometimes a few functions must work on the same data. Then the data can live outside them. A good example is a stack: a pile where you put things on top (<code>push</code>) and take from the top (<code>pop</code>). The last one in is the first one out.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-3"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_stack.c">ch4_stack.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">Undo বোতাম একটা স্ট্যাক। শেষ বদলটা ওপরে থাকে, তাই সেটাই আগে ফেরে।</p><p class="for-en">The Undo button is a stack. Your last change is on top, so it is undone first.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">খালি স্ট্যাক থেকে তোলা। আগে দেখে নিন কিছু আছে কি না।</p><p class="for-en">Popping from an empty stack. Always check that something is there.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>stack <span class="for-bn" lang="bn">স্ট্যাক</span></dt><dd class="for-en">A pile: last in, first out.</dd><dd class="for-bn" lang="bn">গাদা: যে শেষে ঢোকে, সে আগে বেরোয়।</dd></div><div><dt>push, pop <span class="for-bn" lang="bn">পুশ, পপ</span></dt><dd class="for-en">Put on top, take from the top.</dd><dd class="for-bn" lang="bn">ওপরে রাখা, ওপর থেকে তোলা।</dd></div><div><dt>reverse Polish notation <span class="for-bn" lang="bn">রিভার্স পোলিশ</span></dt><dd class="for-en">Writing <code>3 4 +</code> instead of <code>3 + 4</code>. No brackets needed.</dd><dd class="for-bn" lang="bn"><code>3 + 4</code>-এর বদলে <code>3 4 +</code> লেখা। বন্ধনী লাগে না।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-4">
+      <h2><span class="num">4.4</span> <span class="for-en t-en">Where a name is known</span> <span class="for-bn t-bn" lang="bn">নাম কতদূর চেনা যায়</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-4"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>নামের স্কোপ হলো প্রোগ্রামের যতটুকু জায়গায় সেটা ব্যবহার করা যায়। ফাংশনের ভেতরে বানানো নাম শুধু সেখানেই চেনা। বাইরে বানানো নাম সেই লাইন থেকে ফাইলের শেষ পর্যন্ত। <code>extern</code> দিয়ে অন্য ফাইলও ব্যবহার করতে পারে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>The scope of a name is the part of the program that can use it. A name made inside a function is known only there. A name made outside is known from that line to the end of the file. <code>extern</code> lets another file use it too.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-4"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_scope.c">ch4_scope.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রোগ্রামের দুই অংশেই নিজের <code>count</code> থাকলে কোনো সমস্যা নেই। স্কোপ ছোট হলে অনেকে পাশাপাশি কাজ করতে পারে।</p><p class="for-en">If two parts of a program both have a private variable called <code>count</code>, nothing goes wrong. Small scope means that people can work side by side.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">সবার ভ্যারিয়েবলের নামেই লোকাল ভ্যারিয়েবল বানানো। লোকালটা ওটাকে ঢেকে দেয়, বদল যায় ভুল জায়গায়।</p><p class="for-en">Giving a local variable the same name as a shared one. The local one hides it, and your change goes to the wrong place.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>scope rules <span class="for-bn" lang="bn">স্কোপের নিয়ম</span></dt><dd class="for-en">Where each name can be seen.</dd><dd class="for-bn" lang="bn">কোন নাম কোথায় দেখা যায়।</dd></div><div><dt>declaration and definition <span class="for-bn" lang="bn">ঘোষণা ও সংজ্ঞা</span></dt><dd class="for-en">"It exists" versus "here it is made". A thing is made only once.</dd><dd class="for-bn" lang="bn">"এটা আছে" আর "এখানে বানানো হলো"। বানানো হয় একবারই।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-5">
+      <h2><span class="num">4.5</span> <span class="for-en t-en">Header files</span> <span class="for-bn t-bn" lang="bn">হেডার ফাইল</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-5"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>প্রোগ্রামে অনেক ফাইল থাকলে তারা একটা নোটিশ বোর্ড ভাগ করে: হেডার ফাইল, শেষে <code>.h</code>। তাতে লেখা থাকে কী কী পাওয়া যায়: ফাংশন, তাদের আর্গুমেন্ট, সবার নাম। প্রতিটা <code>.c</code> ফাইল <code>#include</code> দিয়ে সেটা পড়ে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>When a program has many files, they share a notice board: a header file ending in <code>.h</code>. It lists what is available: the functions, their arguments and the shared names. Each <code>.c</code> file reads it with <code>#include</code>.</p></div>
+      </div>
+      <pre class="plain">/* In a real project these are three files.
+   Here they stand one below the other.      */
+
+/* ---------- calc.h : the notice board ---------- */
+#ifndef CALC_H                  /* read it only once */
+#define CALC_H
+int area(int width, int height);
+#endif
+
+/* ---------- area.c : does the work ------------- */
+/* #include "calc.h" */
+int area(int width, int height)
+{
+    return width * height;
+}
+
+/* ---------- main.c : asks for it --------------- */
+#include &lt;stdio.h&gt;
+/* #include "calc.h" */
+int main(void)
+{
+    printf("area: %d\n", area(4, 5));
+    return 0;
+}
+
+/* build:  gcc main.c area.c -o program */</pre><pre class="plain res">area: 20
+</pre>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_header.c">ch4_header.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">zlib বা SQLite-এর মতো লাইব্রেরি ব্যবহার করলে তার হেডার নেন। কী কী ডাকা যায় দেখেন, ভেতরে কীভাবে হয় তা নয়।</p><p class="for-en">When you use a library such as zlib or SQLite, you include its header. You see what you can call, without seeing how it works inside.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">হেডারে পুরো ফাংশন লেখা। দুই ফাইল নিলে ফাংশন দুবার তৈরি হয়, লিংকার আপত্তি করে।</p><p class="for-en">Putting whole functions into a header. Two files include it, the function is made twice, and the linker complains.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>header file <span class="for-bn" lang="bn">হেডার ফাইল</span></dt><dd class="for-en">A <code>.h</code> file with the notices that several files share.</dd><dd class="for-bn" lang="bn"><code>.h</code> ফাইল, যাতে কয়েক ফাইলের সবার নোটিশ থাকে।</dd></div><div><dt>linker <span class="for-bn" lang="bn">লিংকার</span></dt><dd class="for-en">Joins the compiled pieces into one program.</dd><dd class="for-bn" lang="bn">কম্পাইল করা টুকরোগুলো জুড়ে এক প্রোগ্রাম বানায়।</dd></div><div><dt>library <span class="for-bn" lang="bn">লাইব্রেরি</span></dt><dd class="for-en">Ready-made functions that you can use.</dd><dd class="for-bn" lang="bn">আগে থেকে তৈরি ফাংশন, যা আপনি ব্যবহার করতে পারেন।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-6">
+      <h2><span class="num">4.6</span> <span class="for-en t-en">static: private and remembering</span> <span class="for-bn t-bn" lang="bn">static: নিজের, আর মনে রাখে</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-6"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>static</code>-এর দুই কাজ। ফাংশনের বাইরের নামে মানে "শুধু এই ফাইলের"। ফাংশনের ভেতরের ভ্যারিয়েবলে মানে "ভুলো না": এক ডাক থেকে পরের ডাক পর্যন্ত মান থেকে যায়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>static</code> has two uses. On a name outside functions it means "private to this file". On a variable inside a function it means "do not forget": the value stays from one call to the next.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-6"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_static.c">ch4_static.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">অর্ডার নম্বর দেওয়ার ফাংশনকে শেষ নম্বরটা মনে রাখতে হয়। ভেতরে একটা <code>static int</code> সেটা করে, অন্য কেউ হাত দিতে পারে না।</p><p class="for-en">A function that gives out order numbers needs to remember the last one. A <code>static int</code> inside it does that, and no other code can touch it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">প্রতি ডাকে <code>static int n = 0;</code> আবার চলে ভাবা। এটা শুধু একবার, একদম শুরুতে হয়।</p><p class="for-en">Thinking <code>static int n = 0;</code> runs at every call. It is set once, at the very beginning.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>static <span class="for-bn" lang="bn">স্ট্যাটিক</span></dt><dd class="for-en">Private to a file, or remembering between calls.</dd><dd class="for-bn" lang="bn">ফাইলের নিজস্ব, অথবা ডাকের মাঝে মনে রাখা।</dd></div><div><dt>information hiding <span class="for-bn" lang="bn">তথ্য আড়াল করা</span></dt><dd class="for-en">Showing others only what they need.</dd><dd class="for-bn" lang="bn">অন্যদের শুধু দরকারিটুকু দেখানো।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-7">
+      <h2><span class="num">4.7</span> <span class="for-en t-en">register</span> <span class="for-bn t-bn" lang="bn">register</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-7"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p><code>register</code> একটা ইঙ্গিত: "এই ভ্যারিয়েবল খুব বেশি লাগবে, হাতের কাছে রাখো।" কম্পাইলার না-ও মানতে পারে। এখনকার কম্পাইলার আমাদের চেয়ে ভালো বাছে, তাই এটা প্রায় লিখতেই হয় না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p><code>register</code> is a hint: "I will use this variable very often, please keep it close at hand." The compiler may ignore it. Modern compilers choose better than we do, so you will rarely write it.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-7"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_register.c">ch4_register.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">প্রসেসরে রেজিস্টার থাকে হাতে গোনা, মেমরি থাকে শত কোটি বাইট। রেজিস্টারে কী থাকবে, তা বাছা কম্পাইলারের বড় কাজগুলোর একটা।</p><p class="for-en">A processor has only a handful of registers but billions of bytes of memory. Choosing what stays in the registers is one of the main jobs of a compiler.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">এর ঠিকানা চাওয়া। <code>n</code> যদি <code>register</code> হয়, <code>&amp;n</code> চলে না।</p><p class="for-en">Asking for its address. <code>&amp;n</code> is not allowed when <code>n</code> is <code>register</code>.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>register <span class="for-bn" lang="bn">রেজিস্টার</span></dt><dd class="for-en">A very fast place inside the processor, and a hint to use it.</dd><dd class="for-bn" lang="bn">প্রসেসরের ভেতরের খুব দ্রুত জায়গা, আর সেটা ব্যবহারের ইঙ্গিত।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-8">
+      <h2><span class="num">4.8</span> <span class="for-en t-en">Blocks inside blocks</span> <span class="for-bn t-bn" lang="bn">ব্লকের ভেতরে ব্লক</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-8"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>যেকোনো <code>{ }</code>-এর ভেতরে ভ্যারিয়েবল বানানো যায়। শেষ বন্ধনী পর্যন্তই তার জীবন। বাইরে একই নামের কেউ থাকলে ভেতরে ভেতরেরটাই ব্যবহার হয়, বাইরেরটা যেমন ছিল তেমনই থাকে।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>You can make a variable inside any <code>{ }</code>. It exists only until the closing bracket. If it has the same name as one outside, the inner one is used inside, and the outer one waits unchanged.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-8"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_nested.c">ch4_nested.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn"><code>for (int i = 0; ...)</code> এটাই করে: লুপের সঙ্গে <code>i</code>-এর জন্ম, লুপ শেষে শেষ, তাই পরের লুপের নিজের <code>i</code> থাকতে পারে।</p><p class="for-en"><code>for (int i = 0; ...)</code> uses this: <code>i</code> is born with the loop and gone after it, so the next loop can have its own <code>i</code>.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ইচ্ছে করে একই নাম দুবার দেওয়া। নিয়মে চলে, কিন্তু যে পড়বে সে গুলিয়ে ফেলবে।</p><p class="for-en">Using the same name twice on purpose. It is legal, but the reader will be confused.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>block structure <span class="for-bn" lang="bn">ব্লকের গঠন</span></dt><dd class="for-en">Variables can be made in any block and live only there.</dd><dd class="for-bn" lang="bn">যেকোনো ব্লকে ভ্যারিয়েবল বানানো যায়, থাকে শুধু সেখানেই।</dd></div><div><dt>shadowing <span class="for-bn" lang="bn">ঢেকে ফেলা</span></dt><dd class="for-en">An inner name hiding an outer one.</dd><dd class="for-bn" lang="bn">ভেতরের নাম বাইরের একই নামকে ঢেকে দেওয়া।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-9">
+      <h2><span class="num">4.9</span> <span class="for-en t-en">First values</span> <span class="for-bn t-bn" lang="bn">প্রথম মান</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-9"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>এক্সটার্নাল আর <code>static</code> ভ্যারিয়েবল নিজে থেকেই ০ দিয়ে শুরু হয়। সাধারণ লোকাল ভ্যারিয়েবলে থাকে আবর্জনা, তাই মান দিন। অ্যারে একটা তালিকা দিয়ে ভরা যায়, মাপ না লিখলে সি নিজেই ঘর গুনে নেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>External and <code>static</code> variables start at 0 by themselves. Ordinary local variables start with rubbish, so give them a value. An array can be filled with a list, and C counts the boxes for you if you leave the size out.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-9"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_init.c">ch4_init.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">মান না দেওয়া মেমরি পড়া সত্যিই নিরাপত্তার ঝুঁকি: সেখানে অন্যের পাসওয়ার্ড পড়ে থাকতে পারে। Valgrind-এর মতো টুল এটা খোঁজে।</p><p class="for-en">Reading memory that was never set is a real security risk: it may still hold someone else's password. Tools like Valgrind look for it.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">ঘরের চেয়ে কম মান দিলে বাকিতে আবর্জনা ভাবা। বাকিগুলো হয় ০: <code>int a[5] = {1, 2};</code>-এর শেষে তিনটা শূন্য।</p><p class="for-en">Giving fewer values than boxes and expecting rubbish. The rest becomes 0: <code>int a[5] = {1, 2};</code> ends with three zeros.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>initializer <span class="for-bn" lang="bn">ইনিশিয়ালাইজার</span></dt><dd class="for-en">The value or list after <code>=</code> in a declaration.</dd><dd class="for-bn" lang="bn">ঘোষণায় <code>=</code>-এর পরের মান বা তালিকা।</dd></div><div><dt>zero initialization <span class="for-bn" lang="bn">শূন্য দিয়ে শুরু</span></dt><dd class="for-en">External and static variables start at 0.</dd><dd class="for-bn" lang="bn">এক্সটার্নাল ও স্ট্যাটিক ভ্যারিয়েবল ০ দিয়ে শুরু হয়।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-10">
+      <h2><span class="num">4.10</span> <span class="for-en t-en">Recursion</span> <span class="for-bn t-bn" lang="bn">রিকার্শন</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-10"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>ফাংশন ছোট একটা কাজ দিয়ে নিজেকেই ডাকতে পারে। প্রতিটা ডাক নিচেরটার জন্য অপেক্ষা করে। সবচেয়ে ছোট কাজে গিয়ে থামে, তারপর উত্তর ওপরে উঠে আসে। সেই ছোট কাজটা না থাকলে কখনো শেষ হতো না।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>A function may call itself with a smaller job. Each call waits for the one below. At the smallest job it stops, and the answers travel back up. Without that smallest job it would never end.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-10"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_recursion.c">ch4_recursion.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">ফোল্ডারের মাপ বের করা রিকার্শন: ফাইলগুলো যোগ করো, আর ভেতরের প্রতিটা ফোল্ডারে আবার একই কাজ।</p><p class="for-en">Counting the size of a folder is recursion: add the files, and for each folder inside, do the same again.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">থামার জায়গা না রাখা। ডাক জমতে জমতে জায়গা শেষ হয়ে যায়: স্ট্যাক ওভারফ্লো।</p><p class="for-en">No stopping point. The calls pile up until memory for them runs out: stack overflow.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>recursion <span class="for-bn" lang="bn">রিকার্শন</span></dt><dd class="for-en">A function that calls itself with a smaller job.</dd><dd class="for-bn" lang="bn">যে ফাংশন ছোট কাজ দিয়ে নিজেকেই ডাকে।</dd></div><div><dt>base case <span class="for-bn" lang="bn">থামার শর্ত</span></dt><dd class="for-en">The smallest job, answered directly.</dd><dd class="for-bn" lang="bn">সবচেয়ে ছোট কাজ, যার উত্তর সোজা জানা।</dd></div><div><dt>call stack <span class="for-bn" lang="bn">কল স্ট্যাক</span></dt><dd class="for-en">The pile of functions that are waiting for an answer.</dd><dd class="for-bn" lang="bn">উত্তরের অপেক্ষায় থাকা ফাংশনের গাদা।</dd></div></dl>
+    </article>
+    <article class="topic" id="s4-11">
+      <h2><span class="num">4.11</span> <span class="for-en t-en">The preprocessor</span> <span class="for-bn t-bn" lang="bn">প্রিপ্রসেসর</span></h2>
+      <div class="cv" data-kind="story" data-id="s4-11"></div>
+      <div class="pair">
+        <div class="for-bn side" lang="bn"><h3>সহজ কথায়</h3><p>কম্পাইলার ফাইল পড়ার আগে এক সাহায্যকারী সেটা দেখে নেয়। <code>#</code> দিয়ে শুরু লাইনগুলো তার জন্য। <code>#include</code> অন্য ফাইল এনে বসায়। <code>#define</code> শব্দ বদলায়। <code>#if</code> আর <code>#ifdef</code> কিছু লাইন রাখে, কিছু বাদ দেয়।</p></div>
+        <div class="for-en side"><h3>In simple words</h3><p>Before the compiler reads your file, a helper goes over it. Lines starting with <code>#</code> are for him. <code>#include</code> pastes in another file. <code>#define</code> replaces words. <code>#if</code> and <code>#ifdef</code> keep some lines and leave others out.</p></div>
+      </div>
+      <div class="cv" data-kind="prog" data-id="s4-11"></div>
+      <p class="file"><a href="https://github.com/AbrarHayatNadim/ict_teaching/blob/main/c/code/ch4_macro.c">ch4_macro.c</a></p>
+      <div class="tech"><h4>In real software · <span lang="bn">আসল সফটওয়্যারে</span></h4><p class="for-bn" lang="bn">এক সোর্স থেকেই উইন্ডোজ আর লিনাক্সের প্রোগ্রাম হয়: <code>#ifdef _WIN32</code> একেক সিস্টেমের লাইন বেছে নেয়।</p><p class="for-en">One source can build for Windows and Linux: <code>#ifdef _WIN32</code> picks the lines for each system.</p></div>
+      <div class="warn"><h4>Common mistake · <span lang="bn">সাধারণ ভুল</span></h4><p class="for-bn" lang="bn">বন্ধনী ছাড়া ম্যাক্রো। <code>#define SQUARE(x) x * x</code> লিখলে <code>SQUARE(2 + 1)</code> হয় <code>2 + 1 * 2 + 1</code>, মানে ৫, ৯ নয়।</p><p class="for-en">Macros without brackets. With <code>#define SQUARE(x) x * x</code>, <code>SQUARE(2 + 1)</code> becomes <code>2 + 1 * 2 + 1</code>, which is 5, not 9.</p></div>
+      <h3 class="wh">Words to know · <span lang="bn">যে শব্দগুলো জানতে হবে</span></h3>
+      <dl class="terms"><div><dt>preprocessor <span class="for-bn" lang="bn">প্রিপ্রসেসর</span></dt><dd class="for-en">Prepares the text before compiling.</dd><dd class="for-bn" lang="bn">কম্পাইলের আগে লেখা তৈরি করে দেয়।</dd></div><div><dt>#include <span class="for-bn" lang="bn">ইনক্লুড</span></dt><dd class="for-en">Pastes another file here.</dd><dd class="for-bn" lang="bn">অন্য ফাইল এখানে এনে বসায়।</dd></div><div><dt>macro <span class="for-bn" lang="bn">ম্যাক্রো</span></dt><dd class="for-en">A <code>#define</code> that is replaced in the text, sometimes with arguments.</dd><dd class="for-bn" lang="bn">লেখার মধ্যে বদলে যাওয়া <code>#define</code>, কখনো আর্গুমেন্টসহ।</dd></div><div><dt>conditional inclusion (#if, #ifdef) <span class="for-bn" lang="bn">শর্তসাপেক্ষ অংশ</span></dt><dd class="for-en">Keeping or dropping lines before compiling.</dd><dd class="for-bn" lang="bn">কম্পাইলের আগে লাইন রাখা বা বাদ দেওয়া।</dd></div><div><dt>#undef <span class="for-bn" lang="bn">আনডেফ</span></dt><dd class="for-en">Forgets a <code>#define</code>.</dd><dd class="for-bn" lang="bn"><code>#define</code> করা নাম ভুলিয়ে দেয়।</dd></div><div><dt># and ## in macros <span class="for-bn" lang="bn">ম্যাক্রোর # ও ##</span></dt><dd class="for-en">Turn an argument into text, or glue two names together.</dd><dd class="for-bn" lang="bn">আর্গুমেন্টকে লেখা বানায়, বা দুটো নাম জোড়া দেয়।</dd></div></dl>
+    </article>
+    <div class="btns pager"><a class="btn ghost" href="../ch3/">&larr; Deciding and repeating</a><a class="btn" href="../ch5/">Next: Pointers and arrays &rarr;</a></div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim</span>
+      <span><a href="../../../teaching/">Teaching</a> &middot; <a href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/c">Files on GitHub</a></span>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/cvideo.js"></script>
+  <script src="../assets/c.js"></script>
+</body>
+</html>
