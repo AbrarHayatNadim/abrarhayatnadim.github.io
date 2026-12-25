@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSC ICT Chapter 5: Programming Language | Abrar Hayat Nadim</title>
+  <meta name="description" content="HSC ICT Chapter 5 made easy: From machine code to C: language levels, translators, algorithms, flowcharts and program design, then C itself: data types, input and output, operators, if and else, loops, arrays, strings and functions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../assets/teach.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../">Abrar Hayat Nadim<span>Teaching</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="#notes">Lessons</a></li>
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#code">Code</a></li>
+        <li><a href="#practice">Questions</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="../">All chapters</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Teaching</a> / HSC ICT / Chapter 5</div>
+      <h1>Programming Language</h1>
+      <div class="role">HSC ICT (Classes 11&ndash;12) &middot; Chapter 5 &middot; follows textbook pages 145&ndash;189</div>
+      <p class="tagline">From machine code to C: language levels, translators, algorithms, flowcharts and program design, then C itself: data types, input and output, operators, if and else, loops, arrays, strings and functions. Every topic starts with a short interactive video and an explanation in simple words,
+        followed by notes, solved examples, questions with answers and the questions students ask most.</p>
+      <ul class="toc">
+        <li><a href="#t-levels">Programming languages and their levels</a></li><li><a href="#t-trans">Translator programs</a></li><li><a href="#t-steps">Program structure and the steps of developing a program</a></li><li><a href="#t-algo">Algorithms and flowcharts</a></li><li><a href="#t-cbasic">Your first C program</a></li><li><a href="#t-types">Data types, variables and keywords</a></li><li><a href="#t-io">Operators, expressions, input and output</a></li><li><a href="#t-if">Conditions: if, else and logical operators</a></li><li><a href="#t-loop">Loops: while, do-while and for</a></li><li><a href="#t-array">Arrays</a></li><li><a href="#t-string">Strings</a></li><li><a href="#t-func">Functions</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="block lesson" id="notes">
+    <div class="wrap">
+      <h2>Lessons: video, simple words and notes</h2>
+      <p class="note">Press play on a video, or step through it with the arrows. Each video stops with a question for you. Tick &ldquo;Read aloud&rdquo; to hear it.</p>
+
+      <h3 id="t-levels">1. Programming languages and their levels</h3>
+      <div class="simple">Talking to a computer in 0s and 1s is like talking to someone in Morse code. Over the years we invented friendlier languages, closer and closer to English, and translators do the rest.</div>
+      <div data-video="levels"></div>
+      <table class="tt"><tr><th>Level</th><th>What it is</th><th>Example</th></tr>
+      <tr><td>Machine language</td><td>Only 0s and 1s; the processor runs it directly; very hard for people.</td><td>10110000 01100001</td></tr>
+      <tr><td>Assembly language</td><td>Short English words (mnemonics) such as MOV, ADD; needs an <b>assembler</b>.</td><td>MOV A, 5</td></tr>
+      <tr><td>Mid-level</td><td>Works close to hardware but is readable; used for operating systems and apps.</td><td>C</td></tr>
+      <tr><td>High-level</td><td>Close to English; easy to learn and portable.</td><td>Fortran, COBOL, C++, Java, Python</td></tr>
+      <tr><td>4th generation (4GL)</td><td>Very close to human language; say <i>what</i> you want, not how.</td><td>SQL</td></tr></table>
+      <p>A few dates from the textbook: Fortran 1954&ndash;57; C 1972 (Dennis Ritchie, Bell Labs); C++ 1983 (Bjarne Stroustrup, adds classes); Python 1991 (Guido van Rossum); Java 1995 (Sun Microsystems, &ldquo;write once, run anywhere&rdquo;). Ada Lovelace is honoured as the first programmer.</p>
+
+      <h3 id="t-trans">2. Translator programs</h3>
+      <div class="simple">A translator turns our language into the computer's 0s and 1s. A compiler translates the whole book before anyone reads it; an interpreter translates line by line as the speaker talks.</div>
+      <div data-video="trans"></div>
+      <ul><li><b>Assembler</b>: converts assembly language to machine code.</li>
+        <li><b>Compiler</b>: checks the whole program for syntax errors and, if there are none, converts all of it to machine code at once (an <b>.exe</b> file on Windows). Finding errors is harder, but the finished program runs fast. C uses a compiler.</li>
+        <li><b>Interpreter</b>: translates and runs one statement at a time, stopping at the first error. Easier to find mistakes, but slower to run. Python uses an interpreter.</li></ul>
+
+      <h3 id="t-steps">3. Program structure and the steps of developing a program</h3>
+      <div class="simple">Before cooking, you plan the dish and write the recipe. Programmers do the same: understand the problem, write the steps (algorithm), draw them (flowchart), then code, test and serve.</div>
+      <div data-video="steps"></div>
+      <ul><li>A good <b>program structure</b> is readable, follows conventions and has clear parts; a bad one is tangled and hard to change.</li>
+        <li><b>Steps</b>: (1) understand the problem in detail; (2) make an algorithm and flowchart; (3) write the code; (4) test and <b>debug</b> (find and fix mistakes, using test cases); (5) release, with a user manual.</li>
+        <li><b>Program design models</b> organise big projects. In the <b>waterfall model</b> the work flows one stage at a time: requirement analysis &rarr; design &rarr; coding &rarr; testing &rarr; deployment &rarr; maintenance. Others: prototype, spiral, V-model.</li></ul>
+
+      <h3 id="t-algo">4. Algorithms and flowcharts</h3>
+      <div class="simple">An algorithm is a recipe written in numbered steps. A flowchart is the same recipe drawn as boxes and arrows, so you can see the path at a glance.</div>
+      <div data-video="algo"></div>
+      <p>Example algorithm: a student going to college.</p>
+      <ol><li>Is the bicycle working? If yes, go to step 4.</li><li>Collect rickshaw fare from parents.</li><li>Get on a rickshaw and start for college; go to step 5.</li><li>Get on the bicycle and start for college.</li><li>You have reached college.</li></ol>
+      <table class="tt"><tr><th>Symbol</th><th>Meaning</th></tr>
+      <tr><td>Oval</td><td>Start / End</td></tr><tr><td>Parallelogram</td><td>Input / Output</td></tr>
+      <tr><td>Rectangle</td><td>Process (a calculation or action)</td></tr><tr><td>Diamond</td><td>Decision (yes/no)</td></tr>
+      <tr><td>Circle</td><td>Connector (joins flows)</td></tr><tr><td>Arrows</td><td>Direction of flow</td></tr></table>
+
+      <h3 id="t-cbasic">5. Your first C program</h3>
+      <div class="simple">Every C program is a house with one front door called main(). The computer always walks in through main and follows the instructions inside, top to bottom.</div>
+      <div data-video="cbasic"></div>
+      <p>To write C, install a compiler or an <b>IDE</b> such as Code::Blocks (free), Dev-C++ or VS Code. Save files with the <b>.c</b> extension.</p><pre class="code">#include &lt;stdio.h&gt;
+
+int main()
+{
+    printf(&quot;Hello World!\n&quot;);
+    return 0;
+}</pre><ul><li><code>#include &lt;stdio.h&gt;</code> brings in the <b>header file</b> that defines input/output functions such as printf and scanf.</li>
+        <li>Execution starts at <b>main()</b>; its body is between <b>{</b> and <b>}</b>. A program has only one main.</li>
+        <li><b>printf()</b> prints text; <code>\n</code> starts a new line. Every statement ends with a <b>semicolon</b>.</li>
+        <li><code>return 0;</code> ends main and tells the system the program finished normally.</li>
+        <li><b>Comments</b>: <code>// one line</code> or <code>/* several lines */</code>; the compiler ignores them.</li></ul>
+
+      <h3 id="t-types">6. Data types, variables and keywords</h3>
+      <div class="simple">Variables are labelled jars, and the data type says what kind of jar: a small one for a single letter (char), one for whole numbers (int), and bigger ones for numbers with a point (float, double).</div>
+      <div data-video="ctypes"></div>
+      <table class="tt"><tr><th>Type</th><th>Holds</th><th>Size (typical)</th><th>Format specifier</th></tr>
+      <tr><td>char</td><td>one character: 'A', '9', '!'</td><td>1 byte (256 values)</td><td>%c</td></tr>
+      <tr><td>int</td><td>whole numbers, about &minus;2,147,483,648 to 2,147,483,647</td><td>4 bytes</td><td>%d</td></tr>
+      <tr><td>float</td><td>numbers with a fraction</td><td>4 bytes</td><td>%f</td></tr>
+      <tr><td>double</td><td>fractions with more range and precision</td><td>8 bytes</td><td>%lf</td></tr></table>
+      <ul><li><code>ch = 'x';</code> is an <b>assignment</b>. Character values go in single quotes.</li>
+        <li><b>Variable names</b>: letters, digits and _ (the textbook also mentions $); must not start with a digit; no spaces; case-sensitive (AAA, AaA and aaa are different); not a keyword. Right: age, final_result, student_1_marks. Wrong: 0student, final result, greetings!, my,name.</li>
+        <li>C has 32 <b>keywords</b> you cannot use as names, for example int, float, char, if, else, for, while, do, return, break, continue, switch, void.</li></ul>
+
+      <h3 id="t-io">7. Operators, expressions, input and output</h3>
+      <div class="simple">printf is the program's mouth and scanf its ears. The & sign in scanf gives the address of the jar, so scanf knows where to put what you type.</div>
+      <div data-video="io"></div>
+      <ul><li>Arithmetic: <b>+ &minus; * /</b> and <b>%</b> (remainder). With two ints, / drops the fraction: 12 / 5 = 2. Use 12.0 / 5 for 2.4.</li>
+        <li><code>result = number1 + number2;</code>: number1 + number2 is an <b>expression</b>; the whole line is a <b>statement</b>.</li>
+        <li>Shortcuts: <code>a += b</code> means a = a + b; <code>i++</code> means i = i + 1.</li>
+        <li><b>Input</b>: <code>scanf("%d %d", &amp;n1, &amp;n2);</code> reads two integers. Note the <b>&amp;</b> before each variable.</li></ul><pre class="code">double C, F;
+scanf(&quot;%lf&quot;, &amp;C);
+F = 1.8 * C + 32;
+printf(&quot;%lf\n&quot;, F);</pre>
+
+      <h3 id="t-if">8. Conditions: if, else and logical operators</h3>
+      <div class="simple">if is a guard at a gate: 'If you have a ticket, come in; else, wait outside.' && means both conditions must be true; || means at least one.</div>
+      <div data-video="cif"></div>
+      <ul><li>Relational operators: <b>==</b> equal, <b>!=</b> not equal, <b>&gt; &gt;= &lt; &lt;=</b>. They give true (1) or false (0).</li>
+        <li><code>if (condition) { ... } else { ... }</code>; an <b>else-if chain</b> checks several conditions in order and runs only the first true block.</li>
+        <li>Logical operators: <b>&amp;&amp;</b> (and: both true), <b>||</b> (or: at least one true), <b>!</b> (not: reverses).</li></ul>
+      <table class="tt"><tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>!A</th></tr>
+      <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+      <tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr></table>
+
+      <h3 id="t-loop">9. Loops: while, do-while and for</h3>
+      <div class="simple">A loop is skipping rope: keep jumping while the count is less than 100. while checks before each jump; do-while jumps once first and then checks.</div>
+      <div data-video="cloop"></div>
+      <ul><li><b>while (condition) { ... }</b>: checks first; may run zero times.</li>
+        <li><b>do { ... } while (condition);</b>: runs the body at least once (exit-controlled loop); note the semicolon at the end.</li>
+        <li><b>for (initialisation; condition; increment) { ... }</b>: all the counter control in one line; best when the number of turns is known.</li>
+        <li><b>continue</b> skips the rest of the current turn; <b>break</b> leaves the loop. A loop inside a loop is a <b>nested loop</b>.</li></ul><pre class="code">int n, sum = 0;
+for (n = 1; n &lt;= 100; n = n + 1)
+    sum = sum + n;
+printf(&quot;Result: %d\n&quot;, sum);   /* 5050 */</pre>
+
+      <h3 id="t-array">10. Arrays</h3>
+      <div class="simple">An array is a row of numbered lockers, all the same size. The first locker is number 0, so in a row of 5 the last is number 4.</div>
+      <div data-video="carray"></div>
+      <ul><li><code>int marks[5];</code> declares 5 integers of the same type under one name. Elements are <code>marks[0]</code> to <code>marks[4]</code>: the <b>index</b> starts at 0, so the last is n&minus;1.</li>
+        <li>Shortcut: <code>int marks[] = {87, 82, 76, 85, 88};</code> (the compiler counts the elements).</li>
+        <li>Loops process arrays: <code>for (i = 0; i &lt; 5; i++) scanf("%d", &amp;marks[i]);</code></li>
+        <li>A local variable starts with a <b>garbage value</b>, so set <code>sum = 0</code> before adding.</li>
+        <li><b>Swapping</b> needs a third variable: temp = a; a = b; b = temp; (like pouring ice-cream through a third bowl). Reversing an array swaps the first with the last, the second with the second-last, and so on.</li>
+        <li><b>Linear search</b>: check each element in turn until the key is found (then break) or the end is reached.</li></ul>
+
+      <h3 id="t-string">11. Strings</h3>
+      <div class="simple">A string is a row of character lockers, and the last locker always holds an invisible full stop, '\0', that says 'the word ends here'.</div>
+      <div data-video="cstring"></div>
+      <ul><li>C has no separate string type: a string is a <b>char array</b>, ending with the <b>null character '\0'</b>. So <code>char name[80];</code> can hold 79 letters.</li>
+        <li><code>scanf("%s", name);</code> reads a word (no &amp; needed for arrays; it stops at a space). <code>printf("%s", name);</code> prints it.</li>
+        <li>&ldquo;Bangla&rdquo; is stored as 'B','a','n','g','l','a','\0' at indexes 0&ndash;6.</li>
+        <li>Length by loop: count until name[i] == '\0'. Library: <b>strlen(name)</b> and <b>strcmp(s1, s2)</b> (0 if equal, positive if s1 comes later in dictionary order, negative if earlier) from <code>&lt;string.h&gt;</code>.</li></ul>
+
+      <h3 id="t-func">12. Functions</h3>
+      <div class="simple">A function is a machine you build once: put something in, get something out, and use it as often as you like without rebuilding it. printf is a function someone else built for you.</div>
+      <div data-video="cfunc"></div>
+      <ul><li>A <b>function</b> is a named block of code that does one job; you can call it many times.</li>
+        <li><b>Library functions</b> come with C in header files: printf/scanf (stdio.h), sqrt and pow (math.h: compile with -lm), strlen and strcmp (string.h).</li>
+        <li>To use a function, know what it does, what it takes (<b>parameters/arguments</b>) and what it returns. <code>double sqrt(double arg)</code> takes a double and returns a double. A function that returns nothing has type <b>void</b>.</li>
+        <li><b>User-defined</b> function: declare a <b>prototype</b> before main, call it, and write the definition after main.</li></ul><pre class="code">float celsius_to_fahrenheit(float celsius);   /* prototype */
+
+int main()
+{
+    float c;
+    scanf(&quot;%f&quot;, &amp;c);
+    printf(&quot;%.1f\n&quot;, celsius_to_fahrenheit(c));
+    return 0;
+}
+
+float celsius_to_fahrenheit(float celsius)
+{
+    return (celsius * 9 / 5) + 32;
+}</pre>
+    </div>
+  </section>
+
+  <section class="block" id="demos">
+    <div class="wrap">
+      <h2>Try it yourself</h2>
+      <div class="demo">
+        <h3>Step through a C program</h3>
+        <p class="note">Pick a program and press &ldquo;Next step&rdquo;. The highlighted line is the one running, and the table shows every variable's value at that moment.</p>
+        <div class="btns" style="margin-bottom:8px"><select id="trSel" style="font:600 15px Inter,sans-serif;padding:7px;border-radius:8px"></select>
+          <button class="btn" id="trNext">Next step</button><button class="btn ghost" id="trPrev">Back</button><button class="btn ghost" id="trReset">Restart</button></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px">
+          <pre id="trCode" class="code" style="margin:0;min-height:260px"></pre>
+          <div><div class="out" id="trVars" style="min-height:120px"></div><div class="out" id="trOut" style="white-space:pre-wrap;font-family:Consolas,monospace;margin-top:8px">Output:</div></div>
+        </div>
+      </div>
+      <div class="demo">
+        <h3>24 C programs with their real output</h3>
+        <p class="note">Every program below was compiled and run; the output shown (with the sample input typed) is exactly what it printed.</p>
+        <select id="cxSel" style="font:600 15px Inter,sans-serif;padding:7px;border-radius:8px;max-width:100%"></select>
+        <pre id="cxCode" class="code" style="margin-top:8px"></pre>
+        <div class="out" id="cxOut" style="white-space:pre-wrap;font-family:Consolas,monospace"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="examples">
+    <div class="wrap">
+      <h2>Solved examples</h2>
+      <p class="note">Think about the answer first, then click to see it worked out.</p>
+      <details class="example"><summary>1. What are the differences between a compiler and an interpreter?</summary><div class="body"><ol class="steps">
+        <li>A compiler translates the whole program at once and produces an executable; an interpreter translates and runs one line at a time.</li>
+        <li>A compiled program runs faster; an interpreter makes errors easier to find, because it stops at the exact line.</li>
+        <li>C uses a compiler; Python uses an interpreter.</li>
+      </ol></div></details>
+      <details class="example"><summary>2. Write an algorithm and describe a flowchart to convert Celsius to Fahrenheit.</summary><div class="body"><ol class="steps">
+        <li>Algorithm: 1. Start. 2. Input C. 3. F = 1.8 &times; C + 32. 4. Print F. 5. End.</li>
+        <li>Flowchart: oval (Start) &rarr; parallelogram (input C) &rarr; rectangle (F = 1.8 * C + 32) &rarr; parallelogram (print F) &rarr; oval (End).</li>
+      </ol></div></details>
+      <details class="example"><summary>3. What does this print? <code>int a = 12, b = 5; printf("%d %d", a / b, a % b);</code></summary><div class="body"><ol class="steps">
+        <li>a / b with two ints drops the fraction: 2.</li>
+        <li>a % b is the remainder: 2.</li>
+        <li>Output: <b>2 2</b></li>
+      </ol></div></details>
+      <details class="example"><summary>4. Write a program that reads marks and prints the grade (A+ for 80+, A for 70+, &hellip; F below 33).</summary><div class="body"><ol class="steps">
+        <li>Use an else-if chain from the highest grade down, so only the first true condition runs.</li>
+        <li>See program 07_grade.c in the demo; with input 75 it prints &ldquo;Your grade is A&rdquo;.</li>
+      </ol></div></details>
+      <details class="example"><summary>5. For the grade program, what is printed for 98, 80, 79, 64, 37, 23 and &minus;20?</summary><div class="body"><ol class="steps">
+        <li>98 &rarr; A+; 80 &rarr; A+; 79 &rarr; A; 64 &rarr; A&minus;; 37 &rarr; D; 23 &rarr; F; &minus;20 &rarr; F.</li>
+        <li>Note: &minus;20 is not a valid mark; a better program would first check 0 &le; marks &le; 100.</li>
+      </ol></div></details>
+      <details class="example"><summary>6. What is the output? <code>int a, s = 0; for (a = 1; a &lt;= 5; a = a + 1) s = s + a; printf("%d", s);</code> What change makes the sum of odd numbers 1+3+5+&hellip;+29?</summary><div class="body"><ol class="steps">
+        <li>s = 1 + 2 + 3 + 4 + 5 = <b>15</b>.</li>
+        <li>Start at 1, go to 30, and step by 2: <code>for (a = 1; a &lt;= 30; a = a + 2)</code>, giving 225.</li>
+      </ol></div></details>
+      <details class="example"><summary>7. Rewrite with a for loop: <code>i = 0; while (i &lt; 5) { printf("Hi\n"); i = i + 1; }</code></summary><div class="body"><ol class="steps">
+        <li><code>for (i = 0; i &lt; 5; i = i + 1) printf("Hi\n");</code></li>
+        <li>The initialisation, condition and increment move into the for line.</li>
+      </ol></div></details>
+      <details class="example"><summary>8. An array holds 5, 8, 1, 9, 4, 10. Write the steps to find 4 by linear search.</summary><div class="body"><ol class="steps">
+        <li>Compare index 0 (5) with 4: no. Index 1 (8): no. Index 2 (1): no. Index 3 (9): no.</li>
+        <li>Index 4 (4): yes &rarr; found at index 4; stop (break).</li>
+        <li>If the loop reaches the end without a match, print 'not found'.</li>
+      </ol></div></details>
+      <details class="example"><summary>9. Find the GCD of 8 and 3 using Euclid's method, showing the steps.</summary><div class="body"><ol class="steps">
+        <li>(8, 3): 8 % 3 = 2 &rarr; (3, 2).</li>
+        <li>3 % 2 = 1 &rarr; (2, 1).</li>
+        <li>2 % 1 = 0 &rarr; (1, 0).</li>
+        <li>When the second number is 0, the first is the GCD: <b>1</b>. (Try it in the tracer.)</li>
+      </ol></div></details>
+      <details class="example"><summary>10. Why is <code>int</code> enough for a roll number but not for Bangladesh's population in some older systems?</summary><div class="body"><ol class="steps">
+        <li>A 4-byte int holds up to about 2.1 billion, which is enough for a roll number and for 170 million people.</li>
+        <li>On old 2-byte int systems the limit was 32,767, which would overflow; that is why the size of data types matters.</li>
+      </ol></div></details>
+    </div>
+  </section>
+
+  <section class="block" id="code">
+    <div class="wrap">
+      <h2>Code</h2>
+      <p>All 24 programs are on GitHub. Compile and run one with:</p>
+      <pre class="code">gcc 23_gcd.c -o gcd -lm
+./gcd</pre>
+      <p>In Code::Blocks or Dev-C++, open the file and press Build and Run (F9 or F10).</p>
+      <p><a class="btn ghost" href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/hsc/ch5/code">All C programs on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="practice">
+    <div class="wrap">
+      <h2>Questions and answers</h2>
+      <div data-quiz>
+        <h3>Multiple choice <span class="score"></span></h3>
+        <p class="note">Click an answer for instant feedback. <button class="btn ghost" data-reset style="padding:4px 10px">Start again</button></p>
+        <div class="mcq" data-answer="d"><div class="q">1. What is used in C to store many values of the same type?</div><div class="opts">
+          <button data-k="a">a. Function</button><button data-k="b">b. Pointer</button><button data-k="c">c. Structure</button><button data-k="d">d. Array</button></div>
+          <div class="why">An array holds elements of one type.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">2. What is the next step after you build an algorithm and a flowchart?</div><div class="opts">
+          <button data-k="a">a. Debugging</button><button data-k="b">b. Coding</button><button data-k="c">c. Problem solving</button><button data-k="d">d. Deployment</button></div>
+          <div class="why">Plan, then code, then test.</div></div>
+        <div class="mcq" data-answer="c"><div class="q">3. Which is a valid C variable name?</div><div class="opts">
+          <button data-k="a">a. Student-name</button><button data-k="b">b. Student name</button><button data-k="c">c. Studentname</button><button data-k="d">d. 2student</button></div>
+          <div class="why">No hyphen, no space, no leading digit.</div></div>
+        <div class="mcq" data-answer="d"><div class="q">4. int a = 3, b; b = 2*a; What is b?</div><div class="opts">
+          <button data-k="a">a. 3</button><button data-k="b">b. 4</button><button data-k="c">c. 5</button><button data-k="d">d. 6</button></div>
+          <div class="why">2 &times; 3 = 6.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">5. Which format specifier prints a double?</div><div class="opts">
+          <button data-k="a">a. %d</button><button data-k="b">b. %lf</button><button data-k="c">c. %c</button><button data-k="d">d. %s</button></div>
+          <div class="why">%lf for double, %f for float.</div></div>
+        <div class="mcq" data-answer="c"><div class="q">6. Which language is called mid-level?</div><div class="opts">
+          <button data-k="a">a. Machine</button><button data-k="b">b. Assembly</button><button data-k="c">c. C</button><button data-k="d">d. SQL</button></div>
+          <div class="why">C works close to hardware but is readable.</div></div>
+        <div class="mcq" data-answer="c"><div class="q">7. SQL is a&hellip;</div><div class="opts">
+          <button data-k="a">a. machine language</button><button data-k="b">b. assembly language</button><button data-k="c">c. 4th generation language</button><button data-k="d">d. mid-level language</button></div>
+          <div class="why">You say what you want, not how.</div></div>
+        <div class="mcq" data-answer="c"><div class="q">8. Execution of a C program starts at&hellip;</div><div class="opts">
+          <button data-k="a">a. the first line</button><button data-k="b">b. #include</button><button data-k="c">c. main()</button><button data-k="d">d. return 0</button></div>
+          <div class="why">main is the entry point.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">9. What does 17 % 5 give in C?</div><div class="opts">
+          <button data-k="a">a. 3</button><button data-k="b">b. 2</button><button data-k="c">c. 3.4</button><button data-k="d">d. 85</button></div>
+          <div class="why">The remainder.</div></div>
+        <div class="mcq" data-answer="c"><div class="q">10. Which loop runs its body at least once?</div><div class="opts">
+          <button data-k="a">a. for</button><button data-k="b">b. while</button><button data-k="c">c. do-while</button><button data-k="d">d. none</button></div>
+          <div class="why">It checks the condition after the body.</div></div>
+        <div class="mcq" data-answer="d"><div class="q">11. int a, s = 0; for (a = 1; a &lt;= 5; a = a + 1) s = s + a; What is printed?</div><div class="opts">
+          <button data-k="a">a. 0</button><button data-k="b">b. 1</button><button data-k="c">c. 5</button><button data-k="d">d. 15</button></div>
+          <div class="why">1 + 2 + 3 + 4 + 5.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">12. In int marks[5], the last element is&hellip;</div><div class="opts">
+          <button data-k="a">a. marks[5]</button><button data-k="b">b. marks[4]</button><button data-k="c">c. marks[0]</button><button data-k="d">d. marks[6]</button></div>
+          <div class="why">Indexes run 0 to n&minus;1.</div></div>
+        <div class="mcq" data-answer="c"><div class="q">13. Every C string ends with&hellip;</div><div class="opts">
+          <button data-k="a">a. a space</button><button data-k="b">b. '\n'</button><button data-k="c">c. '\0'</button><button data-k="d">d. a semicolon</button></div>
+          <div class="why">The null character marks the end.</div></div>
+        <div class="mcq" data-answer="c"><div class="q">14. Which header file contains sqrt() and pow()?</div><div class="opts">
+          <button data-k="a">a. stdio.h</button><button data-k="b">b. string.h</button><button data-k="c">c. math.h</button><button data-k="d">d. conio.h</button></div>
+          <div class="why">Compile with -lm on Linux.</div></div>
+        <div class="mcq" data-answer="b"><div class="q">15. What does (age &gt;= 18 &amp;&amp; age &lt;= 35) check?</div><div class="opts">
+          <button data-k="a">a. age below 18</button><button data-k="b">b. age between 18 and 35</button><button data-k="c">c. age above 35</button><button data-k="d">d. age equal to 18 only</button></div>
+          <div class="why">&amp;&amp; needs both conditions to be true.</div></div>
+      </div>
+
+      <h3 style="margin-top:26px">Short questions</h3>
+      <details class="example"><summary>1. What is a programming language?</summary><div class="body"><p>A set of words, symbols and rules for writing instructions that a computer can carry out after translation.</p></div></details>
+      <details class="example"><summary>2. What is a compiler?</summary><div class="body"><p>A translator that checks a whole high-level program for errors and converts it into machine code at once.</p></div></details>
+      <details class="example"><summary>3. What is an algorithm?</summary><div class="body"><p>A finite list of clear, ordered steps for solving a problem.</p></div></details>
+      <details class="example"><summary>4. What is the difference between k++ and ++k?</summary><div class="body"><p>Both add 1 to k. ++k adds first and then uses the new value; k++ uses the old value and then adds. In b = k++, b gets the old k; in b = ++k, b gets the new k.</p></div></details>
+      <details class="example"><summary>5. Why is C called case-sensitive?</summary><div class="body"><p>C treats capital and small letters as different, so Sum, SUM and sum are three different names, and Main is not main.</p></div></details>
+      <details class="example"><summary>6. What are reserved keywords?</summary><div class="body"><p>Words with a special meaning in C, such as int, if, for, return; they cannot be used as variable or function names.</p></div></details>
+
+      <h3 style="margin-top:26px">Creative questions</h3>
+      <p class="note">Board format: (a) knowledge, (b) understanding, (c) application, (d) higher-order thinking. Try first, then open the solution.</p>
+      <div class="keybox"><b>Question 1.</b> Adnan wants to find the GCD of two numbers but cannot see how. His teacher breaks the problem into small steps, and Adnan understands.<br>(a) What is a programming language? (b) Why do programmers break a problem into smaller steps? (c) Write a C solution for Adnan's problem. (d) Find the GCD of 8 and 3 with your program, showing each step.</div>
+      <details class="example"><summary>Solution to question 1</summary><div class="body"><ol class="steps">
+        <li>(a) A set of rules and words for writing instructions that a computer can follow after translation.</li>
+        <li>(b) Small steps are easier to understand, write, test and debug; this is the idea behind algorithms and flowcharts.</li>
+        <li>(c) Euclid's method: read a and b; while b is not 0: r = a % b, a = b, b = r; print a. <pre class="code">while (b != 0) {
+    r = a % b;
+    a = b;
+    b = r;
+}
+printf(&quot;%d\n&quot;, a);</pre></li>
+        <li>(d) (8, 3) &rarr; r = 2 &rarr; (3, 2) &rarr; r = 1 &rarr; (2, 1) &rarr; r = 0 &rarr; (1, 0). b is 0, so GCD = 1.</li>
+      </ol></div></details>
+      <div class="keybox"><b>Question 2.</b> In a college sports day, class 11 students are divided into three groups: roll 1&ndash;30 group A, roll 31&ndash;60 group B, roll 61&ndash;100 group C.<br>(a) What is a program? (b) Explain why C is case-sensitive. (c) Write an algorithm for grouping by roll number. (d) Write a C program for the grouping and explain what you did.</div>
+      <details class="example"><summary>Solution to question 2</summary><div class="body"><ol class="steps">
+        <li>(a) A set of instructions in a programming language that a computer carries out to do a task.</li>
+        <li>(b) C compares names letter by letter, including capitalisation, so Roll and roll are different identifiers; keywords must be written in small letters.</li>
+        <li>(c) 1. Start. 2. Input roll. 3. If 1 &le; roll &le; 30, print A; else if 31 &le; roll &le; 60, print B; else if 61 &le; roll &le; 100, print C; else print 'invalid'. 4. End.</li>
+        <li>(d) <pre class="code">int roll;
+scanf(&quot;%d&quot;, &amp;roll);
+if (roll &gt;= 1 &amp;&amp; roll &lt;= 30)        printf(&quot;Group A\n&quot;);
+else if (roll &gt;= 31 &amp;&amp; roll &lt;= 60)  printf(&quot;Group B\n&quot;);
+else if (roll &gt;= 61 &amp;&amp; roll &lt;= 100) printf(&quot;Group C\n&quot;);
+else                                printf(&quot;Invalid roll\n&quot;);</pre> The &amp;&amp; operator checks both ends of each range, and the else-if chain stops at the first matching group.</li>
+      </ol></div></details>
+      <div class="keybox"><b>Question 3.</b> Maisha's father has a fever; the thermometer shows 103&deg;F, while the room temperature is 30&deg;C.<br>(a) What is a data type? (b) In what way are interpreters better than compilers? (c) Write a program to convert Fahrenheit to Celsius. (d) &ldquo;For this program a flowchart is enough, not an algorithm.&rdquo; Explain.</div>
+      <details class="example"><summary>Solution to question 3</summary><div class="body"><ol class="steps">
+        <li>(a) It tells the compiler what kind of value a variable holds and how much memory it needs, such as int, float, double, char.</li>
+        <li>(b) An interpreter runs line by line and stops at the exact faulty line, so mistakes are easier to find while learning; no separate compile step is needed.</li>
+        <li>(c) <pre class="code">double F, C;
+scanf(&quot;%lf&quot;, &amp;F);
+C = (F - 32) * 5 / 9;
+printf(&quot;%.1lf\n&quot;, C);   /* 103 F -&gt; 39.4 C */</pre></li>
+        <li>(d) The problem is a straight line of steps (input, one formula, output), so a flowchart shows it completely at a glance. Algorithms and flowcharts carry the same information; for longer problems with many decisions, a written algorithm is clearer to prepare first.</li>
+      </ol></div></details>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Questions students often ask</h2>
+      <dl class="faq">
+        <dt>Why does my program say "undefined reference to sqrt"?</dt>
+        <dd>On Linux, programs that use math.h must be linked with the maths library: gcc file.c -lm.</dd>
+        <dt>Why does scanf need & but not for strings?</dt>
+        <dd>scanf needs the address of the variable. &x gives the address of x. An array's name already is the address of its first element, so name needs no &.</dd>
+        <dt>Why does 7 / 2 print 3?</dt>
+        <dd>Both are ints, so C does integer division and drops the fraction. Write 7.0 / 2 or use float or double variables to get 3.5.</dd>
+        <dt>My for loop runs one time too many or too few. Why?</dt>
+        <dd>Check the condition: i &lt; 5 runs for 0&ndash;4 (5 times); i &lt;= 5 runs for 0&ndash;5 (6 times). Array loops should use i &lt; n.</dd>
+        <dt>What is a garbage value?</dt>
+        <dd>Whatever happened to be in that memory before. A local variable that is not given a value contains garbage, so always initialise, for example sum = 0.</dd>
+        <dt>Do I need conio.h and getch()?</dt>
+        <dd>No. They come from old Turbo C and are not standard. Modern IDEs keep the window open, or you can run the program from a terminal.</dd>
+        <dt>What is the difference between = and ==?</dt>
+        <dd>= assigns (stores a value). == compares and gives true or false. Writing if (a = 5) is a common bug: it stores 5 and is always true.</dd>
+        <dt>Which IDE should I use?</dt>
+        <dd>Code::Blocks is free and simple for beginners. VS Code with a C compiler is popular too. On a phone, apps like Cxxdroid work.</dd>
+      </dl>
+      <div class="chapnav">
+        <a class="btn ghost" href="../">&larr; All chapters</a>
+        <a class="btn ghost" href="https://github.com/AbrarHayatNadim/ict_teaching/tree/main/hsc/ch5">Chapter files on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Abrar Hayat Nadim &middot; Topics follow the NCTB HSC ICT textbook (Classes 11&ndash;12); all explanations, videos, examples and questions are original.</span>
+      <span><a href="../">Teaching</a> &middot; <a href="../../academic/">Academic profile</a></span>
+    </div>
+  </footer>
+  <script src="../assets/teach.js"></script>
+  <script src="videos.js"></script>
+  <script src="../assets/vplayer.js"></script>
+  <script src="cexamples.js"></script>
+  <script src="demos.js"></script>
+</body>
+</html>
