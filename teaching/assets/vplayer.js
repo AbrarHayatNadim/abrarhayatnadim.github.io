@@ -156,9 +156,9 @@
     txt: function (id, x, y, t, c, s, a, wt) { return { id: id, k: "txt", x: x, y: y, t: t, c: c, s: s, a: a, wt: wt }; },
     line: function (id, x, y, x2, y2, c, t) { return { id: id, k: "line", x: x, y: y, x2: x2, y2: y2, c: c, t: t, s: 15 }; },
     arrow: function (id, x, y, x2, y2, c, t) { return { id: id, k: "arrow", x: x, y: y, x2: x2, y2: y2, c: c, t: t, s: 15 }; },
-    row: function (pre, x0, y, items, c, w, gap, s) {
+    row: function (pre, x0, y, items, c, w, gap, s, ht) {
       w = w || 56; gap = gap || 8;
-      return items.map(function (t, i) { return { id: pre + i, k: "box", x: x0 + i * (w + gap), y: y, t: t, c: Array.isArray(c) ? c[i] : c, w: w, h: w, s: s || 24 }; });
+      return items.map(function (t, i) { return { id: pre + i, k: "box", x: x0 + i * (w + gap), y: y, t: t, c: Array.isArray(c) ? c[i] : c, w: w, h: ht || w, s: s || 24 }; });
     }
   };
 
