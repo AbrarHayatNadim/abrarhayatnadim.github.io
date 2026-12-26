@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Research prep | Abrar Hayat Nadim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="academic">
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="../">Abrar Hayat Nadim<span>Research prep</span></a>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+      <ul>
+        <li><a href="../research/">Projects</a></li>
+        <li><a href="../academic/">Academic profile</a></li>
+        <li><a href="../research/notes/" data-owner-only hidden>Fraud Q&amp;A</a></li>
+        <li><a href="#" data-auth-link>Sign in</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Research interview preparation</h1>
+      <div class="role">Private: visible only after you sign in</div>
+      <p data-owner-only hidden>What supervisors ask to check you understand your own work, model answers, live coding drills, and an eight-week plan. Practice code: <a href="https://github.com/AbrarHayatNadim/research_concept_practice">research_concept_practice</a>.</p>
+      <div class="qa-tools" id="qa-tools" hidden>
+        <input type="search" id="qa-search" placeholder="Search questions and answers" aria-label="Search">
+        <label><input type="checkbox" id="qa-practice"> Practice mode (answers stay closed)</label>
+        <button class="btn ghost" type="button" id="qa-expand">Open all</button>
+        <button class="btn" type="button" id="qa-random" hidden>Mock interview: random question</button>
+        <span class="qa-timer" id="qa-timer" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap" id="qa-root" data-src="prep.enc.json">
+      <p class="note" id="qa-msg">Loading…</p>
+    </div>
+  </section>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notes.js"></script>
+</body>
+</html>

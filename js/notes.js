@@ -24,7 +24,7 @@
     }
     msg && (msg.textContent = "Decrypting…");
     Promise.all([
-      fetch("notes.enc.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); }),
+      fetch(root.getAttribute("data-src") || "notes.enc.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); }),
       crypto.subtle.importKey("raw", b64(key), { name: "AES-GCM" }, false, ["decrypt"])
     ]).then(function (x) {
       return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(x[0].iv) }, x[1], b64(x[0].ct));
@@ -50,10 +50,36 @@
       });
     });
     practice.addEventListener("change", function () { if (practice.checked) items.forEach(function (d) { d.open = false; }); });
+    wireMock(items);
     expand.addEventListener("click", function () {
       var open = expand.textContent === "Open all";
       items.forEach(function (d) { d.open = open; });
       expand.textContent = open ? "Close all" : "Open all";
+    });
+  }
+
+  // Mock interview: pick a random question, hide its answer, and run a countdown.
+  function wireMock(items) {
+    var btn = document.getElementById("qa-random"), out = document.getElementById("qa-timer");
+    if (!btn || !out) return;
+    var timer = null;
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var pool = items.filter(function (d) { return !d.closest(".qa-sec[data-no-mock]"); });
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      items.forEach(function (d) { d.open = false; d.classList.remove("qa-pick"); d.hidden = false; });
+      root.querySelectorAll(".qa-sec").forEach(function (s) { s.hidden = false; });
+      pick.classList.add("qa-pick");
+      pick.scrollIntoView({ behavior: "smooth", block: "center" });
+      var left = 120;
+      clearInterval(timer);
+      function show() { out.textContent = "Answer out loud: " + Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2); }
+      show();
+      timer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) { clearInterval(timer); out.textContent = "Time. Open the question to compare."; return; }
+        show();
+      }, 1000);
     });
   }
 
